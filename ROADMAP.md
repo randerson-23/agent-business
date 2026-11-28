@@ -221,8 +221,8 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then **582** (now P1: free credited share block; brokerages' weekly posts skip these towns), **583**.
-0. ~~**581**~~ **DONE** (2026-11-28, pages only), then **582** (free credited share block), **583** (agents' pitch line).
+0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then ~~**582**~~ **DONE**, ~~**583**~~ **DONE** (2026-11-28).
+0. ~~**581**~~ **DONE** (2026-11-28, pages only), then ~~**582**~~, ~~**583**~~ **DONE**.
 0. ~~**578**~~ **DONE** (2026-11-27), then ~~**460**~~ **BUILT, waiting on 2027 pages** (MPPD TeamSideline league deadlines), then **579** (CCSD 59 camp flyer into prospects, from Feb 1), **580** (460 for Arlington Heights and Palatine).
 0. ~~**577**~~ **DONE**, ~~**574**~~ **BUILT, waiting on dates** (2026-11-27), then **575** ("Featured camp" spot, $100 for Feb 1 – Jun 30), then **576** (camp providers as warm prospects).
 0. ~~**571**~~ **BUILT** (first live use not yet tried: owner's call), ~~**572**~~ **DONE**, ~~**573**~~ **DONE** (2026-11-26). Then ~~569, 568, 570~~ (done).
@@ -23203,7 +23203,7 @@ and Reddit as a channel.
 
 #### P2 (new)
 
-582. **(Re-ranked to P1, pass 171.)** **A free, credited weekly block for agents, HOAs and churches.**
+582. **DONE (2026-11-28).** Every build writes `/<town>/share.html` (noindex): five picks (`select_share_picks`: the town's own pick-worthy weekend events, family score first, then item 581's nearby fill), formatted, as plain text and as HTML in copy boxes, ending *"From Within Ten, local events from the official calendars: withintenmiles.com/<town>/"*; every link carries `utm_source=share&utm_medium=newsletter`. `/share/` (indexable, in the sitemap) explains it and lists the towns; linked from the hub footer and the sponsor page. **Not done:** the audience snapshot doesn't yet break out `utm_source=share` (needs the analytics key, Needs Ryan step 1). **(Re-ranked to P1, pass 171.)** **A free, credited weekly block for agents, HOAs and churches.**
      Build loop:
 
      - At every build, write `/<town>/share.html` (noindex): a 5-pick
@@ -23222,7 +23222,7 @@ and Reddit as a channel.
 
 #### P3 (new)
 
-583. **Agents' pitch line in the sponsor kit.** Add one paragraph to
+583. **DONE (2026-11-28).** A *For real estate agents* section in SPONSOR_KIT.md and one sentence on the sponsor page's Neighborhood Authority tier: the agent's name on the town's share block and weekend page all year, no new price. **To build at the first Neighborhood Authority sale:** the sponsor's name on that town's `share.html` block (it carries no sponsor line yet). **Agents' pitch line in the sponsor kit.** Add one paragraph to
      `SPONSOR_KIT.md` and the sponsor page's Neighborhood Authority row:
      agents already pay for generic automated events emails; this one is
      built from the village, library and park district calendars, and
