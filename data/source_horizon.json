@@ -16,13 +16,6 @@
   },
   {
    "count": 239,
-   "date": "2026-11-26",
-   "horizon_days": 4,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 239,
    "date": "2026-11-27",
    "horizon_days": 3,
    "route": "html_events",
@@ -46,6 +39,13 @@
    "count": 239,
    "date": "2026-11-27",
    "horizon_days": 3,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 239,
+   "date": "2026-11-28",
+   "horizon_days": 2,
    "route": "html_events",
    "type": "html_events"
   },
@@ -81,13 +81,6 @@
   },
   {
    "count": 7,
-   "date": "2026-11-25",
-   "horizon_days": 24,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 7,
    "date": "2026-11-26",
    "horizon_days": 23,
    "route": "month_ics",
@@ -118,6 +111,13 @@
    "count": 7,
    "date": "2026-11-27",
    "horizon_days": 22,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 6,
+   "date": "2026-11-28",
+   "horizon_days": 21,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -159,13 +159,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 199,
-   "date": "2026-11-26",
-   "horizon_days": 59,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 200,
    "date": "2026-11-27",
    "horizon_days": 60,
@@ -189,6 +182,13 @@
   {
    "count": 200,
    "date": "2026-11-27",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 200,
+   "date": "2026-11-28",
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
@@ -232,13 +232,6 @@
   },
   {
    "count": 20,
-   "date": "2026-11-26",
-   "horizon_days": 179,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 20,
    "date": "2026-11-27",
    "horizon_days": 178,
    "route": "ics",
@@ -262,6 +255,13 @@
    "count": 20,
    "date": "2026-11-27",
    "horizon_days": 178,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 20,
+   "date": "2026-11-28",
+   "horizon_days": 177,
    "route": "ics",
    "type": "ics"
   },
@@ -304,13 +304,6 @@
   },
   {
    "count": 1,
-   "date": "2026-11-26",
-   "horizon_days": 9,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 1,
    "date": "2026-11-27",
    "horizon_days": 8,
    "route": "runsignup",
@@ -334,6 +327,13 @@
    "count": 1,
    "date": "2026-11-27",
    "horizon_days": 8,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 1,
+   "date": "2026-11-28",
+   "horizon_days": 7,
    "route": "runsignup",
    "type": "runsignup"
   },
@@ -376,13 +376,6 @@
   },
   {
    "count": 10,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
    "date": "2026-11-27",
    "horizon_days": null,
    "route": "html_events",
@@ -405,6 +398,13 @@
   {
    "count": 10,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -448,13 +448,6 @@
   },
   {
    "count": 10,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
    "date": "2026-11-27",
    "horizon_days": null,
    "route": "html_events",
@@ -477,6 +470,13 @@
   {
    "count": 10,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -520,13 +520,6 @@
   },
   {
    "count": 5,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 5,
    "date": "2026-11-27",
    "horizon_days": null,
    "route": "html_events",
@@ -549,6 +542,13 @@
   {
    "count": 5,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 3,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -585,13 +585,6 @@
   },
   {
    "count": 21,
-   "date": "2026-11-25",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 21,
    "date": "2026-11-26",
    "horizon_days": null,
    "route": "html_events",
@@ -621,6 +614,13 @@
   {
    "count": 21,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 21,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -663,13 +663,6 @@
    "type": "rss"
   },
   {
-   "count": 441,
-   "date": "2026-11-26",
-   "horizon_days": 401,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
    "count": 440,
    "date": "2026-11-27",
    "horizon_days": 400,
@@ -694,6 +687,13 @@
    "count": 440,
    "date": "2026-11-27",
    "horizon_days": 400,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 439,
+   "date": "2026-11-28",
+   "horizon_days": 399,
    "route": "rss",
    "type": "rss"
   },
@@ -736,13 +736,6 @@
   },
   {
    "count": 54,
-   "date": "2026-11-26",
-   "horizon_days": 66,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 54,
    "date": "2026-11-27",
    "horizon_days": 65,
    "route": "month_ics",
@@ -766,6 +759,13 @@
    "count": 54,
    "date": "2026-11-27",
    "horizon_days": 65,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 52,
+   "date": "2026-11-28",
+   "horizon_days": 64,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -807,13 +807,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 199,
-   "date": "2026-11-26",
-   "horizon_days": 59,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 200,
    "date": "2026-11-27",
    "horizon_days": 60,
@@ -837,6 +830,13 @@
   {
    "count": 200,
    "date": "2026-11-27",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 200,
+   "date": "2026-11-28",
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
@@ -880,13 +880,6 @@
   },
   {
    "count": 0,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-11-27",
    "horizon_days": null,
    "route": "runsignup",
@@ -909,6 +902,13 @@
   {
    "count": 0,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -952,13 +952,6 @@
   },
   {
    "count": 500,
-   "date": "2026-11-26",
-   "horizon_days": 83,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
-   "count": 500,
    "date": "2026-11-27",
    "horizon_days": 82,
    "route": "rss",
@@ -982,6 +975,13 @@
    "count": 500,
    "date": "2026-11-27",
    "horizon_days": 82,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 500,
+   "date": "2026-11-28",
+   "horizon_days": 81,
    "route": "rss",
    "type": "rss"
   },
@@ -1023,13 +1023,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 199,
-   "date": "2026-11-26",
-   "horizon_days": 59,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 200,
    "date": "2026-11-27",
    "horizon_days": 60,
@@ -1053,6 +1046,13 @@
   {
    "count": 200,
    "date": "2026-11-27",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 200,
+   "date": "2026-11-28",
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
@@ -1096,13 +1096,6 @@
   },
   {
    "count": 3,
-   "date": "2026-11-26",
-   "horizon_days": 31,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 3,
    "date": "2026-11-27",
    "horizon_days": 30,
    "route": "runsignup",
@@ -1147,6 +1140,13 @@
    "count": 3,
    "date": "2026-11-28",
    "horizon_days": 29,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 2,
+   "date": "2026-11-28",
+   "horizon_days": 14,
    "route": "runsignup",
    "type": "runsignup"
   }
@@ -1183,13 +1183,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 199,
-   "date": "2026-11-26",
-   "horizon_days": 59,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 200,
    "date": "2026-11-27",
    "horizon_days": 60,
@@ -1213,6 +1206,13 @@
   {
    "count": 200,
    "date": "2026-11-27",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 200,
+   "date": "2026-11-28",
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
@@ -1249,13 +1249,6 @@
   },
   {
    "count": 24,
-   "date": "2026-11-25",
-   "horizon_days": 66,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 24,
    "date": "2026-11-26",
    "horizon_days": 65,
    "route": "month_ics",
@@ -1286,6 +1279,13 @@
    "count": 23,
    "date": "2026-11-27",
    "horizon_days": 64,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 23,
+   "date": "2026-11-28",
+   "horizon_days": 63,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -1327,13 +1327,6 @@
    "type": "rss"
   },
   {
-   "count": 163,
-   "date": "2026-11-26",
-   "horizon_days": 65,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
    "count": 162,
    "date": "2026-11-27",
    "horizon_days": 64,
@@ -1358,6 +1351,13 @@
    "count": 162,
    "date": "2026-11-27",
    "horizon_days": 64,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 161,
+   "date": "2026-11-28",
+   "horizon_days": 63,
    "route": "rss",
    "type": "rss"
   },
@@ -1400,13 +1400,6 @@
   },
   {
    "count": 48,
-   "date": "2026-11-26",
-   "horizon_days": 203,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 48,
    "date": "2026-11-27",
    "horizon_days": 202,
    "route": "ics",
@@ -1430,6 +1423,13 @@
    "count": 48,
    "date": "2026-11-27",
    "horizon_days": 202,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 48,
+   "date": "2026-11-28",
+   "horizon_days": 201,
    "route": "ics",
    "type": "ics"
   },
@@ -1472,13 +1472,6 @@
   },
   {
    "count": 1,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 1,
    "date": "2026-11-27",
    "horizon_days": null,
    "route": "html_events",
@@ -1501,6 +1494,13 @@
   {
    "count": 1,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 1,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -1544,13 +1544,6 @@
   },
   {
    "count": 0,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-11-27",
    "horizon_days": null,
    "route": "runsignup",
@@ -1573,6 +1566,13 @@
   {
    "count": 0,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -1616,13 +1616,6 @@
   },
   {
    "count": 43,
-   "date": "2026-11-26",
-   "horizon_days": -1,
-   "route": "revize_news_json",
-   "type": "revize_news_json"
-  },
-  {
-   "count": 43,
    "date": "2026-11-27",
    "horizon_days": -2,
    "route": "revize_news_json",
@@ -1646,6 +1639,13 @@
    "count": 43,
    "date": "2026-11-27",
    "horizon_days": -2,
+   "route": "revize_news_json",
+   "type": "revize_news_json"
+  },
+  {
+   "count": 43,
+   "date": "2026-11-28",
+   "horizon_days": -3,
    "route": "revize_news_json",
    "type": "revize_news_json"
   },
@@ -1687,13 +1687,6 @@
    "type": "ics"
   },
   {
-   "count": 38,
-   "date": "2026-11-26",
-   "horizon_days": 195,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
    "count": 36,
    "date": "2026-11-27",
    "horizon_days": 194,
@@ -1718,6 +1711,13 @@
    "count": 36,
    "date": "2026-11-27",
    "horizon_days": 194,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 35,
+   "date": "2026-11-28",
+   "horizon_days": 193,
    "route": "ics",
    "type": "ics"
   },
@@ -1759,13 +1759,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 199,
-   "date": "2026-11-26",
-   "horizon_days": 59,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 200,
    "date": "2026-11-27",
    "horizon_days": 60,
@@ -1789,6 +1782,13 @@
   {
    "count": 200,
    "date": "2026-11-27",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 200,
+   "date": "2026-11-28",
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
@@ -1832,13 +1832,6 @@
   },
   {
    "count": 4,
-   "date": "2026-11-26",
-   "horizon_days": 16,
-   "route": "localist",
-   "type": "localist"
-  },
-  {
-   "count": 4,
    "date": "2026-11-27",
    "horizon_days": 15,
    "route": "localist",
@@ -1862,6 +1855,13 @@
    "count": 4,
    "date": "2026-11-27",
    "horizon_days": 15,
+   "route": "localist",
+   "type": "localist"
+  },
+  {
+   "count": 4,
+   "date": "2026-11-28",
+   "horizon_days": 14,
    "route": "localist",
    "type": "localist"
   },
@@ -1904,13 +1904,6 @@
   },
   {
    "count": 13,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 13,
    "date": "2026-11-27",
    "horizon_days": null,
    "route": "html_events",
@@ -1933,6 +1926,13 @@
   {
    "count": 13,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 13,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -1960,13 +1960,6 @@
   }
  ],
  "palatine-60067:Palatine Public Library District \u2014 Events": [
-  {
-   "count": 26,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
   {
    "count": 12,
    "date": "2026-11-26",
@@ -2005,6 +1998,13 @@
   {
    "count": 26,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 26,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -2047,13 +2047,6 @@
    "type": "runsignup"
   },
   {
-   "count": 1,
-   "date": "2026-11-26",
-   "horizon_days": 0,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
    "count": 0,
    "date": "2026-11-27",
    "horizon_days": null,
@@ -2077,6 +2070,13 @@
   {
    "count": 0,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -2113,13 +2113,6 @@
   },
   {
    "count": 1,
-   "date": "2026-11-25",
-   "horizon_days": 23,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 1,
    "date": "2026-11-26",
    "horizon_days": 22,
    "route": "month_ics",
@@ -2150,6 +2143,13 @@
    "count": 1,
    "date": "2026-11-27",
    "horizon_days": 21,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 1,
+   "date": "2026-11-28",
+   "horizon_days": 20,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -2192,13 +2192,6 @@
   },
   {
    "count": 12,
-   "date": "2026-11-26",
-   "horizon_days": 299,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 12,
    "date": "2026-11-27",
    "horizon_days": 298,
    "route": "ics",
@@ -2222,6 +2215,13 @@
    "count": 12,
    "date": "2026-11-27",
    "horizon_days": 298,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 12,
+   "date": "2026-11-28",
+   "horizon_days": 297,
    "route": "ics",
    "type": "ics"
   },
@@ -2248,13 +2248,6 @@
   }
  ],
  "palatine-60067:Village of Palatine \u2014 Calendar": [
-  {
-   "count": 25,
-   "date": "2026-11-26",
-   "horizon_days": 142,
-   "route": "ics",
-   "type": "ics"
-  },
   {
    "count": 25,
    "date": "2026-11-26",
@@ -2317,6 +2310,13 @@
    "horizon_days": 140,
    "route": "ics",
    "type": "ics"
+  },
+  {
+   "count": 22,
+   "date": "2026-11-28",
+   "horizon_days": 140,
+   "route": "ics",
+   "type": "ics"
   }
  ],
  "palatine-60067:Village of Palatine \u2014 News": [
@@ -2336,13 +2336,6 @@
   },
   {
    "count": 3,
-   "date": "2026-11-26",
-   "horizon_days": -2,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
-   "count": 3,
    "date": "2026-11-27",
    "horizon_days": -3,
    "route": "rss",
@@ -2366,6 +2359,13 @@
    "count": 3,
    "date": "2026-11-27",
    "horizon_days": -3,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 3,
+   "date": "2026-11-28",
+   "horizon_days": -4,
    "route": "rss",
    "type": "rss"
   },
@@ -2407,13 +2407,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 199,
-   "date": "2026-11-26",
-   "horizon_days": 59,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 200,
    "date": "2026-11-27",
    "horizon_days": 60,
@@ -2437,6 +2430,13 @@
   {
    "count": 200,
    "date": "2026-11-27",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 200,
+   "date": "2026-11-28",
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
@@ -2479,13 +2479,6 @@
    "type": "rss"
   },
   {
-   "count": 180,
-   "date": "2026-11-26",
-   "horizon_days": 783,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
    "count": 179,
    "date": "2026-11-27",
    "horizon_days": 782,
@@ -2510,6 +2503,13 @@
    "count": 179,
    "date": "2026-11-27",
    "horizon_days": 782,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 177,
+   "date": "2026-11-28",
+   "horizon_days": 781,
    "route": "rss",
    "type": "rss"
   },
@@ -2552,13 +2552,6 @@
   },
   {
    "count": 0,
-   "date": "2026-11-26",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-11-27",
    "horizon_days": null,
    "route": "runsignup",
@@ -2581,6 +2574,13 @@
   {
    "count": 0,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -2623,13 +2623,6 @@
    "type": "ics"
   },
   {
-   "count": 140,
-   "date": "2026-11-26",
-   "horizon_days": 1138,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
    "count": 139,
    "date": "2026-11-27",
    "horizon_days": 1137,
@@ -2654,6 +2647,13 @@
    "count": 139,
    "date": "2026-11-27",
    "horizon_days": 1137,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 138,
+   "date": "2026-11-28",
+   "horizon_days": 1136,
    "route": "ics",
    "type": "ics"
   },
@@ -2754,13 +2754,6 @@
   },
   {
    "count": 0,
-   "date": "2026-11-25",
-   "horizon_days": null,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 0,
    "date": "2026-11-26",
    "horizon_days": null,
    "route": "ics",
@@ -2790,6 +2783,13 @@
   {
    "count": 0,
    "date": "2026-11-27",
+   "horizon_days": null,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 0,
+   "date": "2026-11-28",
    "horizon_days": null,
    "route": "ics",
    "type": "ics"
