@@ -221,6 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **542** then **587** (**before the Dec 3 issue's build, Wed Dec 2**: Old Orchard nightly lightings, and a Chanukah line even with no town listings), then **588** (share links come to our pages; truthful heading), then **584**'s hub entries, then **589** (restaurant weeks 2027).
 0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then ~~**582**~~ **DONE**, ~~**583**~~ **DONE** (2026-11-28).
 0. ~~**581**~~ **DONE** (2026-11-28, pages only), then ~~**582**~~, ~~**583**~~ **DONE**.
 0. ~~**578**~~ **DONE** (2026-11-27), then ~~**460**~~ **BUILT, waiting on 2027 pages** (MPPD TeamSideline league deadlines), then **579** (CCSD 59 camp flyer into prospects, from Feb 1), **580** (460 for Arlington Heights and Palatine).
@@ -23295,6 +23296,78 @@ brokerages.
 
      Test: that title renders as above; *"ISAC: College Aid Night"* is
      unchanged.
+
+
+#### Research pass 2026-11-28, evening (hundred-and-seventy-second pass)
+
+Today the build loop shipped 582–586: the share block and `/share/`, the
+agents' pitch, the nearby fill in the weekly summary, town-mixed picks and
+ALL-CAPS prefixes. 584's hub entries are still open. The next issue is
+**Thu Dec 3**, the last before Chanukah begins (Fri Dec 4 at sundown).
+This pass checks what that issue will say about Chanukah, reads the new
+share block as an agent would, and looks ahead to the winter's restaurant
+weeks.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Chanukah in the Dec 3 issue: nothing to show yet** (item 554 round 5: search for 2026 lightings in Arlington Heights, Palatine, Mount Prospect and Des Plaines; Westfield Old Orchard's *"Chanukah with the Skokie Chabad"* page; Chabad.org's 2026 dates) | Still **no 2026 page** from Chabad of Arlington Heights (chabadah.org) or any town Chabad; Wheeling's site 403s the runner. `config/menorah_lightings.yaml` is empty (533, built and waiting). The only confirmed lighting nearby is **Westfield Old Orchard: nightly at 5 PM, Sun Dec 6 – Fri Dec 11**, on Westfield's own page. Item **542**, which adds it, is **still open** and was due *"before Dec 4"*. Chanukah runs **Fri Dec 4 – Sat Dec 12**. | Without 542 and a fallback line, the Dec 3 issue says nothing about Chanukah, after weeks of tree lightings and Santa. A family that celebrates notices. |
+| **The share block, read as an agent would paste it (design/UX)** (`docs/mount-prospect-60056/share.html`, `docs/share/`, Nov 28) | `/share/` reads well and is indexable. Mount Prospect's block is headed *"This weekend in **Mount Prospect**"* but **all five picks are in other towns**: Elk Grove Village (3) and Wheeling (2). Each **event link goes straight to the organiser's site with our `utm_source=share` tacked on** (e.g. runsignup.com), so a reader's click is counted by the race organiser, not by us. Only the credit line links to withintenmiles.com. | Item 582's point was to make sharing provable. As built, nearly every click leaves without touching the site, and the heading over-promises the way the empty weekend page did. |
+| **Restaurant weeks, 2027** (Choose Chicago's Chicago Restaurant Week pages; Meet Chicago Northwest's Restaurant Week page and registration toolkit; Wildfire Schaumburg's CRW page) | **Chicago Restaurant Week 2027: Jan 22 – Feb 7**, on Choose Chicago's own page. It includes suburban restaurants (Wildfire Schaumburg has taken part). **Chicago Northwest Restaurant Week** ran Feb 27 – Mar 8, 2026 and Feb 28 – Mar 9, 2025. Its **2027 dates aren't posted**, and its restaurant registration toolkit is live. Item 112 built a guide for it earlier. | The January–March gap between the holidays and camps is when the email most needs a reason to open. Participating restaurants are exactly the $20–$175 sponsor category, and the participant list names them. |
+
+**Re-ranked:** **542** goes to the top of the build queue, due before the
+Dec 3 issue's build (Wed Dec 2 evening).
+
+#### P1 (new)
+
+587. **Chanukah in the Dec 3 issue, even with no town listings.** Build
+     loop, for the issue whose window contains Dec 4:
+
+     - Ship **542** first (Old Orchard, nightly 5 PM Dec 6–11, *"just
+       outside"*, with its distance from the nearest town).
+     - Always add an information-box line: *"🕎 Chanukah begins Friday
+       at sundown (Dec 4–12)"*, followed by the lightings we have (Old
+       Orchard), else *"we'll list town menorah lightings as they're
+       posted"*, linking to `/holidays/`'s menorah section.
+     - Same rule for the Dec 10 issue (nights 7 and 8, if any listings).
+
+     Tests: a Dec 3 preview with an empty `menorah_lightings.yaml` still
+     shows the line, linking to the hub; with the Old Orchard entry it
+     names it with its dates.
+
+588. **Share-block links come to us, and the heading tells the truth.**
+     In `select_share_picks` and `share.html`:
+
+     - Each pick links to its card on our own town page
+       (`withintenmiles.com/<town>/#ev-…`, or the nearby town's page),
+       with `utm_source=share&utm_medium=newsletter&utm_content=<town>`.
+       Never add our UTM to another site's URL.
+     - When most picks are from other towns, head the block *"Quiet in
+       Mount Prospect this weekend; here's what's on within ten miles"*,
+       as `weekly-summary.txt` does (584).
+     - Prefer the town's own events, then nearby, using 585's
+       family-first, at-most-3-per-town order.
+
+     Tests: no share link points off-site except the credit line's;
+     Mount Prospect's quiet-weekend block uses the within-ten-miles
+     heading.
+
+#### P2 (new)
+
+589. **Restaurant weeks 2027: dates, list, prospects.** Build loop:
+
+     - Add **Chicago Restaurant Week, Jan 22 – Feb 7, 2027** to
+       `annual_events`, from Choose Chicago's own page. In January, list
+       **participants in the six towns and within ten miles** from its
+       restaurant list (probe first), each linking to Choose Chicago's
+       listing.
+     - Probe Meet Chicago Northwest's Restaurant Week page weekly from
+       Jan 1 for 2027 dates. Until then, show nothing dated (item 478).
+     - Write participating restaurants to the warm list with reason
+       `"restaurant_week"`, by business name only, under *"Pitch a Weekly
+       Spot for Restaurant Week"* in OUTREACH_PROSPECTS.md.
+
+     Tests: no participant is listed without a first-party page; the
+     warm list carries names only.
 
 
 ## Working agreements for autonomous iteration
