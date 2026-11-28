@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Weekly Events Block for Your Newsletter | Within Ten</title>
+<meta name="description" content="A free, ready-to-paste list of five things to do this weekend in {{ town_names }}, from the village, library and park district calendars. Paste it into your newsletter, HOA update or bulletin; keep the credit line.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="{{ canonical_url }}">
+<style>
+  :root { --bg:#f3f2f2; --ink:#201e1d; --muted:#605d5d; --accent:#ae1800; --card:#ffffff; --rule:#d9d6d4; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161413; --ink:#f3f2f2; --muted:#a9a5a5; --accent:#ff8a73; --card:#242120; --rule:#3a3735; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:40px 16px 56px; }
+  h1 { font-size:30px; line-height:1.15; margin:0 0 12px; }
+  h2 { font-size:18px; margin:28px 0 8px; }
+  p { margin:0 0 14px; }
+  .small { color:var(--muted); font-size:15px; }
+  .block { background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:16px 18px; }
+  textarea { width:100%; box-sizing:border-box; min-height:220px; font:14px/1.5 ui-monospace,Menlo,Consolas,monospace; padding:10px; border:1px solid var(--rule); border-radius:8px; background:var(--card); color:var(--ink); }
+  a { color:var(--accent); }
+  a:focus-visible, textarea:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+  {# ROADMAP.md item 582: /share/ explains the free, credited block. #}
+  <h1>A free weekly events block for your newsletter</h1>
+  <p>Every week we publish five things to do this weekend in each town we cover, taken from the village, library and park district calendars. If you send a newsletter, an HOA update, a church bulletin or a listing email, you're welcome to paste it in, free, every week.</p>
+  <p><strong>The one condition:</strong> keep the credit line at the end (&ldquo;From Within Ten, local events from the official calendars&rdquo;) with its link.</p>
+  <h2>Pick your town</h2>
+  <ul>
+    {% for t in towns %}<li><a href="{{ t.url }}">{{ t.name }}</a></li>{% endfor %}
+  </ul>
+  <p class="small">Each page has the block formatted, as plain text and as HTML. It updates several times a week; take it on Wednesday or Thursday for the weekend ahead.</p>
+  <p class="small">Want your business on the town's block and weekend page all year? See <a href="{{ hub_url }}sponsor/">sponsorship</a>.</p>
+  <p class="small"><a href="{{ hub_url }}">&larr; Within Ten</a></p>
+</main>
+</body>
+</html>

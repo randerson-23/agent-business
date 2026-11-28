@@ -133,6 +133,16 @@ business we talk to can't get anywhere else. Rate ends once a region's
 third spot is filled — ask when requesting a quote to see how many
 remain in your region.
 
+## For real estate agents (ROADMAP.md item 583)
+
+Agents already pay for automated "events near you" emails built from
+generic national feeds. This one is built from each town's own village,
+library and park district calendars, and every town has a free weekly
+**share block** (`/share/`) that agents, HOAs and churches paste into
+their own newsletters with a credit line. **Neighborhood Authority puts
+the agent's name on that town's share block and weekend page all year.**
+No new price: it is part of the existing tier.
+
 ## Compared to Nextdoor and Meta geo-ads
 
 **Neighborhood Authority costs more than a Nextdoor featured-agent slot

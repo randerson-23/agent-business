@@ -2956,6 +2956,51 @@ def keep_nearest_town(items: list[dict], region_name: str, towns: list[dict], ma
     return _collapse_regional_repeats(kept)
 
 
+SHARE_PICKS = 5  # ROADMAP.md item 582
+
+
+def select_share_picks(own: list[dict], nearby: list[dict], limit: int = SHARE_PICKS) -> list[dict]:
+    """The town's own pick-worthy weekend events, family score first, then
+    the nearby fill (item 581) to reach `limit`."""
+    mine = [e for e in own if e.get("attendable", True) and not e.get("online") and not e.get("registration_notice") and not e.get("merged_away") and not e.get("event_status") and is_pick_worthy(e)]
+    mine.sort(key=lambda e: (-family_relevance(e), e.get("date_iso") or ""))
+    picks = mine[:limit]
+    titles = {(e.get("title") or "").lower() for e in picks}
+    for e in nearby:
+        if len(picks) >= limit:
+            break
+        if (e.get("title") or "").lower() not in titles:
+            picks.append(e)
+    picks.sort(key=lambda e: e.get("date_iso") or "")
+    return picks
+
+
+def _share_link(url: str | None) -> str:
+    url = url or SITE_BASE_URL
+    return url + ("&" if "?" in url else "?") + "utm_source=share&utm_medium=newsletter"
+
+
+def build_share_block(town: str, region_id: str, picks: list[dict], weekend_date_range: str) -> tuple[str, str]:
+    """Item 582: (html, text) for one town's credited block."""
+    page = _share_link(SITE_BASE_URL + region_id + "/")
+    credit = f"From Within Ten, local events from the official calendars: withintenmiles.com/{region_id}/"
+    lines = [f"This weekend in {town} ({weekend_date_range}):", ""]
+    items = []
+    for e in picks:
+        when = event_date_label(e.get("date_iso")) or e.get("date") or ""
+        clock = event_time_label(e.get("date_iso"))
+        where = f" ({e['nearby_town']})" if e.get("nearby_town") else ""
+        label = f"{when}{', ' + clock if clock else ''}"
+        lines.append(f"- {display_title(e['title'])}{where}, {label}")
+        items.append(f'<li><a href="{escape(_share_link(e.get("url")))}">{escape(display_title(e["title"]))}</a>{escape(where)}, {escape(label)}</li>')
+    if not picks:
+        lines.append("A quiet weekend on the official calendars; see the full guide for what's coming up.")
+    lines += ["", credit]
+    html = (f"<p><strong>This weekend in {escape(town)}</strong> ({escape(weekend_date_range)})</p>\n<ul>\n" + "\n".join(items) + "\n</ul>\n"
+            f'<p><small>From <a href="{escape(page)}">Within Ten</a>, local events from the official calendars: <a href="{escape(page)}">withintenmiles.com/{escape(region_id)}/</a></small></p>')
+    return html, "\n".join(lines)
+
+
 NEARBY_FILL_BELOW = 3  # ROADMAP.md item 581
 NEARBY_FILL_MAX = 6
 NEARBY_MAX_MILES = 10.0
@@ -3825,7 +3870,7 @@ SPONSOR_TIERS = [
         "name": "Neighborhood Authority",
         "price": "$5,000/year, one business per region",
         "gated_by": "Site traffic & search presence",
-        "detail": "Everything in Annual Partner, held exclusively for your region year-round — built for real estate and other locally-budgeted categories seeking neighborhood-level presence, not just leads.",
+        "detail": "Everything in Annual Partner, held exclusively for your region year-round — built for real estate and other locally-budgeted categories seeking neighborhood-level presence, not just leads. Your name also goes on the town's free weekly share block (the events list neighbours paste into their own newsletters) and its weekend page, all year.",
     },
 ]
 
@@ -6421,6 +6466,7 @@ def collect_sitemap_urls(region_summaries: list[dict], issues: list[dict] | None
     if nye_in_season_flag:
         urls.append(SITE_BASE_URL + "new-years-eve/")
     urls.append(SITE_BASE_URL + "sensory-friendly/")  # item 502
+    urls.append(SITE_BASE_URL + "share/")  # item 582
     for r in region_summaries:
         base = SITE_BASE_URL + r["path"]
         urls += [
@@ -10477,6 +10523,25 @@ def main() -> None:
             summary_path, args = summary_jobs[job["name"]]
             summary_path.write_text(build_weekly_summary_txt(*args, nearby=nearby), encoding="utf-8")
         logger.info("Nearby fill: %s %s gets %d event(s) from within ten miles", job["name"], job["slug"], len(nearby))
+
+    # ROADMAP.md item 582: each town's free, credited share block, and /share/.
+    share_env = get_template_env()
+    share_towns = []
+    for sec in combined_email_sections:
+        rid = sec["region_url"].rstrip("/").rsplit("/", 1)[-1]
+        sec_cfg = next((c for c in regions if c["region"]["id"] == rid), None)
+        job = {"name": sec["region_name"], "lat": sec.get("region_lat"), "lon": sec.get("region_lon"), "slug": "this-weekend",
+               "days": {d for d in (_event_day(e) for e in sec.get("weekend_events") or []) if d} or set(weekend_window(*weekend_dates(weekend_reference_date(now.astimezone(LOCAL_TZ)))))}
+        own = [e for e in sec.get("weekend_events") or []]
+        nearby = select_nearby_events(job, combined_email_sections) if len(own) < SHARE_PICKS and sec_cfg else []
+        block_html, block_text = build_share_block(sec["region_name"], rid, select_share_picks(own, nearby), hub_weekend_date_range or "")
+        (OUTPUT_DIR / rid / "share.html").write_text(share_env.get_template("share_block.html.j2").render(
+            town=sec["region_name"], block_html=block_html, block_text=block_text, info_url=SITE_BASE_URL + "share/",
+            canonical_url=SITE_BASE_URL + rid + "/share.html", updated=now.astimezone(LOCAL_TZ).strftime("%a %b %-d")), encoding="utf-8")
+        share_towns.append({"name": sec["region_name"], "url": SITE_BASE_URL + rid + "/share.html"})
+    (OUTPUT_DIR / "share").mkdir(parents=True, exist_ok=True)
+    (OUTPUT_DIR / "share" / "index.html").write_text(share_env.get_template("share_info.html.j2").render(
+        towns=share_towns, town_names=_join_names([t["name"] for t in share_towns]), canonical_url=SITE_BASE_URL + "share/", hub_url=SITE_BASE_URL), encoding="utf-8")
 
     (OUTPUT_DIR / "combined-email-send.html").write_text(
         render_combined_email_digest(*combined_email_args, **combined_email_extra), encoding="utf-8"

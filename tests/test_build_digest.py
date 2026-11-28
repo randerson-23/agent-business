@@ -8557,3 +8557,17 @@ def test_all_caps_series_prefix_is_title_cased():
     # ROADMAP.md item 586.
     assert build_digest.display_title('$1 CHRISTMAS CLASSIC FILM SERIES: "How the Grinch Stole Christmas" (2000)') == '$1 Christmas Classic Film Series: "How the Grinch Stole Christmas" (2000)'
     assert build_digest.display_title("ISAC: College Aid Night") == "ISAC: College Aid Night"
+
+
+def test_share_block_has_five_picks_and_the_credit_line():
+    # ROADMAP.md item 582.
+    def ev(title, iso, tags=("kid_friendly", "free"), **kw):
+        return dict({"title": title, "url": "https://x/" + title.replace(" ", "-"), "date_iso": iso, "attendable": True, "tags": list(tags), "detail": "d"}, **kw)
+    own = [ev("Holiday Tree Lighting", "2026-11-27T16:30:00"), ev("Games & Gab", "2026-11-28T10:00:00")]
+    nearby = [ev(f"Nearby {i}", f"2026-11-28T1{i}:00:00", nearby_town="Des Plaines", nearby_miles=4) for i in range(5)]
+    picks = build_digest.select_share_picks(own, nearby)
+    assert len(picks) == 5 and {"Holiday Tree Lighting", "Games & Gab"} <= {p["title"] for p in picks}
+    html, text = build_digest.build_share_block("Arlington Heights", "arlington-heights-60005", picks, "Nov 27–29")
+    assert text.count("\n- ") == 5 and text.rstrip().endswith("From Within Ten, local events from the official calendars: withintenmiles.com/arlington-heights-60005/")
+    assert html.count("<li>") == 5 and "utm_source=share&amp;utm_medium=newsletter" in html and "(Des Plaines)" in text
+    assert "withintenmiles.com/share/" in "\n".join(build_digest.collect_sitemap_urls([], [], []))
