@@ -152,7 +152,14 @@
     "buttondown_id": "em_391d3a42ek85vsxpj9vzd76g88",
     "region": "combined",
     "mode": "schedule",
-    "pre_send_subscriber_count": 1
+    "pre_send_subscriber_count": 1,
+    "metrics": {
+      "recipients": 1,
+      "opens": 1,
+      "clicks": 0,
+      "open_rate": 1.0,
+      "click_rate": 0.0
+    }
   },
   {
     "timestamp": "2026-11-26T04:22:43.464808+00:00",
