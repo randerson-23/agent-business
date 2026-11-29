@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **542** then **587** (**before the Dec 3 issue's build, Wed Dec 2**: Old Orchard nightly lightings, and a Chanukah line even with no town listings), then **588** (share links come to our pages; truthful heading), then **584**'s hub entries, then **589** (restaurant weeks 2027).
+0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
 0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then ~~**582**~~ **DONE**, ~~**583**~~ **DONE** (2026-11-28).
 0. ~~**581**~~ **DONE** (2026-11-28, pages only), then ~~**582**~~, ~~**583**~~ **DONE**.
 0. ~~**578**~~ **DONE** (2026-11-27), then ~~**460**~~ **BUILT, waiting on 2027 pages** (MPPD TeamSideline league deadlines), then **579** (CCSD 59 camp flyer into prospects, from Feb 1), **580** (460 for Arlington Heights and Palatine).
@@ -22317,7 +22317,7 @@ lands on, and it hasn't had a phone read since item 434.
      Programs"* moves to sign-ups, and a *"Registration-free storytime"*
      stays.
 
-542. **The Skokie Chabad's nightly lightings at Old Orchard, "just
+542. **DONE (2026-11-29).** In `config/menorah_lightings.yaml` from Westfield's own Old Orchard events page (via search; it lists *"Chanukah with the Skokie Chabad"*, Dec 06 – Dec 11, beside its Nov 21, 2026 tree lighting). Its detail page still shows 2025's times, so **no time is given**. New fields: `until` (*"Nightly, Sun Dec 6 – Fri Dec 11"*) and `lat`/`lon`, which give *"Just outside: Skokie, ≈ 7 mi from Des Plaines"* on `/holidays/` and drop the entry beyond ten miles. **The Skokie Chabad's nightly lightings at Old Orchard, "just
      outside".** Build loop, item 533's menorah section and item 458's
      `just_outside.yaml`. Add **"Chanukah with the Skokie Chabad"**,
      **nightly at 5 PM, Dec 6–11, Westfield Old Orchard**, from
@@ -23319,7 +23319,7 @@ Dec 3 issue's build (Wed Dec 2 evening).
 
 #### P1 (new)
 
-587. **Chanukah in the Dec 3 issue, even with no town listings.** Build
+587. **DONE (2026-11-29).** `chanukah_email_line` (info-box key `chanukah`, after GivingTuesday): in an issue delivered in the week before Chanukah or during it, *"🕎 Chanukah begins Friday at sundown (Dec 4–12): Westfield Old Orchard nightly, Sun Dec 6 – Fri Dec 11"*, or *"… we'll list town menorah lightings as they're posted"*, linking `/holidays/#menorah`; the Dec 10 issue reads *"Chanukah through Sat Dec 12: …"*. Checked in a local Dec 3 preview. **Chanukah in the Dec 3 issue, even with no town listings.** Build
      loop, for the issue whose window contains Dec 4:
 
      - Ship **542** first (Old Orchard, nightly 5 PM Dec 6–11, *"just
@@ -23334,7 +23334,7 @@ Dec 3 issue's build (Wed Dec 2 evening).
      shows the line, linking to the hub; with the Old Orchard entry it
      names it with its dates.
 
-588. **Share-block links come to us, and the heading tells the truth.**
+588. **DONE (2026-11-29).** Every share-block link goes to the event's card on our own town page (the nearby town's page for a nearby pick) with `utm_source=share&utm_medium=newsletter&utm_content=<town>`; no other site's URL carries our tags. When most picks are nearby, the block is headed *"Quiet in <town> this weekend; here's what's on within ten miles"*. **Share-block links come to us, and the heading tells the truth.**
      In `select_share_picks` and `share.html`:
 
      - Each pick links to its card on our own town page

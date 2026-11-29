@@ -7998,7 +7998,7 @@ def test_menorah_lightings_from_feeds_only_in_chanukah_and_headliners():
         {"title": "Chabad Grand Menorah Lighting", "date_iso": "2026-12-06T16:00:00", "url": "https://ahpd.org/e/menorah", "venue": "North School Park"},
         {"title": "Menorah Craft", "date_iso": "2026-11-20T16:00:00", "url": "https://lib/x"}]}],
               "Wheeling": [{"events": [{"title": "Lights Around Wheeling", "date_iso": "2026-11-22T16:30:00", "url": "https://w/x"}]}]}
-    found = build_digest.select_menorah_lightings([], blocks, 2026)
+    found = [m for m in build_digest.select_menorah_lightings([], blocks, 2026) if not m.get("outside")]  # item 542's config entry tested separately
     assert [(m["town"], m["title"]) for m in found] == [("Arlington Heights", "Chabad Grand Menorah Lighting")]
     html = build_digest.render_holidays_page([], datetime(2026, 11, 25, tzinfo=timezone.utc), menorahs=found)
     assert "🕎 Menorah lightings · Chanukah, Dec 4–12" in html and "North School Park" in html
@@ -8569,5 +8569,27 @@ def test_share_block_has_five_picks_and_the_credit_line():
     assert len(picks) == 5 and {"Holiday Tree Lighting", "Games & Gab"} <= {p["title"] for p in picks}
     html, text = build_digest.build_share_block("Arlington Heights", "arlington-heights-60005", picks, "Nov 27–29")
     assert text.count("\n- ") == 5 and text.rstrip().endswith("From Within Ten, local events from the official calendars: withintenmiles.com/arlington-heights-60005/")
-    assert html.count("<li>") == 5 and "utm_source=share&amp;utm_medium=newsletter" in html and "(Des Plaines)" in text
+    assert html.count("<li>") == 5 and "utm_source=share&amp;utm_medium=newsletter&amp;utm_content=arlington-heights-60005" in html and "(Des Plaines)" in text
+    # Item 588: every link is one of our own pages; most picks nearby -> the within-ten-miles heading.
+    import re
+    hrefs = re.findall(r'href="([^"]+)"', html)
+    assert hrefs and all(h.startswith("https://withintenmiles.com/") for h in hrefs) and any("#ev-" in h for h in hrefs)
+    assert text.startswith("Quiet in Arlington Heights this weekend; here's what's on within ten miles")
     assert "withintenmiles.com/share/" in "\n".join(build_digest.collect_sitemap_urls([], [], []))
+
+
+def test_old_orchard_nightly_lighting_and_the_chanukah_email_line(monkeypatch):
+    # ROADMAP.md items 542 and 587.
+    monkeypatch.setattr(build_digest, "TOWN_CENTRES", [{"name": "Des Plaines", "lat": 42.0334, "lon": -87.8834}, {"name": "Wheeling", "lat": 42.1392, "lon": -87.9290}])
+    found = [m for m in build_digest.select_menorah_lightings([], {}, 2026) if m.get("outside")]
+    assert len(found) == 1 and found[0]["label"] == "Nightly, Sun Dec 6 – Fri Dec 11"
+    assert found[0]["outside"].startswith("Just outside: Skokie, ≈ ") and "Des Plaines" in found[0]["outside"]
+    monkeypatch.setattr(build_digest, "TOWN_CENTRES", [{"name": "Far", "lat": 43.5, "lon": -89.0}])
+    assert [m for m in build_digest.select_menorah_lightings([], {}, 2026) if m.get("outside")] == []  # beyond ten miles: dropped
+    monkeypatch.setattr(build_digest, "TOWN_CENTRES", [{"name": "Des Plaines", "lat": 42.0334, "lon": -87.8834}])
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {})
+    line = build_digest.chanukah_email_line(datetime(2026, 12, 2, 22, tzinfo=timezone.utc))  # the Dec 3 issue
+    assert line["text"].startswith("🕎 Chanukah begins Friday at sundown (Dec 4–12): Westfield Old Orchard nightly, Sun Dec 6 – Fri Dec 11")
+    assert line["url"].endswith("#menorah")
+    assert build_digest.chanukah_email_line(datetime(2026, 11, 18, 22, tzinfo=timezone.utc)) is None
+    assert build_digest.chanukah_email_line(datetime(2026, 12, 9, 22, tzinfo=timezone.utc))["text"].startswith("🕎 Chanukah through Sat Dec 12")

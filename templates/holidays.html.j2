@@ -203,7 +203,7 @@
   <h2 class="events-heading" id="menorah">🕎 Menorah lightings{% if chanukah %} · Chanukah, {{ chanukah }}{% endif %}</h2>
   <div class="entry-list">
     {% for m in menorahs %}
-    <div class="entry"><span class="region">{{ m.town }}</span><span class="hours"><a href="{{ m.url }}" rel="noopener">{{ m.title }}: {{ m.label }}{% if m.place %}, {{ m.place }}{% endif %}</a>{% if m.google_calendar_url %} <a class="cal-g" href="{{ m.google_calendar_url }}" target="_blank" rel="noopener">📅 Google Calendar</a>{% endif %}</span></div>
+    <div class="entry"><span class="region">{{ m.outside or m.town }}</span><span class="hours"><a href="{{ m.url }}" rel="noopener">{{ m.title }}: {{ m.label }}{% if m.place %}, {{ m.place }}{% endif %}</a>{% if m.google_calendar_url %} <a class="cal-g" href="{{ m.google_calendar_url }}" target="_blank" rel="noopener">📅 Google Calendar</a>{% endif %}</span></div>
     {% endfor %}
   </div>
   {% endif %}
