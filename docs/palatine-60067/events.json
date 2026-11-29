@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-11-28T22:01:33+00:00",
-  "numberOfItems": 15,
+  "dateModified": "2026-11-29T06:07:12+00:00",
+  "numberOfItems": 19,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -418,6 +418,127 @@
         },
         "image": "https://withintenmiles.com/og/palatine-60067.png",
         "description": "FREE interactive story time for tots and grown-ups https://www.",
+        "isAccessibleForFree": true
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "Event",
+        "name": "🚂 Metra Holiday Train (UP Northwest)",
+        "startDate": "2026-12-12",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-metra-holiday-train-up-northwest-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://metra.com/holidaytrains",
+        "organizer": {
+          "@type": "Organization",
+          "name": "the organiser",
+          "url": "https://metra.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets ($10, five per purchase) go on sale Mon Nov 16 at noon at…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "Event",
+        "name": "Palatine Winter Farmers' Market",
+        "startDate": "2026-12-12T09:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Village of Palatine",
+          "url": "https://www.palatine.il.us"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Palatine Winter Farmers' Market: Feeding you through the off se"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "item": {
+        "@type": "Event",
+        "name": "Cookie Walk - also Santa & Christmas Treasures",
+        "startDate": "2026-12-12T09:30:00-06:00",
+        "url": "https://withintenmiles.com/e/2026-12-12-cookie-walk-also-santa-christmas-treasures/",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Village of Palatine",
+          "url": "https://www.palatine.il.us"
+        },
+        "image": "https://withintenmiles.com/og/e/2026-12-12-cookie-walk-also-santa-christmas-treasures.png",
+        "description": "Presbyterian Women’s Annual Cookie Walk – home-baked cookie"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "item": {
+        "@type": "Event",
+        "name": "The Harper Piano Ensemble Concert",
+        "startDate": "2026-12-12T19:30:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-the-harper-piano-ensemble-concert-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Harper College",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://events.harpercollege.edu/event/the-harper-piano-ensemble-concert",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Harper College",
+          "url": "https://events.harpercollege.edu"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Join the Harper College Department of Music for The Piano Ensemble in Concert: Shall We Dance? on Saturday, December 12, 2026, at 7:30 pm in the Performing…",
         "isAccessibleForFree": true
       }
     }

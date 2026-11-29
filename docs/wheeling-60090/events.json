@@ -2,42 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Wheeling — Within Ten",
-  "dateModified": "2026-11-28T22:01:33+00:00",
-  "numberOfItems": 70,
+  "dateModified": "2026-11-29T06:07:12+00:00",
+  "numberOfItems": 71,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "What’s On The Menu?",
-        "startDate": "2026-11-28T15:00:00-06:00",
-        "url": "https://withintenmiles.com/e/2026-11-28-what-s-on-the-menu/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://fpdcc.com/event/whats-on-the-menu/2026-11-28/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Forest Preserves of Cook County",
-          "url": "https://fpdcc.com"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-11-28-what-s-on-the-menu.png",
-        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join us at feeding time to learn about our outdoor ambassador animals and their habits. Also…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Cicada Pinning Class",
@@ -67,7 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Reading Fair",
@@ -94,6 +64,36 @@
         },
         "image": "https://withintenmiles.com/og/wheeling-60090.png",
         "description": "Sunday, November 29 2026 1:00pm - 4:00pm \n Discover valuable reading resources, learn how to achieve your reading goals and explore the library's reading…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "What’s On The Menu?",
+        "startDate": "2026-11-29T15:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-11-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Wheeling, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://fpdcc.com/event/whats-on-the-menu/2026-11-29/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Forest Preserves of Cook County",
+          "url": "https://fpdcc.com"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join us at feeding time to learn about our outdoor ambassador animals and their habits. Also…"
       }
     },
     {
@@ -2163,6 +2163,37 @@
         },
         "image": "https://withintenmiles.com/og/wheeling-60090.png",
         "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join a naturalist as we look for local birds. A limited supply of binoculars available for loan…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 71,
+      "item": {
+        "@type": "Event",
+        "name": "After Hours Finals Night Study Session",
+        "startDate": "2026-12-12T17:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-after-hours-finals-night-study-session-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/16988863",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Saturday, December 12 2026 5:00pm - 8:00pm \n The library closes at 5 pm to the general public. Extended hours are for high school students only. NR"
       }
     }
   ]

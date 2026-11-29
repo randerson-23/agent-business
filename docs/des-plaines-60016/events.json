@@ -2,169 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Des Plaines — Within Ten",
-  "dateModified": "2026-11-28T22:01:33+00:00",
-  "numberOfItems": 70,
+  "dateModified": "2026-11-29T06:07:12+00:00",
+  "numberOfItems": 72,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "$1 Christmas Classic Film Series: \"How The Grinch Stole Christmas\" (2000)",
-        "startDate": "2026-11-28T11:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-1-christmas-classic-film-series-how-the-grinch-stole-christm-2026-11-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Theatre",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1476 Miner Street"
-          }
-        },
-        "sameAs": "https://desplainestheatre.com/event/1-christmas-classic-film-series-how-the-grinch-stole-christmas-2000/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Theatre",
-          "url": "https://desplainestheatre.com"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Join us for some family fun as we feature “How The Grinch Stole Christmas” on our huge video wall. Concessions will be available for purchase. Doors will open…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "The Financial Aid Process for College",
-        "startDate": "2026-11-28T11:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-the-financial-aid-process-for-college-2026-11-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/17636663",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Saturday, November 28 2026 11:00am - 12:00pm \n Presented by the Illinois Student Assistance Commision (ISAC), this session outlines the general financial aid…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Tween Movie",
-        "startDate": "2026-11-28T14:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-tween-movie-2026-11-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/17195479",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Saturday, November 28 2026 2:00pm - 4:00pm \n Come to the library for pizza and a movie.\nAges 9-12."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "An Evening with Deacon Blues: Steely Dan Tribute",
-        "startDate": "2026-11-28T20:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-an-evening-with-deacon-blues-steely-dan-tribute-2026-11-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Theatre",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1476 Miner Street"
-          }
-        },
-        "sameAs": "https://desplainestheatre.com/event/an-evening-with-deacon-blues-steely-dan-tribute/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Theatre",
-          "url": "https://desplainestheatre.com"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Deacon Blues was born in the twelfth year of the 21st century. Twelve stellar musicians, composers and educators based in Chicago, they share a unique passion…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "Bourbon 'N Brass: LIVE JAZZ WITH THE BOURBON 'N BRASS BRIAN PATTI PROHIBITION DANCE BAND - 20s & 30s DANCE HITS",
-        "startDate": "2026-11-28T20:30:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-live-jazz-with-the-bourbon-n-brass-brian-pat-2026-11-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Theatre",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1476 Miner Street"
-          }
-        },
-        "sameAs": "https://desplainestheatre.com/event/bourbon-n-brass-live-jazz-with-the-bourbon-n-brass-brian-patti-prohibition-dance-band-20s-30s-dance-hits/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Theatre",
-          "url": "https://desplainestheatre.com"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Join us in our intimate Bourbon ‘N Brass Speakeasy, located on the 2nd floor of the Des Plaines Theatre, for an evening of 1920s & 1930s Dance Hits with the…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Tech en el Forum (Spanish)",
@@ -196,7 +39,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Teen Take & Make",
@@ -228,7 +71,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -260,7 +103,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -292,7 +135,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Horror Book Club",
@@ -324,7 +167,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Teen Book Bags",
@@ -356,7 +199,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Reading/Literacy Class",
@@ -388,7 +231,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "ESL (English as a Second Language) Class - Oakton College",
@@ -420,7 +263,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Sock Monkey Workshop",
@@ -452,7 +295,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Make Holiday Cards with the Des Plaines Lions Club",
@@ -484,7 +327,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Meet Mary Cassatt, an American Artist",
@@ -516,7 +359,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "The Physics Dimension",
@@ -549,7 +392,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Reading/Literacy Class",
@@ -581,7 +424,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "ESL (English as a Second Language) Class - Oakton College",
@@ -613,7 +456,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Playgroup for Language Development",
@@ -645,7 +488,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Holiday Wrap & Write Workshop",
@@ -677,7 +520,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Happy Notes",
@@ -709,7 +552,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -741,7 +584,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Monthly Writing Meet Up",
@@ -773,7 +616,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Google: Google Drive and Gmail",
@@ -805,7 +648,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Mont Clare Condo Assoc.",
@@ -837,7 +680,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Say Anything: An Intimate Movie Screening and Evening with John Cusack",
@@ -868,7 +711,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
@@ -899,7 +742,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Cook County Clerk's Office - Resource Table",
@@ -931,7 +774,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Holiday Tree Lighting at Metropolitan Square",
@@ -962,7 +805,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Paint & Sip: Portrait Edition",
@@ -994,7 +837,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: LIVE JAZZ, POP AND R&B with MICHAEL ROSS BAND",
@@ -1025,7 +868,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Winter Fair",
@@ -1055,7 +898,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "$1 Christmas Classic Film Series: \"Elf\" (2003)",
@@ -1086,7 +929,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Postponed: Aly & Aj - Places to Run Tour 2026",
@@ -1118,7 +961,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "A Motown Christmas Featuring Salutes to Martha Reeves & the Vandellas, Stevie Wonder, the Temptations, the 4 Tops, and the Supremes",
@@ -1149,7 +992,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass: Live Blues with Dave Weld & the Imperial Flames",
@@ -1180,7 +1023,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Film Screening",
@@ -1213,7 +1056,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Christmas Wizards...a Night of Trans-Siberian Orchestra and More Starring Infinity",
@@ -1244,7 +1087,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "DIY Ugly Sweater",
@@ -1276,7 +1119,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1308,7 +1151,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -1340,7 +1183,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Reading/Literacy Class",
@@ -1372,7 +1215,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "ESL (English as a Second Language) Class - Oakton College",
@@ -1404,7 +1247,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Meet with Your Government Representatives",
@@ -1436,7 +1279,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Makerspace Orientations: On-Zoom 2026-2027",
@@ -1468,7 +1311,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Tuesday Morning Book Discussion: Holiday Party",
@@ -1500,7 +1343,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Christmas in a Cup",
@@ -1532,7 +1375,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1564,7 +1407,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Tech in the Forum",
@@ -1596,7 +1439,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Adult Board Game Night",
@@ -1628,7 +1471,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Friends of the Library Meeting",
@@ -1660,7 +1503,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Stone Gate Condo Assoc.",
@@ -1692,7 +1535,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Diabetes: Managing Stress, Sleep, and Mental Health",
@@ -1724,7 +1567,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "The Queer Canvas: LGBTQIA+ Art Club",
@@ -1756,7 +1599,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: Closed for a Private Party",
@@ -1786,7 +1629,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "All-Staff Training",
@@ -1818,7 +1661,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Foodies Unite!",
@@ -1850,7 +1693,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Hand Sewing",
@@ -1882,7 +1725,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1914,7 +1757,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "Super Preshow Vip Upgrade Packages (2 Available): David Archuleta",
@@ -1945,7 +1788,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Lions Club Meeting",
@@ -1977,7 +1820,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Google: Drive y Gmail Principiantes (Spanish)",
@@ -2009,7 +1852,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "David Archuleta - The Warm Me Up Holiday Tour",
@@ -2040,7 +1883,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: Closed for a Private Party",
@@ -2070,7 +1913,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Ain't Wii Got Fun!",
@@ -2102,7 +1945,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "Center of Concern Chore Training",
@@ -2134,7 +1977,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Sparkle & Shine",
@@ -2166,7 +2009,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "Holiday Bell Concert",
@@ -2198,7 +2041,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 65,
       "item": {
         "@type": "Event",
         "name": "Zepparella - All Female Tribute to Led Zeppelin",
@@ -2225,6 +2068,227 @@
         },
         "image": "https://withintenmiles.com/og/des-plaines-60016.png",
         "description": "Zepparella is the Led Zeppelin Powerhouse comprised of all females. Vocalist Anna Kristina, Guitarist Gretchen Menn, Bassist Holly West, and Drummer…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 66,
+      "item": {
+        "@type": "Event",
+        "name": "🚂 Metra Holiday Train (UP Northwest)",
+        "startDate": "2026-12-12",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-metra-holiday-train-up-northwest-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://metra.com/holidaytrains",
+        "organizer": {
+          "@type": "Organization",
+          "name": "the organiser",
+          "url": "https://metra.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets ($10, five per purchase) go on sale Mon Nov 16 at noon at…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 67,
+      "item": {
+        "@type": "Event",
+        "name": "Service Hour Drop In",
+        "startDate": "2026-12-12",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-service-hour-drop-in-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/16341089",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Saturday, December 12 2026 12:00am - 11:59pm \n Need some service hours? Join us in The Commons where we will have different service options once a month. For…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 68,
+      "item": {
+        "@type": "Event",
+        "name": "Life Drawing at the Library 2026",
+        "startDate": "2026-12-12T10:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-life-drawing-at-the-library-2026-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/17105572",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Saturday, December 12 2026 10:00am - 12:00pm \n Learn to draw the human body with a clothed model, located in The Canvas on the 4th floor. Drop in with no…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 69,
+      "item": {
+        "@type": "Event",
+        "name": "Sparkle & Shine",
+        "startDate": "2026-12-12T10:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-sparkle-shine-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/17515687",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Saturday, December 12 2026 10:30am - 11:30am \n Design a dazzling, shimmering holiday masterpiece featuring a snowy winter cottage glowing with Christmas cheer."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 70,
+      "item": {
+        "@type": "Event",
+        "name": "Des Plaines Youth Commission Holiday Hoopla",
+        "startDate": "2026-12-12T13:00:00-06:00",
+        "url": "https://withintenmiles.com/e/2026-12-12-des-plaines-youth-commission-holiday-hoopla/",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/14848386",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/e/2026-12-12-des-plaines-youth-commission-holiday-hoopla.png",
+        "description": "Saturday, December 12 2026 1:00pm - 3:00pm \n Visit with Santa Claus and enjoy crafts, games, cookies, juice and holiday cheer!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 71,
+      "item": {
+        "@type": "Event",
+        "name": "The Evil Crow or BIRDORABLE?",
+        "startDate": "2026-12-12T14:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-the-evil-crow-or-birdorable-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/17679841",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Saturday, December 12 2026 2:00pm - 3:00pm \n Crows are some of the most intelligent and fascinating birds in the world. In certain scientific studies, their…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 72,
+      "item": {
+        "@type": "Event",
+        "name": "Bourbon 'N Brass: LIVE JAZZ WITH THE BOURBON 'N BRASS BRIAN PATTI PROHIBITION DANCE BAND - 20s & 30s DANCE HITS",
+        "startDate": "2026-12-12T20:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-live-jazz-with-the-bourbon-n-brass-brian-pat-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/bourbon-n-brass-live-jazz-with-the-bourbon-n-brass-brian-patti-prohibition-dance-band-20s-30s-dance-hits-2/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Join us in our intimate Bourbon ‘N Brass Speakeasy, located on the 2nd floor of the Des Plaines Theatre, for an evening of 1920s & 1930s Dance Hits with the…"
       }
     }
   ]

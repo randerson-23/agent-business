@@ -469,6 +469,18 @@
     "Library Events": 228,
     "Park District Events": 5
    }
+  },
+  {
+   "attendable": 14,
+   "date": "2026-11-29",
+   "dated": 14,
+   "distinct": 14,
+   "family": 5,
+   "source_items": {
+    "City Calendar": 1,
+    "Library Events": 227,
+    "Park District Events": 5
+   }
   }
  ]
 }

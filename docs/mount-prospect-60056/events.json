@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Mount Prospect — Within Ten",
-  "dateModified": "2026-11-28T22:01:33+00:00",
-  "numberOfItems": 44,
+  "dateModified": "2026-11-29T06:07:12+00:00",
+  "numberOfItems": 46,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -1365,6 +1365,66 @@
         },
         "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
         "description": "Friday, December 11 2026 5:00pm - 7:00pm \n Enjoy a movie night at the library and have fun building with LEGO bricks and other various toys!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 45,
+      "item": {
+        "@type": "Event",
+        "name": "🚂 Metra Holiday Train (UP Northwest)",
+        "startDate": "2026-12-12",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-metra-holiday-train-up-northwest-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://metra.com/holidaytrains",
+        "organizer": {
+          "@type": "Organization",
+          "name": "the organiser",
+          "url": "https://metra.com"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets ($10, five per purchase) go on sale Mon Nov 16 at noon at…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 46,
+      "item": {
+        "@type": "Event",
+        "name": "Ornament Workshop",
+        "startDate": "2026-12-12T09:30:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-ornament-workshop-2026-12-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.mppd.org/event/ornament-workshop-4/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Park District",
+          "url": "https://www.mppd.org"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Ornament Workshop (All Ages) Celebrate the magic of the holiday with an Art Studio traditional favorite, Ornament Workshop! With four unique ornaments per…"
       }
     }
   ]

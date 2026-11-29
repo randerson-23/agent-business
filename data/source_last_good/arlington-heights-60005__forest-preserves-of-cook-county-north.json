@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-11-28T22:01:33+00:00",
+ "fetched_at": "2026-11-29T06:07:12+00:00",
  "items": [
-  {
-   "date": "20261128T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261128T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-11-28/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261129T110000",
    "detail": "Presented with The Insect Asylum, students will be walking through the process of entomology. What it is, why it’s important, and how it’s done. This class will teach students the process of preparing their real specimens for display. Space is limited. Cost: $5/person. Ages 14 & up",
@@ -189,39 +178,6 @@
    "venue_name": "River Trail Nature Center"
   },
   {
-   "date": "20261213T070000",
-   "detail": "Step into the quiet stillness of early morning and join us for a early morning hike to witness the beauty of a new day unfolding. Gates and restroom open 15 minutes prior to start time.",
-   "end_date": "20261213T070000",
-   "lat": 41.70896743,
-   "lon": -87.87715272,
-   "title": "Sunrise Hike",
-   "url": "https://fpdcc.com/event/sunrise-hike-4/",
-   "venue_city": "Willow Springs",
-   "venue_name": "Little Red Schoolhouse Nature Center"
-  },
-  {
-   "date": "20261213T100000",
-   "detail": "Enjoy watching the bird feeding station and learn about their preferred winter diet.",
-   "end_date": "20261213T100000",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Winter Bird Feeding",
-   "url": "https://fpdcc.com/event/winter-bird-feeding/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
-   "date": "20261213T110000",
-   "detail": "Guided instruction & fun drawing exercises featuring the coyote. We’ll provide drawing materials or you are welcome to bring your own. All artistic levels welcome. Led by University of Illinois Extension Master Naturalist volunteers. Ages 16 & up.",
-   "end_date": "20261213T130000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Guided Wildlife Sketching: Coyote",
-   "url": "https://fpdcc.com/event/guided-wildlife-sketching-coyote/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
    "date": "20261213T110000",
    "detail": "Guided instruction & fun drawing exercises featuring the coyote. We’ll provide drawing materials or you are welcome to bring your own. All artistic levels welcome. Led by University of Illinois Extension Master Naturalist volunteers. Ages 16 & up.",
    "end_date": "20261213T130000",
@@ -242,17 +198,6 @@
    "url": "https://fpdcc.com/event/forest-therapy-walk/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261213T130000",
-   "detail": "Learn about the history and mysteries of oak galls.",
-   "end_date": "20261213T130000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Gall on a Winter’s Day",
-   "url": "https://fpdcc.com/event/gall-on-a-winters-day/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
   },
   {
    "date": "20261213T130000",
@@ -660,6 +605,61 @@
    "url": "https://fpdcc.com/event/diy-holiday-birdseed-wreath/",
    "venue_city": "River Forest",
    "venue_name": "Trailside Museum of Natural History"
+  },
+  {
+   "date": "20261223T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20261223T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-23/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20261223T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20261223T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-23/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20261223T110000",
+   "detail": "Families, enjoy snowshoeing (weather permitting), nature hikes, art making, campfires and more!",
+   "end_date": "20261223T140000",
+   "lat": 41.73766183,
+   "lon": -87.68113707,
+   "title": "Winter Exploration Day",
+   "url": "https://fpdcc.com/event/winter-exploration-day/",
+   "venue_city": "",
+   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
+  },
+  {
+   "date": "20261226T080000",
+   "detail": "Join us for an early morning walk to see our brave winter residents, followed by hot chocolate.",
+   "end_date": "20261226T100000",
+   "lat": 41.60593301,
+   "lon": -87.56574946,
+   "title": "Winter Brr-ding",
+   "url": "https://fpdcc.com/event/winter-brr-ding/",
+   "venue_city": "South Holland",
+   "venue_name": "Sand Ridge Nature Center"
+  },
+  {
+   "date": "20261226T093000",
+   "detail": "Help restore Sagawau’s diverse ecosystems by removing invasive plant species.",
+   "end_date": "20261226T113000",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Ecological Restoration",
+   "url": "https://fpdcc.com/event/ecological-restoration/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"
