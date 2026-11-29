@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **590** (preview the Dec 3 issue as of delivery; **before Wed Dec 2**), **592** (noindex email artifacts; quick), then **584**'s hub entries, **589**, **591**.
+0. ~~**590**~~, ~~**592**~~ **DONE** (2026-11-29), then **584**'s hub entries, **589**, **591**.
 0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
 0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then ~~**582**~~ **DONE**, ~~**583**~~ **DONE** (2026-11-28).
 0. ~~**581**~~ **DONE** (2026-11-28, pages only), then ~~**582**~~, ~~**583**~~ **DONE**.
@@ -23388,7 +23388,7 @@ a source.
 
 #### P1 (new)
 
-590. **Preview the next regular issue every day, as of its delivery.**
+590. ✅ **DONE (2026-11-29):** `build_preview.py --upcoming` (run by preview-issue.yml) builds the next regular Thursday plus every future special and drops past previews; check_preview_freshness covers the regular issue too. A local Dec 3 build: subject *"Des Plaines tree lighting with Santa · 4 things"*, no Thanksgiving text, no Small Business Saturday chip, the Chanukah line present. **Preview the next regular issue every day, as of its delivery.**
      Build loop, in `build_preview.py` and `preview-issue.yml`:
 
      - Alongside the overrides, always build the **next regular Thursday**
@@ -23417,7 +23417,7 @@ a source.
 
 #### P3 (new)
 
-592. **Noindex the email artifacts.** Add `<meta name="robots"
+592. ✅ **DONE (2026-11-29):** both email templates carry `noindex, nofollow`, and robots.txt disallows `/*email-preview`, `/*email-send`, `/*email-conditional` and `/previews/`. **Noindex the email artifacts.** Add `<meta name="robots"
      content="noindex, nofollow">` to every email preview, send and
      conditional file the build writes (combined and per town), and add
      `Disallow` lines for them in `robots.txt`. The `docs/previews/`

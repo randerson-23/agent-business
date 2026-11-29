@@ -10,7 +10,9 @@ submits anything to IndexNow or Bing.
 
 `--next-special` picks the next moved delivery from config/newsletter.yaml's
 `delivery_overrides` within the next 10 days (the Thanksgiving, winter-break and
-New Year's issues); with none due it does nothing. preview-issue.yml runs it.
+New Year's issues); with none due it does nothing. `--upcoming` (item 590,
+what preview-issue.yml runs) builds the next regular Thursday too, plus every
+future special, and drops previews whose delivery has passed.
 """
 from __future__ import annotations
 
@@ -59,6 +61,40 @@ def future_specials(today: date, overrides: dict) -> list[date]:
     return sorted(days)
 
 
+def next_regular_delivery(today: date, overrides: dict) -> date:
+    """ROADMAP.md item 590: the next Thursday from today that isn't moved by a
+    delivery override (a moved one is previewed as a special)."""
+    moved = set()
+    for orig in (overrides or {}):
+        try:
+            moved.add(datetime.fromisoformat(str(orig)).date())
+        except ValueError:
+            continue
+    day = today + timedelta(days=(3 - today.weekday()) % 7)
+    while day in moved:
+        day += timedelta(days=7)
+    return day
+
+
+def upcoming_deliveries(today: date, overrides: dict) -> list[date]:
+    """Item 590: the next regular issue plus every future special, soonest first."""
+    return sorted(set(future_specials(today, overrides)) | {next_regular_delivery(today, overrides)})
+
+
+def prune_past(today: date, previews_dir: Path = PREVIEWS_DIR) -> list[str]:
+    """Item 590: drop preview folders whose delivery has passed."""
+    gone = []
+    for d in previews_dir.glob("*"):
+        try:
+            day = date.fromisoformat(d.name)
+        except ValueError:
+            continue
+        if d.is_dir() and day < today:
+            shutil.rmtree(d)
+            gone.append(d.name)
+    return sorted(gone)
+
+
 def add_preview_header(html: str, built: date, delivery: date) -> str:
     """Item 562: say when the preview was built and that the data can change."""
     note = (f'<meta name="preview-built" content="{built.isoformat()}">'
@@ -103,7 +139,7 @@ def write_index(previews_dir: Path = PREVIEWS_DIR) -> Path | None:
 
 def add_noindex(html: str) -> str:
     """A preview is for reading, not search: noindex once, right after <head>."""
-    if NOINDEX in html:
+    if NOINDEX in html or '<meta name="robots" content="noindex' in html:  # item 592: the email carries its own
         return html
     i = html.lower().find("<head>")
     return html[: i + 6] + NOINDEX + html[i + 6 :] if i >= 0 else NOINDEX + html
@@ -149,7 +185,18 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--as-of", help="delivery date, YYYY-MM-DD")
     group.add_argument("--next-special", action="store_true", help="the next moved delivery within 10 days")
     group.add_argument("--all-specials", action="store_true", help="every moved delivery from today on (item 562)")
+    group.add_argument("--upcoming", action="store_true", help="the next regular issue and every future special; past previews are dropped (item 590)")
     args = parser.parse_args(argv)
+    if args.upcoming:
+        cfg = yaml.safe_load((ROOT / "config" / "newsletter.yaml").read_text(encoding="utf-8")) or {}
+        today = datetime.now(timezone.utc).date()
+        gone = prune_past(today)
+        if gone:
+            print("Dropped past previews: " + ", ".join(gone))
+        for day in upcoming_deliveries(today, cfg.get("delivery_overrides") or {}):
+            build_preview(day)
+        write_index()
+        return 0
     if args.all_specials:
         cfg = yaml.safe_load((ROOT / "config" / "newsletter.yaml").read_text(encoding="utf-8")) or {}
         days = future_specials(datetime.now(timezone.utc).date(), cfg.get("delivery_overrides") or {})

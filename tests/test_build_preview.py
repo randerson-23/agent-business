@@ -74,3 +74,34 @@ def test_preview_freshness_flags_missing_and_old_previews(tmp_path):
     problems = c.stale_previews(date(2026, 11, 27), overrides, tmp_path)
     assert problems == ["2026-12-30: no preview"]  # Dec 23's is from yesterday: fine; Nov 25 is past
     assert c.stale_previews(date(2026, 11, 29), {"2026-12-24": "2026-12-23T07:00"}, tmp_path)[0].startswith("2026-12-23: preview built 2026-11-26")
+
+
+def test_next_regular_issue_is_previewed_alongside_the_specials(tmp_path):
+    # ROADMAP.md item 590: on Sun Nov 29, previews for Dec 3, Dec 23 and Dec 30.
+    overrides = {"2026-11-26": "2026-11-25T07:00", "2026-12-24": "2026-12-23T07:00", "2026-12-31": "2026-12-30T07:00"}
+    assert build_preview.next_regular_delivery(date(2026, 11, 29), overrides) == date(2026, 12, 3)
+    assert build_preview.next_regular_delivery(date(2026, 12, 3), overrides) == date(2026, 12, 3)
+    assert build_preview.next_regular_delivery(date(2026, 12, 18), overrides) == date(2027, 1, 7)  # Dec 24 and 31 are moved
+    assert build_preview.upcoming_deliveries(date(2026, 11, 29), overrides) == [date(2026, 12, 3), date(2026, 12, 23), date(2026, 12, 30)]
+    for day in ("2026-11-25", "2026-12-03"):
+        (tmp_path / day).mkdir()
+    (tmp_path / "index.html").write_text("x")
+    assert build_preview.prune_past(date(2026, 11, 29), tmp_path) == ["2026-11-25"]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["2026-12-03", "index.html"]
+
+
+def test_freshness_check_covers_the_next_regular_issue(tmp_path):
+    import check_preview_freshness as c
+    overrides = {"2026-12-24": "2026-12-23T07:00"}
+    problems = c.stale_previews(date(2026, 11, 29), overrides, tmp_path, include_regular=True)
+    assert problems == ["2026-12-03: no preview", "2026-12-23: no preview"]
+
+
+def test_email_artifacts_are_noindex_and_disallowed():
+    # ROADMAP.md item 592.
+    for name in ("combined_email_digest.html.j2", "email_digest.html.j2"):
+        assert '<meta name="robots" content="noindex, nofollow">' in (ROOT / "templates" / name).read_text()
+    robots = build_digest.build_robots_txt()
+    for path in ("/*email-preview", "/*email-send", "/*email-conditional", "/previews/"):
+        assert f"Disallow: {path}" in robots
+    assert build_preview.add_noindex('<head><meta name="robots" content="noindex, nofollow">').count('name="robots"') == 1

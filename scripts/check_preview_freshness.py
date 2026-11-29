@@ -17,14 +17,23 @@ PREVIEWS_DIR = ROOT / "docs" / "previews"
 MAX_AGE = timedelta(hours=36)
 
 
-def stale_previews(today: date, overrides: dict, previews_dir: Path = PREVIEWS_DIR, max_age: timedelta = MAX_AGE) -> list[str]:
+def stale_previews(today: date, overrides: dict, previews_dir: Path = PREVIEWS_DIR, max_age: timedelta = MAX_AGE,
+                   include_regular: bool = False) -> list[str]:
+    """include_regular (item 590): the next regular Thursday needs a fresh
+    preview too."""
     problems = []
     oldest_ok = today - timedelta(days=max(1, max_age.days + (1 if max_age.seconds else 0)) - 1)
+    deliveries = set()
     for moved in (overrides or {}).values():
         try:
-            delivery = datetime.fromisoformat(str(moved)).date()
+            deliveries.add(datetime.fromisoformat(str(moved)).date())
         except ValueError:
             continue
+    if include_regular:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from build_preview import next_regular_delivery
+        deliveries.add(next_regular_delivery(today, overrides))
+    for delivery in sorted(deliveries):
         if delivery < today:
             continue
         page = previews_dir / delivery.isoformat() / "combined-email-preview.html"
@@ -40,11 +49,11 @@ def stale_previews(today: date, overrides: dict, previews_dir: Path = PREVIEWS_D
 
 def main() -> int:
     cfg = yaml.safe_load((ROOT / "config" / "newsletter.yaml").read_text(encoding="utf-8")) or {}
-    problems = stale_previews(datetime.now(timezone.utc).date(), cfg.get("delivery_overrides") or {})
+    problems = stale_previews(datetime.now(timezone.utc).date(), cfg.get("delivery_overrides") or {}, include_regular=True)
     for p in problems:
         print(f"::error::Issue preview stale: {p}. Check preview-issue.yml's recent runs.")
     if not problems:
-        print("OK: every future special delivery has a fresh preview.")
+        print("OK: the next regular issue and every future special delivery have a fresh preview.")
     return 1 if problems else 0
 
 

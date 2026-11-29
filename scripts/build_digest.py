@@ -7062,10 +7062,16 @@ _AI_CRAWLERS = (
 )
 
 
+# ROADMAP.md item 592: the email artifacts (preview, send, conditional; shared
+# and per town) and the issue previews are for reading, not search.
+ROBOTS_DISALLOW = ["/*email-preview", "/*email-send", "/*email-conditional", "/previews/"]
+
+
 def build_robots_txt() -> str:
-    lines = ["User-agent: *", "Allow: /", ""]
+    block = ["Allow: /"] + [f"Disallow: {p}" for p in ROBOTS_DISALLOW]
+    lines = ["User-agent: *", *block, ""]
     for bot in _AI_CRAWLERS:
-        lines += [f"User-agent: {bot}", "Allow: /", ""]
+        lines += [f"User-agent: {bot}", *block, ""]
     lines.append(f"Sitemap: {SITE_BASE_URL}sitemap.xml")
     return "\n".join(lines) + "\n"
 
