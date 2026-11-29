@@ -2,7 +2,7 @@ name: Preview special issues
 
 # ROADMAP.md item 553: build the next special issue (a moved delivery in
 # config/newsletter.yaml's delivery_overrides: Thanksgiving, winter break,
-# New Year's) "as of" its delivery date into docs/previews/<date>/, so it can
+# New Year's) and, from item 590, the next regular Thursday "as of" its delivery date into docs/previews/<date>/, so it can
 # be read days before it sends. Never touches the live pages or the send.
 on:
   schedule:
@@ -57,14 +57,14 @@ jobs:
           if [ -n "$AS_OF_INPUT" ]; then
             python scripts/build_preview.py --as-of "$AS_OF_INPUT"
           else
-            python scripts/build_preview.py --all-specials
+            python scripts/build_preview.py --upcoming
           fi
 
       - name: Commit preview
         run: |
           git config user.name "local-planner-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/previews/ 2>/dev/null || true
+          git add -A docs/previews/ 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No preview to commit."
             exit 0
