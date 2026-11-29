@@ -8593,3 +8593,33 @@ def test_old_orchard_nightly_lighting_and_the_chanukah_email_line(monkeypatch):
     assert line["url"].endswith("#menorah")
     assert build_digest.chanukah_email_line(datetime(2026, 11, 18, 22, tzinfo=timezone.utc)) is None
     assert build_digest.chanukah_email_line(datetime(2026, 12, 9, 22, tzinfo=timezone.utc))["text"].startswith("🕎 Chanukah through Sat Dec 12")
+
+
+def test_quiet_town_hub_entries_lead_the_page_and_summary():
+    # ROADMAP.md item 584: on a quiet Small Business Saturday the town's own
+    # downtown entry, light display and confirmed Santa visit lead.
+    from datetime import date
+    cfg = {"region": {"id": "palatine-60067", "name": "Palatine"},
+           "downtown": {"name": "Downtown Palatine", "url": "https://downtownpalatine.org/", "shop_small": {"title": "Shop Small Saturday", "date": "2026-11-28"}}}
+    days = {date(2026, 11, 28), date(2026, 11, 29)}
+    lights = [{"name": "Town lights", "town": "Palatine", "url": "https://palatine.example/lights", "line": "Lights on.", "where": "Park", "price": "Free", "from": "2026-11-27", "until": ""},
+              {"name": "Later lights", "town": "Palatine", "url": "https://palatine.example/later", "line": "x", "where": "", "price": "", "from": "2026-12-10", "until": ""},
+              {"name": "Elsewhere", "town": "Wheeling", "url": "https://w.example/", "line": "x", "where": "", "price": "", "from": "", "until": ""}]
+    cands = [{"name": "Santa at the Library", "town": "palatine-60067", "category": "santa",
+              "confirmed": {"date": "2026-11-29", "url": "https://palatinelibrary.org/santa", "place": "Palatine Library"}}]
+    out = build_digest.town_hub_entries(cfg, days, [], lights, cands)
+    assert [e["title"] for e in out] == ["Shop Small Saturday with Downtown Palatine", "Town lights", "Santa at the Library"]
+    assert all(e["anchor_id"].startswith("hub-") for e in out)
+    # Already in the town's own feed: not repeated; outside the window: none.
+    assert build_digest.town_hub_entries(cfg, days, [{"title": "Shop Small Saturday with Downtown Palatine"}], [], [])== []
+    assert build_digest.town_hub_entries(cfg, {date(2026, 12, 5)}, [], [], []) == []
+    summary = build_digest.build_weekly_summary_txt({"name": "Palatine"}, [], [], "https://withintenmiles.com/palatine-60067/", "Nov 28–29",
+                                                    nearby=[{"title": "Craft fair", "date": "Sat, Nov 28", "nearby_town": "Arlington Heights"}], hub_entries=out)
+    post = summary.split("POST", 1)[1]
+    assert post.index("Shop Small Saturday with Downtown Palatine") < post.index("Craft fair (Arlington Heights)")
+
+
+def test_nearby_card_schema_location_is_its_own_town():
+    # Item 584 follow-up: a nearby card's JSON-LD place is the town it's in.
+    loc = build_digest.schema_location({"nearby_town": "Elk Grove Village"}, {"name": "Palatine", "state": "IL"})
+    assert loc["address"]["addressLocality"] == "Elk Grove Village" and loc["name"] == "Elk Grove Village, IL"

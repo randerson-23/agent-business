@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. ~~**590**~~, ~~**592**~~ **DONE** (2026-11-29), then **584**'s hub entries, **589**, **591**.
+0. ~~**590**~~, ~~**592**~~, ~~**584**~~ **DONE** (2026-11-29), then **589**, **591**.
 0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
 0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then ~~**582**~~ **DONE**, ~~**583**~~ **DONE** (2026-11-28).
 0. ~~**581**~~ **DONE** (2026-11-28, pages only), then ~~**582**~~, ~~**583**~~ **DONE**.
@@ -23253,7 +23253,7 @@ brokerages.
 
 #### P1 (new)
 
-584. **PARTLY DONE (2026-11-28).** `weekly-summary.txt` is rewritten by the same nearby fill (*"Quiet in <town> this weekend; here's what's on within ten miles:"*, each pick with its town), and town `this-weekend` and `today` pages below item 516's minimum after the fill are noindex and out of the sitemap (`thin_paths` now starts before the town loop). **Still open:** the town's own dated hub entries (Small Business Saturday, lights, Santa, farmers' market) ahead of the nearby cards. **Finish 581: the weekly summary and the town's own hub entries.**
+584. **DONE (2026-11-29):** `town_hub_entries` puts a thin town's own entries (its downtown's Small Business Saturday from `downtown.shop_small`, a light display in the town open in the window, confirmed Santa candidates) in an "Also in <town>" block ahead of the town's events and the nearby cards, and leads `weekly-summary.txt` with them. Farmers' markets are left out: no town has a dated first-party market entry in config. Also fixed: a nearby card's JSON-LD location is now its own town, not the page's. *Earlier:* **PARTLY DONE (2026-11-28).** `weekly-summary.txt` is rewritten by the same nearby fill (*"Quiet in <town> this weekend; here's what's on within ten miles:"*, each pick with its town), and town `this-weekend` and `today` pages below item 516's minimum after the fill are noindex and out of the sitemap (`thin_paths` now starts before the town loop). **Still open:** the town's own dated hub entries (Small Business Saturday, lights, Santa, farmers' market) ahead of the nearby cards. **Finish 581: the weekly summary and the town's own hub entries.**
      Build loop:
 
      - `weekly-summary.txt` uses the same fill as the pages. When the

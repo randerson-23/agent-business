@@ -510,7 +510,7 @@ def schema_location(event: dict, region: dict | None = None) -> dict:
     happen at one known building (a library), else the town itself. Only the town
     and state go in the address: no invented street address, and no ZIP,
     since a town spans several."""
-    town = event.get("town") or (region or {}).get("name")
+    town = event.get("town") or event.get("nearby_town") or (region or {}).get("name")  # item 584: a nearby card is in its own town
     state = event.get("state") or (region or {}).get("state")
     address = {"@type": "PostalAddress", "addressCountry": "US"}
     if town:
@@ -3043,6 +3043,48 @@ NEARBY_MAX_MILES = 10.0
 NEARBY_PER_TOWN = 3  # item 585
 
 
+def town_hub_entries(region_cfg: dict, days: set, own_events: list[dict], lights: list[dict], candidates: list[dict]) -> list[dict]:
+    """ROADMAP.md item 584: a quiet town's own dated entries from the hubs, ahead
+    of the nearby cards: its downtown's Small Business Saturday (item 543), a
+    light display in the town open those days (item 527), and confirmed Santa
+    visits (item 535). Only what config already holds from first-party pages;
+    nothing already in the town's own events."""
+    if not days:
+        return []
+    region = region_cfg.get("region") or {}
+    first, last = min(days), max(days)
+    seen = {(e.get("title") or "").strip().lower() for e in own_events} | {e.get("url") for e in own_events if e.get("url")}
+    out = []
+
+    def add(entry: dict) -> None:
+        if entry["title"].strip().lower() in seen or (entry.get("date_iso") and entry["url"] in seen):
+            return
+        seen.add(entry["title"].strip().lower())
+        out.append(dict(entry, hub_entry=True, attendable=True, tags=entry.get("tags") or [],
+                        anchor_id="hub-" + re.sub(r"[^a-z0-9]+", "-", entry["title"].lower()).strip("-")))
+
+    downtown = region_cfg.get("downtown") or {}
+    own = downtown.get("shop_small") or {}
+    sbs = _parse_promo_day(own.get("date"))
+    url = safe_http_url(downtown.get("url"))
+    if sbs and sbs in days and own.get("title") and downtown.get("name") and url and sbs == small_business_saturday(sbs.year):
+        add({"title": f"{own['title']} with {downtown['name']}", "url": url, "date_iso": sbs.isoformat(),
+             "date": sbs.strftime("%a, %b ") + str(sbs.day), "detail": f"Shop the downtown's own businesses; see {downtown['name']}'s page."})
+    for d in lights:
+        if d.get("town") != region.get("name"):
+            continue
+        start, until = _parse_promo_day(d.get("from")), _parse_promo_day(d.get("until"))
+        if (start and start > last) or (until and until < first):
+            continue
+        add({"title": d["name"], "url": d["url"], "date": "Holiday lights, open this weekend",
+             "detail": " ".join(x for x in (d.get("line"), d.get("where"), d.get("price")) if x)})
+    for e in confirmed_candidate_events(candidates, region.get("id"), "santa", first):
+        day = _parse_promo_day(e["date_iso"])
+        if day in days:
+            add(e)
+    return out
+
+
 def select_nearby_events(job: dict, sections: list[dict], limit: int = NEARBY_FILL_MAX) -> list[dict]:
     """Item 581: up to `limit` events from the other covered towns on the job's
     days (attendable, in person, not a registration notice), nearest town
@@ -3154,7 +3196,7 @@ def load_light_displays(today: date, towns: list[dict] | None = None) -> list[di
         until = _parse_promo_day(raw.get("until"))
         if until and today > until:
             continue
-        entry = {k: str(raw.get(k) or "").strip() for k in ("name", "town", "where", "line", "price")}
+        entry = {k: str(raw.get(k) or "").strip() for k in ("name", "town", "where", "line", "price", "from", "until")}
         entry.update(url=url, ticketed=bool(raw.get("ticketed")), distance=None)
         if not str(raw.get("price_confirmed_via") or "").strip():  # item 563: never an unconfirmed price
             entry["price"] = "Ticketed; see site for prices" if entry["ticketed"] else ""
@@ -7115,7 +7157,8 @@ def format_date_range(start: date, end: date) -> str:
 
 
 def build_weekly_summary_txt(
-    region: dict, weekend_events: list[dict], evergreen: list[dict], region_url: str, weekend_date_range: str, nearby: list[dict] | None = None
+    region: dict, weekend_events: list[dict], evergreen: list[dict], region_url: str, weekend_date_range: str, nearby: list[dict] | None = None,
+    hub_entries: list[dict] | None = None,
 ) -> str:
     """A short, plain-text block the owner can paste into an existing
     local Facebook group in about thirty seconds (ROADMAP.md Phase 11
@@ -7140,15 +7183,18 @@ def build_weekly_summary_txt(
     """
     subject_line = f"SUBJECT: {build_email_subject_line(region, weekend_events)}\n\n"
     post_lines = [f"What's happening in {region['name']} this weekend ({weekend_date_range}):", ""]
+    for event in hub_entries or []:  # item 584: the town's own hub entries lead
+        prefix = f"{event['date']} — " if event.get("date") else ""
+        post_lines.append(f"- {prefix}{event['title']}")
     if nearby:  # item 584: the same fill as the page
         for event in weekend_events[:6]:
             prefix = f"{event['date']} — " if event.get("date") else ""
             post_lines.append(f"- {prefix}{event['title']}")
-        post_lines.append(f"Quiet in {region['name']} this weekend; here's what's on within ten miles:")
+        post_lines.append("Also within ten miles:" if weekend_events or hub_entries else f"Quiet in {region['name']} this weekend; here's what's on within ten miles:")
         for event in nearby[:6]:
             prefix = f"{event['date']} — " if event.get("date") else ""
             post_lines.append(f"- {prefix}{display_title(event['title'])} ({event['nearby_town']})")
-    elif weekend_events:
+    elif weekend_events or hub_entries:
         for event in weekend_events[:6]:
             prefix = f"{event['date']} — " if event.get("date") else ""
             featured = f" (Featured, presented by {event['sponsored_by']})" if event.get("sponsored_by") else ""
@@ -10550,22 +10596,28 @@ def main() -> None:
         or next((w for w in email_weather_by_region.values() if w), None),
     }
     # ROADMAP.md item 581: a thin town weekend/today page gets what's on within ten miles.
+    hub_lights = load_light_displays(now.astimezone(LOCAL_TZ).date(), TOWN_CENTRES)  # item 584
+    hub_candidates = load_seasonal_candidates()
     for job in nearby_jobs:
         nearby = select_nearby_events(job, combined_email_sections)
+        own_events = [e for b in job["blocks"] for e in b.get("events") or []]
+        extras = town_hub_entries(job["region_cfg"], job["days"], own_events, hub_lights, hub_candidates)  # item 584
         rel = f"{job['region_cfg']['region']['id']}/{job['slug']}/"
-        if not nearby:
+        if not nearby and not extras:
             if job["own"] < THIN_PAGE_MIN:  # item 584: item 516's rule on town pages too
                 job["path"].write_text(apply_thin_page(job["path"].read_text(encoding="utf-8"), rel, job["own"], thin_paths), encoding="utf-8")
             continue
         when = "this weekend" if job["slug"] == "this-weekend" else "today"
-        title = f"Quiet in {job['name']} {when}; here's what's on within ten miles" if job["own"] == 0 else f"Nearby {when}"
-        blocks = [b for b in job["blocks"] if b.get("events")] + [{"section": title, "events": nearby, "nearby": True}]
+        title = f"Quiet in {job['name']} {when}; here's what's on within ten miles" if job["own"] == 0 and not extras else f"Nearby {when}"
+        blocks = ([{"section": f"Also in {job['name']} {when}", "events": extras}] if extras else []) + [b for b in job["blocks"] if b.get("events")]
+        if nearby:
+            blocks.append({"section": title, "events": nearby, "nearby": True})
         html = render_region_page(job["region_cfg"], blocks, job["sponsor"], [], now, **job["kwargs"])
-        job["path"].write_text(apply_thin_page(html, rel, job["own"] + len(nearby), thin_paths), encoding="utf-8")
+        job["path"].write_text(apply_thin_page(html, rel, job["own"] + len(extras) + len(nearby), thin_paths), encoding="utf-8")
         if job["slug"] == "this-weekend" and job["name"] in summary_jobs:
             summary_path, args = summary_jobs[job["name"]]
-            summary_path.write_text(build_weekly_summary_txt(*args, nearby=nearby), encoding="utf-8")
-        logger.info("Nearby fill: %s %s gets %d event(s) from within ten miles", job["name"], job["slug"], len(nearby))
+            summary_path.write_text(build_weekly_summary_txt(*args, nearby=nearby, hub_entries=extras), encoding="utf-8")
+        logger.info("Nearby fill: %s %s gets %d own hub entr%s and %d event(s) from within ten miles", job["name"], job["slug"], len(extras), "y" if len(extras) == 1 else "ies", len(nearby))
 
     # ROADMAP.md item 582: each town's free, credited share block, and /share/.
     share_env = get_template_env()
