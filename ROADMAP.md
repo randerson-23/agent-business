@@ -221,6 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **590** (preview the Dec 3 issue as of delivery; **before Wed Dec 2**), **592** (noindex email artifacts; quick), then **584**'s hub entries, **589**, **591**.
 0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
 0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then ~~**582**~~ **DONE**, ~~**583**~~ **DONE** (2026-11-28).
 0. ~~**581**~~ **DONE** (2026-11-28, pages only), then ~~**582**~~, ~~**583**~~ **DONE**.
@@ -23368,6 +23369,62 @@ Dec 3 issue's build (Wed Dec 2 evening).
 
      Tests: no participant is listed without a first-party page; the
      warm list carries names only.
+
+
+#### Research pass 2026-11-29 (hundred-and-seventy-third pass)
+
+The build loop shipped 542, 587 and 588 overnight, so the Chanukah line
+and Old Orchard's lightings are in, and share links now come to our own
+cards. Open: 584's hub entries, 589, 575, 576, 579, 580. This pass tries to
+read the **Dec 3 issue** before it sends, and finds there is no way to.
+It also checks for local Substack competitors and village newsletters as
+a source.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 3 issue can't be read before it sends (design/UX)** (`docs/combined-email-preview.html`, built Sun Nov 29; `docs/previews/`; `email_edition`, `build_email_edition_block`) | The only preview of a regular issue is the live one, built **as of now**. Mid-weekend it shows last week's issue: subject *"Thanksgiving weekend: lights, shops & more"*, a *"Tree lightings and Small Business Saturday"* block with a **past** *"Small Business Saturday Nov 28"* chip, and Sunday-only events. Read against the code, the Dec 3 build will drop all three (`email_edition` keys on the coming Friday, Dec 4). But nothing shows the real Dec 3 issue: `docs/previews/` holds only the overrides (Nov 25, Dec 23, Dec 30). Those previews caught nine fixes in five days (556–558, 565–567, 568–570). | Every regular issue goes out unseen. The first December issue carries the new Chanukah line, Old Orchard, the share links and the nearby fill, all untested together. |
+| **The email artifacts are public and indexable** (`docs/combined-email-preview.html`, `combined-email-send.html`, `combined-email-conditional.html`, `docs/email-preview/*.html`, `<town>/email-preview.html`, `<town>/email-send.html`) | None carries `noindex` and `robots.txt` doesn't exclude them. They're unlinked and outside the sitemap, but they're public URLs. The preview copy says *"PREVIEW ONLY, NOT PART OF THE EMAIL"* and, mid-week, shows stale subjects. | During a core update (pass 171), a crawler finding near-duplicate, stale email pages is avoidable thin content. It's a one-line fix. |
+| **Local Substack and village newsletters** (search for Substack or weekly events newsletters in Arlington Heights, Mount Prospect, Palatine and Des Plaines; mountprospect.org's Village Newsletter page) | **No local Substack** or independent weekly events newsletter turns up for these towns: only Daily Herald community pages and Patch calendars. **Mount Prospect's Village Newsletter** is bimonthly and online. Its Jan–Feb 2026 edition spotlights the **Shining Stars Gala** and the **Veteran Banner Program**, signature village events that may reach the newsletter before the village's event feed. | No independent competitor here, which confirms the gap. Village newsletters are an early-warning source for item 535's discovery file, not a listing source. |
+
+#### P1 (new)
+
+590. **Preview the next regular issue every day, as of its delivery.**
+     Build loop, in `build_preview.py` and `preview-issue.yml`:
+
+     - Alongside the overrides, always build the **next regular Thursday**
+       as of its delivery (8 PM CT the evening before, as now) into
+       `docs/previews/<date>/`, and list it on `docs/previews/index.html`.
+     - Drop it once its delivery has passed, like the specials.
+     - This is what the research loop reads each pass, instead of the
+       live preview.
+
+     Tests: on Sun Nov 29, previews exist for Dec 3, Dec 23 and Dec 30;
+     the Dec 3 preview has no Thanksgiving subject and no Small Business
+     Saturday chip, and has the Chanukah line.
+
+#### P2 (new)
+
+591. **Village newsletters as an early source of signature events.**
+     Build loop: add each town's village newsletter page (Mount Prospect's
+     first; Arlington Heights, Palatine, Des Plaines, Wheeling and Elk
+     Grove Village after probing) to a probe round when a new edition
+     posts. Write the event names and dates it finds to
+     `config/seasonal_candidates.yaml` (item 535) as candidates only.
+     List one only from the village's own event page (item 478).
+
+     Test: a fixture newsletter with *"Shining Stars Gala, Feb 6"* adds a
+     candidate and no listing.
+
+#### P3 (new)
+
+592. **Noindex the email artifacts.** Add `<meta name="robots"
+     content="noindex, nofollow">` to every email preview, send and
+     conditional file the build writes (combined and per town), and add
+     `Disallow` lines for them in `robots.txt`. The `docs/previews/`
+     pages already have it.
+
+     Test: every `*email-preview*`, `*email-send*` and
+     `*email-conditional*` file under `docs/` carries noindex.
 
 
 ## Working agreements for autonomous iteration
