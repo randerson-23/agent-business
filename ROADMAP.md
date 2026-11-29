@@ -221,6 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **594**, **593**, then **595**, **596** (Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
 0. ~~**590**~~, ~~**592**~~, ~~**584**~~ **DONE** (2026-11-29), then **589**, **591**.
 0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
 0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then ~~**582**~~ **DONE**, ~~**583**~~ **DONE** (2026-11-28).
@@ -23425,6 +23426,82 @@ a source.
 
      Test: every `*email-preview*`, `*email-send*` and
      `*email-conditional*` file under `docs/` carries noindex.
+
+
+#### Research pass 2026-11-29, evening (hundred-and-seventy-fourth pass)
+
+The build loop shipped 590 today, so **the Dec 3 issue now has a preview**
+(`docs/previews/2026-12-03/`, built Nov 29), along with 592 and 584's hub
+entries. This pass reads that preview line by line, then traces each fault
+to its source file.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 3 preview (design/UX)** (`docs/previews/2026-12-03/combined-email-preview.html`) | It's strong. Subject *"Des Plaines tree lighting with Santa · 34 things"*, 34 things in 5 towns, the Chanukah line with Old Orchard, holiday lights, and Don't miss (Des Plaines lighting, the Rotary Santa Run, Mount Prospect's Minute to Win It). Six faults, traced below: a **misdated** show, **cut-off blurbs**, two ticket-boilerplate blurbs, a concert tagged **Outdoor**, and a *"Cook County Clerk's Office - Resource Table"* card whose blurb is a phone number. | The year's first December issue, to every subscriber. Each fault is a cheap rule, and the preview makes it checkable before Thursday. |
+| **The ICS fetcher drops folded lines** (`scripts/fetchers.py` `fetch_ics`; `data/source_last_good/palatine-60067__village-of-palatine-calendar.json`) | Palatine's village calendar gives *"FREE interactive story time for tots and grown-ups **https://www.**"* and *"🎄Give Your Child the Gift of Christmas! 🎄Join **St. Tho**"*. RFC 5545 folds lines at 75 octets, continuing them on lines that start with a space. `fetch_ics` reads line by line and **never unfolds**, so every long DESCRIPTION is cut and a long SUMMARY or URL would be too. It also only matches `SUMMARY:` and `DESCRIPTION:`, not property parameters (`SUMMARY;LANGUAGE=en:`). Each event's `url` is **the feed itself** (`…/iCalendar.aspx?feed=calendar&catID=14`), so the card links to a calendar download. Seven ICS sources across 5 region files use this fetcher. | A silent bug in every ICS source since it was written: truncated text, and links that download a file instead of opening the event. |
+| **Metropolis's show dates** (`data/source_last_good/arlington-heights-60005__metropolis-performing-arts-centre-shows.json`; metropolisarts.com's winter-break camps page and BroadwayWorld's camp listing) | *"Winter Camp Showcase"* is stored with date **20261206** (Sun Dec 6, 12 PM), but its own text says *"Winter Camp Showcase **December 30, 2026: 12 PM** — the conclusion of our three winter camps"*. Metropolis's own camp page confirms the showcase closes the winter-break camps. Both Metropolis items show *"Purchase TicketsHoliday Cabaret…"* glued: item 566's `_TICKET_LEAD` needs `tickets\b`, and that fails before a capital letter. The *"December 6, 2026: 7:00 PM"* run that follows has no weekday, so `_DATE_RUN` misses it. | A family that goes on Dec 6 finds nothing. The wrong date is the worst fault a weekend guide can have. |
+| **Harper College's concert tagged Outdoor** (`palatine-60067__harper-college-public-events.json`) | *"The Festival Chorus Christmas Concert 2026"*, *"at the Harper College Performing Arts Center"*, renders with an **Outdoor** tag. | A wrong tag misleads the rain filter (*"Rain plan: indoor picks"*) and the Indoor filter. |
+
+#### P1 (new)
+
+593. **Unfold ICS lines; link each event, not the feed.** Build loop, in
+     `fetch_ics`:
+
+     - Unfold before parsing: a line starting with a space or tab
+       continues the previous one (RFC 5545 §3.1).
+     - Match properties with parameters: `SUMMARY;…:`, `DESCRIPTION;…:`,
+       `URL;…:`, `LOCATION;…:`.
+     - When an event has no `URL`, don't use the feed URL. Use the
+       source's `event_page_url` pattern from config if it has one
+       (Palatine's calendar pages take an event ID from the `UID`),
+       else the source's public calendar page.
+
+     Tests: a fixture with a folded 150-character DESCRIPTION keeps all
+     of it; `SUMMARY;LANGUAGE=en:` is read; no event URL ends in
+     `iCalendar.aspx`.
+
+594. **When a blurb dates the event differently, trust neither silently.**
+     Build loop:
+
+     - Fix the Metropolis shows fetcher so each event takes its date from
+       its own event page, not the listing's.
+     - General guard: when an event's text begins with or contains a full
+       date (*"December 30, 2026"*) for a **single** date that differs
+       from the stored one, log it in the build output and keep the event
+       out of the email and Don't miss until the dates agree.
+
+     Tests: the showcase moves to Dec 30 (and so into the Dec 30 issue's
+     window, not Dec 3's); a fixture with a mismatched date is logged and
+     left out of the email.
+
+#### P2 (new)
+
+595. **Tighter blurb cleaning.** In `clean_blurb`:
+
+     - `_TICKET_LEAD` matches *"Purchase Tickets"* glued to a capital
+       letter (*"TicketsHoliday"*).
+     - After it, strip a repeated title plus a *"Month D, YYYY: H:MM PM"*
+       run (no weekday).
+     - Drop a blurb that's only a phone instruction (*"Please call the 4th
+       Floor desk at 847-…"*). Show no blurb rather than that.
+
+     Tests: both Metropolis blurbs start with *"Join us…"*; the clerk's
+     card has no blurb.
+
+596. **Tags: no Outdoor for an indoor venue; services out of weekend
+     picks.** Build loop:
+
+     - Find which rule tagged the Harper concert Outdoor. Never tag
+       Outdoor when the text names an indoor venue (*Performing Arts
+       Center*, *library*, *theatre*, *auditorium*, *gym*), or the source
+       is a library or theatre.
+     - Keep agency service listings (*"Resource Table"*, *"Clerk's
+       Office"*, *"tax help"*, *"notary"*) on town pages, but out of the
+       email's weekend lists and the counts in its subject and hero.
+
+     Tests: the concert has no Outdoor tag; *"Cook County Clerk's Office
+     - Resource Table"* is on Des Plaines' page and not in the Dec 3
+     preview.
 
 
 ## Working agreements for autonomous iteration
