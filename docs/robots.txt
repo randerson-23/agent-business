@@ -1,43 +1,99 @@
 User-agent: *
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: CCBot
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: Meta-ExternalFetcher
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /*email-preview
+Disallow: /*email-send
+Disallow: /*email-conditional
+Disallow: /previews/
 
 Sitemap: https://withintenmiles.com/sitemap.xml
