@@ -12,4 +12,18 @@
 #     place: "North School Park"
 #     source_url: "https://example.org/the-2026-page"
 #     confirmed_via: "probe, 2026-11-25"
-lightings: []
+#
+# Item 542: a lighting just outside the towns takes `lat`/`lon` (shown only within ten miles of a
+# town, with its distance) and may run nightly to `until`.
+lightings:
+  - town: "Skokie"
+    title: "Chanukah with the Skokie Chabad"
+    date: "2026-12-06"
+    until: "2026-12-11"
+    place: "Westfield Old Orchard"
+    lat: 42.0592
+    lon: -87.7506
+    source_url: "https://www.westfield.com/en/united-states/oldorchard/events"
+    # Westfield's own Old Orchard events page lists "Chanukah with the Skokie Chabad", Dec 06 - Dec 11,
+    # beside its Nov 21, 2026 tree lighting. Its detail page still shows 2025's times, so no time is given.
+    confirmed_via: "search, 2026-11-29 (westfield.com Old Orchard events page)"

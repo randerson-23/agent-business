@@ -2547,6 +2547,25 @@ def chanukah_dates(year: int) -> tuple[date, date] | None:
     return {2026: (date(2026, 12, 4), date(2026, 12, 12)), 2027: (date(2027, 12, 24), date(2028, 1, 1))}.get(year)
 
 
+def chanukah_email_line(now: datetime) -> dict | None:
+    """ROADMAP.md item 587: in an issue delivered in the week before Chanukah or
+    during it, one line: when it begins, then the lightings we have (nightly
+    and just-outside ones from config), else a promise to list them."""
+    delivery = email_delivery_time(now).date()
+    window = chanukah_dates(delivery.year)
+    if not window or not (window[0] - timedelta(days=7) < delivery <= window[1]):
+        return None
+    begins = window[0]
+    lightings = [m for m in select_menorah_lightings([], {}, delivery.year) if (_parse_promo_day(m.get("until")) or _parse_promo_day(m["date_iso"][:10])) >= delivery]
+    head = (f"🕎 Chanukah begins {begins.strftime('%A')} at sundown ({begins.strftime('%b')} {begins.day}\u2013{window[1].day})"
+            if delivery < begins else f"🕎 Chanukah through {window[1].strftime('%a %b')} {window[1].day}")
+    if lightings:
+        tail = " · ".join(f"{m['place'] or m['town']} {m['label'][0].lower() + m['label'][1:]}" for m in lightings[:2])
+    else:
+        tail = "we'll list town menorah lightings as they're posted"
+    return {"text": f"{head}: {tail}", "url": SITE_BASE_URL + "holidays/?utm_source=email&utm_campaign=chanukah#menorah"}
+
+
 def select_menorah_lightings(entries: list[dict], blocks_by_town: dict[str, list[dict]], year: int) -> list[dict]:
     """Public menorah lightings, Chanukah only: config/menorah_lightings.yaml
     entries (each from its organiser's page) plus events in a town's own feeds
@@ -2563,9 +2582,20 @@ def select_menorah_lightings(entries: list[dict], blocks_by_town: dict[str, list
             when = datetime.fromisoformat(str(raw.get("date")))
         except ValueError:
             continue
-        if url and not is_roundup_url(url) and raw.get("town") and start <= when.date() <= end:
-            out.append({"town": str(raw["town"]), "title": str(raw.get("title") or "Menorah lighting"), "date_iso": when.isoformat(),
-                        "place": str(raw.get("place") or ""), "url": url})
+        if not (url and not is_roundup_url(url) and raw.get("town") and start <= when.date() <= end):
+            continue
+        entry = {"town": str(raw["town"]), "title": str(raw.get("title") or "Menorah lighting"), "date_iso": when.isoformat(),
+                 "place": str(raw.get("place") or ""), "url": url}
+        until = _parse_promo_day(raw.get("until"))
+        if until and until > when.date():  # item 542: nightly
+            entry["nightly"] = f"Nightly, {when.strftime('%a %b')} {when.day} \u2013 {until.strftime('%a %b')} {until.day}"
+            entry["until"] = until.isoformat()
+        if raw.get("lat") is not None and raw.get("lon") is not None:
+            near = nearest_town(float(raw["lat"]), float(raw["lon"]), TOWN_CENTRES) if TOWN_CENTRES else None
+            if near is None or near[1] > NEARBY_MAX_MILES:  # item 542: just outside means within ten miles
+                continue
+            entry["outside"] = f"Just outside: {entry['town']}, \u2248 {round(near[1])} mi from {near[0]}"
+        out.append(entry)
     for town, blocks in blocks_by_town.items():
         for b in blocks:
             for e in b.get("events", []):
@@ -2583,7 +2613,7 @@ def select_menorah_lightings(entries: list[dict], blocks_by_town: dict[str, list
         key = (m["town"], m["date_iso"][:10])
         if key not in seen:
             seen.add(key)
-            m["label"] = event_date_label(m["date_iso"]) + (f", {event_time_label(m['date_iso'])}" if event_time_label(m["date_iso"]) else "")
+            m["label"] = m.get("nightly") or (event_date_label(m["date_iso"]) + (f", {event_time_label(m['date_iso'])}" if event_time_label(m["date_iso"]) else ""))
             uniq.append(m)
     return uniq
 
@@ -2975,16 +3005,21 @@ def select_share_picks(own: list[dict], nearby: list[dict], limit: int = SHARE_P
     return picks
 
 
-def _share_link(url: str | None) -> str:
+def _share_link(url: str | None, region_id: str = "", anchor: str = "") -> str:
+    """Item 588: always one of our own pages (never another site's URL with our
+    tags), with the share UTMs and the sharing town as utm_content."""
     url = url or SITE_BASE_URL
-    return url + ("&" if "?" in url else "?") + "utm_source=share&utm_medium=newsletter"
+    tags = "utm_source=share&utm_medium=newsletter" + (f"&utm_content={region_id}" if region_id else "")
+    return url + ("&" if "?" in url else "?") + tags + (f"#{anchor}" if anchor else "")
 
 
 def build_share_block(town: str, region_id: str, picks: list[dict], weekend_date_range: str) -> tuple[str, str]:
     """Item 582: (html, text) for one town's credited block."""
-    page = _share_link(SITE_BASE_URL + region_id + "/")
+    page = _share_link(SITE_BASE_URL + region_id + "/", region_id)
     credit = f"From Within Ten, local events from the official calendars: withintenmiles.com/{region_id}/"
-    lines = [f"This weekend in {town} ({weekend_date_range}):", ""]
+    quiet = sum(1 for e in picks if e.get("nearby_town")) * 2 > len(picks)  # item 588: say so when most picks are nearby
+    heading = f"Quiet in {town} this weekend; here's what's on within ten miles" if quiet else f"This weekend in {town}"
+    lines = [f"{heading} ({weekend_date_range}):", ""]
     items = []
     for e in picks:
         when = event_date_label(e.get("date_iso")) or e.get("date") or ""
@@ -2992,11 +3027,12 @@ def build_share_block(town: str, region_id: str, picks: list[dict], weekend_date
         where = f" ({e['nearby_town']})" if e.get("nearby_town") else ""
         label = f"{when}{', ' + clock if clock else ''}"
         lines.append(f"- {display_title(e['title'])}{where}, {label}")
-        items.append(f'<li><a href="{escape(_share_link(e.get("url")))}">{escape(display_title(e["title"]))}</a>{escape(where)}, {escape(label)}</li>')
+        card = _share_link(e.get("nearby_url") or SITE_BASE_URL + region_id + "/", region_id, e.get("anchor_id") or event_anchor_id(e))  # item 588: our own card
+        items.append(f'<li><a href="{escape(card)}">{escape(display_title(e["title"]))}</a>{escape(where)}, {escape(label)}</li>')
     if not picks:
         lines.append("A quiet weekend on the official calendars; see the full guide for what's coming up.")
     lines += ["", credit]
-    html = (f"<p><strong>This weekend in {escape(town)}</strong> ({escape(weekend_date_range)})</p>\n<ul>\n" + "\n".join(items) + "\n</ul>\n"
+    html = (f"<p><strong>{escape(heading)}</strong> ({escape(weekend_date_range)})</p>\n<ul>\n" + "\n".join(items) + "\n</ul>\n"
             f'<p><small>From <a href="{escape(page)}">Within Ten</a>, local events from the official calendars: <a href="{escape(page)}">withintenmiles.com/{escape(region_id)}/</a></small></p>')
     return html, "\n".join(lines)
 
@@ -3026,7 +3062,7 @@ def select_nearby_events(job: dict, sections: list[dict], limit: int = NEARBY_FI
             if day not in job["days"] or not e.get("attendable", True) or e.get("online") or e.get("registration_notice") or e.get("event_status") or e.get("merged_away"):
                 continue
             evening_show = is_ticketed_show(e) and (_event_start(e) or datetime.min).hour >= 20  # item 585: fills spare slots only
-            found.append((evening_show, -family_relevance(e), round(miles, 1), e.get("date_iso") or "", dict(e, nearby_town=sec["region_name"], nearby_miles=round(miles))))
+            found.append((evening_show, -family_relevance(e), round(miles, 1), e.get("date_iso") or "", dict(e, nearby_town=sec["region_name"], nearby_miles=round(miles), nearby_url=sec.get("region_url"))))
     found.sort(key=lambda f: f[:4])
     seen, out, per_town = set(), [], {}
     for *_, e in found:
@@ -8522,13 +8558,14 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         closures_line=closures_line,
         info_keys=info_box_keys({
             "closures": closures_line, "give": build_give_email_line(give or [], now), "shop_small": shop_small_email_block(build_shop_small(sections, now.astimezone(LOCAL_TZ).date()), now),
-            "giving_tuesday": giving_tuesday_email_line(now), "election": election_day_line(now, email=True), "days_off": days_off_line,
+            "giving_tuesday": giving_tuesday_email_line(now), "chanukah": chanukah_email_line(now), "election": election_day_line(now, email=True), "days_off": days_off_line,
             "snow": weather_line.get("snow") if weather_line else None, "winter_reading": build_winter_reading_email_line(load_winter_reading(email_delivery_time(now).date())),
             "lights": lights_line, "new_towns": new_towns,
         }),
         more_url=SITE_BASE_URL + "this-weekend/?utm_source=email&utm_campaign=more",
         give_line=build_give_email_line(give or [], now),
         giving_tuesday_line=giving_tuesday_email_line(now),  # item 534
+        chanukah_line=chanukah_email_line(now),  # item 587
         shop_small=shop_small_email_block(build_shop_small(sections, now.astimezone(LOCAL_TZ).date()), now),  # item 543
         on_sale=on_sale or [],
         new_towns=new_towns or [],
@@ -9027,7 +9064,7 @@ def build_closures_email_line(sections: list[dict], now: datetime) -> dict | Non
 
 # ROADMAP.md item 561: the information box, most time-critical first; four lines
 # show (weather rides on top as a prefix), the rest fold into "More this week".
-INFO_BOX_PRIORITY = ("closures", "give", "shop_small", "giving_tuesday", "election", "days_off", "snow", "winter_reading", "lights", "new_towns")
+INFO_BOX_PRIORITY = ("closures", "give", "shop_small", "giving_tuesday", "chanukah", "election", "days_off", "snow", "winter_reading", "lights", "new_towns")
 INFO_BOX_MAX = 4
 
 
