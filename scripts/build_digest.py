@@ -11010,9 +11010,9 @@ def main() -> None:
             (OUTPUT_DIR / f"{old_key}.txt").write_text(old_key, encoding="utf-8")
     (OUTPUT_DIR / "feed.xml").write_text(build_feed_xml(feed_items, now, source_completeness), encoding="utf-8")
     logger.info("Wrote sitemap.xml, robots.txt, llms.txt, CNAME, feed.xml, and IndexNow key file")
-    if DATE_CHECKS:  # item 598: keep only this week's checks
-        cutoff = (now.astimezone(LOCAL_TZ).date() - timedelta(days=7)).isoformat()
-        DATE_CHECKS_PATH.write_text(json.dumps({u: c for u, c in sorted(DATE_CHECKS.items()) if c.get("checked", "") >= cutoff}, indent=1) + "\n", encoding="utf-8")
+    # Item 598: keep only this week's checks; always written, since build-digest.yml `git add`s it.
+    cutoff = (now.astimezone(LOCAL_TZ).date() - timedelta(days=7)).isoformat()
+    DATE_CHECKS_PATH.write_text(json.dumps({u: c for u, c in sorted(DATE_CHECKS.items()) if c.get("checked", "") >= cutoff}, indent=1) + "\n", encoding="utf-8")
     if as_of:  # item 553: a preview build never pings IndexNow or Bing, and stops here
         logger.info("AS_OF preview build: skipping IndexNow, Bing and health bookkeeping.")
         return
