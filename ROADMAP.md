@@ -221,6 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **600** (New to Town reads like a welcome), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
 0. ~~**597**~~, ~~**599**~~, ~~**598**~~ **DONE** (2026-11-30), then **589**, **591**.
 0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
 0. ~~**590**~~, ~~**592**~~, ~~**584**~~ **DONE** (2026-11-29), then **589**, **591**.
@@ -23558,6 +23559,73 @@ checks how AI assistants pick local sources, and prices a holiday product.
 
      Test: the Des Plaines *Paint & Sip* card shows the chip and no
      blurb.
+
+
+#### Research pass 2026-11-30, evening (hundred-and-seventy-sixth pass)
+
+The build loop cleared 597–599 today, and the Dec 3 issue is ready.
+Open: 589, 591, 575, 576, 579, 580. With the weekly issue in good shape,
+this pass turns to **new movers**, the audience local businesses already
+pay most to reach, and to what Buttondown now offers for attribution.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **BeLocal, N2's new-mover magazine for these exact towns** (belocalpub.n2pub.com: *"BeLocal Northwest Far Suburbs"*, covering **Mount Prospect, Palatine, Arlington Heights**, Inverness and Long Grove; *"BeLocal NW Chicagoland"*, covering Des Plaines, Park Ridge and Niles; issuu editions; N2's territory-sales job posting) | A free print-and-digital guide **mailed to new residents after they move in**. Its revenue comes from *"a select group of trusted local businesses"* paying to reach them. Since 2018 it has grown to 100+ communities. Rates and circulation aren't public, and its online articles name its business partners. | A national company sells local businesses access to *new movers in these towns*. Within Ten already has the page those newcomers search for (item 49's *New to Town* guides, indexed), with an unpriced, generic *"Sponsor this spot"* box. |
+| **The New to Town guide, read as a newcomer (design/UX)** (`docs/mount-prospect-60056/guides/new-to-town/`, Nov 30) | The content is good: refuse carts, a library card, park district registration, D57 and D214, downtown. But it wears the **events-page chrome**: *All events / This weekend / Today* tabs, Free/Indoor/Kid-friendly/Outdoor filter chips, *"Clear filters"*, *"Updated automatically — last checked Monday"*. The **library card** carries *"Indoor · Kid-friendly · Free"* tags and **park district registration** carries *"Outdoor"*. Nothing tells a newcomer what's coming up in town, or that the Thursday email is the easy way to learn it. The sponsor box is the weekly-events one. | It's the page that converts best per visitor if it reads like a welcome, not a filtered list. A newcomer is the subscriber most likely to stay. |
+| **Buttondown's built-in referral links** (docs.buttondown.com *"Subscriber referrals"* and *"Referrals analytics"*; changelog *"Referrals in the Portal"*, Jun 20 2025; `/v1/subscribers/{id}/referrals`; Nov 2026 changelog: side-by-side email comparison) | Every subscriber has a `referral_code` usable in templates once referrals are enabled (Settings → General). Each signup through one is recorded as a referral event, charted daily, and exportable or readable by API. The docs call it a work in progress. Plan availability isn't stated. A Nov 9 2026 change adds per-metric comparison bars across emails. | The forty-third pass (Sep 22, under item 183) ruled out a **reward** program below ~1,000 subscribers, and that stands. A plain referral **link** is different: no rewards, just attribution. It turns *"Forwarded this?"* and *"Text this week's picks"* into countable readers, which is what the sponsor kit needs. |
+
+#### P2 (new)
+
+600. **New to Town reads like a welcome.** Build loop, for each town's
+     `new-to-town` guide:
+
+     - Drop the events chrome on guide pages: the view tabs, filter chips,
+       *"Clear filters"* and per-card tags. Keep the town nav. Replace
+       *"Updated automatically"* with *"Checked <date>"*.
+     - Add *"Coming up in <town>"*: the town's next 3 signature dated
+       events (hub entries, annual events, `/holidays/` while in season),
+       each with its date and a calendar link.
+     - Frame the signup for newcomers: *"New here? The Thursday email is
+       the easiest way to learn the town: one email, what's on this
+       weekend."* Tag it `utm_content=new-to-town`.
+
+     Tests: no filter chip or tag markup on guide pages; the Mount
+     Prospect guide lists 3 upcoming events in December.
+
+601. **A Welcome sponsor on each New to Town guide.** Build loop:
+
+     - Support `kind: welcome_sponsor` in `config/sponsors.yaml`, one per
+       town, labelled *"Welcome to <town>, from <business>"*: name, one
+       line, link, dates. It replaces the generic sponsor box on that
+       town's guide only.
+     - Price it in SPONSOR_KIT.md and on the sponsor page at **$150 a
+       quarter** (inside the plan's $20–$175 slot range), pitched to the
+       categories that buy new-mover reach: agents, movers, dentists,
+       pediatricians, home services. Cite BeLocal's model, not its
+       prices.
+     - In a probe round, read BeLocal NW Far Suburbs' public articles for
+       partner **business names only** into the warm list, reason
+       `"new_mover_advertiser"`. Never contact details.
+
+     Tests: a welcome_sponsor renders labelled on its town's guide only,
+     within its dates; a second one for the same town is refused at
+     build.
+
+#### P3 (new)
+
+602. **Buttondown referral links, for attribution only.** Build loop:
+
+     - Check by API whether referrals can be enabled on the current plan.
+       If not, record that and stop.
+     - If they can: add the reader's own link to the email footer (*"Your
+       share link: anyone who signs up through it is counted, nothing
+       else"*), and point *"Text this week's picks to a friend"* at it.
+     - Add referral counts per week to the audience snapshot, read from
+       `/v1/subscribers/{id}/referrals`.
+     - No rewards and no leaderboard (the ~1,000-subscriber rule stands).
+
+     Test: the footer renders the template variable; the snapshot reads
+     a mocked referrals response.
 
 
 ## Working agreements for autonomous iteration
