@@ -40,6 +40,7 @@ TAG_KEYWORDS: dict[str, tuple[str, ...]] = {
         # outdoor parade or trick-or-treat, the opposite of indoor) was
         # tagging as indoor purely from that substring.
         "library", "indoor", "museum", "theater", "theatre", "gym", " hall ",
+        "performing arts center", "performing arts centre", "auditorium",  # item 596
     ),
     "outdoor": (
         "outdoor", "trail", "farmers market", "festival", "parade",
@@ -136,6 +137,9 @@ ADULT_SIGNALS: tuple[str, ...] = (
 _OUTDOOR_PARK = _re.compile(r"(?<![a-z])park(?![a-z])(?!\s+(?:district|ridge|avenue|ave\b|street|st\b|road|rd\b|place|plaza))")
 
 
+_INDOOR_VENUE = _re.compile(r"performing arts cent(?:er|re)|auditorium|\blibrary\b|\btheat(?:er|re)\b|\bgym(?:nasium)?\b|\bconcert hall\b|\bball ?room\b|\bfieldhouse\b")
+
+
 def infer_tags(*text_parts: str, section: str = "") -> list[str]:
     """Infer tags from the title and description (`text_parts`), plus the
     source's section name (`section`) for every tag except "outdoor": a
@@ -157,6 +161,11 @@ def infer_tags(*text_parts: str, section: str = "") -> list[str]:
             matched.add(tag)
     if SENSORY_FRIENDLY.search(text) or _CALM_SENSORY.search(text):  # item 502
         matched.add("sensory_friendly")
+    # ROADMAP.md item 596: a named indoor venue beats a loose outdoor word
+    # ("The Festival Chorus ... at the Performing Arts Center"); only the
+    # word "outdoor(s)" itself keeps the tag.
+    if "outdoor" in matched and _INDOOR_VENUE.search(text) and "outdoor" not in text:
+        matched.discard("outdoor")
     # An adult signal only ever removes the kid-friendly tag.
     if "kid_friendly" in matched and any(signal in haystack for signal in ADULT_SIGNALS):
         matched.discard("kid_friendly")

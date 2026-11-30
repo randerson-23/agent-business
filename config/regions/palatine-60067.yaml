@@ -144,6 +144,9 @@ sources:
     # Open House and the Downtown Palatine Grand Re-Opening - the community
     # events Palatine's weekend digest has been missing on every build.
     url: "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar"
+    # ROADMAP.md item 593: the feed's events carry no URL; cards link the village's own calendar page
+    # (indexed, found via search 2026-11-30), never the .ics file.
+    calendar_page: "https://www.palatine.il.us/calendar.aspx?CID=14"
     section: "Village Calendar"
     enabled: true
 
