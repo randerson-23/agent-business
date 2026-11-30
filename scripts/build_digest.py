@@ -1427,7 +1427,7 @@ def fetch_region_sections(
                 "title": item.get("title", ""),
                 "detail": truncate(item.get("detail", "")),
                 "detail_long": sentence_cut(strip_description_header(item.get("detail", ""))),  # item 373: the /e/ page
-                "url": safe_http_url(item.get("url")),  # untrusted feed text: http(s) only
+                "url": ics_event_url(source, item),  # untrusted feed text: http(s) only; item 593
                 "date": format_event_date(item.get("date")),
                 "date_iso": parse_event_date_iso(item.get("date")),
                 "end_iso": parse_event_date_iso(item.get("end_date")) if item.get("end_date") else None,  # item 463
@@ -1456,6 +1456,11 @@ def fetch_region_sections(
                 event["registration_notice"] = True
             if is_online_event(event["title"], item.get("detail")) or str(item.get("attendance_mode") or "").lower().endswith("onlineeventattendancemode"):
                 event["online"] = True  # item 558: stays on the town page with a badge, leaves weekend lists
+            conflict = text_date_conflict(f"{item.get('title', '')} {item.get('detail', '')}", event["date_iso"], event["end_iso"])
+            if conflict:  # item 594: the text and the stored date disagree
+                event["date_conflict"] = conflict
+                logger.warning("Date conflict: %r (%s) is stored for %s but its text says %s; kept out of the email until they agree.",
+                               event["title"], source["name"], event["date_iso"][:10], conflict)
             if item.get("series_count"):  # item 521: a regional series shown once
                 event["recurrence_note"] = f"{item['series_count']} dates coming up; this card shows the next"
             events.append(event)
@@ -3101,7 +3106,7 @@ def select_nearby_events(job: dict, sections: list[dict], limit: int = NEARBY_FI
         pool = sec.get("weekend_events") if job["slug"] == "this-weekend" else sec.get("upcoming_events")
         for e in pool or []:
             day = _event_day(e)
-            if day not in job["days"] or not e.get("attendable", True) or e.get("online") or e.get("registration_notice") or e.get("event_status") or e.get("merged_away"):
+            if day not in job["days"] or not e.get("attendable", True) or e.get("online") or e.get("registration_notice") or e.get("event_status") or e.get("merged_away") or e.get("date_conflict"):
                 continue
             evening_show = is_ticketed_show(e) and (_event_start(e) or datetime.min).hour >= 20  # item 585: fills spare slots only
             found.append((evening_show, -family_relevance(e), round(miles, 1), e.get("date_iso") or "", dict(e, nearby_town=sec["region_name"], nearby_miles=round(miles), nearby_url=sec.get("region_url"))))
@@ -7675,19 +7680,29 @@ def strip_description_header(detail: str | None) -> str:
 
 # ROADMAP.md item 566: a blurb never opens with ticket boilerplate and the
 # run of dates and times after it, and never ends on a stray staff code ("TR").
-_TICKET_LEAD = re.compile(r"^\s*(?:purchase|buy|get)\s+tickets\b[\s:.-]*", re.IGNORECASE)
+_TICKET_LEAD = re.compile(r"^\s*(?i:purchase|buy|get)\s+(?i:tickets)(?:\b|(?=[A-Z]))[\s:.-]*")  # item 595: "Purchase TicketsHoliday"
+# Item 595: "December 6, 2026: 7:00 PM" runs with no weekday, after a repeated title.
+_PLAIN_DATE_RUN = re.compile(r"^(?:\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s*(?:\d{4})?\s*[:,|]?\s*(?:\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?(?:\s*&\s*\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)*)?\s*)+", re.IGNORECASE)
+_PHONE_ONLY = re.compile(r"^(?:please\s+)?(?:call|contact|phone)\b[^.]{0,120}?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}[^.]{0,40}\.?$", re.IGNORECASE)
 _DATE_RUN = re.compile(r"^(?:\s*(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)[a-z]*,?\s+[a-z]+\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s*(?:\d{4})?\s*(?:\|\s*)?(?:\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?(?:\s*&\s*\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)*)?\s*)+", re.IGNORECASE)
 _TRAILING_CODE = re.compile(r"([.!?])\s+[A-Z]{1,2}\s*$")
 
 
-def clean_blurb(text: str | None) -> str | None:
+def clean_blurb(text: str | None, title: str = "") -> str | None:
     if not text:
         return text
     if _TICKET_LEAD.match(text):
-        text = _DATE_RUN.sub("", _TICKET_LEAD.sub("", text, count=1), count=1)
-        text = re.sub(r"^\s*tickets?:\s*[^A-Za-z]*(?:\|[^A-Za-z]*)*(?:for\s+\w+\s*)?", "", text, flags=re.IGNORECASE)
+        text = _TICKET_LEAD.sub("", text, count=1)
+        t = (title or "").strip()
+        if t and text.lower().startswith(t.lower()):  # item 595: the title repeated after the boilerplate
+            text = _PLAIN_DATE_RUN.sub("", text[len(t):], count=1)
+        text = _DATE_RUN.sub("", text, count=1)
+        text = _PLAIN_DATE_RUN.sub("", text, count=1)
+        text = re.sub(r"^\s*tickets?:\s*(?:(?:standard|regular|general(?:\s+admission)?)\s*[–-]?\s*(?=\$))?[^A-Za-z]*(?:\|[^A-Za-z]*)*(?:for\s+\w+\s*)?", "", text, flags=re.IGNORECASE)
         text = re.sub(r"^\s*about the show:\s*", "", text, flags=re.IGNORECASE)
     text = _TRAILING_CODE.sub(r"\1", text.strip())
+    if _PHONE_ONLY.match(text.strip()):  # item 595: no blurb rather than a phone instruction
+        return None
     return text.strip() or None
 
 
@@ -7709,7 +7724,7 @@ def email_blurb(detail: str | None, title: str = "", max_len: int = EMAIL_BLURB_
     leading Communico date/time header removed, trimmed to `max_len` at a
     word boundary. None when nothing useful is left, or the text only
     repeats the title - never a placeholder."""
-    text = clean_blurb(strip_description_header(detail))
+    text = clean_blurb(strip_description_header(detail), title)
     if not text or text.lower().rstrip(".…") == (title or "").strip().lower():
         return None
     if len(text) <= max_len:
@@ -7831,6 +7846,65 @@ def family_relevance(event: dict) -> int:
     return score
 
 
+_SERVICE_LISTING = re.compile(r"resource table|clerk'?s office|\btax (?:help|assistance|prep(?:aration)?)\b|\bnotary\b|benefits? (?:help|enrollment)|\boffice hours\b", re.IGNORECASE)
+
+
+def is_service_listing(title: str | None) -> bool:
+    """ROADMAP.md item 596: an agency's service session ("Cook County Clerk's
+    Office - Resource Table", tax help, a notary) stays on the town page but
+    out of the email's weekend lists and the counts in its subject and hero."""
+    return bool(_SERVICE_LISTING.search(title or ""))
+
+
+def ics_event_url(source: dict, item: dict) -> str | None:
+    """The card's link: the item's own URL, unless an ICS item's "URL" is the
+    feed file itself (older fetches and cached last-good copies)."""
+    url = safe_http_url(item.get("url"))
+    if source.get("type") == "ics" and url and (url == source.get("url") or "icalendar.aspx" in url.lower() or url.lower().split("?")[0].endswith(".ics")):
+        url = None
+    return url or ics_fallback_url(source, item) or ""
+
+
+def ics_fallback_url(source: dict, item: dict) -> str | None:
+    """ROADMAP.md item 593: an ICS event with no URL of its own links the
+    source's `event_page_url` (with `{uid}`) when config has one, else its
+    public `calendar_page`; never the feed file itself."""
+    if source.get("type") != "ics":
+        return None
+    pattern, uid = source.get("event_page_url"), str(item.get("uid") or "").strip()
+    if pattern and uid and "{uid}" in pattern:
+        return safe_http_url(pattern.replace("{uid}", quote(uid, safe="")))
+    return safe_http_url(source.get("calendar_page"))
+
+
+_FULL_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b")
+
+
+def text_date_conflict(text: str, date_iso: str | None, end_iso: str | None = None) -> str | None:
+    """ROADMAP.md item 594: when an event's own text names exactly one full date
+    ("December 30, 2026") and the stored date run doesn't include it, return
+    that date (ISO); the event then stays out of the email and its picks until
+    the two agree. Ranges and lists of dates are left alone."""
+    if not date_iso:
+        return None
+    found = set()
+    for m in _FULL_DATE.finditer(text or ""):
+        try:
+            found.add(datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%B %d %Y").date())
+        except ValueError:
+            continue
+    if len(found) != 1:
+        return None
+    named = found.pop()
+    try:
+        start = date.fromisoformat(date_iso[:10])
+        end = date.fromisoformat(end_iso[:10]) if end_iso else start
+    except ValueError:
+        return None
+    # An ICS all-day DTEND is exclusive, so a one-day event's end_iso is the next day.
+    return None if start <= named <= max(start, end) else named.isoformat()
+
+
 def is_pick_worthy(event: dict) -> bool:
     """ROADMAP.md item 380: only an event that reaches the minimum family
     score and is not a class, service or pick-up kit may be a "pick". Weak
@@ -7842,6 +7916,8 @@ def is_pick_worthy(event: dict) -> bool:
     if event.get("registration_notice") or is_registration_notice(event.get("title")):  # item 541
         return False
     if event.get("online") or is_online_event(event.get("title"), event.get("detail")):  # item 558
+        return False
+    if event.get("date_conflict"):  # item 594
         return False
     cfg = load_relevance_config()
     pattern = cfg.get("not_a_pick_pattern")
@@ -9308,7 +9384,7 @@ def winter_break_week_groups(events: list[dict], weeks: list[dict], per_week: in
                 day = datetime.fromisoformat(e.get("date_iso") or "").date()
             except ValueError:
                 continue
-            if week["start"] <= day <= week["end"] and e.get("attendable", True) and not e.get("registration_notice") and not e.get("online") and family_relevance(e) >= 0:
+            if week["start"] <= day <= week["end"] and e.get("attendable", True) and not e.get("registration_notice") and not e.get("online") and not e.get("date_conflict") and family_relevance(e) >= 0:
                 picked.append(dict(e))
         groups.append({"label": week["label"], "events": prepare_email_events(picked, limit=per_week)})
     return groups
@@ -10079,7 +10155,7 @@ def main() -> None:
         # ROADMAP.md item 268: on Saturday the page is for Saturday and Sunday;
         # Friday's events have passed and leave it.
         window_days = [d for d in weekend_window(friday, saturday, sunday) if d >= local_today]
-        weekend_events = order_weekend_events([e for e in filter_events_by_dates(blocks, set(window_days)) if not e.get("registration_notice") and not e.get("online")])  # items 541, 558
+        weekend_events = order_weekend_events([e for e in filter_events_by_dates(blocks, set(window_days)) if not e.get("registration_notice") and not e.get("online") and not e.get("date_conflict") and not is_service_listing(e.get("title"))])  # items 541, 558, 594, 596
         weekend_event_counts[region_id] = len(weekend_events)
         update_weekend_history(weekend_history, region_id, len(weekend_events))
         # ROADMAP.md item 186: the three-stage funnel a zero-contribution

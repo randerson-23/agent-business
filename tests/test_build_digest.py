@@ -8623,3 +8623,58 @@ def test_nearby_card_schema_location_is_its_own_town():
     # Item 584 follow-up: a nearby card's JSON-LD place is the town it's in.
     loc = build_digest.schema_location({"nearby_town": "Elk Grove Village"}, {"name": "Palatine", "state": "IL"})
     assert loc["address"]["addressLocality"] == "Elk Grove Village" and loc["name"] == "Elk Grove Village, IL"
+
+
+def test_ics_lines_unfold_and_params_and_no_feed_links(monkeypatch):
+    # ROADMAP.md item 593.
+    import fetchers
+    long = "FREE interactive story time for tots and grown-ups. " * 3
+    folded = long[:60] + "\r\n " + long[60:120] + "\r\n\t" + long[120:]
+    ics = ("BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY;LANGUAGE=en:Story time\r\nUID:abc-1\r\nDTSTART:20991205T100000\r\n"
+           f"DESCRIPTION:{folded}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
+
+    class Resp:
+        text = ics
+        url = "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?catID=14&feed=calendar"
+    monkeypatch.setattr(fetchers, "_get", lambda url, **k: Resp())
+    [e] = fetchers.fetch_ics(Resp.url)
+    assert e["title"] == "Story time" and e["detail"] == long.strip() and len(e["detail"]) > 150
+    assert e["url"] == "" and e["uid"] == "abc-1"
+    src = {"type": "ics", "url": Resp.url, "calendar_page": "https://www.palatine.il.us/calendar.aspx?CID=14"}
+    assert build_digest.ics_event_url(src, e) == "https://www.palatine.il.us/calendar.aspx?CID=14"
+    assert build_digest.ics_event_url(src, {"url": Resp.url}) == "https://www.palatine.il.us/calendar.aspx?CID=14"  # cached copies
+    assert build_digest.ics_event_url(dict(src, event_page_url="https://x.example/e/{uid}"), e) == "https://x.example/e/abc-1"
+    assert build_digest.ics_event_url(src, {"url": "https://ahpd.org/event/x/"}) == "https://ahpd.org/event/x/"
+
+
+def test_text_date_conflict_keeps_a_misdated_event_out_of_picks():
+    # ROADMAP.md item 594: Metropolis's showcase is stored for Dec 6, its text says Dec 30.
+    text = "Purchase TicketsWinter Camp Showcase December 30, 2026: 12 PM Join us for the conclusion of our three winter camps"
+    assert build_digest.text_date_conflict(text, "2026-12-06T12:00:00", "2026-12-07") == "2026-12-30"
+    assert build_digest.text_date_conflict("Holiday Cabaret December 6, 2026: 7:00 PM", "2026-12-06T19:00:00", "2026-12-07") is None
+    assert build_digest.text_date_conflict("December 7, 2026, 7:30 pmDecember 8, 2026, 2:00 pm", "2026-12-07", "2026-12-09") is None
+    assert build_digest.text_date_conflict("January 27, 2027 – February 14, 2027", "2027-01-27", "2027-02-15") is None  # a range
+    assert build_digest.text_date_conflict("No dates here", "2026-12-06", None) is None
+    assert not build_digest.is_pick_worthy({"title": "Winter Camp Showcase", "detail": text, "date_conflict": "2026-12-30", "tags": ["kid_friendly", "free"]})
+
+
+def test_blurbs_drop_glued_ticket_boilerplate_and_phone_only_text():
+    # ROADMAP.md item 595.
+    cab = "Purchase TicketsHoliday Cabaret: A Joyful Twist December 6, 2026: 7:00 PM Join us for a Metropolis tradition."
+    assert build_digest.email_blurb(cab, "Holiday Cabaret: A Joyful Twist") == "Join us for a Metropolis tradition."
+    show = "Purchase TicketsWinter Camp Showcase December 30, 2026: 12 PM Join us for the conclusion of our three winter camps."
+    assert build_digest.email_blurb(show, "Winter Camp Showcase").startswith("Join us")
+    dames = "Purchase Tickets THE 12 DAMES OF CHRISTMAS WITH ANGELA INGERSOLLDecember 7, 2026, 7:30 pmDecember 8, 2026, 2:00 pmTickets: Standard – $45 Emmy nominee Angela Ingersoll sings."
+    assert build_digest.email_blurb(dames, "THE 12 DAMES OF CHRISTMAS WITH ANGELA INGERSOLL") == "Emmy nominee Angela Ingersoll sings."
+    assert build_digest.email_blurb("Please call the 4th Floor desk at 847-827-3601 for more information.", "Cook County Clerk's Office - Resource Table") is None
+    assert build_digest.email_blurb("Purchase tickets early: the show sells out.", "x") is not None
+
+
+def test_indoor_venue_beats_a_loose_outdoor_word_and_services_leave_the_email():
+    # ROADMAP.md item 596.
+    from tagging import infer_tags
+    tags = infer_tags("The Festival Chorus Christmas Concert 2026", "THE FESTIVAL CHORUS CHRISTMAS CONCERT at the Harper College Performing Arts Center.")
+    assert "outdoor" not in tags and "indoor" in tags
+    assert "outdoor" in infer_tags("Holiday Parade", "Floats downtown")
+    assert build_digest.is_service_listing("Cook County Clerk's Office - Resource Table")
+    assert build_digest.is_service_listing("Free Tax Help") and not build_digest.is_service_listing("Holiday Tree Lighting")

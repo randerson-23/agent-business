@@ -367,6 +367,26 @@ def fetch_localist(
         return None
 
 
+def unfold_ics_lines(text: str) -> list[str]:
+    """ROADMAP.md item 593: RFC 5545 section 3.1 folds long lines at 75 octets;
+    a line starting with a space or tab continues the one before it."""
+    out: list[str] = []
+    for raw in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        if raw[:1] in (" ", "\t") and out:
+            out[-1] += raw[1:]
+        else:
+            out.append(raw)
+    return out
+
+
+def _ics_property(line: str) -> tuple[str, str]:
+    """("SUMMARY", value) from "SUMMARY:x" or "SUMMARY;LANGUAGE=en:x"."""
+    head, sep, value = line.partition(":")
+    if not sep:
+        return "", ""
+    return head.split(";", 1)[0].strip().upper(), value
+
+
 def fetch_ics(
     url: str, limit: int = MAX_ITEMS_PER_SOURCE, *, failure_info: dict | None = None, **_ignored
 ) -> list[dict] | None:
@@ -391,30 +411,34 @@ def fetch_ics(
         events = []
         current: dict = {}
         now = datetime.now(timezone.utc)
-        for raw_line in text.splitlines():
-            line = raw_line.strip()
+        for line in unfold_ics_lines(text):
+            line = line.strip()
             if line == "BEGIN:VEVENT":
                 current = {}
-            elif line == "END:VEVENT":
+                continue
+            if line == "END:VEVENT":
                 if current.get("title"):
                     events.append(current)
                 current = {}
-            elif line.startswith("SUMMARY:"):
-                current["title"] = _unescape_ics_text(line[len("SUMMARY:"):].strip())
-            elif line.startswith("DESCRIPTION:"):
-                current["detail"] = _unescape_ics_text(line[len("DESCRIPTION:"):].strip())
-            elif line.startswith("URL:"):
-                current["url"] = line[len("URL:"):].strip()
-            elif line.startswith("DTSTART"):
-                value = line.split(":", 1)[-1].strip()
-                current["date"] = value
-                current["_sort_key"] = value
-            elif line.startswith("DTEND"):
+                continue
+            name, value = _ics_property(line)
+            if name == "SUMMARY":
+                current["title"] = _unescape_ics_text(value.strip())
+            elif name == "DESCRIPTION":
+                current["detail"] = _unescape_ics_text(value.strip())
+            elif name == "URL":
+                current["url"] = value.strip()
+            elif name == "UID":
+                current["uid"] = value.strip()  # ROADMAP.md item 593: for a source's event_page_url
+            elif name == "DTSTART":
+                current["date"] = value.strip()
+                current["_sort_key"] = value.strip()
+            elif name == "DTEND":
                 # ROADMAP.md item 463: the source's own end, for calendar links.
-                current["end_date"] = line.split(":", 1)[-1].strip()
-            elif line.startswith("STATUS:"):
+                current["end_date"] = value.strip()
+            elif name == "STATUS":
                 # ROADMAP.md item 504: CANCELLED / TENTATIVE / CONFIRMED.
-                current["status"] = line[len("STATUS:"):].strip().upper()
+                current["status"] = value.strip().upper()
 
         def is_upcoming(ev: dict) -> bool:
             raw = ev.get("_sort_key")
@@ -442,7 +466,10 @@ def fetch_ics(
             # (the URL actually served, after redirects) rather than the
             # pre-fetch url, which would resolve against the wrong host
             # if this source ever moves behind a redirect.
-            e["url"] = _resolve_url(resp.url, e["url"])
+            # Item 593: an event with no URL of its own stays without one,
+            # never the feed file (a calendar download); the build links
+            # the source's calendar page instead.
+            e["url"] = _resolve_url(resp.url, e["url"]) if e["url"] else ""
         return limited
     except Exception as exc:  # noqa: BLE001 - fail soft by design
         logger.warning("ICS fetch failed for %s: %s", url, exc)

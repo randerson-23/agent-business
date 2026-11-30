@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **594**, **593**, then **595**, **596** (Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
+0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
 0. ~~**590**~~, ~~**592**~~, ~~**584**~~ **DONE** (2026-11-29), then **589**, **591**.
 0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
 0. **584** (summary and noindex done; hub entries still open), ~~**585**~~ **DONE**, ~~**586**~~ **DONE** (2026-11-28), then ~~**582**~~ **DONE**, ~~**583**~~ **DONE** (2026-11-28).
@@ -23444,7 +23444,7 @@ to its source file.
 
 #### P1 (new)
 
-593. **Unfold ICS lines; link each event, not the feed.** Build loop, in
+593. ✅ **DONE (2026-11-30):** `fetch_ics` unfolds RFC 5545 continuation lines, reads properties with parameters and keeps `UID`; an event without its own URL links `event_page_url` (`{uid}`) or the source's `calendar_page`, never the feed (cached copies too, via `ics_event_url`). Palatine's and Wheeling's village calendars now link `calendar.aspx?CID=14` (indexed, found via search). No `event_page_url` is set: the CivicPlus UID format isn't confirmed. **Unfold ICS lines; link each event, not the feed.** Build loop, in
      `fetch_ics`:
 
      - Unfold before parsing: a line starting with a space or tab
@@ -23460,7 +23460,7 @@ to its source file.
      of it; `SUMMARY;LANGUAGE=en:` is read; no event URL ends in
      `iCalendar.aspx`.
 
-594. **When a blurb dates the event differently, trust neither silently.**
+594. ✅ **DONE (2026-11-30), general guard only:** `text_date_conflict` flags an event whose text names exactly one full date outside its stored run; it is logged ("Date conflict: …") and kept out of the email's weekend lists, picks and the nearby fill, staying on the town page. The showcase is therefore out of the Dec 3 issue, but not moved to Dec 30: Metropolis is an ICS feed with that DTSTART, and fetching each event page wasn't added. It also catches Mulberry Street (text Jan 16, stored May 24) and Second Hand News (Apr 1 vs May 24). **When a blurb dates the event differently, trust neither silently.**
      Build loop:
 
      - Fix the Metropolis shows fetcher so each event takes its date from
@@ -23476,7 +23476,7 @@ to its source file.
 
 #### P2 (new)
 
-595. **Tighter blurb cleaning.** In `clean_blurb`:
+595. ✅ **DONE (2026-11-30):** `_TICKET_LEAD` matches "Purchase TicketsHoliday"; a repeated title and a no-weekday "December 6, 2026: 7:00 PM" run are stripped, as is "Tickets: Standard – $45"; a phone-only blurb gives no blurb. **Tighter blurb cleaning.** In `clean_blurb`:
 
      - `_TICKET_LEAD` matches *"Purchase Tickets"* glued to a capital
        letter (*"TicketsHoliday"*).
@@ -23488,7 +23488,7 @@ to its source file.
      Tests: both Metropolis blurbs start with *"Join us…"*; the clerk's
      card has no blurb.
 
-596. **Tags: no Outdoor for an indoor venue; services out of weekend
+596. ✅ **DONE (2026-11-30):** cause was "festival" in *The Festival Chorus*; `infer_tags` now drops Outdoor when the text names an indoor venue (performing arts center, auditorium, library, theatre, gym…) unless it says "outdoor". `is_service_listing` (resource table, clerk's office, tax help, notary, office hours) keeps those off the email's weekend lists and counts, on town pages still. **Tags: no Outdoor for an indoor venue; services out of weekend
      picks.** Build loop:
 
      - Find which rule tagged the Harper concert Outdoor. Never tag
