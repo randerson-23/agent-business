@@ -1456,6 +1456,8 @@ def fetch_region_sections(
                 event["registration_notice"] = True
             if is_online_event(event["title"], item.get("detail")) or str(item.get("attendance_mode") or "").lower().endswith("onlineeventattendancemode"):
                 event["online"] = True  # item 558: stays on the town page with a badge, leaves weekend lists
+            if is_registration_only(item.get("detail")):  # item 599: a chip, not a blurb
+                event.update(detail="", detail_long="", registration_required=True)
             conflict = text_date_conflict(f"{item.get('title', '')} {item.get('detail', '')}", event["date_iso"], event["end_iso"])
             if conflict:  # item 594: the text and the stored date disagree
                 event["date_conflict"] = conflict
@@ -3435,13 +3437,13 @@ def _registration_entries(region_cfg: dict, today: date) -> list[dict]:
 
 def registration_lines_for(region_cfg: dict, today: date) -> list[dict]:
     """Item 328: the town page's line(s), from seven days before."""
-    return [dict(e, text=f"{e['what']}: {'Registration opens today' if e['today'] and e['kind'] == 'opens' else ('Registration closes today' if e['today'] else e['verb'] + ' ' + e['label'])}") for e in _registration_entries(region_cfg, today)]
+    return [dict(e, text=f"{e['what']}: {'Registration opens today' if e['today'] and e['kind'] == 'opens' else ('Registration closes today' if e['today'] else ('Register by ' + e['label'] if e['kind'] == 'deadline' else e['verb'] + ' ' + e['label']))}") for e in _registration_entries(region_cfg, today)]  # item 597
 
 
 def registration_signups(region_cfg: dict, today: date) -> list[dict]:
     """Item 460: the same dates as lines in the email's "Sign-ups opening this week" block."""
     return [{"title": f"{e['what']} ({e['verb']})", "url": e["url"], "opens": e["day"], "opens_label": e["day"].strftime("%a, %b ") + str(e["day"].day),
-             "days": [], "sessions_label": "", "event_label": "", "remind_url": e["remind_url"]} for e in _registration_entries(region_cfg, today)]
+             "days": [], "sessions_label": "", "event_label": "", "remind_url": e["remind_url"], "kind": e["kind"]} for e in _registration_entries(region_cfg, today)]
 
 
 def build_summer_camps(regions: list[dict], today: date, path: Path | None = None) -> dict:
@@ -6005,6 +6007,8 @@ def annotate_registration(blocks: list[dict], today: date) -> None:
             day = _event_day(event)
             if not opens or day is None or today > day:
                 event.pop("reg_badge", None)
+                if event.get("registration_required") and (day is None or today <= day):  # item 599
+                    event["reg_badge"] = "Registration required"
                 continue
             opens_date = date.fromisoformat(opens)
             event["reg_badge"] = f"Sign-up opens {opens_date.strftime('%a, %b %-d')}" if opens_date > today else "Sign-up open"
@@ -6123,6 +6127,24 @@ def load_on_sale(now: datetime, region_ids: set[str] | None = None) -> list[dict
     return items
 
 
+_DEADLINE_WORDS = re.compile(r"\bdeadline\b|\bregister by\b|\bregistration (?:closes|ends)\b|\blast day to (?:register|sign up)\b|\bsign[- ]?ups? close", re.IGNORECASE)
+
+
+def signup_kind(text: str) -> str:
+    """ROADMAP.md item 597: "deadline" when the text says the date is a
+    deadline ("Registration Deadline", "register by", "last day"), else "opens"."""
+    return "deadline" if _DEADLINE_WORDS.search(text or "") else "opens"
+
+
+def signups_heading(signups: list[dict], delivery: date) -> str:
+    """Item 597: "this week and next" when any date falls after the delivery's Sunday."""
+    sunday = delivery + timedelta(days=(6 - delivery.weekday()) % 7)
+    later = any(e.get("opens") and e["opens"] > sunday for e in signups)
+    if all(e.get("kind") == "deadline" for e in signups):
+        return "📝 SIGN-UP DEADLINES THIS WEEK AND NEXT" if later else "📝 SIGN-UP DEADLINES THIS WEEK"
+    return "📝 SIGN-UPS THIS WEEK AND NEXT" if later else "📝 SIGN-UPS THIS WEEK"
+
+
 def build_signups_opening(blocks: list[dict], today: date, days: int = 7, per_town: int = 2) -> list[dict]:
     """Events whose registration opens within the next `days` days (today
     included), sessions of the same title at the same venue grouped into one
@@ -6139,8 +6161,9 @@ def build_signups_opening(blocks: list[dict], today: date, days: int = 7, per_to
             if not (today <= opens_date <= today + timedelta(days=days) and (notice or day > opens_date)):
                 continue
             key = ((event["title"] or "").strip().lower(), event.get("venue") or event.get("source") or "", opens_date)
-            group = groups.setdefault(key, {"title": display_title(event["title"]), "url": event.get("url"), "opens": opens_date, "opens_label": opens_date.strftime("%a, %b %-d"), "days": [],
-                                            "remind_url": reminder_calendar_url(f"{display_title(event['title'])} sign-up opens", opens_date, event.get("url"))})  # item 476
+            kind = signup_kind(f"{event.get('title') or ''} {event.get('detail') or ''}" if notice else event.get("title") or "")  # item 597
+            group = groups.setdefault(key, {"title": display_title(event["title"]), "url": event.get("url"), "opens": opens_date, "opens_label": opens_date.strftime("%a, %b %-d"), "days": [], "kind": kind,
+                                            "remind_url": reminder_calendar_url(f"{display_title(event['title'])} {'registration deadline' if kind == 'deadline' else 'sign-up opens'}", opens_date, event.get("url"))})  # item 476
             if not notice:
                 group["days"].append(day)
     found = []
@@ -7856,6 +7879,20 @@ def is_service_listing(title: str | None) -> bool:
     return bool(_SERVICE_LISTING.search(title or ""))
 
 
+_REG_SENTENCE = re.compile(r"^(?:please\s+)?(?:register|registration(?:\s+is)?\s+(?:required|recommended)|pre-?registration(?:\s+is)?\s+required|rsvp|sign\s*up|space is limited|seating is limited)\b[^.!?]{0,160}[.!?]?$", re.IGNORECASE)
+
+
+def is_registration_only(detail: str | None) -> bool:
+    """ROADMAP.md item 599: a description that is only a registration
+    instruction ("Please register online or by calling 4th Floor desk at
+    847-...") says nothing a "Registration required" chip doesn't."""
+    text = re.sub(r"\s+", " ", detail or "").strip()
+    if not text or len(text) > 240:
+        return False
+    sentences = [x for x in re.split(r"(?<=[.!?])\s+", text) if x]
+    return all(_REG_SENTENCE.match(x) for x in sentences)
+
+
 def ics_event_url(source: dict, item: dict) -> str | None:
     """The card's link: the item's own URL, unless an ICS item's "URL" is the
     feed file itself (older fetches and cached last-good copies)."""
@@ -8656,8 +8693,10 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     town_colors = {b["region_name"]: b["color"] for b in all_blocks}
     used_urls = {e.get("url") for e in [*top_picks, *([night_out] if night_out else []), *rain_plan] if e.get("url")}
     signups = [dict(e, color=town_colors.get(e["town"], EMAIL_TOWN_COLORS[0][0])) for e in pick_signups_across_towns(sections) if e.get("url") not in used_urls]
+    signups.sort(key=lambda e: (e.get("kind") != "deadline", e.get("opens") or date.max))  # item 597: deadlines first
     return template.render(
         signups=signups,
+        signups_heading=signups_heading(signups, email_delivery_time(now).date()) if signups and now else "📝 SIGN-UPS THIS WEEK",
         region_blocks=region_blocks,
         reader_town_name=reader_town_name,
         tonight=tonight,

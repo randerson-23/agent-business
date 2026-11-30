@@ -5910,10 +5910,10 @@ def test_registration_badge_and_the_email_block():
 def test_signups_block_is_omitted_when_empty_and_listed_when_present():
     base = {"region_name": "Mount Prospect", "region_url": "https://x/mount-prospect-60056/", "weekend_events": [], "evergreen": [], "sponsor": None}
     now = datetime(2026, 10, 18, 15, tzinfo=timezone.utc)
-    assert "SIGN-UPS OPENING THIS WEEK" not in build_digest.render_combined_email_digest([base], "Oct 17–18", now)
+    assert "SIGN-UPS THIS WEEK" not in build_digest.render_combined_email_digest([base], "Oct 17–18", now)
     sec = dict(base, signups=[{"title": "Cooking class", "url": "https://x/c", "opens": date(2026, 10, 21), "opens_label": "Wed, Oct 21", "sessions_label": "Sat Nov 7", "town": "Mount Prospect"}])
     html = build_digest.render_combined_email_digest([sec], "Oct 17–18", now)
-    assert "SIGN-UPS OPENING THIS WEEK" in html and "Cooking class" in html and "Sat Nov 7" in html and "sign-ups open Wed, Oct 21" in html
+    assert "SIGN-UPS THIS WEEK" in html and "Cooking class" in html and "Sat Nov 7" in html and "sign-ups open Wed, Oct 21" in html
 
 
 def test_adult_events_lose_the_kid_friendly_badge_and_kids_crafts_keep_it():
@@ -6094,7 +6094,7 @@ def test_email_with_every_new_block_stays_under_the_gmail_clip():
     sections[0]["signups"] = signups
     sections[0]["weekend_events"].append({"title": "Opening Night", "url": "https://src/o", "date_iso": "2026-10-23T19:30:00", "date": "2026-10-23", "detail": "", "tags": ["art_culture"], "venue": "Metropolis"})
     html = build_digest.render_combined_email_digest(sections, "Oct 23–25", datetime(2026, 10, 21, 18, tzinfo=timezone.utc), None)
-    assert all(b in html for b in ("DID YOU GO?", "SIGN-UPS OPENING THIS WEEK", "NIGHT OUT"))
+    assert all(b in html for b in ("DID YOU GO?", "SIGN-UPS THIS WEEK", "NIGHT OUT"))
     assert len(html.encode("utf-8")) < 102_000
 
 
@@ -8678,3 +8678,32 @@ def test_indoor_venue_beats_a_loose_outdoor_word_and_services_leave_the_email():
     assert "outdoor" in infer_tags("Holiday Parade", "Floats downtown")
     assert build_digest.is_service_listing("Cook County Clerk's Office - Resource Table")
     assert build_digest.is_service_listing("Free Tax Help") and not build_digest.is_service_listing("Holiday Tree Lighting")
+
+
+def test_signups_say_deadline_or_opening_and_the_heading_names_the_range():
+    # ROADMAP.md item 597: Mount Prospect's indoor soccer deadline, a Thursday Dec 3 delivery.
+    notice = {"title": "Indoor Soccer League Registration Deadline", "url": "https://x/soccer", "date_iso": "2026-12-07T00:00:00",
+              "attendable": True, "registration_notice": True}
+    opening = {"title": "Swim lessons", "url": "https://x/swim", "date_iso": "2026-12-20T10:00:00", "attendable": True, "registration_opens": "2026-12-08"}
+    [a, b] = build_digest.build_signups_opening([{"events": [notice, opening]}], date(2026, 12, 2))
+    assert (a["kind"], b["kind"]) == ("deadline", "opens")
+    assert build_digest.signups_heading([a, b], date(2026, 12, 3)) == "📝 SIGN-UPS THIS WEEK AND NEXT"
+    assert build_digest.signups_heading([dict(a, opens=date(2026, 12, 5))], date(2026, 12, 3)) == "📝 SIGN-UP DEADLINES THIS WEEK"
+    base = {"region_name": "Mount Prospect", "region_url": "https://x/mount-prospect-60056/", "weekend_events": [], "evergreen": [], "sponsor": None,
+            "signups": [dict(b, town="Mount Prospect"), dict(a, town="Mount Prospect")]}
+    html = build_digest.render_combined_email_digest([base], "Dec 4–6", datetime(2026, 12, 3, 2, tzinfo=timezone.utc))
+    assert "register by Mon, Dec 7" in html and "sign-ups open Tue, Dec 8" in html and "SIGN-UPS THIS WEEK AND NEXT" in html
+    assert html.index("Indoor Soccer") < html.index("Swim lessons")  # deadlines first
+    cfg = {"registration_days": [{"agency": "MPPD", "program": "spring soccer", "deadline": "2026-12-07", "url": "https://x/r", "confirmed_via": "probe"}]}
+    assert build_digest.registration_lines_for(cfg, date(2026, 12, 2))[0]["text"] == "MPPD spring soccer: Register by Mon Dec 7"
+
+
+def test_registration_only_blurb_becomes_a_chip():
+    # ROADMAP.md item 599: the Des Plaines Paint & Sip card.
+    assert build_digest.is_registration_only("Please register online or by calling 4th Floor desk at 847-376-2841.")
+    assert build_digest.is_registration_only("Registration required. Space is limited.")
+    assert not build_digest.is_registration_only("Paint a winter scene with wine. Registration required.")
+    ev = {"title": "Paint & Sip", "date_iso": "2026-12-05T18:00:00", "registration_required": True, "detail": ""}
+    build_digest.annotate_registration([{"events": [ev]}], date(2026, 12, 3))
+    assert ev["reg_badge"] == "Registration required"
+    assert build_digest.email_blurb("", "Paint & Sip") is None

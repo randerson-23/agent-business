@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **597** (sign-ups block: a deadline reads "register by", heading matches the dates; **before Wed Dec 2's build**), then **598** (Metropolis real dates), **599**, then **589**, **591**.
+0. ~~**597**~~, ~~**599**~~ **DONE** (2026-11-30), then **598** (Metropolis real dates), then **589**, **591**.
 0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
 0. ~~**590**~~, ~~**592**~~, ~~**584**~~ **DONE** (2026-11-29), then **589**, **591**.
 0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
@@ -23521,7 +23521,7 @@ checks how AI assistants pick local sources, and prices a holiday product.
 
 #### P1 (new)
 
-597. **The sign-ups block says what each date is, and when.** Build loop:
+597. ✅ **DONE (2026-11-30):** each sign-up carries `kind` (`signup_kind`: deadline / register by / registration closes / last day → deadline); the email line reads "register by Mon, Dec 7" or "sign-ups open …", deadlines first, and `signups_heading` reads "SIGN-UPS THIS WEEK AND NEXT" when a date falls after the delivery's Sunday ("SIGN-UP DEADLINES …" when all are deadlines). Town-page registration lines read "Register by …"; reminder titles say "registration deadline". **The sign-ups block says what each date is, and when.** Build loop:
 
      - Give each entry a `kind`: `opens` or `deadline`, taken from its
        title or source text (*"deadline"*, *"register by"*, *"last day"*
@@ -23550,7 +23550,7 @@ checks how AI assistants pick local sources, and prices a holiday product.
 
 #### P3 (new)
 
-599. **Registration-only blurbs become a chip.** When a blurb is only a
+599. ✅ **DONE (2026-11-30):** `is_registration_only` (every sentence a register / registration required / RSVP / space is limited instruction) empties the blurb and sets `registration_required`; the town card shows a "📝 Registration required" badge until the event. **Registration-only blurbs become a chip.** When a blurb is only a
      registration instruction (*"Please register online or by calling…"*,
      *"Registration required"*, *"Register at …"*), drop it and show a
      *"Registration required"* chip on the card instead. This extends
