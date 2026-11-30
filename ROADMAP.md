@@ -221,6 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **597** (sign-ups block: a deadline reads "register by", heading matches the dates; **before Wed Dec 2's build**), then **598** (Metropolis real dates), **599**, then **589**, **591**.
 0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
 0. ~~**590**~~, ~~**592**~~, ~~**584**~~ **DONE** (2026-11-29), then **589**, **591**.
 0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
@@ -23502,6 +23503,61 @@ to its source file.
      Tests: the concert has no Outdoor tag; *"Cook County Clerk's Office
      - Resource Table"* is on Des Plaines' page and not in the Dec 3
      preview.
+
+
+#### Research pass 2026-11-30 (hundred-and-seventy-fifth pass)
+
+The build loop cleared 593–596 overnight, and the rebuilt Dec 3 preview
+(Nov 30) shows them: Palatine's blurbs are whole, the Metropolis showcase
+is out of the email (594's guard), and Don't miss now has *"Family Photos
+with Santa"* in Mount Prospect. This pass re-reads the new sign-ups block,
+checks how AI assistants pick local sources, and prices a holiday product.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The sign-ups block in the Dec 3 preview (design/UX)** (`docs/previews/2026-12-03/`, built Nov 30; `templates/combined_email_digest.html.j2` line 285) | The block now carries item 460's league dates, and two of its lines are wrong. Its heading reads *"📝 SIGN-UPS OPENING THIS WEEK"*, but both dates fall **next week** for a Thursday Dec 3 reader (Mon Dec 7, Tue Dec 8). Mount Prospect's line reads *"**Indoor Soccer League Registration Deadline** · **sign-ups open** Mon, Dec 7"*: the template prints *"sign-ups open"* for every entry, so a **deadline** is presented as an opening. A Des Plaines blurb is only *"Please register online or by calling 4th Floor desk at 847-376-2841."*, which 595's phone-only rule doesn't catch. | A parent reading *"sign-ups open Dec 7"* waits, and misses a deadline. That is the one line in the issue that can cost a family something. |
+| **How AI assistants pick local sources** (BrightLocal's *Local AI Visibility Study* and *AI directory sources*; Temso's Q3 2026 *AI source citation patterns in event venues*; Search Engine Land's 2026 AI local visibility report; SOCi's 2026 accuracy index) | Google's AI Overviews and AI Mode favour **Google Business Profile** and google.com for local answers. AI Mode cited **81,817** third-party domains. Microsoft Copilot's first two sources for venue queries are **Facebook and Instagram**. ChatGPT and Perplexity were about **68%** accurate on business details, against Gemini's 100% (grounded in Maps). None of these studies breaks out *"things to do this weekend"* event queries. | A profile is ruled out (item 143: online-only businesses can't have one). That leaves structured, crawlable event pages and the Facebook-group paste text (584) as the realistic routes into AI answers. Nothing new to build; this confirms the current bets. |
+| **Holiday gift-guide pricing, 2026** (Macaroni KID: Snoqualmie Valley *"December marketing specials"* and Canonsburg *"Get listed in the holiday guide"*; Houstonia and Portland Monthly 2026 gift-guide kits; Santa Barbara Independent; Planet Detroit's sponsor page) | Family publishers sell **$49–$75 gift-guide listings** (Macaroni KID; the $75 one keeps the listing a year). City magazines sell **$950 digital** packages for Nov 16 – Dec 31. The Independent charges **$150 plus a prize**. An earlier pass priced Pleasanton's city guide at $45. | The category is real, but this season is too late to sell with one subscriber. Recorded for an October 2027 product, not built now. |
+
+#### P1 (new)
+
+597. **The sign-ups block says what each date is, and when.** Build loop:
+
+     - Give each entry a `kind`: `opens` or `deadline`, taken from its
+       title or source text (*"deadline"*, *"register by"*, *"last day"*
+       → deadline). The line reads *"sign-ups open Tue, Dec 8"* or
+       ***"register by Mon, Dec 7"***.
+     - Rename the block by its range: *"📝 SIGN-UPS THIS WEEK AND NEXT"*
+       when any date falls after the delivery's Sunday. List deadlines
+       first.
+     - Apply the same on town pages and in item 328's registration days.
+
+     Tests: Mount Prospect's indoor soccer line reads *"register by Mon,
+     Dec 7"*; with dates Dec 7–8 and a Thursday Dec 3 delivery, the
+     heading says *"this week and next"*.
+
+#### P2 (new)
+
+598. **Finish 594: show Metropolis events on their real date.** For an
+     event that `text_date_conflict` flags, and only then, fetch its own
+     event page once a day, read the date there, and use it if it matches
+     the text. Log what changed. Metropolis is the first case: the Winter
+     Camp Showcase should land on **Wed Dec 30**, inside the New Year's
+     issue's window.
+
+     Test: a fixture event page with *"December 30, 2026"* moves the
+     flagged event to Dec 30; an unflagged event triggers no fetch.
+
+#### P3 (new)
+
+599. **Registration-only blurbs become a chip.** When a blurb is only a
+     registration instruction (*"Please register online or by calling…"*,
+     *"Registration required"*, *"Register at …"*), drop it and show a
+     *"Registration required"* chip on the card instead. This extends
+     595's phone-only rule.
+
+     Test: the Des Plaines *Paint & Sip* card shows the chip and no
+     blurb.
 
 
 ## Working agreements for autonomous iteration
