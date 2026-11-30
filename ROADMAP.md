@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. ~~**597**~~, ~~**599**~~ **DONE** (2026-11-30), then **598** (Metropolis real dates), then **589**, **591**.
+0. ~~**597**~~, ~~**599**~~, ~~**598**~~ **DONE** (2026-11-30), then **589**, **591**.
 0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
 0. ~~**590**~~, ~~**592**~~, ~~**584**~~ **DONE** (2026-11-29), then **589**, **591**.
 0. ~~**542**~~, ~~**587**~~, ~~**588**~~ **DONE** (2026-11-29), then **584**'s hub entries, then **589** (restaurant weeks 2027).
@@ -23538,7 +23538,7 @@ checks how AI assistants pick local sources, and prices a holiday product.
 
 #### P2 (new)
 
-598. **Finish 594: show Metropolis events on their real date.** For an
+598. ✅ **DONE (2026-11-30):** `resolve_date_conflict` reads a flagged event's own page (only flagged ones, at most once a day, cached in `data/date_checks.json`, which build-digest.yml commits: never hand-commit it). When the page names the text's date and not the stored one, the event moves there (with the text's single time) and the build logs `Date check: … moved`. Also: preview-issue.yml's push retry now rebases with `-X theirs`, after two preview runs raced and conflicted on Nov 30 14:04 UTC. **Finish 594: show Metropolis events on their real date.** For an
      event that `text_date_conflict` flags, and only then, fetch its own
      event page once a day, read the date there, and use it if it matches
      the text. Log what changed. Metropolis is the first case: the Winter
@@ -23601,6 +23601,7 @@ checks how AI assistants pick local sources, and prices a holiday product.
   this sandbox, never stage any of them. `data/source_last_good/`
   (item 262) is the same: CI writes it, a local sandbox build never does,
   and nothing under it is hand-committed except the `.gitkeep`. Likewise
+  `data/date_checks.json` (item 598, committed by build-digest.yml) and
   `data/buttondown_tracking.json` (item 536, written by backfill-send-metrics.yml) is the
   same: never hand-commit it. `data/source_failure_window.json` (item 194): CI appends to it, a sandbox
   build would append all-failure outcomes, so `git restore` it after a

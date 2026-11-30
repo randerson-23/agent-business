@@ -1459,6 +1459,10 @@ def fetch_region_sections(
             if is_registration_only(item.get("detail")):  # item 599: a chip, not a blurb
                 event.update(detail="", detail_long="", registration_required=True)
             conflict = text_date_conflict(f"{item.get('title', '')} {item.get('detail', '')}", event["date_iso"], event["end_iso"])
+            if conflict and resolve_date_conflict(event, conflict, datetime.now(LOCAL_TZ).date(), source.get("calendar_page")):  # item 598
+                conflict = None
+                event["ics_href"] = build_ics_data_uri(event)
+                event["google_calendar_url"] = build_google_calendar_url(event, event_location_text(event), SITE_BASE_URL + region_cfg["region"]["id"] + "/this-weekend/")
             if conflict:  # item 594: the text and the stored date disagree
                 event["date_conflict"] = conflict
                 logger.warning("Date conflict: %r (%s) is stored for %s but its text says %s; kept out of the email until they agree.",
@@ -7917,6 +7921,55 @@ def ics_fallback_url(source: dict, item: dict) -> str | None:
 _FULL_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b")
 
 
+DATE_CHECKS_PATH = ROOT / "data" / "date_checks.json"
+DATE_CHECKS: dict = {}  # item 598: {event url: {"checked": "YYYY-MM-DD", "dates": [ISO dates on the page]}}
+
+
+def _page_dates(url: str, today: date, fetch=None) -> list[str] | None:
+    """Item 598: the full dates an event's own page names, fetched at most once
+    a day (cached in data/date_checks.json). None when the page can't be read."""
+    entry = DATE_CHECKS.get(url)
+    if entry and entry.get("checked") == today.isoformat():
+        return entry.get("dates")
+    try:
+        if fetch is None:
+            import fetchers
+            fetch = lambda u: fetchers._get(u).text  # noqa: E731
+        html = fetch(url)
+    except Exception as exc:  # noqa: BLE001 - a page we can't read changes nothing
+        logger.info("Date check: could not read %s (%s)", url, exc)
+        return None
+    text = re.sub(r"<[^>]+>", " ", html or "")
+    dates = set()
+    for m in _FULL_DATE.finditer(text):
+        try:
+            dates.add(datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%B %d %Y").date().isoformat())
+        except ValueError:
+            continue
+    DATE_CHECKS[url] = {"checked": today.isoformat(), "dates": sorted(dates)}
+    return DATE_CHECKS[url]["dates"]
+
+
+def resolve_date_conflict(event: dict, conflict: str, today: date, calendar_page: str | None = None, fetch=None) -> bool:
+    """ROADMAP.md item 598: for an event `text_date_conflict` flagged, and only
+    then, read its own page. When the page names the text's date and not the
+    stored one, the event moves to the text's date (with the text's single
+    time, if any) and the flag is cleared. Returns True when it moved."""
+    url = event.get("url")
+    if not url or url == calendar_page:
+        return False
+    found = _page_dates(url, today, fetch)
+    stored = (event.get("date_iso") or "")[:10]
+    if not found or conflict not in found or stored in found:
+        return False
+    t = single_time_in_text(event.get("detail"))
+    new_iso = f"{conflict}T{datetime.strptime(t, '%I:%M %p').strftime('%H:%M:%S')}" if t else conflict
+    logger.warning("Date check: %r moved from %s to %s (its own page names %s).", event.get("title"), stored, new_iso, conflict)
+    event.update(date_iso=new_iso, date=format_event_date(new_iso), end_iso=None, date_moved_from=stored)
+    event.pop("date_conflict", None)
+    return True
+
+
 def text_date_conflict(text: str, date_iso: str | None, end_iso: str | None = None) -> str | None:
     """ROADMAP.md item 594: when an event's own text names exactly one full date
     ("December 30, 2026") and the stored date run doesn't include it, return
@@ -9924,6 +9977,11 @@ def main() -> None:
     if as_of:
         logger.info("AS_OF=%s: building as of %s for a preview; nothing is submitted.", as_of, now.isoformat())
     ANSWERED_SOURCES.clear()  # item 530: this build's answers only
+    DATE_CHECKS.clear()  # item 598: event pages read at most once a day
+    try:
+        DATE_CHECKS.update(json.loads(DATE_CHECKS_PATH.read_text(encoding="utf-8")) if DATE_CHECKS_PATH.exists() else {})
+    except (ValueError, OSError):
+        pass
     HEADLINER_NAMES[:] = [str(m) for c in regions for m in ((c.get("tree_lighting") or {}).get("match") or [])]  # item 524
     TOWN_CENTRES[:] = [{"name": c["region"]["name"], "lat": c["region"].get("lat"), "lon": c["region"].get("lon")} for c in regions]  # item 520
     email_town_names = [c["region"]["name"] for c in regions if c["region"].get("email") is not False]  # item 489
@@ -10952,6 +11010,9 @@ def main() -> None:
             (OUTPUT_DIR / f"{old_key}.txt").write_text(old_key, encoding="utf-8")
     (OUTPUT_DIR / "feed.xml").write_text(build_feed_xml(feed_items, now, source_completeness), encoding="utf-8")
     logger.info("Wrote sitemap.xml, robots.txt, llms.txt, CNAME, feed.xml, and IndexNow key file")
+    # Item 598: keep only this week's checks; always written, since build-digest.yml `git add`s it.
+    cutoff = (now.astimezone(LOCAL_TZ).date() - timedelta(days=7)).isoformat()
+    DATE_CHECKS_PATH.write_text(json.dumps({u: c for u, c in sorted(DATE_CHECKS.items()) if c.get("checked", "") >= cutoff}, indent=1) + "\n", encoding="utf-8")
     if as_of:  # item 553: a preview build never pings IndexNow or Bing, and stops here
         logger.info("AS_OF preview build: skipping IndexNow, Bing and health bookkeeping.")
         return

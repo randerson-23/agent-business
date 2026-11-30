@@ -77,6 +77,8 @@ jobs:
               exit 1
             fi
             git fetch origin main
-            git rebase origin/main
+            # Two preview runs can race (2026-11-30): this run's freshly built
+            # previews win any conflict under docs/previews/.
+            git rebase -X theirs origin/main || git rebase --abort
             attempt=$((attempt + 1))
           done

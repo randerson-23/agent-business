@@ -8707,3 +8707,32 @@ def test_registration_only_blurb_becomes_a_chip():
     build_digest.annotate_registration([{"events": [ev]}], date(2026, 12, 3))
     assert ev["reg_badge"] == "Registration required"
     assert build_digest.email_blurb("", "Paint & Sip") is None
+
+
+def test_flagged_event_moves_to_the_date_its_own_page_names(monkeypatch, tmp_path):
+    # ROADMAP.md item 598: Metropolis's Winter Camp Showcase lands on Wed Dec 30.
+    monkeypatch.setattr(build_digest, "DATE_CHECKS", {})
+    calls = []
+    page = "<h1>Winter Camp Showcase</h1><p>December 30, 2026: 12 PM</p>"
+    fetch = lambda u: calls.append(u) or page  # noqa: E731
+    detail = "Winter Camp Showcase December 30, 2026: 12 PM Join us for the conclusion of our three winter camps"
+    ev = {"title": "Winter Camp Showcase", "url": "https://www.metropolisarts.com/event/winter-camp-showcase-2026/", "date_iso": "2026-12-06T12:00:00", "detail": detail}
+    conflict = build_digest.text_date_conflict(detail, ev["date_iso"], "2026-12-07")
+    assert build_digest.resolve_date_conflict(ev, conflict, date(2026, 11, 30), fetch=fetch)
+    assert ev["date_iso"] == "2026-12-30T12:00:00" and ev["date_moved_from"] == "2026-12-06" and "date_conflict" not in ev
+    # Cached for the day: a second look doesn't fetch again.
+    ev2 = dict(ev, date_iso="2026-12-06T12:00:00")
+    build_digest.resolve_date_conflict(ev2, conflict, date(2026, 11, 30), fetch=fetch)
+    assert len(calls) == 1
+    # A page that names the stored date too: nothing moves.
+    monkeypatch.setattr(build_digest, "DATE_CHECKS", {})
+    ev3 = dict(ev, date_iso="2026-12-06T12:00:00")
+    assert not build_digest.resolve_date_conflict(ev3, conflict, date(2026, 11, 30), fetch=lambda u: "December 6, 2026 and December 30, 2026")
+    # An unflagged event triggers no fetch.
+    calls.clear()
+    stub_item = {"title": "Holiday Cabaret", "detail": "Holiday Cabaret December 6, 2026: 7:00 PM", "url": "https://x/cab", "date": "2026-12-06T19:00:00"}
+    monkeypatch.setitem(build_digest.FETCHERS, "stub", lambda url, **kw: [stub_item])
+    monkeypatch.setattr(build_digest, "_page_dates", lambda *a, **k: calls.append(a) or [])
+    cfg = {"region": {"id": "r", "name": "R", "state": "IL"}, "sources": [{"name": "S", "type": "stub", "url": "https://x/", "section": "Events", "enabled": True}]}
+    build_digest.fetch_region_sections(cfg)
+    assert calls == []
