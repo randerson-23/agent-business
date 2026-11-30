@@ -1,11 +1,12 @@
 {
- "fetched_at": "2026-11-29T22:01:32+00:00",
+ "fetched_at": "2026-11-30T06:05:28+00:00",
  "items": [
   {
    "date": "20261210T180000",
-   "detail": "All regular Board of Education meetings are held in the Anne Ko",
+   "detail": "All regular Board of Education meetings are held in the Anne Koller Board of Education Meeting Room at the G.A. McElroy Administration Center 1750 S. Roselle Rd. Palatine. Regular meetings begin with Closed Session at 6:00 p.m. followed by Open Session (Recognitions or Public Comment) at 7:00 p.m. unless otherwise noted. Meeting agendas for all regular Board of Education meetings are usually posted two days prior to each meeting. Agendas are available through Diligent®. Board meetings are also live-streamed via the District 211 YouTube Channel .",
    "end_date": "20261210T235900",
    "title": "D211 Board of Education Meeting",
+   "uid": "538d7581-0ef8-5362-b1f7-3e1c9113f57d",
    "url": ""
   },
   {
@@ -13,6 +14,7 @@
    "detail": "All Schools will be administering final exams.",
    "end_date": "20261218",
    "title": "Final Exams",
+   "uid": "99d82c78-85e8-5364-ae0c-9c6bcf8451b1",
    "url": ""
   },
   {
@@ -20,13 +22,15 @@
    "detail": "There will be no classes held during winter break.",
    "end_date": "20270104",
    "title": "Winter Break",
+   "uid": "aea380c8-de8c-5700-b2e4-0264ccbe9245",
    "url": ""
   },
   {
    "date": "20270104",
-   "detail": "There will be no classes in session during the Teacher Institut",
+   "detail": "There will be no classes in session during the Teacher Institute.",
    "end_date": "20270105",
    "title": "Teacher Institute - No Classes",
+   "uid": "51032bb6-9186-53c8-8422-39aa3324aaa6",
    "url": ""
   },
   {
@@ -34,27 +38,31 @@
    "detail": "Classes Resume",
    "end_date": "20270106",
    "title": "Start of 2nd Semester",
+   "uid": "bc8406b7-7d41-57f9-ad4e-39d384a1b2d5",
    "url": ""
   },
   {
    "date": "20270118",
-   "detail": "All District 211 buildings will be closed in observance of Mart",
+   "detail": "All District 211 buildings will be closed in observance of Martin Luther King Day.",
    "end_date": "20270119",
    "title": "Dr. Martin Luther King Day - All D211 Buildings Closed",
+   "uid": "a1a91a71-8634-5de4-9672-1911adde34d7",
    "url": ""
   },
   {
    "date": "20270121T180000",
-   "detail": "All regular Board of Education meetings are held in the Anne Ko",
+   "detail": "All regular Board of Education meetings are held in the Anne Koller Board of Education Meeting Room at the G.A. McElroy Administration Center 1750 S. Roselle Rd. Palatine. Regular meetings begin with Closed Session at 6:00 p.m. followed by Open Session (Recognitions or Public Comment) at 7:00 p.m. unless otherwise noted. Meeting agendas for all regular Board of Education meetings are usually posted two days prior to each meeting. Agendas are available through Diligent®. Board meetings are also live-streamed via the District 211 YouTube Channel .",
    "end_date": "20270121T235900",
    "title": "D211 Board of Education Meeting",
+   "uid": "7ec4e8b9-0d6e-5697-a600-69bb1a028ef4",
    "url": ""
   },
   {
    "date": "20270215",
-   "detail": "All District 211 buildings will be closed in observance of Pres",
+   "detail": "All District 211 buildings will be closed in observance of Presidents Day.",
    "end_date": "20270216",
    "title": "Presidents Day - All D211 Buildings Closed",
+   "uid": "767f947f-fddc-5fbe-b085-50b445d080f0",
    "url": ""
   },
   {
@@ -62,13 +70,15 @@
    "detail": "",
    "end_date": "20270218",
    "title": "End of 6-Week Grading Period",
+   "uid": "89d59ed4-9881-5ed8-8142-b2650015422a",
    "url": ""
   },
   {
    "date": "20270218T180000",
-   "detail": "All regular Board of Education meetings are held in the Anne Ko",
+   "detail": "All regular Board of Education meetings are held in the Anne Koller Board of Education Meeting Room at the G.A. McElroy Administration Center 1750 S. Roselle Rd. Palatine. Regular meetings begin with Closed Session at 6:00 p.m. followed by Open Session (Recognitions or Public Comment) at 7:00 p.m. unless otherwise noted. Meeting agendas for all regular Board of Education meetings are usually posted two days prior to each meeting. Agendas are available through Diligent®. Board meetings are also live-streamed via the District 211 YouTube Channel .",
    "end_date": "20270218T235900",
    "title": "D211 Board of Education Meeting",
+   "uid": "cad3bf4e-44bb-529e-88c7-7c8f2e20570c",
    "url": ""
   },
   {
@@ -76,6 +86,7 @@
    "detail": "",
    "end_date": "20270328",
    "title": "Spring Break",
+   "uid": "83237c09-c565-5fc1-ad97-fb8336cb63e2",
    "url": ""
   },
   {
@@ -83,6 +94,7 @@
    "detail": "Conclusion of the 6-Week Grading Period",
    "end_date": "20270922",
    "title": "End of 6-Week Grading Period",
+   "uid": "e0de49fd-8a15-50dd-b963-cfb155096954",
    "url": ""
   }
  ],
