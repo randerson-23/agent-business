@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-11-30T19:29:27+00:00",
+  "dateModified": "2026-11-30T21:28:09+00:00",
   "numberOfItems": 22,
   "itemListElement": [
     {
@@ -283,7 +283,7 @@
         "@type": "Event",
         "name": "Pet Pictures with Santa",
         "startDate": "2026-12-06T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-pet-pictures-with-santa-2026-12-06",
+        "url": "https://withintenmiles.com/e/2026-12-06-pet-pictures-with-santa/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -302,7 +302,7 @@
           "name": "Salt Creek Rural Park District",
           "url": "https://www.saltcreekpd.com"
         },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-06-pet-pictures-with-santa.png",
         "description": "We’re offering a chance for your pet to actually meet Santa and have their picture taken by you! Register for your 10-minute time slot as soon as possible –…"
       }
     },
@@ -548,7 +548,7 @@
         "@type": "Event",
         "name": "Breakfast with Santa",
         "startDate": "2026-12-12T09:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-breakfast-with-santa-2026-12-12",
+        "url": "https://withintenmiles.com/e/2026-12-12-breakfast-with-santa/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -567,7 +567,7 @@
           "name": "Salt Creek Rural Park District",
           "url": "https://www.saltcreekpd.com"
         },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-12-breakfast-with-santa.png",
         "description": "breakfast with santa Join us at the Twin Lakes Clubhouse for a morning full of delicious food, games, crafts and Santa Claus. Breakfast (eggs, pancakes,…"
       }
     },
