@@ -8758,3 +8758,49 @@ def test_new_to_town_guide_reads_like_a_welcome():
     assert 'class="filter-chip' not in html and 'class="tag-badge"' not in html and "Clear filters</button>" not in html
     assert "Coming up in Mount Prospect" in html and "Family Photos with Santa" in html and "Checked " in html and "Updated automatically" not in html
     assert "New here? The Thursday email" in html and 'name="utm_content" value="new-to-town"' in html
+
+
+def test_events_are_cleaned_once_at_load_for_every_surface(monkeypatch):
+    # ROADMAP.md item 603: town pages, hubs, feeds and exports get the email's cleaning.
+    item = {"title": "THE 12 DAMES OF CHRISTMAS WITH ANGELA INGERSOLL", "url": "https://x/dames", "date": "2026-12-07T19:30:00",
+            "detail": "Purchase Tickets THE 12 DAMES OF CHRISTMAS WITH ANGELA INGERSOLLDecember 7, 2026, 7:30 pmDecember 8, 2026, 2:00 pmTickets: Standard – $45 Emmy nominee Angela Ingersoll sings."}
+    cab = {"title": "Holiday Cabaret: A Joyful Twist", "url": "https://x/cab", "date": "2026-12-06T19:00:00",
+           "detail": "Purchase TicketsHoliday Cabaret: A Joyful Twist December 6, 2026: 7:00 PM Join us for a Metropolis tradition."}
+    monkeypatch.setitem(build_digest.FETCHERS, "stub", lambda url, **kw: [item, cab])
+    cfg = {"region": {"id": "r", "name": "R", "state": "IL"}, "sources": [{"name": "S", "type": "stub", "url": "https://x/", "section": "Events", "enabled": True}]}
+    events = {e["url"]: e for e in build_digest.fetch_region_sections(cfg)[0]["events"]}
+    assert events["https://x/cab"]["detail"] == "Join us for a Metropolis tradition."
+    assert events["https://x/dames"]["detail"] == "Emmy nominee Angela Ingersoll sings."
+    assert events["https://x/dames"]["title"] == "The 12 Dames of Christmas with Angela Ingersoll"
+    assert "Purchase Tickets" not in events["https://x/cab"]["ics_href"]
+
+
+def test_town_holiday_page_answers_the_seasonal_search():
+    # ROADMAP.md item 604.
+    tree = {"label": "Friday, December 4, 6 PM, Village Green", "date_iso": "2026-12-04", "url": "https://x/tree"}
+    menorahs = [{"town": "Skokie", "title": "Chanukah", "place": "Westfield Old Orchard", "label": "Nightly, Sun Dec 6 – Fri Dec 11", "url": "https://x/m", "outside": "Just outside"}]
+    lights = [{"name": "Willow Hill Lights", "town": "Northbrook", "distance": "≈ 3 mi from Wheeling"}, {"name": "North School Park lights", "town": "Arlington Heights"}]
+    box = build_digest.holiday_answer_box("Arlington Heights", tree, menorahs, 3, lights, date(2026, 12, 1))
+    assert [l["label"] for l in box] == ["Tree lighting", "Menorah lighting", "Santa", "Holiday lights"]
+    assert box[0]["text"] == "Friday, December 4, 6 PM, Village Green"
+    assert box[1]["text"] == "not posted yet; nearby: Westfield Old Orchard nightly, Sun Dec 6 – Fri Dec 11"
+    assert box[2]["text"] == "3 visits in Arlington Heights listed" and box[3]["text"].startswith("North School Park lights; Willow Hill")
+    late = build_digest.holiday_answer_box("Arlington Heights", tree, [], 0, [], date(2026, 12, 10))
+    assert late[0]["text"].startswith("held ") and late[1]["text"] == "not posted yet" and late[3]["text"] == "none listed yet"
+    mp = next(c for c in build_digest.load_regions() if c["region"]["id"] == "arlington-heights-60005")
+    html = build_digest.render_region_page(mp, [], {"title": "Sponsor this spot", "detail": "", "url": ""}, [], datetime(2026, 12, 1, 12, tzinfo=timezone.utc),
+                                           heading="Christmas & Hanukkah events in Arlington Heights, 2026", nav_current="holiday", canonical_suffix="holiday/", answer_box=box)
+    assert "<title>Christmas &amp; Hanukkah events in Arlington Heights, 2026" in html and "Menorah lighting:" in html and "Updated " in html
+
+
+def test_signup_lines_name_their_program_and_past_sale_dates_age_out():
+    # ROADMAP.md item 605.
+    ev = {"title": "Non-Resident Registration", "source": "Arlington Heights Park District — Events",
+          "detail": "Non-resident registration for Winter and Spring programs opens Tuesday, December 8 at 10AM"}
+    assert build_digest.signup_title(ev) == "Arlington Heights Park District winter & spring programs · non-residents"
+    assert build_digest.signup_title(dict(ev, title="Cooking class")) == "Cooking class"
+    assert build_digest.signup_title(dict(ev, detail="Opens Tuesday.")) == "Non-Resident Registration"  # no program named: unchanged
+    metra = "Metra's Holiday Train stops in this town. Tickets ($10) go on sale Mon Nov 16 at noon at shop.metra.com and sell out fast. See Metra's page."
+    after = build_digest.age_on_sale_sentence(metra, date(2026, 12, 1))
+    assert "Nov 16" not in after and "Tickets are on sale now" in after and after.endswith("See Metra's page.")
+    assert build_digest.age_on_sale_sentence(metra, date(2026, 11, 10)) == metra
