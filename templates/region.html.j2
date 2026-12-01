@@ -527,6 +527,11 @@
   .card h3 a:hover { color: var(--accent-2-text); }
   .card p.detail { margin: 0; color: var(--muted); font-size: 13.5px; }
   .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+  .welcome-note { margin: 10px 0 0; font-size: 15px; }
+  .coming-up { margin: 16px 0; }
+  .coming-up h2 { font-size: 18px; margin: 0 0 6px; }
+  .coming-up ul { margin: 0; padding-left: 18px; }
+  .coming-up li { margin: 0 0 6px; }
   .cal-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
   .cal-row a {
     font-size: 12.5px;
@@ -733,7 +738,8 @@
     <h1>{{ heading or "What's happening in " ~ region.name }}</h1>
     <div class="sub">{{ subheading or ("Issue for " ~ issue_date ~ " — " ~ region.tagline) }}</div>
     {# ROADMAP.md item 540: one-field signup under the hero, preset to this town. #}
-    {{ signup_hero(newsletter, "bd-email-hero", "town:" ~ region.id, {"weekend": "this-weekend", "today": "today", "free": "free", "guides": "guide"}.get(nav_current, "region")) }}
+    {% if welcome_guide and newsletter and newsletter.configured %}<p class="welcome-note">New here? The Thursday email is the easiest way to learn the town: one email, what's on this weekend.</p>{% endif %}
+    {{ signup_hero(newsletter, "bd-email-hero", "town:" ~ region.id, {"weekend": "this-weekend", "today": "today", "free": "free", "guides": "guide"}.get(nav_current, "region"), content=("new-to-town" if welcome_guide else "hero")) }}
   </div>
 </header>
 
@@ -815,7 +821,18 @@
   </section>
   {% endif %}
 
+  {% if nav_current == "guides" %}
+  <p class="freshness-note">Checked {{ last_checked_label }}.</p>
+  {% else %}
   <p class="freshness-note">Updated automatically — last checked {{ last_checked_label }}.</p>
+  {% endif %}
+  {% if coming_up %}
+  {# ROADMAP.md item 600: a newcomer's first look at what's coming up in town. #}
+  <section class="coming-up" aria-labelledby="coming-up-h">
+    <h2 id="coming-up-h">Coming up in {{ region.name }}</h2>
+    <ul>{% for e in coming_up %}<li><strong>{{ e.date_label }}</strong> &middot; {% if e.url %}<a href="{{ e.url }}" rel="noopener">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}{% if e.google_calendar_url %} <a class="cal-g" href="{{ e.google_calendar_url }}" target="_blank" rel="noopener">📅 Add to calendar</a>{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
 
   {% if region_map %}
   <div class="map-embed">
@@ -896,7 +913,7 @@
     {% endif %}
   </div>
 
-  {% if available_tags %}
+  {% if available_tags and nav_current != "guides" %}
   <div class="filter-bar" role="group" aria-label="Filter events">
     {% for tag in available_tags %}
     <button type="button" class="filter-chip" data-tag="{{ tag.id }}" aria-pressed="false">
@@ -984,7 +1001,7 @@
           {% if item.online %}<div class="recurrence-note">🖥 Online</div>{% endif %}
           {% set card_text = item.card_detail if item.card_detail is defined else item.detail %}
         {% if card_text %}<p class="detail">{{ card_text }}</p>{% endif %}
-          {% if item.tag_badges %}
+          {% if item.tag_badges and nav_current != "guides" %}
           <div class="tag-row">
             {% for tag in item.tag_badges %}<span class="tag-badge" style="background: var(--hue-{{ tag.hue }}-bg); color: var(--hue-{{ tag.hue }}-ink);">{{ tag.emoji }} {{ tag.label }}</span>{% endfor %}
           </div>

@@ -8736,3 +8736,25 @@ def test_flagged_event_moves_to_the_date_its_own_page_names(monkeypatch, tmp_pat
     cfg = {"region": {"id": "r", "name": "R", "state": "IL"}, "sources": [{"name": "S", "type": "stub", "url": "https://x/", "section": "Events", "enabled": True}]}
     build_digest.fetch_region_sections(cfg)
     assert calls == []
+
+
+def test_new_to_town_guide_reads_like_a_welcome():
+    # ROADMAP.md item 600.
+    cfg = build_digest.load_regions()
+    mp = next(c for c in cfg if c["region"]["id"] == "mount-prospect-60056")
+    now = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+    feed = [{"title": t, "url": f"https://x/{i}", "date_iso": d, "attendable": True, "tags": [], "google_calendar_url": f"https://cal/{i}"}
+            for i, (t, d) in enumerate([("Family Photos with Santa", "2026-12-05T10:00:00"), ("Book club", "2026-12-04T10:00:00"),
+                                         ("Holiday Lights Tour", "2026-12-12T17:00:00"), ("Winter Wonderland", "2026-12-19T12:00:00"),
+                                         ("Past holiday market", "2026-11-28T10:00:00")])]
+    coming = build_digest.select_coming_up([{"section": "Events", "events": feed}], date(2026, 12, 1))
+    assert [c["title"] for c in coming] == ["Family Photos with Santa", "Holiday Lights Tour", "Winter Wonderland"]
+    assert coming[0]["date_label"] == "Sat Dec 5" and coming[0]["google_calendar_url"] == "https://cal/0"
+    item = {"title": "Get a library card", "url": "https://x/lib", "tags": ["indoor", "free"], "tag_badges": [{"id": "free", **build_digest.tag_display("free")}]}
+    html = build_digest.render_region_page(mp, [{"section": "What's inside", "events": [item]}], {"title": "Sponsor this spot", "detail": "", "url": ""}, [], now,
+                                           heading="New to Mount Prospect", nav_current="guides", canonical_suffix="guides/new-to-town/",
+                                           newsletter={"configured": True, "buttondown_username": "w", "headline": "h"},
+                                           coming_up=coming, welcome_guide=True)
+    assert 'class="filter-chip' not in html and 'class="tag-badge"' not in html and "Clear filters</button>" not in html
+    assert "Coming up in Mount Prospect" in html and "Family Photos with Santa" in html and "Checked " in html and "Updated automatically" not in html
+    assert "New here? The Thursday email" in html and 'name="utm_content" value="new-to-town"' in html

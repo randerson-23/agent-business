@@ -110,13 +110,13 @@
     utm_content=hero so signups show which form they came from. On the hub a
     small town select (default All towns) sets the town tag; a town page sets
     its own town. -#}
-{% macro signup_hero(newsletter, input_id, tag, campaign, tag_options=none) -%}
+{% macro signup_hero(newsletter, input_id, tag, campaign, tag_options=none, content="hero") -%}
 {% if newsletter and newsletter.configured -%}
 <div class="newsletter-hero" id="newsletter-signup-hero">
   <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/{{ newsletter.buttondown_username }}" method="post" target="bd-hidden-frame">
     <input type="hidden" name="utm_source" value="site">
     <input type="hidden" name="utm_campaign" value="{{ campaign }}">
-    <input type="hidden" name="utm_content" value="hero">
+    <input type="hidden" name="utm_content" value="{{ content }}">
     <div class="newsletter-form-row">
       {% if tag_options -%}
       <label class="sr-only" for="{{ input_id }}-town">Your town</label>
