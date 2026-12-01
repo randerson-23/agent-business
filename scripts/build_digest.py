@@ -5095,6 +5095,8 @@ def render_region_page(
     stale_empty_message: str | None = None,
     empty_follow_url: str | None = None,
     empty_follow_label: str | None = None,
+    coming_up: list[dict] | None = None,
+    welcome_guide: bool = False,
 ) -> str:
     env = get_template_env()
     template = env.get_template("region.html.j2")
@@ -5135,6 +5137,8 @@ def render_region_page(
         freshness_json_ld=build_freshness_json_ld(region, canonical_url, now),
         answer_block=answer_block,
         last_checked_label=last_checked_label,
+        coming_up=coming_up or [],  # item 600
+        welcome_guide=welcome_guide,
         map_link_url=map_link_url,
         map_embed_url=map_embed_url,
         nearby_regions=nearby_regions,
@@ -7970,6 +7974,34 @@ def resolve_date_conflict(event: dict, conflict: str, today: date, calendar_page
     return True
 
 
+_SIGNATURE = re.compile(r"festival|\bfest\b|parade|tree lighting|lighting ceremony|santa|holiday|farmers'? market|oktoberfest|concert in the park|fireworks|frostival|winter wonderland", re.IGNORECASE)
+
+
+def select_coming_up(blocks: list[dict], today: date, limit: int = 3) -> list[dict]:
+    """ROADMAP.md item 600: a town's next signature dated events for its New to
+    Town guide: its curated annual events and the season's headliners or
+    community celebrations from its own feeds, soonest first, one per title."""
+    found, seen = [], set()
+    for block in blocks:
+        annual = block.get("section") == "Annual Events"
+        for e in block.get("events") or []:
+            day = _event_day(e)
+            if day is None or day < today or not e.get("title") or not e.get("attendable", True):
+                continue
+            if e.get("online") or e.get("registration_notice") or e.get("date_conflict") or e.get("event_status") or is_service_listing(e.get("title")):
+                continue
+            if not (annual or is_headliner(e, today) or _SIGNATURE.search(e["title"])):
+                continue
+            key = display_title(e["title"]).strip().lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            found.append((day, e))
+    found.sort(key=lambda x: (x[0], x[1].get("date_iso") or ""))
+    return [{"title": display_title(e["title"]), "url": e.get("url"), "google_calendar_url": e.get("google_calendar_url"),
+             "date_label": f"{day.strftime('%a %b')} {day.day}"} for day, e in found[:limit]]
+
+
 def text_date_conflict(text: str, date_iso: str | None, end_iso: str | None = None) -> str | None:
     """ROADMAP.md item 594: when an event's own text names exactly one full date
     ("December 30, 2026") and the stored date run doesn't include it, return
@@ -10446,6 +10478,8 @@ def main() -> None:
                     newsletter=newsletter,
                     analytics=analytics,
                     include_faq=True,
+                    coming_up=select_coming_up(blocks, local_today) if guide["slug"] == "new-to-town" else None,  # item 600
+                    welcome_guide=guide["slug"] == "new-to-town",
                 )
                 guide_dir = region_dir / "guides" / guide["slug"]
                 guide_dir.mkdir(parents=True, exist_ok=True)

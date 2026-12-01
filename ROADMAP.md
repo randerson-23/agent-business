@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **600** (New to Town reads like a welcome), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
+0. ~~**600**~~ **DONE** (2026-12-01), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
 0. ~~**597**~~, ~~**599**~~, ~~**598**~~ **DONE** (2026-11-30), then **589**, **591**.
 0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
 0. ~~**590**~~, ~~**592**~~, ~~**584**~~ **DONE** (2026-11-29), then **589**, **591**.
@@ -23576,7 +23576,7 @@ pay most to reach, and to what Buttondown now offers for attribution.
 
 #### P2 (new)
 
-600. **New to Town reads like a welcome.** Build loop, for each town's
+600. ✅ **DONE (2026-12-01):** guide pages drop the filter chips, *Clear filters* and per-card tags, and say *"Checked <date>"*; the town nav stays. The `new-to-town` guide gets *"Coming up in <town>"* (`select_coming_up`: the town's annual events, headliners and signature community events from its own feeds, next 3 with a calendar link; nothing when none is dated) and the newcomer line above its signup, tagged `utm_content=new-to-town`. **New to Town reads like a welcome.** Build loop, for each town's
      `new-to-town` guide:
 
      - Drop the events chrome on guide pages: the view tabs, filter chips,
