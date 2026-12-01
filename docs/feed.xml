@@ -3,115 +3,15 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 37 of 42 configured sources. 1 source is shown from its last update, up to 8 hours ago.</description>
-  <lastBuildDate>Mon, 30 Nov 2026 22:02:31 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 38 of 42 configured sources.</description>
+  <lastBuildDate>Tue, 01 Dec 2026 06:05:25 +0000</lastBuildDate>
   <item>
-    <title>Arlington Heights: Dino Party</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-dino-party-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-dino-party-2026-11-30</guid>
-    <description>Official listing: https://www.ahml.info/scheduling/reservation/226523</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/226523">Arlington Heights Memorial Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Teen Take &amp; Make</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-teen-take-make-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-teen-take-make-2026-11-30</guid>
-    <description>Monday, November 30 2026 12:00am - 11:59pm 
- Take &amp; Make Kits are fun crafts you can take home and make on your own time. Drop in to pick up your kit… Official listing: https://desplaines.libnet.info/event/17635815</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17635815">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: The Arlington Camera Club</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-the-arlington-camera-club-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-the-arlington-camera-club-2026-11-30</guid>
-    <description>Monday, November 30 2026 12:00am - 11:59pm 
- Arlington Camera Club photography exhibit. Official listing: https://egvpl.libnet.info/event/16362698</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/16362698">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Word of the Week</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-11-30</guid>
-    <description>Monday, November 30 2026 12:00am - 11:59pm 
- Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up… Official listing: https://egvpl.libnet.info/event/17354441</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17354441">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Wheeling: Discovery Play with The Leaf Thief</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-discovery-play-with-the-leaf-thief-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-discovery-play-with-the-leaf-thief-2026-11-30</guid>
-    <description>Monday, November 30 2026 10:00am - 10:45am 
- Engage with early literacy activities designed to encourage pre-reading skills. Visit each station with your… Official listing: https://indiantrails.libnet.info/event/17104244</description>
-    <pubDate>Mon, 30 Nov 2026 10:00:00 +0000</pubDate>
-    <source url="https://indiantrails.libnet.info/event/17104244">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: Hooked on Books!</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-hooked-on-books-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-hooked-on-books-2026-11-30</guid>
-    <description>Monday, November 30 2026 4:30pm - 5:15pm 
- In this interactive club perfect for kids just starting chapter books, we'll read a fun story, and do related… Official listing: https://mppl.libnet.info/event/16873363</description>
-    <pubDate>Mon, 30 Nov 2026 16:30:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/16873363">Mount Prospect Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Book a Teen Librarian</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-11-30</guid>
-    <description>Monday, November 30 2026 5:00pm - 6:00pm 
- Want some career, college, or scholarship advice? Need some book recommendations? Maybe sit back, relax, and play… Official listing: https://desplaines.libnet.info/event/15509802</description>
-    <pubDate>Mon, 30 Nov 2026 17:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/15509802">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Session 1-A: Sewing Machine Basics - Holiday Gift Bags</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-session-1-a-sewing-machine-basics-holiday-gift-bags-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-session-1-a-sewing-machine-basics-holiday-gift-bags-2026-11-30</guid>
-    <description>Monday, November 30 2026 6:00pm - 6:45pm 
- Learn the basics of using the library's sewing machine in this 45-minute introductory class. You will practice… Official listing: https://egvpl.libnet.info/event/17872641</description>
-    <pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17872641">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: A Club for Kids Who Like Books</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-a-club-for-kids-who-like-books-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-a-club-for-kids-who-like-books-2026-11-30</guid>
-    <description>Monday, November 30 2026 6:00pm - 7:00pm 
- Meet new friends, make a project, and find your next great read in this unique book club (no prior reading… Official listing: https://mppl.libnet.info/event/16873366</description>
-    <pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/16873366">Mount Prospect Public Library — Events</source>
-  </item>
-  <item>
-    <title>Wheeling: CSI Book Club</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-csi-book-club-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-csi-book-club-2026-11-30</guid>
-    <description>Monday, November 30 2026 6:00pm - 7:00pm 
- Book pickup begins Monday, October 19 in The Launch Pad.
-Ages 14 and older.  A jaw-dropping exposé of how the… Official listing: https://indiantrails.libnet.info/event/17048150</description>
-    <pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate>
-    <source url="https://indiantrails.libnet.info/event/17048150">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Des Plaines Shambhala Meditation Group</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2026-11-30</guid>
-    <description>Monday, November 30 2026 6:30pm - 8:30pm 
- For more information, please call 773-743-8147. Official listing: https://desplaines.libnet.info/event/17253045</description>
-    <pubDate>Mon, 30 Nov 2026 18:30:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17253045">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Horror Book Club</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-horror-book-club-2026-11-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-horror-book-club-2026-11-30</guid>
-    <description>Monday, November 30 2026 6:30pm - 8:30pm 
- dphorrorclub@gmail.com Official listing: https://desplaines.libnet.info/event/17829482</description>
-    <pubDate>Mon, 30 Nov 2026 18:30:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17829482">Des Plaines Public Library — Events</source>
+    <title>Arlington Heights: Tween LitCrate Sign Up</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-tween-litcrate-sign-up-2026-12-01</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-tween-litcrate-sign-up-2026-12-01</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/235582</description>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.ahml.info/scheduling/reservation/235582">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
     <title>Des Plaines: Teen Book Bags</title>
@@ -294,6 +194,14 @@ Ages 14 and older.  A jaw-dropping exposé of how the… Official listing: https
     <source url="https://mppl.libnet.info/event/16172347">Mount Prospect Public Library — Events</source>
   </item>
   <item>
+    <title>Arlington Heights: Senior Center: iPhone &amp; iPad Settings 1</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-settings-1-2026-12-02</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-settings-1-2026-12-02</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/234302</description>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.ahml.info/scheduling/reservation/234302">Arlington Heights Memorial Library — Events</source>
+  </item>
+  <item>
     <title>Elk Grove Village: Word of the Week</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-02</link>
     <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-02</guid>
@@ -453,6 +361,96 @@ Ages 14 and older.  A jaw-dropping exposé of how the… Official listing: https
 A Google… Official listing: https://indiantrails.libnet.info/event/17116313</description>
     <pubDate>Wed, 02 Dec 2026 19:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/17116313">Indian Trails Public Library — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Stay &amp; Play</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-stay-play-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-stay-play-2026-12-03</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/196154</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.ahml.info/scheduling/reservation/196154">Arlington Heights Memorial Library — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: A Christmas Carol</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-carol-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-carol-2026-12-03</guid>
+    <description>This year, we have three evening and matinee performances of our Main Stage production. We also have daytime matinees as a part of our Family Series, which… Official listing: https://www.metropolisarts.com/event/christmas-carol-2026/</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.metropolisarts.com/event/christmas-carol-2026/">Metropolis Performing Arts Centre — Shows</source>
+  </item>
+  <item>
+    <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-03</guid>
+    <description>Thursday, December 03 2026 12:00am - 11:59pm 
+ Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway… Official listing: https://desplaines.libnet.info/event/18036377</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/18036377">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Word of the Week</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-03</guid>
+    <description>Thursday, December 03 2026 12:00am - 11:59pm 
+ Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it… Official listing: https://egvpl.libnet.info/event/17354444</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://egvpl.libnet.info/event/17354444">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Gift-Wrapping Station</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-gift-wrapping-station-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-gift-wrapping-station-2026-12-03</guid>
+    <description>Thursday, December 03 2026 12:00am - 11:59pm 
+ Calling all Santas Helpers! Need a secret spot to wrap a special gift? Visit our Wrapping Station in Adult… Official listing: https://egvpl.libnet.info/event/17731392</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://egvpl.libnet.info/event/17731392">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Des Plaines: Reading/Literacy Class</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-reading-literacy-class-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-reading-literacy-class-2026-12-03</guid>
+    <description>Thursday, December 03 2026 9:15am - 12:15pm 
+ For more information, please contact Oakton College at 847-635-1426 Official listing: https://desplaines.libnet.info/event/15801736</description>
+    <pubDate>Thu, 03 Dec 2026 09:15:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/15801736">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Des Plaines: ESL (English as a Second Language) Class - Oakton College</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-esl-english-as-a-second-language-class-oakton-college-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-esl-english-as-a-second-language-class-oakton-college-2026-12-03</guid>
+    <description>Thursday, December 03 2026 9:15am - 12:15pm 
+ ESL (English as a Second Language) Class - Oakton College
+
+ Teaches listening, speaking, reading, writing, and… Official listing: https://desplaines.libnet.info/event/15803247</description>
+    <pubDate>Thu, 03 Dec 2026 09:15:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/15803247">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Wheeling: Office Hours with Congressman Brad Schneider's Office</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-office-hours-with-congressman-brad-schneider-s-office-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-office-hours-with-congressman-brad-schneider-s-office-2026-12-03</guid>
+    <description>Thursday, December 03 2026 9:30am - 12:30pm 
+ A representative is present to engage with the community, share important information relevant to residents and… Official listing: https://indiantrails.libnet.info/event/16326975</description>
+    <pubDate>Thu, 03 Dec 2026 09:30:00 +0000</pubDate>
+    <source url="https://indiantrails.libnet.info/event/16326975">Indian Trails Public Library — Events</source>
+  </item>
+  <item>
+    <title>Des Plaines: Playgroup for Language Development</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-playgroup-for-language-development-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-playgroup-for-language-development-2026-12-03</guid>
+    <description>Thursday, December 03 2026 10:00am - 11:00am 
+ A playgroup and storytime for children 18 months to 3 years old. Led by a licensed speech therapist from… Official listing: https://desplaines.libnet.info/event/17047445</description>
+    <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/17047445">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Resources for Illinois Residents</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-resources-for-illinois-residents-2026-12-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-resources-for-illinois-residents-2026-12-03</guid>
+    <description>Thursday, December 03 2026 10:00am - 1:00pm 
+ Representatives from the office of the Illinois State Treasurer and the Illinois Attorney General will be… Official listing: https://mppl.libnet.info/event/15693456</description>
+    <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://mppl.libnet.info/event/15693456">Mount Prospect Public Library — Events</source>
   </item>
 </channel>
 </rss>
