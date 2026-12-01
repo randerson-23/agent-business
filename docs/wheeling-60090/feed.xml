@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Wheeling</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 33 of 42 configured sources. 4 sources are shown from their last update, up to 8 hours ago.</description>
-  <lastBuildDate>Tue, 01 Dec 2026 14:02:46 +0000</lastBuildDate>
+  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 37 of 42 configured sources. 1 source is shown from its last update, up to 8 hours ago.</description>
+  <lastBuildDate>Tue, 01 Dec 2026 22:05:41 +0000</lastBuildDate>
   <item>
     <title>Wheeling: Wildlife Connections</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-wildlife-connections-2026-12-01</link>
@@ -219,9 +219,9 @@ A Google… Official listing: https://indiantrails.libnet.info/event/17116313</d
     <source url="https://indiantrails.libnet.info/event/17100987">Indian Trails Public Library — Events</source>
   </item>
   <item>
-    <title>Wheeling: Lolliop Lane</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-lolliop-lane-2026-12-05</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-lolliop-lane-2026-12-05</guid>
+    <title>Wheeling: Lollipop Lane</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-lollipop-lane-2026-12-05</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-lollipop-lane-2026-12-05</guid>
     <description>https://www.wheelingil.gov/calendar.aspx?EID=2240 Official listing: https://www.wheelingil.gov/calendar.aspx?CID=14</description>
     <pubDate>Sat, 05 Dec 2026 14:00:00 +0000</pubDate>
     <source url="https://www.wheelingil.gov/calendar.aspx?CID=14">Village of Wheeling — Calendar</source>
@@ -334,6 +334,14 @@ Complete and return a volunteer craft kit by the end of the month to count towar
     <source url="https://indiantrails.libnet.info/event/17138246">Indian Trails Public Library — Events</source>
   </item>
   <item>
+    <title>Wheeling: Santa on Your Street - Day 1</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-1-2026-12-07</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-1-2026-12-07</guid>
+    <description>https://www.wheelingil.gov/calendar.aspx?EID=2238 Official listing: https://www.wheelingil.gov/calendar.aspx?CID=14</description>
+    <pubDate>Mon, 07 Dec 2026 18:00:00 +0000</pubDate>
+    <source url="https://www.wheelingil.gov/calendar.aspx?CID=14">Village of Wheeling — Calendar</source>
+  </item>
+  <item>
     <title>Wheeling: Village Board Regular Meeting</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-village-board-regular-meeting-2026-12-07</link>
     <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-village-board-regular-meeting-2026-12-07</guid>
@@ -431,22 +439,12 @@ Complete and return a volunteer craft kit by the end of the month to count towar
     <source url="https://indiantrails.libnet.info/event/17092617">Indian Trails Public Library — Events</source>
   </item>
   <item>
-    <title>Wheeling: 'Tis the Season</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-tis-the-season-2026-12-08</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-tis-the-season-2026-12-08</guid>
-    <description>Tuesday, December 08 2026 6:00pm - 7:00pm 
- Steve Darnall presents the history of the holiday season on the radio. Official listing: https://indiantrails.libnet.info/event/17011657</description>
+    <title>Wheeling: Santa on Your Street - Day 2</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-2-2026-12-08</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-2-2026-12-08</guid>
+    <description>https://www.wheelingil.gov/calendar.aspx?EID=2245 Official listing: https://www.wheelingil.gov/calendar.aspx?CID=14</description>
     <pubDate>Tue, 08 Dec 2026 18:00:00 +0000</pubDate>
-    <source url="https://indiantrails.libnet.info/event/17011657">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
-    <title>Wheeling: Resume Review &amp; Career Coaching Appointments</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-resume-review-career-coaching-appointments-2026-12-08</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-resume-review-career-coaching-appointments-2026-12-08</guid>
-    <description>Tuesday, December 08 2026 6:00pm - 7:00pm 
- Kickstart your career with a one-hour resume review with a career specialist. Resume Review and Career Coaching… Official listing: https://indiantrails.libnet.info/event/17102018</description>
-    <pubDate>Tue, 08 Dec 2026 18:00:00 +0000</pubDate>
-    <source url="https://indiantrails.libnet.info/event/17102018">Indian Trails Public Library — Events</source>
+    <source url="https://www.wheelingil.gov/calendar.aspx?CID=14">Village of Wheeling — Calendar</source>
   </item>
 </channel>
 </rss>

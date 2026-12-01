@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 33 of 42 configured sources. 4 sources are shown from their last update, up to 8 hours ago.</description>
-  <lastBuildDate>Tue, 01 Dec 2026 14:02:46 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 37 of 42 configured sources. 1 source is shown from its last update, up to 8 hours ago.</description>
+  <lastBuildDate>Tue, 01 Dec 2026 22:05:41 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Tween LitCrate Sign Up</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-tween-litcrate-sign-up-2026-12-01</link>
@@ -50,6 +50,14 @@
     <source url="https://egvpl.libnet.info/event/17731390">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
+    <title>Mount Prospect: Keep the Wreath Red</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-keep-the-wreath-red-2026-12-01</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-keep-the-wreath-red-2026-12-01</guid>
+    <description>Official listing: https://www.mountprospect.org/articles/Keep-the-Wreath-Red-221.php</description>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.mountprospect.org/articles/Keep-the-Wreath-Red-221.php">Village of Mount Prospect — News</source>
+  </item>
+  <item>
     <title>Des Plaines: Reading/Literacy Class</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-reading-literacy-class-2026-12-01</link>
     <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-reading-literacy-class-2026-12-01</guid>
@@ -68,6 +76,14 @@
  Teaches listening, speaking, reading, writing, and… Official listing: https://desplaines.libnet.info/event/15803246</description>
     <pubDate>Tue, 01 Dec 2026 09:15:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/15803246">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Keep the Wreath Red</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-keep-the-wreath-red-2026-12-01</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-keep-the-wreath-red-2026-12-01</guid>
+    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=516</description>
+    <pubDate>Tue, 01 Dec 2026 09:58:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=516">Village of Palatine — News</source>
   </item>
   <item>
     <title>Arlington Heights: Resident Registration</title>
@@ -113,6 +129,14 @@
     <source url="https://fpdcc.com/event/wildlife-connections/2026-12-01/">Forest Preserves of Cook County — north</source>
   </item>
   <item>
+    <title>Palatine: New Illinois E-Bike Rules Start January 1, 2027</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-new-illinois-e-bike-rules-start-january-1-2027-2026-12-01</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-new-illinois-e-bike-rules-start-january-1-2027-2026-12-01</guid>
+    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=517</description>
+    <pubDate>Tue, 01 Dec 2026 12:53:44 +0000</pubDate>
+    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=517">Village of Palatine — News</source>
+  </item>
+  <item>
     <title>Wheeling: Paint and Steep Tea</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-paint-and-steep-tea-2026-12-01</link>
     <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-paint-and-steep-tea-2026-12-01</guid>
@@ -120,15 +144,6 @@
  Reserved for Adult Indian Trails Library cardholders only. Join us for a monthly painting program with teaching… Official listing: https://indiantrails.libnet.info/event/17101420</description>
     <pubDate>Tue, 01 Dec 2026 14:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/17101420">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: 3D Printing for Kids: Intermediate Tinkercad</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-3d-printing-for-kids-intermediate-tinkercad-2026-12-01</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-3d-printing-for-kids-intermediate-tinkercad-2026-12-01</guid>
-    <description>Tuesday, December 01 2026 4:30pm - 5:30pm 
- Make a 3D design from scratch, and we'll have it printed at the library. Official listing: https://mppl.libnet.info/event/16392418</description>
-    <pubDate>Tue, 01 Dec 2026 16:30:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/16392418">Mount Prospect Public Library — Events</source>
   </item>
   <item>
     <title>Des Plaines: Make Holiday Cards with the Des Plaines Lions Club</title>
@@ -433,24 +448,6 @@ A Google… Official listing: https://indiantrails.libnet.info/event/17116313</d
  A representative is present to engage with the community, share important information relevant to residents and… Official listing: https://indiantrails.libnet.info/event/16326975</description>
     <pubDate>Thu, 03 Dec 2026 09:30:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/16326975">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Playgroup for Language Development</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-playgroup-for-language-development-2026-12-03</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-playgroup-for-language-development-2026-12-03</guid>
-    <description>Thursday, December 03 2026 10:00am - 11:00am 
- A playgroup and storytime for children 18 months to 3 years old. Led by a licensed speech therapist from… Official listing: https://desplaines.libnet.info/event/17047445</description>
-    <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17047445">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: Resources for Illinois Residents</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-resources-for-illinois-residents-2026-12-03</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-resources-for-illinois-residents-2026-12-03</guid>
-    <description>Thursday, December 03 2026 10:00am - 1:00pm 
- Representatives from the office of the Illinois State Treasurer and the Illinois Attorney General will be… Official listing: https://mppl.libnet.info/event/15693456</description>
-    <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/15693456">Mount Prospect Public Library — Events</source>
   </item>
 </channel>
 </rss>

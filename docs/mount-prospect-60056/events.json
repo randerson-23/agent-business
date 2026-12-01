@@ -2,12 +2,41 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Mount Prospect — Within Ten",
-  "dateModified": "2026-12-01T14:02:46+00:00",
+  "dateModified": "2026-12-01T22:05:41+00:00",
   "numberOfItems": 48,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "Keep the Wreath Red",
+        "startDate": "2026-12-01",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-keep-the-wreath-red-2026-12-01",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.mountprospect.org/articles/Keep-the-Wreath-Red-221.php",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Village of Mount Prospect",
+          "url": "https://www.mountprospect.org"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Playgroup for Language Development",
@@ -34,37 +63,6 @@
         },
         "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
         "description": "Tuesday, December 01 2026 10:00am - 11:00am \n Enjoy playtime, storytime, fingerplays, music, and more! Led by a licensed speech therapist from Assential…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "3D Printing for Kids: Intermediate Tinkercad",
-        "startDate": "2026-12-01T16:30:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-3d-printing-for-kids-intermediate-tinkercad-2026-12-01",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/16392418",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Tuesday, December 01 2026 4:30pm - 5:30pm \n Make a 3D design from scratch, and we'll have it printed at the library."
       }
     },
     {

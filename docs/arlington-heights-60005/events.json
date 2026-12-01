@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-01T14:02:46+00:00",
-  "numberOfItems": 24,
+  "dateModified": "2026-12-01T22:05:41+00:00",
+  "numberOfItems": 25,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -161,9 +161,9 @@
       "position": 6,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Travelogue",
+        "name": "日本語のストーリータイム | Japanese Language Storytime",
         "startDate": "2026-12-04",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-04",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-japanese-language-storytime-2026-12-04",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -177,7 +177,7 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233830",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/227650",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
@@ -403,10 +403,10 @@
       "position": 14,
       "item": {
         "@type": "Event",
-        "name": "Social Worker in the Library",
+        "name": "Canceled: Social Worker in the Library",
         "startDate": "2026-12-08",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-social-worker-in-the-library-2026-12-08",
-        "eventStatus": "https://schema.org/EventScheduled",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-canceled-social-worker-in-the-library-2026-12-08",
+        "eventStatus": "https://schema.org/EventCancelled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
@@ -463,9 +463,9 @@
       "position": 16,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: iPhone & iPad Beyond Basics",
+        "name": "How to Use Your Android Device",
         "startDate": "2026-12-09",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-beyond-basics-2026-12-09",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-android-device-2026-12-09",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -479,7 +479,7 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/234298",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237781",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
@@ -491,6 +491,37 @@
     {
       "@type": "ListItem",
       "position": 17,
+      "item": {
+        "@type": "Event",
+        "name": "Skate on Eastman Grand Opening",
+        "startDate": "2026-12-09T16:30:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-grand-opening-2026-12-09",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.ahpd.org/event/skate-on-eastman-grand-opening/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arlington Heights Park District",
+          "url": "https://www.ahpd.org"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "The Arlington Heights Park District and Village of Arlington Heights are thrilled to invite the you to the Skate on Eastman Grand Opening on Wednesday,…",
+        "isAccessibleForFree": true
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "How to Use Your iPad/iPhone",
@@ -520,7 +551,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Baby Play Time",
@@ -550,7 +581,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -580,7 +611,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Games & Gab",
@@ -610,7 +641,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Frostival",
@@ -640,7 +671,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Finals Study Lounge",
@@ -670,7 +701,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "A Christmas Carol - Main Stage",
@@ -701,7 +732,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Stay & Play",

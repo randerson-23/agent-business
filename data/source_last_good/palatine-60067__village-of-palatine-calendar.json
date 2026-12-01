@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-01T14:02:46+00:00",
+ "fetched_at": "2026-12-01T22:05:41+00:00",
  "items": [
   {
    "date": "20261204T093000",
@@ -23,6 +23,14 @@
    "end_date": "20261205T120000",
    "title": "One Starry Night - Christmas Bible School",
    "uid": "2299",
+   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20261205T100000",
+   "detail": "Family-friendly \"market\" where kids make simple Bible-times crafts and learn about the first Christmas https://www.palatine.il.us/calendar.aspx?EID=2311",
+   "end_date": "20261205T150000",
+   "title": "Bethlehem Marketplace",
+   "uid": "2311",
    "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {
@@ -50,11 +58,27 @@
    "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {
+   "date": "20261211T193000",
+   "detail": "Allegro's adult chorus sings songs of life, light, and delight! https://www.palatine.il.us/calendar.aspx?EID=2309",
+   "end_date": "20261211T210000",
+   "title": "Allegro Community Chorus Holiday Concert",
+   "uid": "2309",
+   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
    "date": "20261212T090000",
    "detail": "Palatine Winter Farmers' Market: Feeding you through the off season https://www.palatine.il.us/calendar.aspx?EID=2224",
    "end_date": "20261212T130000",
    "title": "Palatine Winter Farmers' Market",
    "uid": "2224",
+   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20261212T090000",
+   "detail": "Holiday craft fair at Fremd High School - Free admission, free parking and free shuttles https://www.palatine.il.us/calendar.aspx?EID=2310",
+   "end_date": "20261212T160000",
+   "title": "Fremd Booster Club Holiday Craft Fair",
+   "uid": "2310",
    "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {

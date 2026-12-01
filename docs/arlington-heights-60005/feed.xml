@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Arlington Heights</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Arlington Heights, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 5 of 7 configured sources. 1 source is shown from its last update, up to 8 hours ago.</description>
-  <lastBuildDate>Tue, 01 Dec 2026 14:02:46 +0000</lastBuildDate>
+  <description>Upcoming events in Arlington Heights, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 6 of 7 configured sources.</description>
+  <lastBuildDate>Tue, 01 Dec 2026 22:05:41 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Tween LitCrate Sign Up</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-tween-litcrate-sign-up-2026-12-01</link>
@@ -46,12 +46,12 @@
     <source url="https://www.metropolisarts.com/event/christmas-carol-2026/">Metropolis Performing Arts Centre — Shows</source>
   </item>
   <item>
-    <title>Arlington Heights: Senior Center: Travelogue</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-04</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-04</guid>
-    <description>Official listing: https://www.ahml.info/scheduling/reservation/233830</description>
+    <title>Arlington Heights: 日本語のストーリータイム | Japanese Language Storytime</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-japanese-language-storytime-2026-12-04</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-japanese-language-storytime-2026-12-04</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/227650</description>
     <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/233830">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/227650">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
     <title>Arlington Heights: Friends of the Library Winter Sale</title>
@@ -110,9 +110,9 @@
     <source url="https://www.metropolisarts.com/event/12-dames-of-christmas/">Metropolis Performing Arts Centre — Shows</source>
   </item>
   <item>
-    <title>Arlington Heights: Social Worker in the Library</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-social-worker-in-the-library-2026-12-08</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-social-worker-in-the-library-2026-12-08</guid>
+    <title>Arlington Heights: Canceled: Social Worker in the Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-canceled-social-worker-in-the-library-2026-12-08</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-canceled-social-worker-in-the-library-2026-12-08</guid>
     <description>Official listing: https://www.ahml.info/scheduling/reservation/218154</description>
     <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.ahml.info/scheduling/reservation/218154">Arlington Heights Memorial Library — Events</source>
@@ -126,12 +126,20 @@
     <source url="https://www.ahpd.org/event/non-resident-registration/">Arlington Heights Park District — Events</source>
   </item>
   <item>
-    <title>Arlington Heights: Senior Center: iPhone &amp; iPad Beyond Basics</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-beyond-basics-2026-12-09</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-beyond-basics-2026-12-09</guid>
-    <description>Official listing: https://www.ahml.info/scheduling/reservation/234298</description>
+    <title>Arlington Heights: How to Use Your Android Device</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-android-device-2026-12-09</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-android-device-2026-12-09</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/237781</description>
     <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/234298">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/237781">Arlington Heights Memorial Library — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Skate on Eastman Grand Opening</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-grand-opening-2026-12-09</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-grand-opening-2026-12-09</guid>
+    <description>The Arlington Heights Park District and Village of Arlington Heights are thrilled to invite the you to the Skate on Eastman Grand Opening on Wednesday,… Official listing: https://www.ahpd.org/event/skate-on-eastman-grand-opening/</description>
+    <pubDate>Wed, 09 Dec 2026 16:30:00 +0000</pubDate>
+    <source url="https://www.ahpd.org/event/skate-on-eastman-grand-opening/">Arlington Heights Park District — Events</source>
   </item>
   <item>
     <title>Arlington Heights: How to Use Your iPad/iPhone</title>
@@ -214,20 +222,20 @@
     <source url="https://www.metropolisarts.com/event/greatest-hits-in-vinyl-plays-the-hits-of-the-holidays/">Metropolis Performing Arts Centre — Shows</source>
   </item>
   <item>
-    <title>Arlington Heights: Backing Up Your Data with Google Drive and iCloud</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16</guid>
-    <description>Official listing: https://www.ahml.info/scheduling/reservation/237791</description>
+    <title>Arlington Heights: Memory Café</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/195055</description>
     <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/237791">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/195055">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
-    <title>Arlington Heights: Senior Center: Current Events</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17</guid>
-    <description>Official listing: https://www.ahml.info/scheduling/reservation/233862</description>
+    <title>Arlington Heights: How to Use Your iPad/iPhone's Apps</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/237793</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/233862">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/237793">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
     <title>Arlington Heights: Improv Workshop for Brain Health</title>
@@ -254,9 +262,9 @@
     <source url="https://www.ahml.info/scheduling/reservation/239881">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
-    <title>Arlington Heights: Winter Express Storytime Train (9:15AM)</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-winter-express-storytime-train-9-15am-2026-12-19</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-winter-express-storytime-train-9-15am-2026-12-19</guid>
+    <title>Arlington Heights: Winter Express Storytime Train - SOLD OUT</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-winter-express-storytime-train-sold-out-2026-12-19</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-winter-express-storytime-train-sold-out-2026-12-19</guid>
     <description>All aboard our Storytime Train! On the train to and from Harvard, our conductor will read the Polar Express storybook, and we’ll enjoy music, a snack, and a… Official listing: https://www.ahpd.org/event/winter-express-storytime-train-am/</description>
     <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
     <source url="https://www.ahpd.org/event/winter-express-storytime-train-am/">Arlington Heights Park District — Events</source>
@@ -270,12 +278,12 @@
     <source url="https://www.ahml.info/scheduling/reservation/226528">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
-    <title>Arlington Heights: Senior Center: iPhone &amp; iPad Settings 2</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-settings-2-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-settings-2-2026-12-21</guid>
-    <description>Official listing: https://www.ahml.info/scheduling/reservation/234304</description>
+    <title>Arlington Heights: LEGO Club</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-lego-club-2026-12-21</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-lego-club-2026-12-21</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/196159</description>
     <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/234304">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/196159">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
     <title>Arlington Heights: Social Worker in the Library</title>
@@ -302,12 +310,12 @@
     <source url="https://www.metropolisarts.com/event/the-second-city-nut-cracking-holiday-revue/">Metropolis Performing Arts Centre — Shows</source>
   </item>
   <item>
-    <title>Arlington Heights: Tween Pajama Party</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-tween-pajama-party-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-tween-pajama-party-2026-12-29</guid>
-    <description>Official listing: https://www.ahml.info/scheduling/reservation/227135</description>
+    <title>Arlington Heights: Virtual: Creative Aging: Art with Alayne Hedgehog Meetup</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-virtual-creative-aging-art-with-alayne-hedgehog-meetup-2026-12-29</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-virtual-creative-aging-art-with-alayne-hedgehog-meetup-2026-12-29</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/233811</description>
     <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/227135">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/233811">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
     <title>Arlington Heights: Winter Camp Showcase</title>
@@ -396,14 +404,6 @@
     <description>The Neverly Brothers concerts take you on a guided musical VIRTUAL TOUR of the birth, near-death, and resurrection of rock n’ roll – from 1955 to 1965. You’ll… Official listing: https://www.metropolisarts.com/event/the-neverly-brothers-2027/</description>
     <pubDate>Sat, 03 Apr 2027 00:00:00 +0000</pubDate>
     <source url="https://www.metropolisarts.com/event/the-neverly-brothers-2027/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Rodgers &amp; Hammerstein's Oklahoma</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-rodgers-hammerstein-s-oklahoma-2027-04-28</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-rodgers-hammerstein-s-oklahoma-2027-04-28</guid>
-    <description>– May 30, 2027 **American Sign Language interpreted performance: May 6, 2027, 7:30 pm **Open Captioned performance: May 8, 2027, 2:00 pm A part of our Main… Official listing: https://www.metropolisarts.com/event/oklahoma/</description>
-    <pubDate>Wed, 28 Apr 2027 00:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/oklahoma/">Metropolis Performing Arts Centre — Shows</source>
   </item>
 </channel>
 </rss>
