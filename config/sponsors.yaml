@@ -69,6 +69,7 @@ payment_links:
   weekly_spot: null
   starter: null  # ROADMAP.md item 314: Starter, 3 weeks for $135
   holiday: null  # ROADMAP.md item 352: the Holiday listing ($20 until Nov 15, then $50)
+  welcome: null  # ROADMAP.md item 601: the Welcome sponsor ($150 a quarter)
 
 # ROADMAP.md item 487: a labelled launch rate inside BUSINESS_PLAN.md's "$25-$75/week
 # sponsor spot", shown on /sponsor/ until the list passes `until_subscribers`
@@ -184,6 +185,20 @@ regions:
 #           address: "10 W Main St"
 #           line: "Gift wrapping on every order through Dec 23."
 #           until: "2026-12-24"
+
+# Welcome sponsor (ROADMAP.md item 601), per region, under
+# regions.<region id>.welcome_sponsor: one business per town on its New to Town
+# guide, labelled "Welcome to <town>, from <business>", $150 a quarter. Required:
+# business, url, ends (last day, YYYY-MM-DD); optional: line, starts. Two
+# running at once for one town stops the build. Never add one before payment.
+#   regions:
+#     mount-prospect-60056:
+#       welcome_sponsor:
+#         business: "Example Realty"
+#         url: "https://example.com/"
+#         line: "Questions about the neighbourhood? We're happy to help."
+#         starts: "2027-01-01"
+#         ends: "2027-03-31"
 
 # "Days off school" sponsor slot (ROADMAP.md item 297), per region, under
 # regions.<region id>.days_off_sponsor. A labelled "No school? Presented by"

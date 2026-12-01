@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), then **601**, **589**, **591**, **602**.
+0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), ~~**601**~~ **DONE** (BeLocal warm-list probe left for the owner), then **589**, **591**, **602**.
 0. ~~**600**~~ **DONE** (2026-12-01), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
 0. ~~**597**~~, ~~**599**~~, ~~**598**~~ **DONE** (2026-11-30), then **589**, **591**.
 0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
@@ -23593,7 +23593,7 @@ pay most to reach, and to what Buttondown now offers for attribution.
      Tests: no filter chip or tag markup on guide pages; the Mount
      Prospect guide lists 3 upcoming events in December.
 
-601. **A Welcome sponsor on each New to Town guide.** Build loop:
+601. ✅ **DONE (2026-12-01), except the probe:** `regions.<id>.welcome_sponsor` in config/sponsors.yaml (business, url, optional line/starts, required ends) replaces the generic sponsor box on that town's `new-to-town` guide only, labelled *"🏡 Welcome to <town>, from <business>"* with a Sponsored tag and `rel="sponsored"`; two running at once for one town stops the build. Priced at $150 a quarter on /sponsor/ ("Welcome sponsor" tier, `payment_links.welcome: null` until the owner adds one) and in SPONSOR_KIT.md, citing BeLocal's model, not its prices. **Not done:** reading BeLocal's articles for partner names into the warm list. That builds an outreach list from a third party's partner roster, so it's the owner's call. **A Welcome sponsor on each New to Town guide.** Build loop:
 
      - Support `kind: welcome_sponsor` in `config/sponsors.yaml`, one per
        town, labelled *"Welcome to <town>, from <business>"*: name, one

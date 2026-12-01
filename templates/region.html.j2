@@ -912,7 +912,12 @@
   {% endif %}
 
   <div class="sponsor">
-    {% if sponsor.is_active_sponsor %}
+    {% if sponsor.welcome_label %}
+    {# ROADMAP.md item 601: the town's Welcome sponsor, on its New to Town guide only. #}
+    <div class="label">🏡 {{ sponsor.welcome_label }} <span class="do-paid">Sponsored</span></div>
+    <h2><a href="{{ sponsor.url }}" rel="sponsored noopener"{% if analytics and analytics.configured %} data-goatcounter-click="welcome-click-{{ region.id }}"{% endif %}>{{ sponsor.title }}</a></h2>
+    {% if sponsor.detail %}<p>{{ sponsor.detail }}</p>{% endif %}
+    {% elif sponsor.is_active_sponsor %}
     <div class="label">💚 Local Recommendation</div>
     <h2>{{ sponsor.title }}</h2>
     {% if sponsor.why %}<p class="why">{{ sponsor.why }}</p>{% endif %}
