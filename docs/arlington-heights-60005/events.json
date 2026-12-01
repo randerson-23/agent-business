@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-01T06:05:25+00:00",
+  "dateModified": "2026-12-01T14:02:46+00:00",
   "numberOfItems": 24,
   "itemListElement": [
     {
@@ -161,9 +161,9 @@
       "position": 6,
       "item": {
         "@type": "Event",
-        "name": "日本語のストーリータイム | Japanese Language Storytime",
+        "name": "Senior Center: Travelogue",
         "startDate": "2026-12-04",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-japanese-language-storytime-2026-12-04",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-04",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -177,7 +177,7 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/227650",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/233830",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
@@ -304,7 +304,7 @@
           "url": "https://www.metropolisarts.com"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Purchase TicketsHoliday Cabaret: A Joyful Twist December 6, 2026: 7:00 PM Join us for a Metropolis tradition with our annual Holiday Cabaret, presented…"
+        "description": "Join us for a Metropolis tradition with our annual Holiday Cabaret, presented alongside our Celebration Singers! Even if the weather outside is frightful,…"
       }
     },
     {
@@ -395,7 +395,7 @@
           "url": "https://www.metropolisarts.com"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Purchase Tickets THE 12 DAMES OF CHRISTMAS WITH ANGELA INGERSOLLDecember 7, 2026, 7:30 pmDecember 8, 2026, 2:00 pmTickets: Standard – $45 Emmy nominee Angela…"
+        "description": "Emmy nominee Angela Ingersoll captures the voices of a dozen divas in a hilarious and heartwarming holiday romp. “The actress with the astonishing voice”…"
       }
     },
     {
@@ -463,9 +463,9 @@
       "position": 16,
       "item": {
         "@type": "Event",
-        "name": "How to Use Your Android Device",
+        "name": "Senior Center: iPhone & iPad Beyond Basics",
         "startDate": "2026-12-09",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-android-device-2026-12-09",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-beyond-basics-2026-12-09",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -479,7 +479,7 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237781",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/234298",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
@@ -575,7 +575,7 @@
           "url": "https://metra.com"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets ($10, five per purchase) go on sale Mon Nov 16 at noon at…"
+        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets are on sale now; check the organiser's page for availability.…"
       }
     },
     {
@@ -696,7 +696,7 @@
           "url": "https://www.metropolisarts.com"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Purchase TicketsDecember 13, 6:30 pm December 20, 6:30 pm December 24, 2:00 pm Limited Performances, Full-Length Production Tickets: Regular $50, Students $26…"
+        "description": "Limited Performances, Full-Length Production Tickets: Regular $50, Students $26 Group Rate: Groups of 8 or more are eligible for a discount. Call 847.577.2121…"
       }
     },
     {
