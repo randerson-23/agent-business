@@ -221,6 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **603** (one cleaning path: town pages still show "Purchase TicketsHoliday…"), **604** (town holiday pages answer "Christmas & Hanukkah events in <town>"; Patch's yearly roundup outranks them), then **605**, **601**, **589**, **591**, **602**.
 0. ~~**600**~~ **DONE** (2026-12-01), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
 0. ~~**597**~~, ~~**599**~~, ~~**598**~~ **DONE** (2026-11-30), then **589**, **591**.
 0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
@@ -23626,6 +23627,69 @@ pay most to reach, and to what Buttondown now offers for attribution.
 
      Test: the footer renders the template variable; the snapshot reads
      a mocked referrals response.
+
+
+#### Research pass 2026-12-01 (hundred-and-seventy-seventh pass)
+
+The build loop shipped 600 (New to Town reads like a welcome). The Dec 3
+preview, rebuilt today, now has **44 things** and a correct sign-ups block
+(*"register by Mon, Dec 7"*, *"SIGN-UPS THIS WEEK AND NEXT"*). This pass
+looks past the email at the **town pages** people land on from search in
+December, and at who outranks them.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Who ranks for Arlington Heights this weekend and for its holiday events** (search *"things to do in Arlington Heights IL this weekend December 2026"*) | Patch calendar event pages (2023–2025), Daily Herald weekly columns, and Eventbrite's foreign copies. Also Patch's evergreen article ***"Arlington Heights Christmas, Hanukkah events, parades, tree lightings"***, a per-town seasonal roundup URL that it refreshes each year. No Within Ten page appears. | A refreshed per-town article is what wins the seasonal query. We already have a per-town holiday page (`/<town>/holiday/`, indexable) with the 2026 data Patch's page lacks, but it's built like an events list, not an answer. |
+| **The town holiday page, read as a searcher (design/UX)** (`docs/arlington-heights-60005/holiday/`, Dec 1) | Its title is *"Holiday Events and Shopping — Arlington Heights"*, followed by the events chrome (tabs, filter chips, *"Clear filters"*, *"Updated automatically"*). Its cards show the **raw blurbs the email fixed**: *"Purchase TicketsHoliday Cabaret: A Joyful Twist December 6, 2026: 7:00 PM…"* and *"Purchase Tickets THE 12 DAMES OF CHRISTMAS WITH ANGELA INGERSOLLDecember 7, 2026, 7:30 pm…"*. Items 586 and 595's cleaning runs only in the email path. The Metra Holiday Train card still says tickets *"go on sale Mon Nov 16 at noon"*, two weeks after the fact. There's no one-glance answer to *when is the tree lighting, the menorah lighting, and where's Santa*. | The seasonal page is the one most likely to be found by search in December, and it shows the mess the email no longer does. |
+| **The sign-up line's name** (`arlington-heights-park-district-events` source: *"Non-Resident Registration"*, with detail *"Non-resident registration for **Winter and Spring programs** opens Tuesday, December 8 at 10AM"*) | The email shows *"Arlington Heights · **Non-Resident Registration** · sign-ups open Tue, Dec 8"*, without saying registration for what or with whom. The source's own text names the agency's programs. | A parent can't tell if it matters to them without clicking. One clause fixes it. |
+
+#### P1 (new)
+
+603. **One cleaning path for every surface.** Build loop: apply
+     `display_title` and `clean_blurb` (items 529, 566, 570, 586, 595,
+     599) wherever an event is rendered or exported: town pages and their
+     views, `/holidays/` and the other hubs, share blocks, `feed.xml`,
+     `weekly.xml`, `events.json`, `calendar.ics` and the per-event `.ics`
+     links. Do it once at load, not per template.
+
+     Tests: Arlington Heights' holiday page shows *"Join us for a
+     Metropolis tradition…"* with no *"Purchase Tickets"*; no file under
+     `docs/` contains *"Purchase Tickets"* followed by a capital letter.
+
+604. **Each town's holiday page answers the seasonal search.** Build loop,
+     for `/<town>/holiday/` from Nov 1 to Jan 1:
+
+     - Title and H1: *"Christmas & Hanukkah events in <town>, <year>"*.
+       Keep *"and shopping"* in the description.
+     - A four-line answer box at the top, from data the build already
+       has: the tree lighting (date, time, place), the menorah lighting
+       (or *"not posted yet; nearby: Old Orchard nightly, Dec 6–11"*),
+       Santa visits (count, link to `/santa/`), and holiday lights
+       (nearest two).
+     - Drop the events chrome as item 600 did for guides; keep the event
+       list below the box.
+     - Add `dateModified` to the page's structured data and *"Updated
+       <date>"* visibly, since freshness is Patch's only edge.
+
+     Tests: Arlington Heights' page title matches the pattern; the box
+     has four lines with real dates, or the stated fallbacks.
+
+#### P2 (new)
+
+605. **Say what a sign-up is for; age out past sale dates.** Build loop:
+
+     - A sign-up line whose title is generic (*"Resident Registration"*,
+       *"Non-Resident Registration"*, *"Registration Opens"*) takes the
+       program from its own detail (*"for Winter and Spring programs"*)
+       and the agency from the source: *"Arlington Heights Park District
+       winter & spring programs · non-residents · sign-ups open Tue, Dec
+       8"*.
+     - An `annual_events` blurb that names an on-sale date drops that
+       sentence once the date has passed (*"Tickets on sale now; check
+       Metra's page for availability"*).
+
+     Tests: the AHPD line names the agency and season; the Metra card has
+     no past sale date after Nov 16.
 
 
 ## Working agreements for autonomous iteration
