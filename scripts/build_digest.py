@@ -1423,10 +1423,14 @@ def fetch_region_sections(
             attendable = not source.get("informational") and not is_informational(
                 item.get("title", ""), item.get("detail", "")
             )
+            # ROADMAP.md item 603: one cleaning path. Title casing and blurb
+            # cleaning happen here, once, so every page, hub, feed and export
+            # shows the same text the email does.
+            clean_detail = clean_blurb(item.get("detail") or "", item.get("title", "")) or ""
             event = {
-                "title": item.get("title", ""),
-                "detail": truncate(item.get("detail", "")),
-                "detail_long": sentence_cut(strip_description_header(item.get("detail", ""))),  # item 373: the /e/ page
+                "title": display_title(item.get("title", "")),
+                "detail": truncate(clean_detail),
+                "detail_long": sentence_cut(strip_description_header(clean_detail)),  # item 373: the /e/ page
                 "url": ics_event_url(source, item),  # untrusted feed text: http(s) only; item 593
                 "date": format_event_date(item.get("date")),
                 "date_iso": parse_event_date_iso(item.get("date")),
@@ -2111,6 +2115,24 @@ def expand_recurring_annual_event(item: dict, region_name: str, today: date) -> 
     return events
 
 
+_ON_SALE_SENTENCE = re.compile(r"[^.!?]*\bgo(?:es)? on sale (?:(?i:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?([A-Z][a-z]{2,8})\.? (\d{1,2})\b.*?[.!?](?=\s|$)")
+
+
+def age_on_sale_sentence(detail: str, today: date) -> str:
+    """ROADMAP.md item 605: once a curated blurb's on-sale date has passed,
+    "Tickets ... go on sale Mon Nov 16 at noon ..." becomes "Tickets are on
+    sale now; check the organiser's page for availability." """
+    def repl(m: re.Match) -> str:
+        try:
+            day = datetime.strptime(f"{m.group(1)[:3]} {m.group(2)} {today.year}", "%b %d %Y").date()
+        except ValueError:
+            return m.group(0)
+        if day > today + timedelta(days=180):
+            day = day.replace(year=today.year - 1)
+        return " Tickets are on sale now; check the organiser's page for availability." if day < today else m.group(0)
+    return _ON_SALE_SENTENCE.sub(repl, detail).strip()
+
+
 def prepare_annual_events(region_cfg: dict, now: datetime) -> dict | None:
     """Curated annual events with real dates (ROADMAP.md Phase 11 #67) -
     the missing third content type. `sources:` is fetched and best-effort;
@@ -2144,6 +2166,8 @@ def prepare_annual_events(region_cfg: dict, now: datetime) -> dict | None:
     today = region_local_date(region, now)
     events = []
     for item in raw_items:
+        if item.get("detail"):
+            item = dict(item, detail=age_on_sale_sentence(item["detail"], today))  # item 605
         if item.get("recurrence"):
             events += expand_recurring_annual_event(item, region_name, today)
             continue
@@ -2684,6 +2708,36 @@ HOLIDAY_TITLE = re.compile(
     re.IGNORECASE,
 )
 HOLIDAY_EVENTS_CAP = 30
+
+
+def holiday_answer_box(town: str, tree: dict | None, menorahs: list[dict], santa_count: int, lights: list[dict], today: date | None = None) -> list[dict]:
+    """ROADMAP.md item 604: four lines answering "Christmas & Hanukkah events
+    in <town>" from data the build already has, each with its stated fallback."""
+    lines = []
+    if tree and tree.get("label"):
+        past = today and tree.get("date_iso") and tree["date_iso"][:10] < today.isoformat()
+        lines.append({"label": "Tree lighting", "text": ("held " if past else "") + tree["label"], "url": tree.get("url")})
+    else:
+        lines.append({"label": "Tree lighting", "text": "date not posted yet", "url": (tree or {}).get("url")})
+    own = [m for m in menorahs if m.get("town") == town and not m.get("outside")]
+    near = [m for m in menorahs if m.get("outside")]
+    if own:
+        m = own[0]
+        lines.append({"label": "Menorah lighting", "text": ", ".join(x for x in (m.get("label"), m.get("place")) if x), "url": m.get("url")})
+    elif near:
+        m = near[0]
+        lines.append({"label": "Menorah lighting", "text": f"not posted yet; nearby: {m.get('place') or m['town']} {(m.get('label') or '').replace('Nightly, ', 'nightly, ')}".strip(), "url": m.get("url")})
+    else:
+        lines.append({"label": "Menorah lighting", "text": "not posted yet", "url": SITE_BASE_URL + "holidays/#menorah"})
+    lines.append({"label": "Santa", "text": f"{santa_count} visit{'' if santa_count == 1 else 's'} in {town} listed" if santa_count else "no visits posted yet in town; see nearby",
+                  "url": SITE_BASE_URL + "santa/"})
+    ordered = [d for d in lights if d.get("town") == town] + [d for d in lights if d.get("town") != town]
+    if ordered:
+        lines.append({"label": "Holiday lights", "text": "; ".join(f"{d['name']}" + (f" ({d['distance']})" if d.get("distance") else "") for d in ordered[:2]),
+                      "url": SITE_BASE_URL + "holidays/#lights"})
+    else:
+        lines.append({"label": "Holiday lights", "text": "none listed yet", "url": SITE_BASE_URL + "holidays/"})
+    return lines
 
 
 def is_holiday_season(now: datetime) -> bool:
@@ -5097,6 +5151,7 @@ def render_region_page(
     empty_follow_label: str | None = None,
     coming_up: list[dict] | None = None,
     welcome_guide: bool = False,
+    answer_box: list[dict] | None = None,
 ) -> str:
     env = get_template_env()
     template = env.get_template("region.html.j2")
@@ -5138,6 +5193,7 @@ def render_region_page(
         answer_block=answer_block,
         last_checked_label=last_checked_label,
         coming_up=coming_up or [],  # item 600
+        answer_box=answer_box or [],  # item 604
         welcome_guide=welcome_guide,
         map_link_url=map_link_url,
         map_embed_url=map_embed_url,
@@ -6153,6 +6209,28 @@ def signups_heading(signups: list[dict], delivery: date) -> str:
     return "📝 SIGN-UPS THIS WEEK AND NEXT" if later else "📝 SIGN-UPS THIS WEEK"
 
 
+_GENERIC_SIGNUP = re.compile(r"^\s*(?:(non[- ]?)?residents?\s+)?registration(?:\s+(?:opens?|begins?|day))?\s*$", re.IGNORECASE)
+_SIGNUP_PROGRAM = re.compile(r"\bfor (?:all |our |the )?((?:[A-Z][a-z]+(?:,? (?:and|&) |, | )?){1,4}(?:programs?|classes|camps?|leagues?|sessions?))", re.IGNORECASE)
+
+
+def signup_title(event: dict) -> str:
+    """ROADMAP.md item 605: a generic sign-up title ("Non-Resident
+    Registration") names the agency (from the source) and the program (from
+    the event's own text): "Arlington Heights Park District winter & spring
+    programs · non-residents"."""
+    title = display_title(event.get("title") or "")
+    m = _GENERIC_SIGNUP.match(event.get("title") or "")
+    if not m:
+        return title
+    prog = _SIGNUP_PROGRAM.search(event.get("detail") or "")
+    agency = re.split(r"\s+[—–-]\s+", event.get("source") or "")[0].strip()
+    if not (prog and agency):
+        return title
+    program = prog.group(1).lower().replace(" and ", " & ")
+    who = "non-residents" if m.group(1) else ("residents" if re.match(r"\s*residents?\b", event.get("title") or "", re.IGNORECASE) else "")
+    return f"{agency} {program}" + (f" · {who}" if who else "")
+
+
 def build_signups_opening(blocks: list[dict], today: date, days: int = 7, per_town: int = 2) -> list[dict]:
     """Events whose registration opens within the next `days` days (today
     included), sessions of the same title at the same venue grouped into one
@@ -6169,8 +6247,9 @@ def build_signups_opening(blocks: list[dict], today: date, days: int = 7, per_to
             if not (today <= opens_date <= today + timedelta(days=days) and (notice or day > opens_date)):
                 continue
             key = ((event["title"] or "").strip().lower(), event.get("venue") or event.get("source") or "", opens_date)
+            title_shown = signup_title(event)  # item 605
             kind = signup_kind(f"{event.get('title') or ''} {event.get('detail') or ''}" if notice else event.get("title") or "")  # item 597
-            group = groups.setdefault(key, {"title": display_title(event["title"]), "url": event.get("url"), "opens": opens_date, "opens_label": opens_date.strftime("%a, %b %-d"), "days": [], "kind": kind,
+            group = groups.setdefault(key, {"title": title_shown, "url": event.get("url"), "opens": opens_date, "opens_label": opens_date.strftime("%a, %b %-d"), "days": [], "kind": kind,
                                             "remind_url": reminder_calendar_url(f"{display_title(event['title'])} {'registration deadline' if kind == 'deadline' else 'sign-up opens'}", opens_date, event.get("url"))})  # item 476
             if not notice:
                 group["days"].append(day)
@@ -10570,14 +10649,18 @@ def main() -> None:
                 holiday_sections.append({"section": "Holiday events", "events": holiday_events})
             if holiday_listings:
                 holiday_sections.append({"section": "Local business listings", "events": holiday_listings})
+            holiday_year = now.year if now.month != 1 else now.year - 1
+            holiday_box = holiday_answer_box(region["name"], tree_lighting, select_menorah_lightings([], {region["name"]: blocks}, holiday_year),
+                                             len(santa_entries[-1]["events"]), load_light_displays(local_today, TOWN_CENTRES), local_today)  # item 604
             holiday_html = render_region_page(
                 region_cfg,
                 holiday_sections,
                 sponsor,
                 [],
                 now,
-                heading=f"Holiday Events and Shopping — {region['name']}",
-                subheading=f"Tree lightings, holiday markets and local shops in {region['name']}, November and December.",
+                heading=f"Christmas & Hanukkah events in {region['name']}, {holiday_year}" if is_holiday_season(now) or (now.month == 1 and now.day == 1) else f"Holiday Events and Shopping — {region['name']}",
+                subheading=f"Tree lightings, menorah lightings, Santa, holiday markets and shopping in {region['name']}, November and December.",
+                answer_box=holiday_box if is_holiday_season(now) else None,
                 empty_message="No holiday events posted yet. We list them here as the town's calendars publish them.",
                 nav_current="holiday",
                 canonical_suffix="holiday/",

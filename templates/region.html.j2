@@ -529,6 +529,9 @@
   .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
   .welcome-note { margin: 10px 0 0; font-size: 15px; }
   .coming-up { margin: 16px 0; }
+  .holiday-answer { margin: 16px 0; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .holiday-answer ul { margin: 0; padding-left: 18px; }
+  .holiday-answer li { margin: 0 0 4px; }
   .coming-up h2 { font-size: 18px; margin: 0 0 6px; }
   .coming-up ul { margin: 0; padding-left: 18px; }
   .coming-up li { margin: 0 0 6px; }
@@ -821,7 +824,15 @@
   </section>
   {% endif %}
 
-  {% if nav_current == "guides" %}
+  {% if answer_box %}
+  {# ROADMAP.md item 604: the seasonal answer at a glance. #}
+  <section class="answer-box holiday-answer" aria-label="At a glance">
+    <ul>{% for l in answer_box %}<li><strong>{{ l.label }}:</strong> {% if l.url %}<a href="{{ l.url }}" rel="noopener">{{ l.text }}</a>{% else %}{{ l.text }}{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if nav_current == "holiday" %}
+  <p class="freshness-note">Updated {{ last_checked_label }}.</p>
+  {% elif nav_current == "guides" %}
   <p class="freshness-note">Checked {{ last_checked_label }}.</p>
   {% else %}
   <p class="freshness-note">Updated automatically — last checked {{ last_checked_label }}.</p>
@@ -913,7 +924,7 @@
     {% endif %}
   </div>
 
-  {% if available_tags and nav_current != "guides" %}
+  {% if available_tags and nav_current not in ("guides", "holiday") %}
   <div class="filter-bar" role="group" aria-label="Filter events">
     {% for tag in available_tags %}
     <button type="button" class="filter-chip" data-tag="{{ tag.id }}" aria-pressed="false">
@@ -1001,7 +1012,7 @@
           {% if item.online %}<div class="recurrence-note">🖥 Online</div>{% endif %}
           {% set card_text = item.card_detail if item.card_detail is defined else item.detail %}
         {% if card_text %}<p class="detail">{{ card_text }}</p>{% endif %}
-          {% if item.tag_badges and nav_current != "guides" %}
+          {% if item.tag_badges and nav_current not in ("guides", "holiday") %}
           <div class="tag-row">
             {% for tag in item.tag_badges %}<span class="tag-badge" style="background: var(--hue-{{ tag.hue }}-bg); color: var(--hue-{{ tag.hue }}-ink);">{{ tag.emoji }} {{ tag.label }}</span>{% endfor %}
           </div>

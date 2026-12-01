@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **603** (one cleaning path: town pages still show "Purchase TicketsHoliday…"), **604** (town holiday pages answer "Christmas & Hanukkah events in <town>"; Patch's yearly roundup outranks them), then **605**, **601**, **589**, **591**, **602**.
+0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), then **601**, **589**, **591**, **602**.
 0. ~~**600**~~ **DONE** (2026-12-01), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
 0. ~~**597**~~, ~~**599**~~, ~~**598**~~ **DONE** (2026-11-30), then **589**, **591**.
 0. ~~**594**~~, ~~**593**~~, ~~**595**~~, ~~**596**~~ **DONE** (2026-11-30), then **589**, **591**. (Were the Dec 3 preview faults: a show misdated to Dec 6, ICS blurbs cut at the fold and links to the feed file, ticket boilerplate, an indoor concert tagged Outdoor; **before Wed Dec 2's build**), then **589**, **591**.
@@ -23645,7 +23645,7 @@ December, and at who outranks them.
 
 #### P1 (new)
 
-603. **One cleaning path for every surface.** Build loop: apply
+603. ✅ **DONE (2026-12-01):** `fetch_region_sections` applies `display_title` and `clean_blurb` once when it builds each event, so town pages, hubs, feeds, `events.json`, `calendar.ics` and the per-event .ics links all carry the cleaned text. A local build finds no "Purchase Tickets" + capital outside `docs/previews/` (CI's live data is the real check). **One cleaning path for every surface.** Build loop: apply
      `display_title` and `clean_blurb` (items 529, 566, 570, 586, 595,
      599) wherever an event is rendered or exported: town pages and their
      views, `/holidays/` and the other hubs, share blocks, `feed.xml`,
@@ -23656,7 +23656,7 @@ December, and at who outranks them.
      Metropolis tradition…"* with no *"Purchase Tickets"*; no file under
      `docs/` contains *"Purchase Tickets"* followed by a capital letter.
 
-604. **Each town's holiday page answers the seasonal search.** Build loop,
+604. ✅ **DONE (2026-12-01):** Nov 1 – Jan 1 the town holiday page is titled *"Christmas & Hanukkah events in <town>, <year>"* and opens with `holiday_answer_box`'s four lines (tree lighting, or "held …" once past / "date not posted yet"; the town's menorah lighting or *"not posted yet; nearby: Westfield Old Orchard nightly, Sun Dec 6 – Fri Dec 11"*; Santa visit count linking `/santa/`; the nearest two light displays, the town's own first). Filter chips and per-card tags are gone there too; the page says *"Updated <date>"* and already carried `dateModified`. **Each town's holiday page answers the seasonal search.** Build loop,
      for `/<town>/holiday/` from Nov 1 to Jan 1:
 
      - Title and H1: *"Christmas & Hanukkah events in <town>, <year>"*.
@@ -23676,7 +23676,7 @@ December, and at who outranks them.
 
 #### P2 (new)
 
-605. **Say what a sign-up is for; age out past sale dates.** Build loop:
+605. ✅ **DONE (2026-12-01):** `signup_title` turns a generic title into *"Arlington Heights Park District winter & spring programs · non-residents"* when the event's own text names the programs (unchanged otherwise); `age_on_sale_sentence` replaces a curated blurb's past *"go on sale Mon Nov 16 …"* sentence with *"Tickets are on sale now; check the organiser's page for availability."* **Say what a sign-up is for; age out past sale dates.** Build loop:
 
      - A sign-up line whose title is generic (*"Resident Registration"*,
        *"Non-Resident Registration"*, *"Registration Opens"*) takes the
