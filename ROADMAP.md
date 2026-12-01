@@ -221,6 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **311** (Winter outdoors, **due Dec 15**; sources in pass 178) with **606** (snow-day block), **546**, **547**, then **607**, **589**, **591**, **602**.
 0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), ~~**601**~~ **DONE** (BeLocal warm-list probe left for the owner), then **589**, **591**, **602**.
 0. ~~**600**~~ **DONE** (2026-12-01), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
 0. ~~**597**~~, ~~**599**~~, ~~**598**~~ **DONE** (2026-11-30), then **589**, **591**.
@@ -23690,6 +23691,59 @@ December, and at who outranks them.
 
      Tests: the AHPD line names the agency and season; the Metra card has
      no past sale date after Nov 16.
+
+
+#### Research pass 2026-12-01, evening (hundred-and-seventy-eighth pass)
+
+The build loop shipped 601 and 603–605 today: one cleaning path, holiday
+pages that answer the seasonal search, and a Welcome sponsor on each New
+to Town guide. The answer box works: Palatine's page reads *"Tree
+lighting: held Saturday, November 21, 4–7 PM, Towne Square · Menorah
+lighting: not posted yet; nearby: Westfield Old Orchard… · Santa: 3
+visits"*. This pass checks the **winter** queue, and finds a dated item
+nobody has picked up.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Item 311, "Winter outdoors", is due Dec 15 and still open** (ROADMAP build queue; `docs/` has no winter-outdoors page; items 546 and 547 open; 514's Rainout Line reader built) | 311 (rinks, sled hills and whether they're open, per town) has sat in the queue since October with a **Dec 15** date. 546 (MPPD's two outdoor rinks) and 547 (*"⛸ Skate this weekend"* in Dec–Feb issues) depend on it. AHPD floods rinks **Dec 15 – Feb 15**. | The first snow brings the season's biggest local searches (*"sledding hills near me"*, *"outdoor ice rinks Arlington Heights"*), and the page doesn't exist two weeks out. |
+| **Sled hills per town, from the districts' own pages** (ahpd.org *Ice rinks & sled hills*; dpparks.org *Ice skating and sledding*; Palatine Park District sledding listings; River Trails Park District's Woodland Trails; Patch's Palatine sledding guide; WBEZ's 45 Chicago sled hills; Time Out Chicago; Macaroni KID Schaumburg's winter guide) | **Arlington Heights**: Nickol Knoll and Sunset Meadows (status on AHPD's page; Rainout Line has a sled extension). **Des Plaines**: Arndt Park, *"unsupervised sledding daily until 10 PM, if conditions permit"*, with a **lights-on / lights-off** open signal. **Mount Prospect**: Woodland Trails Park (Euclid at Wolf Rd), with River Trails Park District; adults must accompany children, no skis or snowboards. **Palatine**: Margreth Riemer Reservoir (Quentin & Wood) and the Dutch Schultz Recreation Area (512 W. Northwest Hwy). Competitors are city-wide (WBEZ, Time Out) or one-off (Patch's Palatine guide, Macaroni KID Schaumburg). | Everything 311 needs, from first-party pages, is findable now. No one has a current, per-town, open-or-closed page for these towns. |
+| **Snow-day rules people search for** (mountprospect.org *Parking information* and *Request overnight parking permission*; Des Plaines' code on American Legal) | Mount Prospect bans on-street parking **2–6 AM** every night, except **6 PM Friday – 7:30 AM Monday**. Residents can request overnight permission online (marked zones still ticketed). The Emerson Street Deck's top level closes Nov–Apr. No Mount Prospect snow-emergency rule turned up; other towns weren't found in one search. | A plain *"snow day in <town>"* block (parking rules, the district's closings page, open sled hills, indoor ideas) is the utility page that brings readers back each storm. That's retention, at no owner cost. |
+| **The holiday answer box, read again (design/UX)** (`docs/palatine-60067/holiday/`, Dec 1) | It works, but one line measures from the wrong town: Palatine's page says *"Willow Hill Lights (**≈ 3 mi from Wheeling**)"*. The distance comes from the display's nearest covered town, not from the page's own town. | A Palatine reader reads it as close; it's about 10 miles from Palatine. |
+
+**Re-ranked:** **311** goes to the top of the build queue (due Dec 15),
+with **546** and **547**, using the sources above.
+
+#### P1 (new)
+
+606. **A "Snow day" block on each town's winter page.** Build loop, as
+     part of 311's page, from first-party pages only (`confirmed_via`):
+
+     - The village's winter parking rule (Mount Prospect: no on-street
+       parking 2–6 AM except Fri 6 PM – Mon 7:30 AM; request permission
+       online), linking to the village page. Other towns' rules once
+       probed or confirmed by search (item 554); a town without a
+       confirmed rule shows only the link to its village's parking page.
+     - The school districts' closings pages (from item 328's district
+       list).
+     - Sled hills with any live status (AHPD via the Rainout Line, item
+       514; Des Plaines' Arndt Park *"open when the lights are on, until
+       10 PM"*), and the town's indoor ideas.
+     - Add a *"❄️ Snow day?"* link to the email's information box when the
+       forecast for the coming weekend shows 2 inches or more of snow.
+
+     Tests: Mount Prospect's block states the 2–6 AM rule with its
+     source; a town with no confirmed rule shows only the link; the email
+     line appears for a fixture forecast of 3 inches, not for 0.5.
+
+#### P3 (new)
+
+607. **Distances measured from the page's own town.** On a town page
+     (holiday answer box, lights, nearby cards), compute *"≈ N mi"* from
+     that town's own center, not from the nearest covered town. The
+     combined email keeps the nearest-town form.
+
+     Test: Willow Hill reads *"≈ 10 mi"* (or the computed value) on
+     Palatine's page, and *"≈ 3 mi from Wheeling"* in the email.
 
 
 ## Working agreements for autonomous iteration
