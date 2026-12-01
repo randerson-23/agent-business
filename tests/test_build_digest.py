@@ -206,7 +206,7 @@ def test_render_sponsor_page_labels_each_tier_by_what_gates_it():
     html = build_digest.render_sponsor_page([], datetime(2026, 6, 10, 15, tzinfo=timezone.utc))  # outside the Holiday listing's season
     assert "Gated by" not in html
     assert html.count("Value grows with: Newsletter reach") == 3  # Event Promo, Weekly Spot, Starter
-    assert html.count("Value grows with: Site traffic &amp; search presence") == 2  # Annual Partner, Neighborhood Authority
+    assert html.count("Value grows with: Site traffic &amp; search presence") == 3  # Welcome sponsor (item 601), Annual Partner, Neighborhood Authority
 
 
 def test_render_sponsor_page_states_the_founding_partner_rate():
@@ -8804,3 +8804,21 @@ def test_signup_lines_name_their_program_and_past_sale_dates_age_out():
     after = build_digest.age_on_sale_sentence(metra, date(2026, 12, 1))
     assert "Nov 16" not in after and "Tickets are on sale now" in after and after.endswith("See Metra's page.")
     assert build_digest.age_on_sale_sentence(metra, date(2026, 11, 10)) == metra
+
+
+def test_welcome_sponsor_on_its_town_guide_only_within_its_dates():
+    # ROADMAP.md item 601.
+    cfg = {"regions": {"mount-prospect-60056": {"welcome_sponsor": {"business": "Example Realty", "url": "https://example.com/", "line": "Happy to help.",
+                                                                      "starts": "2027-01-01", "ends": "2027-03-31"}}}}
+    assert build_digest.build_welcome_sponsor(cfg, "mount-prospect-60056", "Mount Prospect", date(2026, 12, 31)) is None
+    w = build_digest.build_welcome_sponsor(cfg, "mount-prospect-60056", "Mount Prospect", date(2027, 2, 1))
+    assert w["welcome_label"] == "Welcome to Mount Prospect, from Example Realty"
+    assert build_digest.build_welcome_sponsor(cfg, "mount-prospect-60056", "Mount Prospect", date(2027, 4, 1)) is None
+    assert build_digest.build_welcome_sponsor(cfg, "palatine-60067", "Palatine", date(2027, 2, 1)) is None
+    two = {"regions": {"mount-prospect-60056": {"welcome_sponsor": [cfg["regions"]["mount-prospect-60056"]["welcome_sponsor"], {"business": "Other", "url": "https://o.example/", "ends": "2027-02-28"}]}}}
+    import pytest
+    with pytest.raises(ValueError):
+        build_digest.build_welcome_sponsor(two, "mount-prospect-60056", "Mount Prospect", date(2027, 2, 1))
+    mp = next(c for c in build_digest.load_regions() if c["region"]["id"] == "mount-prospect-60056")
+    html = build_digest.render_region_page(mp, [], w, [], datetime(2027, 2, 1, 12, tzinfo=timezone.utc), nav_current="guides", canonical_suffix="guides/new-to-town/")
+    assert "Welcome to Mount Prospect, from Example Realty" in html and 'rel="sponsored noopener"' in html and "Sponsor This Spot" not in html

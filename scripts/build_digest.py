@@ -4010,6 +4010,18 @@ SPONSOR_TIERS = [
         "recommended": True,
     },
     {
+        # ROADMAP.md item 601: new-mover reach, the slot BeLocal-style mailers sell.
+        "name": "Welcome sponsor",
+        "payment_key": "welcome",
+        "price": "$150 per quarter, one business per town",
+        "gated_by": "Site traffic & search presence",
+        "detail": (
+            "\"Welcome to [town], from [you]\": your name, one line and a link on your town's New to Town "
+            "guide, the page newcomers find when they search for refuse pickup, library cards and schools. "
+            "One business per town. Built for agents, movers, dentists, pediatricians and home services."
+        ),
+    },
+    {
         "name": "Neighborhood Authority",
         "price": "$5,000/year, one business per region",
         "gated_by": "Site traffic & search presence",
@@ -9032,6 +9044,33 @@ def build_days_off_sponsor(sponsors_cfg: dict, region_id: str, local_today: date
     return {"title": str(entry["title"]).strip(), "url": str(entry["url"]).strip(), "detail": str(entry.get("detail") or "").strip()}
 
 
+def build_welcome_sponsor(sponsors_cfg: dict, region_id: str, town: str, local_today: date) -> dict | None:
+    """ROADMAP.md item 601: the Welcome sponsor on a town's New to Town guide,
+    `welcome_sponsor:` under the region in config/sponsors.yaml (one entry, or
+    a list): `business`, `url`, optional `line`, `starts`, `ends` (the last day;
+    without one it never shows). Shown only within its dates, labelled
+    "Welcome to <town>, from <business>". Two running for one town at once is
+    a config mistake and stops the build."""
+    raw = sponsors_cfg.get("regions", {}).get(region_id, {}).get("welcome_sponsor")
+    entries = raw if isinstance(raw, list) else [raw] if isinstance(raw, dict) else []
+    live = []
+    for e in entries:
+        if not isinstance(e, dict) or not str(e.get("business") or "").strip() or not safe_http_url(e.get("url")):
+            continue
+        starts, ends = _parse_promo_day(e.get("starts")), _parse_promo_day(e.get("ends"))
+        if ends is None or ends < local_today or (starts and starts > local_today):
+            continue
+        live.append(e)
+    if len(live) > 1:
+        raise ValueError(f"config/sponsors.yaml: {len(live)} welcome_sponsor entries run at once for {region_id}; one per town.")
+    if not live:
+        return None
+    e = live[0]
+    business = str(e["business"]).strip()
+    return {"title": business, "url": safe_http_url(e["url"]), "detail": str(e.get("line") or "").strip(),
+            "welcome_label": f"Welcome to {town}, from {business}", "is_active_sponsor": False}
+
+
 ELECTION_DAY_URL = "https://www.cookcountyclerkil.gov/"
 
 
@@ -10540,10 +10579,11 @@ def main() -> None:
 
         if guides:
             for guide in guides:
+                welcome = build_welcome_sponsor(sponsors_cfg, region_id, region["name"], local_today) if guide["slug"] == "new-to-town" else None  # item 601
                 guide_html = render_region_page(
                     region_cfg,
                     [{"section": "What's inside", "events": guide["items"]}],
-                    sponsor,
+                    welcome or sponsor,
                     [],
                     now,
                     heading=guide["title"],
