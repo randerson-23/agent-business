@@ -824,13 +824,32 @@
   </section>
   {% endif %}
 
+  {% if winter_panel %}
+  {# ROADMAP.md items 311/606: what's open, from the park district's own word. #}
+  <section class="holiday-answer winter-panel" aria-label="Status">
+    <ul>
+      {% for u in winter_panel.updates %}<li>{% if u.url %}<a href="{{ u.url }}" rel="noopener">{{ u.text }} &rarr;</a>{% else %}{{ u.text }}{% endif %}</li>{% endfor %}
+      {% for l in winter_panel.live_status %}<li><a href="{{ l.url }}" rel="noopener">{{ l.text }}</a> <small>{{ l.source }}</small></li>{% endfor %}
+      {% if not winter_panel.updates and not winter_panel.live_status %}<li>No status posted right now. <a href="{{ winter_panel.status_url }}" rel="noopener">Check the park district's page &rarr;</a></li>{% endif %}
+      {% if winter_panel.season_note %}<li>{{ winter_panel.season_note }}</li>{% endif %}
+    </ul>
+  </section>
+  {% if winter_panel.parking %}
+  <section class="coming-up snow-day" aria-labelledby="snow-day-h">
+    <h2 id="snow-day-h">❄️ Snow day in {{ region.name }}</h2>
+    <ul>
+      {% if winter_panel.parking.text %}<li><strong>Parking:</strong> {{ winter_panel.parking.text }} <a href="{{ winter_panel.parking.url }}" rel="noopener">Village page &rarr;</a></li>{% else %}<li><a href="{{ winter_panel.parking.url }}" rel="noopener">The village's parking rules &rarr;</a></li>{% endif %}
+    </ul>
+  </section>
+  {% endif %}
+  {% endif %}
   {% if answer_box %}
   {# ROADMAP.md item 604: the seasonal answer at a glance. #}
   <section class="answer-box holiday-answer" aria-label="At a glance">
     <ul>{% for l in answer_box %}<li><strong>{{ l.label }}:</strong> {% if l.url %}<a href="{{ l.url }}" rel="noopener">{{ l.text }}</a>{% else %}{{ l.text }}{% endif %}</li>{% endfor %}</ul>
   </section>
   {% endif %}
-  {% if nav_current == "holiday" %}
+  {% if nav_current in ("holiday", "winter-outdoors") %}
   <p class="freshness-note">Updated {{ last_checked_label }}.</p>
   {% elif nav_current == "guides" %}
   <p class="freshness-note">Checked {{ last_checked_label }}.</p>
@@ -929,7 +948,7 @@
     {% endif %}
   </div>
 
-  {% if available_tags and nav_current not in ("guides", "holiday") %}
+  {% if available_tags and nav_current not in ("guides", "holiday", "winter-outdoors") %}
   <div class="filter-bar" role="group" aria-label="Filter events">
     {% for tag in available_tags %}
     <button type="button" class="filter-chip" data-tag="{{ tag.id }}" aria-pressed="false">
@@ -999,7 +1018,7 @@
            makes the date machine-readable in the visible markup itself.
            data-date-iso stays - item 200's client-side script reads it. #}
         <article class="card{% if item.attendable == false %} card-informational{% endif %}" id="{{ item.anchor_id }}" data-tags="{{ item.tags|join(',') }}" data-date-iso="{{ item.date_iso or '' }}">
-          {% if nav_current != "guides" and item.attendable != false %}
+          {% if nav_current not in ("guides", "winter-outdoors") and item.attendable != false %}
           {# ROADMAP.md Phase 11 #63: My Weekend is for dated events -
                offering to add "Find your school district" or a guide's
                own title to it made no sense, since guide items and the
@@ -1017,7 +1036,7 @@
           {% if item.online %}<div class="recurrence-note">🖥 Online</div>{% endif %}
           {% set card_text = item.card_detail if item.card_detail is defined else item.detail %}
         {% if card_text %}<p class="detail">{{ card_text }}</p>{% endif %}
-          {% if item.tag_badges and nav_current not in ("guides", "holiday") %}
+          {% if item.tag_badges and nav_current not in ("guides", "holiday", "winter-outdoors") %}
           <div class="tag-row">
             {% for tag in item.tag_badges %}<span class="tag-badge" style="background: var(--hue-{{ tag.hue }}-bg); color: var(--hue-{{ tag.hue }}-ink);">{{ tag.emoji }} {{ tag.label }}</span>{% endfor %}
           </div>
@@ -1085,6 +1104,7 @@
     <a href="{{ hub_url }}sensory-friendly/">Sensory-friendly events</a>.
     {% if newsletter and newsletter.event_form_url %}<a href="{{ newsletter.event_form_url }}" rel="noopener">Add your event, free</a>.{% endif %}
     {% if winter_in_season %}<a href="{{ region_base_url }}winter-break/">Winter break camps</a>.{% endif %}
+    {% if winter_outdoors_in_season %}<a href="{{ region_base_url }}winter-outdoors/">Sledding &amp; outdoor rinks</a>.{% endif %}
     {% if holiday_in_season %}<a href="{{ region_base_url }}holiday/">Holiday events and shopping</a>, <a href="{{ hub_url }}holidays/">all towns' tree lightings</a>.{% endif %}
     <br>Generated {{ generated_at }}.
     {% if analytics and analytics.configured %}<br>Visits counted with privacy-first, cookie-free analytics — no personal data collected.{% endif %}

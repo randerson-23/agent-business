@@ -385,3 +385,27 @@ venues:
   - name: "Metropolis Performing Arts Centre"
     street_address: "111 W Campbell Street"
     source_url: "https://www.metropolisarts.com/visit/"
+
+# ROADMAP.md item 311: the Winter outdoors page (Dec 1 - Feb 28), from AHPD's own
+# "Ice Rinks & Sled Hills" page (read via search, 2026-12-02). Live status comes
+# from the Rainout Line (item 514) and feed posts; nothing is inferred from weather.
+winter_outdoors:
+  source_url: "https://www.ahpd.org/ice-rinks-sled-hills/"
+  confirmed_via: "search, 2026-12-02 (ahpd.org Ice Rinks & Sled Hills page)"
+  season_note: "The park district makes ice from December 15 to February 15, weather permitting. Sled hills open when there is enough snow cover for safe sledding."
+  status_url: "https://www.ahpd.org/ice-rinks-sled-hills/"
+  sled_hills:
+    - name: "Nickol Knoll Park sled hill"
+      where: "3800 N. Kennicott Ave. (at the baseball field)"
+      note: "Sledding only in designated areas where sled hill rules signs are posted."
+      url: "https://www.ahpd.org/location/nickol-knoll-park/"
+    - name: "Green Slopes sled hill"
+      url: "https://www.ahpd.org/ice-rinks-sled-hills/"
+    - name: "Heritage Park sled hill"
+      url: "https://www.ahpd.org/location/heritage-park/"
+    - name: "Sunset Meadows sled hill"
+      url: "https://www.ahpd.org/ice-rinks-sled-hills/"
+  rinks:
+    - name: "Outdoor rinks: Arlington Ridge Center, Camelot, Heritage (two), Hickory Meadows, Pioneer"
+      note: "Each rink is set for free skate or hockey. Skating on ponds and lakes is not allowed."
+      url: "https://www.ahpd.org/ice-rinks-sled-hills/"
