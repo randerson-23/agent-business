@@ -175,5 +175,13 @@
       "open_rate": 1.0,
       "click_rate": 0.0
     }
+  },
+  {
+    "timestamp": "2026-12-02T17:49:05.523134+00:00",
+    "subject": "Des Plaines tree lighting with Santa \u00b7 45 things",
+    "buttondown_id": "em_4a73jf57fy83p8xmv9vx3apmjp",
+    "region": "combined",
+    "mode": "schedule",
+    "pre_send_subscriber_count": 1
   }
 ]
