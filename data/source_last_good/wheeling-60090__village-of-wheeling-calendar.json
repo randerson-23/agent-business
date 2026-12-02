@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02T14:03:13+00:00",
+ "fetched_at": "2026-12-02T22:01:50+00:00",
  "items": [
   {
    "date": "20261202T183000",
@@ -66,11 +66,27 @@
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {
+   "date": "20261209T130000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2251",
+   "end_date": "20261209T235959",
+   "title": "12/9/26 Agenda-Special BOFPC",
+   "uid": "2251",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
    "date": "20261209T180000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2246",
    "end_date": "20261209T203000",
    "title": "Santa on Your Street - Day 3",
    "uid": "2246",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20261210T130000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2252",
+   "end_date": "20261210T235959",
+   "title": "12/10/26 Agenda-Special BOFPC",
+   "uid": "2252",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {
@@ -101,7 +117,7 @@
    "date": "20261212T140000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2243",
    "end_date": "20261212T170000",
-   "title": "Lolliop Lane",
+   "title": "Lollipop Lane",
    "uid": "2243",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
@@ -463,22 +479,6 @@
    "end_date": "20270719T235959",
    "title": "Village Board Meeting",
    "uid": "2219",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
-  {
-   "date": "20270802T183000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2014",
-   "end_date": "20270802T235900",
-   "title": "Village Board Regular Meeting",
-   "uid": "2014",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
-  {
-   "date": "20270802T183000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2220",
-   "end_date": "20270802T235959",
-   "title": "Village Board Meeting",
-   "uid": "2220",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

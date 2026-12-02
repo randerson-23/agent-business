@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Wheeling</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 37 of 42 configured sources. 1 source is shown from its last update, up to 24 hours ago.</description>
-  <lastBuildDate>Wed, 02 Dec 2026 14:03:13 +0000</lastBuildDate>
+  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 38 of 42 configured sources. 1 source is shown from its last update, up to 32 hours ago.</description>
+  <lastBuildDate>Wed, 02 Dec 2026 22:01:50 +0000</lastBuildDate>
   <item>
     <title>Wheeling: Coloring Club</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-coloring-club-2026-12-02</link>
@@ -429,6 +429,14 @@ Complete and return a volunteer craft kit by the end of the month to count towar
     <source url="https://indiantrails.libnet.info/event/17102018">Indian Trails Public Library — Events</source>
   </item>
   <item>
+    <title>Wheeling: 12/9/26 Agenda-Special BOFPC</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-12-9-26-agenda-special-bofpc-2026-12-09</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-12-9-26-agenda-special-bofpc-2026-12-09</guid>
+    <description>https://www.wheelingil.gov/calendar.aspx?EID=2251 Official listing: https://www.wheelingil.gov/calendar.aspx?CID=14</description>
+    <pubDate>Wed, 09 Dec 2026 13:00:00 +0000</pubDate>
+    <source url="https://www.wheelingil.gov/calendar.aspx?CID=14">Village of Wheeling — Calendar</source>
+  </item>
+  <item>
     <title>Wheeling: Knitting for Beginners</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-knitting-for-beginners-2026-12-09</link>
     <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-knitting-for-beginners-2026-12-09</guid>
@@ -436,15 +444,6 @@ Complete and return a volunteer craft kit by the end of the month to count towar
  Learn the basic skills needed to start your knitting journey. Materials provided. Official listing: https://indiantrails.libnet.info/event/17127807</description>
     <pubDate>Wed, 09 Dec 2026 13:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/17127807">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
-    <title>Wheeling: Office Hours w/ Cook County Clerk's Office</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-office-hours-w-cook-county-clerk-s-office-2026-12-09</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-office-hours-w-cook-county-clerk-s-office-2026-12-09</guid>
-    <description>Wednesday, December 09 2026 2:00pm - 4:00pm 
- Learn about voting registration, vital records, real estate/tax sevices as well as veterans services. Visitors… Official listing: https://indiantrails.libnet.info/event/17826126</description>
-    <pubDate>Wed, 09 Dec 2026 14:00:00 +0000</pubDate>
-    <source url="https://indiantrails.libnet.info/event/17826126">Indian Trails Public Library — Events</source>
   </item>
 </channel>
 </rss>
