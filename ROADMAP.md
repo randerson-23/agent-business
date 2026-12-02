@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **311** (Winter outdoors, **due Dec 15**; sources in pass 178) with **606** (snow-day block), **546**, **547**, then **607**, **589**, **591**, **602**.
+0. ~~**311**~~, ~~**546**~~ **DONE**, **606** partly (2026-12-02), then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), ~~**601**~~ **DONE** (BeLocal warm-list probe left for the owner), then **589**, **591**, **602**.
 0. ~~**600**~~ **DONE** (2026-12-01), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
 0. ~~**597**~~, ~~**599**~~, ~~**598**~~ **DONE** (2026-11-30), then **589**, **591**.
@@ -16113,7 +16113,7 @@ two quiet months ahead.
 
 #### P2 (new)
 
-311. **A "Winter outdoors" page per town: rinks, sled hills and whether
+311. ✅ **DONE (2026-12-02):** `/<town>/winter-outdoors/` (Dec 1 – Feb 28, in the sitemap, linked from the town footer) for the four towns with `winter_outdoors:` config read from the park districts' own pages via search: Arlington Heights (Nickol Knoll, Green Slopes, Heritage, Sunset Meadows hills; six rinks; ice Dec 15 – Feb 15), Des Plaines (Arndt Park hill, lights-on rule; neighbourhood rinks), Mount Prospect (River Trails' Woodland Trails hill with free sleds; MPPD's Golf Club and Beau Drive rinks), Palatine (Dutch Schultz 9 AM – 9 PM; Margreth Riemer Reservoir). Status at the top: feed posts about rinks or sledding within a week, plus the Rainout Line (item 514); otherwise *"No status posted right now"* and a link. Never inferred from weather. Wheeling and Elk Grove Village: no first-party sled or rink page found, so no page. **A "Winter outdoors" page per town: rinks, sled hills and whether
      they're open.** Build loop.
      - **Data:** a `winter_outdoors:` block per region config: rink
        parks, sled hills (lighted or not), rules, and the season window,
@@ -22448,7 +22448,7 @@ skating**, the one winter activity that doesn't depend on the weather.
      Tests: only public-skate sessions are kept, the evergreen fallback
      renders when no schedule is readable, and the warm-host reason is set.
 
-546. **Mount Prospect's outdoor rinks into item 311.** Build loop. Add the
+546. ✅ **DONE (2026-12-02), without the daily re-probe:** both rinks render with mppd.org's own wording, *"Closed for the season (as the park district's page last said)"*; a status change still needs a config edit or a feed post. **Mount Prospect's outdoor rinks into item 311.** Build loop. Add the
      **Mt. Prospect Golf Club** and **Beau Drive** rinks to Mount
      Prospect's `winter_outdoors:` block, with mppd.org's *Outdoor Ice
      Rinks* page as `source_url`. Show their status **only as that page
@@ -23715,7 +23715,7 @@ with **546** and **547**, using the sources above.
 
 #### P1 (new)
 
-606. **A "Snow day" block on each town's winter page.** Build loop, as
+606. **PARTLY DONE (2026-12-02):** Mount Prospect's winter-outdoors page has a *"❄️ Snow day"* block with the village's rule from its own pages: no street parking 2–6 AM every night; permission online or by phone before 2 AM, up to five nights a month, none for 24 hours after 2"+ of snow. **Correction to pass 178:** the *"6 PM Friday – 7:30 AM Monday"* exception is the Emerson Street deck's free weekend overnight parking, not an on-street exception. A town with only `parking_url` shows the link. **Still open:** the school districts' closings pages (no district list exists in config yet), other towns' rules, and the email's *"❄️ Snow day?"* line on a 2"+ forecast. **A "Snow day" block on each town's winter page.** Build loop, as
      part of 311's page, from first-party pages only (`confirmed_via`):
 
      - The village's winter parking rule (Mount Prospect: no on-street

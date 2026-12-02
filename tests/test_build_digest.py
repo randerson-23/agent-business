@@ -8822,3 +8822,26 @@ def test_welcome_sponsor_on_its_town_guide_only_within_its_dates():
     mp = next(c for c in build_digest.load_regions() if c["region"]["id"] == "mount-prospect-60056")
     html = build_digest.render_region_page(mp, [], w, [], datetime(2027, 2, 1, 12, tzinfo=timezone.utc), nav_current="guides", canonical_suffix="guides/new-to-town/")
     assert "Welcome to Mount Prospect, from Example Realty" in html and 'rel="sponsored noopener"' in html and "Sponsor This Spot" not in html
+
+
+def test_winter_outdoors_page_window_status_and_snow_day():
+    # ROADMAP.md items 311, 546 and 606.
+    assert build_digest.winter_outdoors_season(datetime(2026, 12, 1, 18, tzinfo=timezone.utc))
+    assert build_digest.winter_outdoors_season(datetime(2027, 2, 28, 18, tzinfo=timezone.utc))
+    assert not build_digest.winter_outdoors_season(datetime(2026, 11, 30, 18, tzinfo=timezone.utc))
+    assert not build_digest.winter_outdoors_season(datetime(2027, 3, 1, 18, tzinfo=timezone.utc))
+    regions = {c["region"]["id"]: c for c in build_digest.load_regions()}
+    today = date(2026, 12, 20)
+    post = {"title": "Sledding hills are open today", "date_iso": "2026-12-19T08:00:00", "url": "https://www.mppd.org/news/x", "source": "Mt. Prospect Park District"}
+    mp = build_digest.prepare_winter_outdoors(regions["mount-prospect-60056"], [{"events": [post, {"title": "Book club", "date_iso": "2026-12-19"}]}], today)
+    assert mp["updates"] == [{"text": "Update from Mt. Prospect Park District, Sat Dec 19: Sledding hills are open today", "url": "https://www.mppd.org/news/x"}]
+    assert [c["title"] for c in mp["rinks"]] == ["Mt. Prospect Golf Club rink", "Beau Drive rink"]
+    assert "Closed for the season" in mp["rinks"][0]["detail"]  # item 546: only as the page states it
+    assert "2 to 6 AM" in mp["parking"]["text"] and mp["parking"]["url"].startswith("https://www.mountprospect.org/")
+    assert build_digest.prepare_winter_outdoors(regions["palatine-60067"], [], today)["parking"] is None
+    linked = build_digest.prepare_winter_outdoors({"winter_outdoors": {**regions["palatine-60067"]["winter_outdoors"], "snow_day": {"parking_url": "https://www.palatine.il.us/parking"}}}, [], today)
+    assert linked["parking"] == {"text": None, "url": "https://www.palatine.il.us/parking"}  # no confirmed rule: the link only
+    assert build_digest.prepare_winter_outdoors(regions["wheeling-60090"], [], today) is None
+    html = build_digest.render_region_page(regions["mount-prospect-60056"], [{"section": "Sled hills", "events": mp["sled_hills"]}], {"title": "Sponsor this spot", "detail": "", "url": ""}, [],
+                                           datetime(2026, 12, 20, 18, tzinfo=timezone.utc), nav_current="winter-outdoors", canonical_suffix="winter-outdoors/", winter_panel=mp)
+    assert "Snow day in Mount Prospect" in html and "Sledding hills are open today" in html and 'class="tray-star"' not in html

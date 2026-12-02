@@ -5164,6 +5164,7 @@ def render_region_page(
     coming_up: list[dict] | None = None,
     welcome_guide: bool = False,
     answer_box: list[dict] | None = None,
+    winter_panel: dict | None = None,
 ) -> str:
     env = get_template_env()
     template = env.get_template("region.html.j2")
@@ -5206,6 +5207,8 @@ def render_region_page(
         last_checked_label=last_checked_label,
         coming_up=coming_up or [],  # item 600
         answer_box=answer_box or [],  # item 604
+        winter_panel=winter_panel,  # item 311
+        winter_outdoors_in_season=winter_outdoors_season(now) and bool(region_cfg.get("winter_outdoors")),
         welcome_guide=welcome_guide,
         map_link_url=map_link_url,
         map_embed_url=map_embed_url,
@@ -6686,6 +6689,8 @@ def collect_sitemap_urls(region_summaries: list[dict], issues: list[dict] | None
             urls.append(base + "holiday/")
         if r.get("winter_break"):
             urls.append(base + "winter-break/")
+        if r.get("winter_outdoors"):
+            urls.append(base + "winter-outdoors/")
         if r.get("guide_slugs"):
             urls.append(base + "guides/")
             urls += [base + f"guides/{slug}/" for slug in r["guide_slugs"]]
@@ -8974,6 +8979,53 @@ WINTER_BREAK_TITLE = re.compile(
 )
 
 
+def winter_outdoors_season(now: datetime) -> bool:
+    """ROADMAP.md item 311: the Winter outdoors page is live Dec 1 - Feb 28/29."""
+    today = now.astimezone(LOCAL_TZ).date()
+    return today.month in (12, 1, 2)
+
+
+_WINTER_STATUS = re.compile(r"\b(?:ice\s+)?rinks?\b.{0,40}\b(?:open|closed|close)\b|\b(?:open|closed)\b.{0,40}\brinks?\b|\bsled(?:ding)?\s+hills?\b|\bsledding\b", re.IGNORECASE)
+
+
+def prepare_winter_outdoors(region_cfg: dict, blocks: list[dict], today: date, live_status: list[dict] | None = None) -> dict | None:
+    """ROADMAP.md items 311/546/606: a town's sled hills and rinks from its park
+    district's own page (`winter_outdoors:` in the region config, with
+    `confirmed_via`), live updates from its feeds and Rainout Line, and its
+    snow-day parking rule. None for a town without configured data."""
+    cfg = region_cfg.get("winter_outdoors") or {}
+    source = safe_http_url(cfg.get("source_url"))
+    if not (source and str(cfg.get("confirmed_via") or "").strip() and (cfg.get("sled_hills") or cfg.get("rinks"))):
+        return None
+
+    def cards(entries: list, tags: list[str]) -> list[dict]:
+        out = []
+        for e in entries or []:
+            url = safe_http_url(e.get("url")) or source
+            if not e.get("name") or is_roundup_url(url):
+                continue
+            detail = " ".join(x for x in (f"{e['where']}." if e.get("where") else "", e.get("note") or "", f"Status: {e['status']}." if e.get("status") else "") if x).strip()
+            out.append({"title": str(e["name"]), "detail": detail, "url": url, "tags": tags, "tag_badges": [], "attendable": True, "winter_status": e.get("status")})
+        return out
+
+    updates = []
+    for b in blocks:
+        for e in b.get("events") or []:
+            day = _event_day(e)
+            if day is None or not (today - timedelta(days=7) <= day <= today + timedelta(days=7)) or not _WINTER_STATUS.search(e.get("title") or ""):
+                continue
+            updates.append({"text": f"Update from {e.get('source') or 'the park district'}, {day.strftime('%a %b')} {day.day}: {display_title(e['title'])}", "url": e.get("url")})
+    snow = cfg.get("snow_day") or {}
+    parking = None
+    if snow.get("parking") and str(snow.get("parking_confirmed_via") or "").strip() and safe_http_url(snow.get("parking_url")):
+        parking = {"text": str(snow["parking"]).strip(), "url": safe_http_url(snow["parking_url"])}
+    elif safe_http_url(snow.get("parking_url")):
+        parking = {"text": None, "url": safe_http_url(snow["parking_url"])}
+    return {"source_url": source, "status_url": safe_http_url(cfg.get("status_url")) or source, "season_note": str(cfg.get("season_note") or "").strip(),
+            "sled_hills": cards(cfg.get("sled_hills"), ["outdoor", "free"]), "rinks": cards(cfg.get("rinks"), ["outdoor", "free"]),
+            "updates": updates[:3], "live_status": live_status or [], "parking": parking}
+
+
 def winter_break_season(now: datetime) -> bool:
     today = now.astimezone(LOCAL_TZ).date()
     return today.month in (11, 12) or (today.month == 1 and today.day <= 4)
@@ -10749,6 +10801,26 @@ def main() -> None:
             (winter_dir / "index.html").write_text(winter_html, encoding="utf-8")
             logger.info("Wrote %s (%d event%s)", winter_dir / "index.html", len(winter_events), "" if len(winter_events) == 1 else "s")
 
+        # ROADMAP.md item 311: Winter outdoors, Dec 1 - Feb 28, for a town with configured data.
+        winter_outdoors = prepare_winter_outdoors(region_cfg, blocks, local_today, live_status) if winter_outdoors_season(now) else None
+        if winter_outdoors:
+            wo_sections = [sec for sec in ({"section": "Sled hills", "events": winter_outdoors["sled_hills"]}, {"section": "Outdoor ice rinks", "events": winter_outdoors["rinks"]}) if sec["events"]]
+            wo_html = render_region_page(
+                region_cfg, wo_sections, sponsor, [], now,
+                heading=f"Sledding and outdoor skating in {region['name']}",
+                subheading=f"Sled hills and outdoor rinks in {region['name']}, from the park district's own pages, with any update it posts.",
+                nav_current="winter-outdoors",
+                og_title=f"Sledding hills & outdoor rinks, {region['name']}"[:60],
+                canonical_suffix="winter-outdoors/",
+                guides_url=guides_url, directory_url=directory_url, things_to_do_url=things_to_do_url,
+                newsletter=newsletter, analytics=analytics,
+                winter_panel=winter_outdoors,
+            )
+            wo_dir = region_dir / "winter-outdoors"
+            wo_dir.mkdir(parents=True, exist_ok=True)
+            (wo_dir / "index.html").write_text(wo_html, encoding="utf-8")
+            logger.info("Wrote %s (%d sled hill(s), %d rink(s))", wo_dir / "index.html", len(winter_outdoors["sled_hills"]), len(winter_outdoors["rinks"]))
+
         # ROADMAP.md item 158: the evergreen answer to "what is there to do
         # here at all" - seeded from material already curated for
         # evergreen/guides rather than new prose, deduplicated across the two.
@@ -10799,6 +10871,7 @@ def main() -> None:
                 "guide_slugs": [g["slug"] for g in guides],
                 "holiday": holiday_live,
                 "winter_break": winter_live,
+                "winter_outdoors": bool(winter_outdoors),  # item 311
                 "guides": [{"slug": g["slug"], "title": g["title"]} for g in guides],
             }
         )

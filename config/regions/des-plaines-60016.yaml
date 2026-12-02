@@ -416,3 +416,21 @@ venues:
   - name: "Des Plaines Theatre"
     street_address: "1476 Miner Street"
     source_url: "https://desplainestheatre.com/plan-your-visit-des-plaines/"
+
+# ROADMAP.md item 311: Winter outdoors, from the Des Plaines Park District's own
+# Sledding and Ice Skating pages (read via search, 2026-12-02).
+winter_outdoors:
+  source_url: "https://www.dpparks.org/winter/"
+  confirmed_via: "search, 2026-12-02 (dpparks.org Sledding and Ice Skating pages)"
+  season_note: "Sledding and skating are unsupervised, daily until 10 PM, if conditions permit."
+  status_url: "https://www.dpparks.org/sledding/"
+  sled_hills:
+    - name: "Arndt Park sled hill"
+      where: "1990 White St."
+      note: "Lights on: the hill is open. Lights off: closed. Sledding only inside the fenced area."
+      url: "https://www.dpparks.org/sledding/"
+  rinks:
+    - name: "Neighbourhood outdoor rinks, including Arndt Park"
+      where: "Arndt Park, 1990 White St., and three other parks"
+      note: "Unsupervised skating daily until 10 PM when the ice is ready; the park district's page says when rinks open."
+      url: "https://www.dpparks.org/ice-skating/"

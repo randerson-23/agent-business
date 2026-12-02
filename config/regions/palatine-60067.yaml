@@ -445,3 +445,18 @@ guides:
 # the Palatine library's own page lists only its two branches (3600 Lexington Drive and 1585
 # Rand Road), not the main building the feed's `venue_name` names, so no row is guessed.
 venues: []
+
+# ROADMAP.md item 311: Winter outdoors, from the Palatine Park District's own park
+# pages (read via search, 2026-12-02). No rink details posted there yet.
+winter_outdoors:
+  source_url: "https://www.palatineparks.org/parks_trails/robert-dutch-schultz-park/"
+  confirmed_via: "search, 2026-12-02 (palatineparks.org park pages)"
+  sled_hills:
+    - name: "Dutch Schultz Recreation Area sled hill"
+      where: "512 W. Northwest Hwy."
+      note: "Open 9 AM to 9 PM in winter; unsupervised; no bumps, jumps or moguls; sledding in designated areas only."
+      url: "https://www.palatineparks.org/parks_trails/robert-dutch-schultz-park/"
+    - name: "Margreth Riemer Reservoir sled hill"
+      where: "Quentin Rd & Wood St (745 W. Wood St.)"
+      note: "One of the highest points in Palatine."
+      url: "https://www.palatineparks.org/parks_trails/margreth-riemer-park/"

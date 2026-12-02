@@ -568,3 +568,32 @@ venues:
   - name: "Mount Prospect Public Library"
     street_address: "125 S Emerson St"
     source_url: "https://mppl.org/"
+
+# ROADMAP.md items 311/546/606: Winter outdoors, from mppd.org's Outdoor Ice Rinks
+# page, River Trails Park District's Woodland Trails Sled Hill page and the
+# village's parking pages (all read via search, 2026-12-02). Rink status is only
+# what mppd.org says.
+winter_outdoors:
+  source_url: "https://www.mppd.org/outdoor-ice-rink/"
+  confirmed_via: "search, 2026-12-02 (mppd.org, rtpd.org, mountprospect.org)"
+  status_url: "https://www.mppd.org/outdoor-ice-rink/"
+  sled_hills:
+    - name: "Woodland Trails sled hill (River Trails Park District)"
+      where: "Woodland Trails Park, 1500 E. Euclid Ave. (east side, north of Euclid on Wolf Rd)"
+      note: "Unsupervised; no skis or snowboards; children should come with an adult. Free sleds at the bottom of the hill all winter. Overflow parking at Grace Lutheran Church when the Wolf Rd lot is closed."
+      url: "https://www.rtpd.org/woodland-trails-ice-rink-sled-hill/"
+  rinks:
+    - name: "Mt. Prospect Golf Club rink"
+      where: "600 S. See-Gwun Ave."
+      note: "Bring your own skates; needs freezing temperatures."
+      status: "Closed for the season (as the park district's page last said)"
+      url: "https://www.mppd.org/outdoor-ice-rink/"
+    - name: "Beau Drive rink"
+      where: "600 Beau Dr."
+      note: "Bring your own skates; no restrooms."
+      status: "Closed for the season (as the park district's page last said)"
+      url: "https://www.mppd.org/outdoor-ice-rink/"
+  snow_day:
+    parking: "No parking on village streets from 2 to 6 AM, every night. You can ask for permission online or at (847) 870-5656 before 2 AM (up to five nights a month), but none is granted for 24 hours after 2 inches or more of snow. The Emerson Street deck allows free overnight parking from 6 PM Friday to 7:30 AM Monday."
+    parking_url: "https://www.mountprospect.org/community/parking-information"
+    parking_confirmed_via: "search, 2026-12-02 (mountprospect.org Parking Information and overnight parking request pages)"
