@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **610** (ticketed shows without a time aren't kid-tagged; time from text), **611** (AHML times and blurbs), **612** (hero count, closure agencies): all from the Dec 23 preview, **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**608**~~ (Wheeling probe pending), ~~**609**~~ **DONE** (2026-12-02), then **547** and **606**'s email line, then **607**, **589**, **591**, **602**.
 0. ~~**311**~~, ~~**546**~~ **DONE**, **606** partly (2026-12-02), then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), ~~**601**~~ **DONE** (BeLocal warm-list probe left for the owner), then **589**, **591**, **602**.
@@ -23800,6 +23801,67 @@ pages (item 554's rule).
 
      Tests: the page's first content line isn't a status message; no
      *".."* in any rendered address; the title matches the pattern.
+
+
+#### Research pass 2026-12-02, evening (hundred-and-eightieth pass)
+
+The Dec 3 issue is scheduled (*"Des Plaines tree lighting with Santa · 45
+things"*, recorded 17:49 UTC). The build loop finished 608 and 609 and
+fixed the per-reader test draft (532). Open: 547, 606's email line, 607,
+589, 591, 602. The next special is the **Dec 23 winter-break issue**, so
+this pass reads its preview again, now with three more weeks of data, and
+re-checks whether search engines know the site.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 23 preview, re-read (design/UX)** (`docs/previews/2026-12-23/`, built Dec 2) | Now *"Winter break: two weeks of things to do · 22 ideas"*, and the Metropolis showcase sits correctly on **Wed Dec 30** (598). Four faults. (1) The hero says ***"22 things to do in 4 towns"*** and then lists **five** town names. (2) **Don't miss** leads with *"🧒 The Second City's Nut-Cracking Holiday Revue · Sun Dec 27"*, still kid-tagged and with no time: Metropolis's feed gives only a date (DTSTART `20261227`, a run to Jan 1, times in the text: *"7:30pm… 5:00pm & 7:30pm"*), so item 567's *"7 PM or later"* rule never fires. (3) Arlington Heights' library events (*"Winter Games"*, *"Science of Snow"*, *"Not-Quite New Year's Dance Party"*) show **no time and no description**. (4) The closures line reads *"Des Plaines: Closed for the Christmas Holiday Thu · Des Plaines: Library Closed Thu–Fri"*: two Des Plaines entries, and the first doesn't say *what* is closed. | The winter-break issue covers two weeks and is the year's most-planned-around. A kid-tagged comedy revue as the first pick, and library events with no time, are the faults readers act on. |
+| **Arlington Heights Memorial Library's source** (`config/regions/arlington-heights-60005.yaml`, `html_events` on ahml.info/attend/events; `data/source_last_good/…arlington-heights-memorial-library-events.json`) | The scraper reads the calendar's titles and dates only. Every AHML entry has `detail: ""` and a date with **no time**. Each title links to a modal at `/scheduling/reservation/<id>`, which holds the time and description. | AHML is one of the biggest family sources in the largest town covered. Its cards are the weakest in every issue. |
+| **Is the site findable yet?** (searches *"withintenmiles.com" OR "Within Ten" Mount Prospect weekend guide*; earlier `site:withintenmiles.com`) | Still **no result** for the domain or the name, in a search where Eventbrite's foreign copies fill all 20 slots. Items 516–517 (thin pages, Brave URL list) shipped. The owner's Bing / Search Console steps in *Needs Ryan* remain the gate. | Findability still depends on one owner step, not more building. Recorded, with no new item, so the next pass doesn't re-derive it. |
+
+#### P1 (new)
+
+610. **Ticketed shows with no known time aren't kid-friendly by default,
+     and get their time from the text.** Build loop:
+
+     - Extend item 567's rule: an event from a ticketed venue
+       (`TICKETED_VENUE_DOMAINS`) with **no start time** and no family
+       signal loses `kid_friendly`, just as an evening one does.
+     - For an all-day or date-only event at a ticketed venue, take the
+       **first time listed for that date** in its own text (*"Sunday,
+       December 27th, 2026 | 7:30pm"* → 7:30 PM), and show it on the card
+       and in Don't miss.
+
+     Tests: the revue loses the 🧒 tag and shows *"Sun Dec 27 · 7:30 PM"*
+     in the Dec 23 preview; a date-only library storytime keeps its tag.
+
+611. **Times and descriptions for Arlington Heights library events.**
+     Build loop:
+
+     - Probe first for a feed: ahml.info's calendar may offer iCal or RSS
+       (Drupal Calendar often does). If one exists, switch the source to
+       it.
+     - Otherwise, read each listed event's `/scheduling/reservation/<id>`
+       page once a day (cached by ID, like item 598's), for its start time
+       and first sentence.
+
+     Tests: a fixture reservation page yields a time and a blurb; an
+     unchanged ID isn't re-fetched the same day.
+
+#### P2 (new)
+
+612. **The hero counts what it lists; closures say what's closed.** Build
+     loop:
+
+     - The *"N things to do in M towns"* line counts the towns it names.
+       A town listed only for a camp or hub line counts, or is not named.
+       The two must agree.
+     - A closure line names the agency, not just the town: *"Des Plaines
+       city offices: closed Thu · Des Plaines library: closed Thu–Fri"*.
+       Take the agency from the source (village/city, library, park
+       district).
+
+     Tests: the Dec 23 preview's hero names as many towns as it counts;
+     the two Des Plaines closures name their agencies.
 
 
 ## Working agreements for autonomous iteration
