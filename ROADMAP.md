@@ -221,6 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **608** (snow-day rules for Arlington Heights, Palatine, Des Plaines; Elk Grove Village winter page; Wheeling probe), **609** (winter page polish), with **547** and **606**'s email line, then **607**, **589**, **591**, **602**.
 0. ~~**311**~~, ~~**546**~~ **DONE**, **606** partly (2026-12-02), then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), ~~**601**~~ **DONE** (BeLocal warm-list probe left for the owner), then **589**, **591**, **602**.
 0. ~~**600**~~ **DONE** (2026-12-01), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
@@ -23744,6 +23745,60 @@ with **546** and **547**, using the sources above.
 
      Test: Willow Hill reads *"≈ 10 mi"* (or the computed value) on
      Palatine's page, and *"≈ 3 mi from Wheeling"* in the email.
+
+
+#### Research pass 2026-12-02 (hundred-and-seventy-ninth pass)
+
+The build loop shipped 311 and 546 overnight, so `/<town>/winter-outdoors/`
+is live for four towns. 606's snow-day block is done for Mount Prospect
+only. This pass reads the new page, then confirms the other towns' parking
+rules and the missing towns' sled hills from search-indexed first-party
+pages (item 554's rule).
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The winter-outdoors page, read as a parent (design/UX)** (`docs/mount-prospect-60056/winter-outdoors/`, Dec 2) | Good content: Woodland Trails' rules and free sleds, both MPPD rinks, and the village's 2–6 AM parking rule with the 2-inch exception. Three faults. The page opens with ***"No status posted right now. Check the park district's page →"*** above everything, which reads like an error. Addresses end in a double period (*"600 S. See-Gwun Ave.."*, *"600 Beau Dr.."*). There is **no page for Wheeling or Elk Grove Village**. The title, *"Sledding and outdoor skating in Mount Prospect"*, is fine, but searches say *"sledding hills"* and *"outdoor ice rinks"*. | The first snow decides whether this page is found. A first line that reads like an error loses the visitor it was built for. |
+| **Parking rules for the other towns** (vah.com *Parking* and *Winter seasonal reminders*; Patch Arlington Heights on the snow rules; palatine.il.us *Overnight Parking* (/292) and *Snow Plowing Facts* (/256); Des Plaines' city code on American Legal, snow routes; cityrulelookup.com, not used) | **Arlington Heights** (village site): no overnight parking **2–5 AM** without a permit, and no overnight requests are granted after **2 inches** of snow. Patch adds *"no parking on village streets after two inches of snowfall until cleared"*. **Palatine** (village site): up to **5 overnight periods a month** with prior approval from the Police Desk. A 24-hour ban after 2 inches appears only on a third-party site, so it isn't used. **Des Plaines** (city code): designated **snow routes** (e.g. Algonquin Rd, Des Plaines Ave to Elmhurst Rd); no first-party citywide overnight rule found. Wheeling and Elk Grove Village weren't found. | Three of six towns can get a sourced rule now. The rest show only a link to their village's parking page, as 606 specifies. |
+| **Sled hills for the missing towns** (elkgroveparks.org *Sledding and ice skating* and *Udall Park* pages; Macaroni KID Schaumburg's winter guide) | **Elk Grove Village**: **Udall Park** (811 Willow Ln) and **Roosevelt Park** (241 Wellington Ave), dawn to dusk, no attendant, *"do not sled on the back side of the hill"*. The district's **Ice-Line, 847-690-1179**, gives conditions. **Wheeling**: nothing indexed for the Wheeling Park District. | Elk Grove Village can have its page now. Wheeling needs a probe. |
+
+#### P1 (new)
+
+608. **Snow-day rules and sled hills for every town.** Build loop, filling
+     606 and 311 from the first-party pages above:
+
+     - **Arlington Heights**: *"No overnight parking 2–5 AM without a
+       permit; no overnight permission after 2 inches of snow"*, linking
+       vah.com's parking page.
+     - **Palatine**: *"Overnight parking up to 5 times a month with
+       approval from the Police Desk"*, linking palatine.il.us/292. Add a
+       snow ban only once the village's own page or code states it.
+     - **Des Plaines**: *"Snow routes: no parking during snow clearing on
+       designated routes"*, linking the city code section.
+     - **Elk Grove Village**: create its winter-outdoors page with Udall
+       Park and Roosevelt Park, their rules, and the Ice-Line for
+       conditions (phone, linked as `tel:`). Its parking line links the
+       village's page until a rule is confirmed.
+     - **Wheeling**: probe the Wheeling Park District for sled hills and
+       rinks. Until then, no page (not an empty one).
+
+     Tests: each confirmed rule carries `confirmed_via`; Elk Grove
+     Village's page lists two hills; no town page shows an unsourced rule.
+
+#### P2 (new)
+
+609. **Winter page polish.** Build loop:
+
+     - Move *"No status posted right now"* out of the first line. Show
+       status per facility (*"Status: none posted today"*), and put the
+       park district link under the heading as *"Live status: <district>'s
+       page"*.
+     - Fix the double period after addresses that already end in a
+       period.
+     - Title and H1: *"Sledding hills and outdoor ice rinks in <town>,
+       2026–27"*. Keep the description.
+
+     Tests: the page's first content line isn't a status message; no
+     *".."* in any rendered address; the title matches the pattern.
 
 
 ## Working agreements for autonomous iteration
