@@ -8,12 +8,12 @@ This script is that test, run from CI (test-send.yml), which holds the API key:
 1. create the issue as a **draft** (`status: draft`, never scheduled or sent),
    with the conditional body from docs/combined-email-conditional.html;
 2. send that draft through the send-draft endpoint to ONE reader: the
-   `BUTTONDOWN_TEST_RECIPIENT` secret if set, otherwise (item 532) the list's
-   only subscriber, or the one tagged `owner`, by subscriber ID. Nobody else.
+   `BUTTONDOWN_TEST_RECIPIENT` secret if set, otherwise (item 532, as fixed 2026-12-02) the one
+   subscriber tagged `owner`, by that subscriber's address. Nobody else.
 
 It never calls the live-send path: no `scheduled`/`about_to_send` status and no
-live-send header. When it can't name one certain reader (several subscribers
-and none tagged `owner`) it says so and exits 0. Compare what arrives with
+live-send header. When it can't name one certain reader (no single subscriber
+tagged `owner`) it says so and exits 0, before creating any draft. Compare what arrives with
 /email-preview/<town>.html for the recipient's town tag, then record the
 result in config/newsletter.yaml (`per_reader_email.verified`).
 """
@@ -43,20 +43,23 @@ def draft_payload(subject: str, body: str) -> dict:
 
 
 def pick_test_subscriber(api_key: str, get=requests.get) -> tuple[str | None, str]:
-    """ROADMAP.md item 532: without a test-recipient secret, the test goes to a
-    subscriber by **ID** (the field send-draft takes) only when that reader is
-    certain: exactly one active subscriber, or one tagged `owner`. Anything
-    else returns (None, reason). Never logs or returns an email address."""
+    """ROADMAP.md item 532 (follow-up, 2026-12-02): without a test-recipient secret, the test
+    goes only to the one subscriber tagged `owner`. Buttondown's send-draft
+    takes email addresses, not subscriber IDs (the ID form failed with
+    `recipient_invalid` on Nov 25 and Dec 2), so this returns that subscriber's
+    address, which is never logged. "The list's only subscriber" is no longer
+    enough: that could be a real reader, not the owner. Anything else returns
+    (None, reason)."""
     resp = get(BUTTONDOWN_SUBSCRIBERS_URL, headers={"Authorization": f"{BUTTONDOWN_AUTH_SCHEME} {api_key}"}, params={"type": "regular"}, timeout=30)
     if not resp.ok:
         return None, f"listing subscribers failed ({resp.status_code})"
     results = (resp.json() or {}).get("results") or []
     owners = [r for r in results if "owner" in (r.get("tags") or [])]
-    if len(owners) == 1 and owners[0].get("id"):
-        return str(owners[0]["id"]), "the subscriber tagged owner"
-    if len(results) == 1 and results[0].get("id"):
-        return str(results[0]["id"]), "the list's only subscriber"
-    return None, f"{len(results)} subscribers and no single one tagged owner; not sending a test to an unknown reader"
+    if len(owners) == 1 and str(owners[0].get("email_address") or "").strip():
+        return str(owners[0]["email_address"]).strip(), "the subscriber tagged owner"
+    if len(owners) > 1:
+        return None, f"{len(owners)} subscribers are tagged owner; tag exactly one, or set the BUTTONDOWN_TEST_RECIPIENT secret"
+    return None, "no subscriber is tagged owner; tag your own subscription `owner` in Buttondown, or set the BUTTONDOWN_TEST_RECIPIENT secret"
 
 
 def create_draft(api_key: str, subject: str, body: str, post=requests.post) -> str:
@@ -91,12 +94,12 @@ def main() -> int:
     if not api_key:
         print("::notice::BUTTONDOWN_API_KEY is not set - no test draft sent.")
         return 0
-    if not recipient:  # item 532: by subscriber ID, no new secret
+    if not recipient:  # item 532: the owner-tagged subscriber, no new secret
         recipient, why = pick_test_subscriber(api_key)
         if not recipient:
             print(f"::notice::No test draft sent: {why}.")
             return 0
-        logger.info("Test draft goes to %s (by subscriber ID).", why)
+        logger.info("Test draft goes to %s.", why)  # never the address itself
     body = CONDITIONAL_PATH.read_text(encoding="utf-8")
     subject = extract_subject(SUBJECT_SOURCE.read_text(encoding="utf-8"))
     email_id = create_draft(api_key, subject, body)

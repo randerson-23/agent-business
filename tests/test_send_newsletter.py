@@ -580,8 +580,8 @@ def test_per_reader_body_is_used_only_once_verified(tmp_path):
     assert sn.per_reader_verified() is False  # the repository's own config starts off
 
 
-def test_test_draft_goes_to_one_certain_subscriber_by_id(capsys):
-    # ROADMAP.md item 532.
+def test_test_draft_goes_only_to_the_owner_tagged_subscriber(capsys):
+    # ROADMAP.md item 532 (fixed 2026-12-02): send-draft takes addresses; never a lone real reader.
     import send_test_draft as st
 
     class R:
@@ -594,13 +594,25 @@ def test_test_draft_goes_to_one_certain_subscriber_by_id(capsys):
             return {"results": self._r, "count": len(self._r)}
 
     one = [{"id": "sub_1", "email_address": "someone@example.com", "tags": ["town:mount-prospect-60056"]}]
-    assert st.pick_test_subscriber("k", get=lambda *a, **k: R(one)) == ("sub_1", "the list's only subscriber")
+    rid, why = st.pick_test_subscriber("k", get=lambda *a, **k: R(one))
+    assert rid is None and "tag your own subscription `owner`" in why and "@" not in why
     two = one + [{"id": "sub_2", "email_address": "reader@example.com", "tags": []}]
-    rid, why = st.pick_test_subscriber("k", get=lambda *a, **k: R(two))
-    assert rid is None and "not sending a test to an unknown reader" in why
+    assert st.pick_test_subscriber("k", get=lambda *a, **k: R(two))[0] is None
     tagged = [one[0], dict(two[1], tags=["owner"])]
-    assert st.pick_test_subscriber("k", get=lambda *a, **k: R(tagged))[0] == "sub_2"
-    assert "@" not in why
+    assert st.pick_test_subscriber("k", get=lambda *a, **k: R(tagged)) == ("reader@example.com", "the subscriber tagged owner")
+    both = [dict(one[0], tags=["owner"]), dict(two[1], tags=["owner"])]
+    rid, why = st.pick_test_subscriber("k", get=lambda *a, **k: R(both))
+    assert rid is None and "tag exactly one" in why
+
+
+def test_test_draft_without_an_owner_exits_cleanly_before_any_draft(monkeypatch, capsys):
+    import send_test_draft as st
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "k")
+    monkeypatch.delenv("BUTTONDOWN_TEST_RECIPIENT", raising=False)
+    monkeypatch.setattr(st, "pick_test_subscriber", lambda key: (None, "no subscriber is tagged owner"))
+    monkeypatch.setattr(st, "create_draft", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no draft")))
+    assert st.main() == 0
+    assert "No test draft sent" in capsys.readouterr().out
 
 
 def test_tracking_state_records_only_tracking_fields_and_never_fails():
