@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-01T22:05:41+00:00",
+ "fetched_at": "2026-12-02T03:02:14+00:00",
  "items": [
-  {
-   "date": "20261201T103000",
-   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
-   "end_date": "20261201T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Wildlife Connections",
-   "url": "https://fpdcc.com/event/wildlife-connections/2026-12-01/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261202T093000",
    "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
@@ -187,17 +176,6 @@
    "url": "https://fpdcc.com/event/wildlife-connections/2026-12-15/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261216T090000",
-   "detail": "Fitness Hikes are for those looking to get some exercise outdoors. Fitness hikes will be faster paced with little to no stopping or interpretation. 1 mile. Led by University of Illinois Master Naturalist Roberta Jannsen. Ages 55 & up.",
-   "end_date": "20261216T090000",
-   "lat": 41.89585788,
-   "lon": -87.83089023,
-   "title": "Senior Fitness Walk",
-   "url": "https://fpdcc.com/event/fitness-hike-3/",
-   "venue_city": "",
-   "venue_name": "Thatcher Woods"
   },
   {
    "date": "20261216T093000",
@@ -660,6 +638,28 @@
    "url": "https://fpdcc.com/event/winter-play-date/",
    "venue_city": "Barrington Hills",
    "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20261229T103000",
+   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
+   "end_date": "20261229T120000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Wildlife Connections",
+   "url": "https://fpdcc.com/event/wildlife-connections/2026-12-29/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20261229T103000",
+   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
+   "end_date": "20261229T120000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Wildlife Connections",
+   "url": "https://fpdcc.com/event/wildlife-connections/2026-12-29/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 32 of 36 configured sources. 1 source is shown from its last update, up to 8 hours ago.</description>
-  <lastBuildDate>Tue, 01 Dec 2026 22:05:41 +0000</lastBuildDate>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 32 of 36 configured sources. 1 source is shown from its last update, up to 13 hours ago.</description>
+  <lastBuildDate>Wed, 02 Dec 2026 03:02:14 +0000</lastBuildDate>
   <item>
     <title>Palatine: Keep the Wreath Red</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-keep-the-wreath-red-2026-12-01</link>
@@ -358,6 +358,14 @@
     <source url="https://fpdcc.com/event/seasonal-science/">Forest Preserves of Cook County — north</source>
   </item>
   <item>
+    <title>Palatine: Crabtree Hygge</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-crabtree-hygge-2027-01-31</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-crabtree-hygge-2027-01-31</guid>
+    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Celebrate the Danish tradition of coziness with hot chocolate and relaxing activities. Official listing: https://fpdcc.com/event/crabtree-hygge/</description>
+    <pubDate>Sun, 31 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://fpdcc.com/event/crabtree-hygge/">Forest Preserves of Cook County — north</source>
+  </item>
+  <item>
     <title>Palatine: Sweetheart Ball: Boots and Bows</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-sweetheart-ball-boots-and-bows-2027-02-05</link>
     <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-sweetheart-ball-boots-and-bows-2027-02-05</guid>
@@ -396,14 +404,6 @@
     <description>1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April. Official listing: https://www.palatine.il.us/217/Farmers-Market</description>
     <pubDate>Sat, 20 Feb 2027 09:00:00 +0000</pubDate>
     <source url="https://www.palatine.il.us/217/Farmers-Market">Palatine</source>
-  </item>
-  <item>
-    <title>Palatine: Puzzle Palooza</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-puzzle-palooza-2027-02-26</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-puzzle-palooza-2027-02-26</guid>
-    <description>Join us and compete in a jigsaw competition! Grab your team and get ready to compete against other teams to see who can complete the same jigsaw puzzle the… Official listing: https://www.saltcreekpd.com/event/puzzle-palooza-3/</description>
-    <pubDate>Fri, 26 Feb 2027 17:45:00 +0000</pubDate>
-    <source url="https://www.saltcreekpd.com/event/puzzle-palooza-3/">Salt Creek Rural Park District — Events</source>
   </item>
 </channel>
 </rss>

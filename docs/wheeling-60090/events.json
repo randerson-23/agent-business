@@ -2,166 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Wheeling — Within Ten",
-  "dateModified": "2026-12-01T22:05:41+00:00",
-  "numberOfItems": 80,
+  "dateModified": "2026-12-02T03:02:14+00:00",
+  "numberOfItems": 76,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Wildlife Connections",
-        "startDate": "2026-12-01T10:30:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-wildlife-connections-2026-12-01",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://fpdcc.com/event/wildlife-connections/2026-12-01/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Forest Preserves of Cook County",
-          "url": "https://fpdcc.com"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Stop by the visitor center to learn about reptiles, mammals and birds from the residents of…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Paint and Steep Tea",
-        "startDate": "2026-12-01T14:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-paint-and-steep-tea-2026-12-01",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17101420",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 01 2026 2:00pm - 4:00pm \n Reserved for Adult Indian Trails Library cardholders only. Join us for a monthly painting program with teaching…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Alcohol Marker Basics for Coloring",
-        "startDate": "2026-12-01T18:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-alcohol-marker-basics-for-coloring-2026-12-01",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17045693",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 01 2026 6:00pm - 7:30pm \n Learn about alcohol markers and how to use them in your own coloring. Bring your own markers or use ours."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Resume Review & Career Coaching Appointments",
-        "startDate": "2026-12-01T18:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-resume-review-career-coaching-appointments-2026-12-01",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17101987",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 01 2026 6:00pm - 7:00pm \n Kickstart your career with a one-hour resume review with a career specialist. Resume Review and Career Coaching…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "Writers Workshop",
-        "startDate": "2026-12-01T18:30:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-writers-workshop-2026-12-01",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/14284495",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 01 2026 6:30pm - 8:45pm \n Share your work with others in a supportive atmosphere at this monthly community writers group led by author…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Coloring Club",
@@ -192,7 +38,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Waterless Snowglobes",
@@ -223,7 +69,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Jewelry Making Extravaganza",
@@ -254,7 +100,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Paint and Steep Tea",
@@ -285,7 +131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Plan Commission Meeting",
@@ -315,7 +161,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Google Sheets",
@@ -347,7 +193,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Office Hours with Congressman Brad Schneider's Office",
@@ -378,7 +224,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Social Services | Servicios Sociales",
@@ -409,7 +255,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Monogrammed Throw Blankets",
@@ -440,7 +286,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Evening Book Discussion",
@@ -471,7 +317,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Night Owls",
@@ -502,7 +348,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Peer Jury",
@@ -532,7 +378,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "High School Book Club | Grades 9-12",
@@ -563,7 +409,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Babytime!",
@@ -594,7 +440,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Wonderful Walkers",
@@ -625,7 +471,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -655,7 +501,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "ESL Tea & Talk",
@@ -686,7 +532,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Family Movie: Minions and Monsters",
@@ -717,7 +563,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Puzzle Exchange",
@@ -748,7 +594,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -778,7 +624,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "What’s On The Menu?",
@@ -808,7 +654,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Winter Bonfire",
@@ -838,7 +684,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Community Weaving Project",
@@ -869,7 +715,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "One Book One Community Open House",
@@ -900,7 +746,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Resume Review & Career Coaching Appointments",
@@ -931,7 +777,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Foundation Pop Up Shop",
@@ -962,7 +808,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -992,7 +838,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "High School Volunteer Kits",
@@ -1023,7 +869,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -1054,7 +900,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance / Assistencia de Tech",
@@ -1085,7 +931,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "K9 Reading Buddies",
@@ -1116,7 +962,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Holiday Napkins",
@@ -1147,12 +993,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 1",
         "startDate": "2026-12-07T18:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-1-2026-12-07",
+        "url": "https://withintenmiles.com/e/2026-12-07-santa-on-your-street-day-1/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -1171,13 +1017,13 @@
           "name": "Village of Wheeling",
           "url": "https://www.wheelingil.gov"
         },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-07-santa-on-your-street-day-1.png",
         "description": "https://www.wheelingil.gov/calendar.aspx?EID=2238"
       }
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Village Board Regular Meeting",
@@ -1207,7 +1053,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Dungeons And Dragons",
@@ -1238,7 +1084,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Genealogy Interest Group Meeting",
@@ -1269,7 +1115,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Tenant Rights",
@@ -1300,7 +1146,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Small Serendipity",
@@ -1330,7 +1176,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Noisy Time",
@@ -1361,7 +1207,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 40,
+      "item": {
+        "@type": "Event",
+        "name": "Wildlife Connections",
+        "startDate": "2026-12-08T10:30:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-wildlife-connections-2026-12-08",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Wheeling, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://fpdcc.com/event/wildlife-connections/2026-12-08/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Forest Preserves of Cook County",
+          "url": "https://fpdcc.com"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Stop by the visitor center to learn about reptiles, mammals and birds from the residents of…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Rise & Read Morning Book Discussion",
@@ -1392,7 +1268,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Eastern European Dessert",
@@ -1423,7 +1299,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Paper Craft Happy Hour",
@@ -1454,7 +1330,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Cooking 101: Mug Pizza",
@@ -1485,7 +1361,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Spanish Conversation Practice | At the Branch",
@@ -1516,12 +1392,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 2",
         "startDate": "2026-12-08T18:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-2-2026-12-08",
+        "url": "https://withintenmiles.com/e/2026-12-08-santa-on-your-street-day-2/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -1540,13 +1416,13 @@
           "name": "Village of Wheeling",
           "url": "https://www.wheelingil.gov"
         },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-08-santa-on-your-street-day-2.png",
         "description": "https://www.wheelingil.gov/calendar.aspx?EID=2245"
       }
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "'Tis the Season",
@@ -1577,7 +1453,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Resume Review & Career Coaching Appointments",
@@ -1608,7 +1484,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Knitting for Beginners",
@@ -1639,7 +1515,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Office Hours w/ Cook County Clerk's Office",
@@ -1670,7 +1546,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Watercolor Secret Techniques",
@@ -1701,7 +1577,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Chess Club",
@@ -1732,12 +1608,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 3",
         "startDate": "2026-12-09T18:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-3-2026-12-09",
+        "url": "https://withintenmiles.com/e/2026-12-09-santa-on-your-street-day-3/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -1756,13 +1632,13 @@
           "name": "Village of Wheeling",
           "url": "https://www.wheelingil.gov"
         },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-09-santa-on-your-street-day-3.png",
         "description": "https://www.wheelingil.gov/calendar.aspx?EID=2246"
       }
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Google Docs",
@@ -1794,7 +1670,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Chat & Play Cafe",
@@ -1825,7 +1701,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "An Offer You Can't Refuse",
@@ -1856,12 +1732,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 4",
         "startDate": "2026-12-10T18:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-4-2026-12-10",
+        "url": "https://withintenmiles.com/e/2026-12-10-santa-on-your-street-day-4/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -1880,13 +1756,13 @@
           "name": "Village of Wheeling",
           "url": "https://www.wheelingil.gov"
         },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-10-santa-on-your-street-day-4.png",
         "description": "https://www.wheelingil.gov/calendar.aspx?EID=2247"
       }
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Coloring Club",
@@ -1917,7 +1793,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "Rage Room - Kind of",
@@ -1948,7 +1824,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -1979,7 +1855,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -2010,7 +1886,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "Movie Matinee: Michael (2026)",
@@ -2041,7 +1917,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Family Craft Fridays | At The Branch",
@@ -2072,7 +1948,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -2102,12 +1978,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 65,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 5",
         "startDate": "2026-12-11T18:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-santa-on-your-street-day-5-2026-12-11",
+        "url": "https://withintenmiles.com/e/2026-12-11-santa-on-your-street-day-5/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -2126,13 +2002,13 @@
           "name": "Village of Wheeling",
           "url": "https://www.wheelingil.gov"
         },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-11-santa-on-your-street-day-5.png",
         "description": "https://www.wheelingil.gov/calendar.aspx?EID=2248"
       }
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 66,
       "item": {
         "@type": "Event",
         "name": "Chats & Food",
@@ -2163,7 +2039,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 67,
       "item": {
         "@type": "Event",
         "name": "Dungeons & Dragons Adults",
@@ -2194,7 +2070,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 68,
       "item": {
         "@type": "Event",
         "name": "Evening Owl Prowl",
@@ -2224,7 +2100,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 69,
       "item": {
         "@type": "Event",
         "name": "Lolliop Lane",
@@ -2254,7 +2130,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 70,
       "item": {
         "@type": "Event",
         "name": "After Hours Finals Night Study Session",
@@ -2285,7 +2161,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 71,
       "item": {
         "@type": "Event",
         "name": "Guided Wildlife Sketching: Coyote",
@@ -2315,7 +2191,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 72,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance",
@@ -2346,7 +2222,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 73,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -2376,7 +2252,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 74,
       "item": {
         "@type": "Event",
         "name": "After Hours Finals Night Study Session",
@@ -2407,7 +2283,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 79,
+      "position": 75,
       "item": {
         "@type": "Event",
         "name": "New Year's Celebration Kit",
@@ -2438,7 +2314,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 80,
+      "position": 76,
       "item": {
         "@type": "Event",
         "name": "Holiday Napkins",
