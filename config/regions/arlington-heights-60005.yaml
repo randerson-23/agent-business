@@ -409,3 +409,8 @@ winter_outdoors:
     - name: "Outdoor rinks: Arlington Ridge Center, Camelot, Heritage (two), Hickory Meadows, Pioneer"
       note: "Each rink is set for free skate or hockey. Skating on ponds and lakes is not allowed."
       url: "https://www.ahpd.org/ice-rinks-sled-hills/"
+  status_name: "Arlington Heights Park District"
+  snow_day:
+    parking: "No overnight parking on village streets from 2 to 5 AM without permission (request form, or the police desk at 847-368-5300). No street parking after 2 inches of snow, and no overnight requests are granted then."
+    parking_url: "https://www.vah.com/residents/parking.php"
+    parking_confirmed_via: "search, 2026-12-02 (vah.com Parking and Winter pages)"

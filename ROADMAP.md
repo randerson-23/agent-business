@@ -221,7 +221,7 @@ doesn't re-suggest something already shipped.
 **Build queue (by deadline; refreshed by the research loop, item 346).**
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **608** (snow-day rules for Arlington Heights, Palatine, Des Plaines; Elk Grove Village winter page; Wheeling probe), **609** (winter page polish), with **547** and **606**'s email line, then **607**, **589**, **591**, **602**.
+0. ~~**608**~~ (Wheeling probe pending), ~~**609**~~ **DONE** (2026-12-02), then **547** and **606**'s email line, then **607**, **589**, **591**, **602**.
 0. ~~**311**~~, ~~**546**~~ **DONE**, **606** partly (2026-12-02), then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), ~~**601**~~ **DONE** (BeLocal warm-list probe left for the owner), then **589**, **591**, **602**.
 0. ~~**600**~~ **DONE** (2026-12-01), **601** (Welcome sponsor, $150/quarter), then **589**, **591**, **602** (referral links, attribution only).
@@ -23763,7 +23763,7 @@ pages (item 554's rule).
 
 #### P1 (new)
 
-608. **Snow-day rules and sled hills for every town.** Build loop, filling
+608. ✅ **DONE (2026-12-02), Wheeling pending its probe:** each rule re-read on the town's own site via search and stored with `parking_confirmed_via`. **Arlington Heights:** no overnight street parking 2–5 AM without permission (form or 847-368-5300); no street parking after 2" of snow and no requests granted then. **Palatine:** the village page says **no street parking 1–6 AM** (pass 179 missed this), up to five approved overnight periods a month, none for commercial vehicles. **Des Plaines:** after more than 2" of snow, no parking on snow routes until removal is complete (desplainesil.gov Snow Removal). **Elk Grove Village:** page live with Udall Park and Roosevelt Park hills and the Ice-Line as a `tel:` link; no parking rule yet. **Wheeling:** probes of the park district's WordPress search for "sled"/"skating" added; no page until one names a hill or rink. **Snow-day rules and sled hills for every town.** Build loop, filling
      606 and 311 from the first-party pages above:
 
      - **Arlington Heights**: *"No overnight parking 2–5 AM without a
@@ -23786,7 +23786,7 @@ pages (item 554's rule).
 
 #### P2 (new)
 
-609. **Winter page polish.** Build loop:
+609. ✅ **DONE (2026-12-02):** the first line is now *"Live status: <district>'s page"* (plus the Ice-Line where configured); each facility reads *"Status: none posted today."* unless its page states one; no ".." after addresses; title and H1 *"Sledding hills and outdoor ice rinks in <town>, 2026–27"* (*"Sledding hills in …"* where no rink is configured). **Winter page polish.** Build loop:
 
      - Move *"No status posted right now"* out of the first line. Show
        status per facility (*"Status: none posted today"*), and put the

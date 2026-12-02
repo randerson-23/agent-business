@@ -460,3 +460,8 @@ winter_outdoors:
       where: "Quentin Rd & Wood St (745 W. Wood St.)"
       note: "One of the highest points in Palatine."
       url: "https://www.palatineparks.org/parks_trails/margreth-riemer-park/"
+  status_name: "Palatine Park District"
+  snow_day:
+    parking: "No parking on village streets from 1 to 6 AM. Residents can get up to five overnight periods a month with prior approval (online form; questions to the police desk at 847-359-9000); not for commercial vehicles."
+    parking_url: "https://www.palatine.il.us/292/Overnight-Parking"
+    parking_confirmed_via: "search, 2026-12-02 (palatine.il.us Overnight Parking page)"

@@ -91,3 +91,22 @@ evergreen:
 leaf_pickup:
   url: "https://www.elkgrove.org/services/leaf-collection"
   summary: "Fall leaf collection runs Monday, September 28 to Wednesday, November 25, 2026, in nine sections; rake leaves into the street after 3 PM the day before your pickup."
+
+# ROADMAP.md items 311/608: Winter outdoors, from the Elk Grove Park District's own
+# Sledding and Ice Skating and park pages (read via search, 2026-12-02).
+winter_outdoors:
+  source_url: "https://www.elkgroveparks.org/sledding-and-ice-skating/"
+  confirmed_via: "search, 2026-12-02 (elkgroveparks.org Sledding and Ice Skating page)"
+  status_url: "https://www.elkgroveparks.org/sledding-and-ice-skating/"
+  status_name: "Elk Grove Park District"
+  status_phone: "847-690-1179"
+  season_note: "Ice is made between about December 16 and February 17, weather permitting. Call the park district's Ice-Line for conditions."
+  sled_hills:
+    - name: "Udall Park sled hill"
+      where: "811 Willow Ln."
+      note: "Dawn to dusk; no attendant on duty; don't sled on the back side of the hill."
+      url: "https://elkgroveparks.org/parks-2020/all-parks/udall-park"
+    - name: "Roosevelt Park sled hill"
+      where: "241 Wellington Ave."
+      note: "Dawn to dusk; no attendant on duty; don't sled on the back side of the hill."
+      url: "https://www.elkgroveparks.org/location/roosevelt-park/"
