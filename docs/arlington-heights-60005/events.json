@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-02T06:02:22+00:00",
+  "dateModified": "2026-12-02T14:03:13+00:00",
   "numberOfItems": 25,
   "itemListElement": [
     {
@@ -101,9 +101,9 @@
       "position": 4,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Travelogue",
+        "name": "日本語のストーリータイム | Japanese Language Storytime",
         "startDate": "2026-12-04",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-04",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-japanese-language-storytime-2026-12-04",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -117,7 +117,7 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233830",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/227650",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
@@ -464,9 +464,9 @@
       "position": 16,
       "item": {
         "@type": "Event",
-        "name": "How to Use Your iPad/iPhone",
+        "name": "Senior Center: Current Events",
         "startDate": "2026-12-10",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-2026-12-10",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-10",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -480,7 +480,7 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237783",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/233861",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
