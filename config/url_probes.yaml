@@ -547,3 +547,24 @@ probes:
       - '(?i)20(?:26|27)\s+(?:spring|summer|fall|winter)[^<]{0,80}'
       - '(?i)registration\s+deadline[^<]{0,80}'
       - '(?i)registration\s+(?:opens|begins|starts)[^<]{0,80}'
+  # Item 608: Wheeling has no Winter outdoors page until its park district's own
+  # site names a sled hill or outdoor rink. The home page is already probed (item
+  # 438) and links no winter page, so ask the WordPress site search instead.
+  - url: https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=sled
+    item: 608
+    purpose: Wheeling Park District - any page about a sled hill (and its park and rules)?
+    patterns:
+      - '"url":"[^"]+"'
+      - '"title":"[^"]+"'
+  - url: https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=skating
+    item: 608
+    purpose: Wheeling Park District - any page about outdoor skating or a rink?
+    patterns:
+      - '"url":"[^"]+"'
+      - '"title":"[^"]+"'
+  - url: https://www.wheelingparkdistrict.com/?s=sledding
+    item: 608
+    purpose: Wheeling Park District - site search for sledding (HTML fallback)
+    patterns:
+      - '(?i)sled(?:ding)?\s+hill[^<]{0,80}'
+      - '(?i)(?:outdoor\s+)?ice\s+(?:rink|skating)[^<]{0,80}'

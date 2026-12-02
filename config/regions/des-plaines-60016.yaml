@@ -434,3 +434,8 @@ winter_outdoors:
       where: "Arndt Park, 1990 White St., and three other parks"
       note: "Unsupervised skating daily until 10 PM when the ice is ready; the park district's page says when rinks open."
       url: "https://www.dpparks.org/ice-skating/"
+  status_name: "Des Plaines Park District"
+  snow_day:
+    parking: "After more than 2 inches of snow, don't park on the city's snow routes until snow removal is complete. Shovel snow onto the parkway, not the street."
+    parking_url: "https://www.desplainesil.gov/Departments/Public-Works-and-Engineering/Street-Maintenance/Snow-Removal"
+    parking_confirmed_via: "search, 2026-12-02 (desplainesil.gov Snow Removal page)"

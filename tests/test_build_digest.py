@@ -8838,10 +8838,32 @@ def test_winter_outdoors_page_window_status_and_snow_day():
     assert [c["title"] for c in mp["rinks"]] == ["Mt. Prospect Golf Club rink", "Beau Drive rink"]
     assert "Closed for the season" in mp["rinks"][0]["detail"]  # item 546: only as the page states it
     assert "2 to 6 AM" in mp["parking"]["text"] and mp["parking"]["url"].startswith("https://www.mountprospect.org/")
-    assert build_digest.prepare_winter_outdoors(regions["palatine-60067"], [], today)["parking"] is None
+    assert "1 to 6 AM" in build_digest.prepare_winter_outdoors(regions["palatine-60067"], [], today)["parking"]["text"]
     linked = build_digest.prepare_winter_outdoors({"winter_outdoors": {**regions["palatine-60067"]["winter_outdoors"], "snow_day": {"parking_url": "https://www.palatine.il.us/parking"}}}, [], today)
     assert linked["parking"] == {"text": None, "url": "https://www.palatine.il.us/parking"}  # no confirmed rule: the link only
     assert build_digest.prepare_winter_outdoors(regions["wheeling-60090"], [], today) is None
     html = build_digest.render_region_page(regions["mount-prospect-60056"], [{"section": "Sled hills", "events": mp["sled_hills"]}], {"title": "Sponsor this spot", "detail": "", "url": ""}, [],
                                            datetime(2026, 12, 20, 18, tzinfo=timezone.utc), nav_current="winter-outdoors", canonical_suffix="winter-outdoors/", winter_panel=mp)
     assert "Snow day in Mount Prospect" in html and "Sledding hills are open today" in html and 'class="tray-star"' not in html
+
+
+def test_winter_pages_for_every_town_with_a_sourced_rule_and_polish():
+    # ROADMAP.md items 608 and 609.
+    regions = {c["region"]["id"]: c for c in build_digest.load_regions()}
+    today = date(2026, 12, 20)
+    for rid, c in regions.items():
+        snow = (c.get("winter_outdoors") or {}).get("snow_day") or {}
+        if snow.get("parking"):
+            assert str(snow.get("parking_confirmed_via") or "").strip(), rid  # no unsourced rule
+    egv = build_digest.prepare_winter_outdoors(regions["elk-grove-village-60007"], [], today)
+    assert [h["title"] for h in egv["sled_hills"]] == ["Udall Park sled hill", "Roosevelt Park sled hill"]
+    assert egv["status_tel"] == "tel:+18476901179"
+    assert "2 to 5 AM" in build_digest.prepare_winter_outdoors(regions["arlington-heights-60005"], [], today)["parking"]["text"]
+    mp = build_digest.prepare_winter_outdoors(regions["mount-prospect-60056"], [], today)
+    assert all(".." not in c["detail"] for c in mp["rinks"] + mp["sled_hills"])
+    assert mp["sled_hills"][0]["detail"].endswith("Status: none posted today.")
+    assert build_digest.winter_outdoors_heading("Mount Prospect", True, today) == "Sledding hills and outdoor ice rinks in Mount Prospect, 2026\u201327"
+    assert build_digest.winter_outdoors_heading("Palatine", False, date(2027, 1, 5)) == "Sledding hills in Palatine, 2026\u201327"
+    html = build_digest.render_region_page(regions["elk-grove-village-60007"], [{"section": "Sled hills", "events": egv["sled_hills"]}], {"title": "Sponsor this spot", "detail": "", "url": ""}, [],
+                                           datetime(2026, 12, 20, 18, tzinfo=timezone.utc), nav_current="winter-outdoors", canonical_suffix="winter-outdoors/", winter_panel=egv)
+    assert "No status posted" not in html and "Live status:" in html and 'href="tel:+18476901179"' in html

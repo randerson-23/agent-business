@@ -8979,6 +8979,13 @@ WINTER_BREAK_TITLE = re.compile(
 )
 
 
+def winter_outdoors_heading(town: str, rinks: bool, today: date) -> str:
+    """Item 609: "Sledding hills and outdoor ice rinks in <town>, 2026–27"."""
+    first = today.year if today.month >= 7 else today.year - 1
+    what = "Sledding hills and outdoor ice rinks" if rinks else "Sledding hills"
+    return f"{what} in {town}, {first}\u2013{str(first + 1)[-2:]}"
+
+
 def winter_outdoors_season(now: datetime) -> bool:
     """ROADMAP.md item 311: the Winter outdoors page is live Dec 1 - Feb 28/29."""
     today = now.astimezone(LOCAL_TZ).date()
@@ -9004,7 +9011,10 @@ def prepare_winter_outdoors(region_cfg: dict, blocks: list[dict], today: date, l
             url = safe_http_url(e.get("url")) or source
             if not e.get("name") or is_roundup_url(url):
                 continue
-            detail = " ".join(x for x in (f"{e['where']}." if e.get("where") else "", e.get("note") or "", f"Status: {e['status']}." if e.get("status") else "") if x).strip()
+            where = str(e.get("where") or "").strip()
+            where = where if not where or where.endswith(".") else where + "."  # item 609: no ".."
+            status = f"Status: {e['status']}." if e.get("status") else "Status: none posted today."  # item 609: per facility
+            detail = " ".join(x for x in (where, str(e.get("note") or "").strip(), status) if x).strip()
             out.append({"title": str(e["name"]), "detail": detail, "url": url, "tags": tags, "tag_badges": [], "attendable": True, "winter_status": e.get("status")})
         return out
 
@@ -9021,7 +9031,10 @@ def prepare_winter_outdoors(region_cfg: dict, blocks: list[dict], today: date, l
         parking = {"text": str(snow["parking"]).strip(), "url": safe_http_url(snow["parking_url"])}
     elif safe_http_url(snow.get("parking_url")):
         parking = {"text": None, "url": safe_http_url(snow["parking_url"])}
+    phone = re.sub(r"[^0-9]", "", str(cfg.get("status_phone") or ""))
     return {"source_url": source, "status_url": safe_http_url(cfg.get("status_url")) or source, "season_note": str(cfg.get("season_note") or "").strip(),
+            "status_name": str(cfg.get("status_name") or "the park district").strip(), "status_phone": str(cfg.get("status_phone") or "").strip() if len(phone) == 10 else "",
+            "status_tel": f"tel:+1{phone}" if len(phone) == 10 else "",
             "sled_hills": cards(cfg.get("sled_hills"), ["outdoor", "free"]), "rinks": cards(cfg.get("rinks"), ["outdoor", "free"]),
             "updates": updates[:3], "live_status": live_status or [], "parking": parking}
 
@@ -10807,7 +10820,7 @@ def main() -> None:
             wo_sections = [sec for sec in ({"section": "Sled hills", "events": winter_outdoors["sled_hills"]}, {"section": "Outdoor ice rinks", "events": winter_outdoors["rinks"]}) if sec["events"]]
             wo_html = render_region_page(
                 region_cfg, wo_sections, sponsor, [], now,
-                heading=f"Sledding and outdoor skating in {region['name']}",
+                heading=winter_outdoors_heading(region["name"], bool(winter_outdoors["rinks"]), local_today),  # item 609
                 subheading=f"Sled hills and outdoor rinks in {region['name']}, from the park district's own pages, with any update it posts.",
                 nav_current="winter-outdoors",
                 og_title=f"Sledding hills & outdoor rinks, {region['name']}"[:60],
