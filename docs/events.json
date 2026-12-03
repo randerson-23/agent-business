@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events across every region — Within Ten",
-  "dateModified": "2026-12-03T14:03:37+00:00",
+  "dateModified": "2026-12-03T21:59:42+00:00",
   "numberOfItems": 347,
   "itemListElement": [
     {
@@ -32,8 +32,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -1022,10 +1021,10 @@
       "position": 34,
       "item": {
         "@type": "Event",
-        "name": "Peer Jury",
+        "name": "Peer Jury - Cancelled",
         "startDate": "2026-12-03T19:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-peer-jury-2026-12-03",
-        "eventStatus": "https://schema.org/EventScheduled",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-peer-jury-cancelled-2026-12-03",
+        "eventStatus": "https://schema.org/EventCancelled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
@@ -1145,9 +1144,9 @@
       "position": 38,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Travelogue",
+        "name": "日本語のストーリータイム | Japanese Language Storytime",
         "startDate": "2026-12-04",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-04",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-japanese-language-storytime-2026-12-04",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -1161,14 +1160,13 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233830",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/227650",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -1662,8 +1660,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -2483,8 +2480,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -3005,8 +3001,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -3746,8 +3741,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -4832,8 +4826,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -5633,9 +5626,9 @@
       "position": 184,
       "item": {
         "@type": "Event",
-        "name": "How to Use Your iPad/iPhone",
+        "name": "Senior Center: Current Events",
         "startDate": "2026-12-10",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-2026-12-10",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-10",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -5649,14 +5642,13 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237783",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/233861",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -6612,8 +6604,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -7474,8 +7465,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -8332,8 +8322,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -8701,8 +8690,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -9228,8 +9216,7 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
@@ -10062,9 +10049,9 @@
       "position": 328,
       "item": {
         "@type": "Event",
-        "name": "Winter Double Feature",
+        "name": "Backing Up Your Data with Google Drive and iCloud",
         "startDate": "2026-12-16",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-winter-double-feature-2026-12-16",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -10078,14 +10065,13 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/229440",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237791",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Event Description"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
       }
     },
     {
