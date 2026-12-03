@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **610** (ticketed shows without a time aren't kid-tagged; time from text), **611** (AHML times and blurbs), **612** (hero count, closure agencies): all from the Dec 23 preview, **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
+0. ~~**610**~~, ~~**612**~~ **DONE** (2026-12-03); **611** waits on its probe (a reservation page's structure), **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**608**~~ (Wheeling probe pending), ~~**609**~~ **DONE** (2026-12-02), then **547** and **606**'s email line, then **607**, **589**, **591**, **602**.
 0. ~~**311**~~, ~~**546**~~ **DONE**, **606** partly (2026-12-02), then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**603**~~, ~~**604**~~, ~~**605**~~ **DONE** (2026-12-01), ~~**601**~~ **DONE** (BeLocal warm-list probe left for the owner), then **589**, **591**, **602**.
@@ -23820,7 +23820,7 @@ re-checks whether search engines know the site.
 
 #### P1 (new)
 
-610. **Ticketed shows with no known time aren't kid-friendly by default,
+610. ✅ **DONE (2026-12-03):** the real cause was `_FAMILY_SIGNAL`'s `ages \d`, which read the revue's *"Recommended for ages 17+"* as a family signal. Now only ages under 13 count, and adult ratings (*17+, 18+, adult language, innuendo, mature audiences*) join `ADULT_SIGNALS`, so the revue loses 🧒. A date-only event at a ticketed venue takes the first time listed after its own date in its text (`first_time_on_day`: the revue becomes Sun Dec 27, 7:30 PM). **Ticketed shows with no known time aren't kid-friendly by default,
      and get their time from the text.** Build loop:
 
      - Extend item 567's rule: an event from a ticketed venue
@@ -23834,7 +23834,7 @@ re-checks whether search engines know the site.
      Tests: the revue loses the 🧒 tag and shows *"Sun Dec 27 · 7:30 PM"*
      in the Dec 23 preview; a date-only library storytime keeps its tag.
 
-611. **Times and descriptions for Arlington Heights library events.**
+611. **PROBING (2026-12-03):** ahml.info has no feed (the item-471 probe found no feed or .ics links), so the source can't switch. A probe of one `/scheduling/reservation/<id>` page was added to learn where it keeps the time and the description, and the reader gets built on that answer. **Times and descriptions for Arlington Heights library events.**
      Build loop:
 
      - Probe first for a feed: ahml.info's calendar may offer iCal or RSS
@@ -23849,7 +23849,7 @@ re-checks whether search engines know the site.
 
 #### P2 (new)
 
-612. **The hero counts what it lists; closures say what's closed.** Build
+612. ✅ **DONE (2026-12-03):** the hero's town count is the number of towns it names (`len(region_blocks)`), in both the weekend and winter-break editions. Closures carry their source, and `closure_agency` names it: *"Des Plaines city offices: closed Thu · Des Plaines library: closed Thu–Fri"*; without a known source the title stays as before. **The hero counts what it lists; closures say what's closed.** Build
      loop:
 
      - The *"N things to do in M towns"* line counts the towns it names.

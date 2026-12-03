@@ -129,6 +129,8 @@ _NOT_A_KIDS_CRAFT = _re.compile(r"hand-?craft(?:ed)?|craft (?:beer|cocktail|brew
 ADULT_SIGNALS: tuple[str, ...] = (
     "21+", "ages 21", "speakeasy", "bourbon", "cocktail", "wine tasting", "beer tasting",
     "brewery", "happy hour", "bar crawl", "adults only",
+    # ROADMAP.md item 610: a stated adult rating ("Recommended for ages 17+").
+    "17+", "18+", "ages 17", "ages 18", "adult language", "innuendo", "mature audiences", "mature content",
 )
 
 
