@@ -1,14 +1,6 @@
 {
- "fetched_at": "2026-12-02T22:01:50+00:00",
+ "fetched_at": "2026-12-03T06:09:25+00:00",
  "items": [
-  {
-   "date": "20261202T183000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=1972",
-   "end_date": "20261202T193000",
-   "title": "Plan Commission Meeting",
-   "uid": "1972",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
   {
    "date": "20261203T190000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2053",
@@ -479,6 +471,14 @@
    "end_date": "20270719T235959",
    "title": "Village Board Meeting",
    "uid": "2219",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20270802T183000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2014",
+   "end_date": "20270802T235900",
+   "title": "Village Board Regular Meeting",
+   "uid": "2014",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

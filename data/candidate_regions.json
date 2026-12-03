@@ -114,18 +114,6 @@
  "rolling-meadows-60008": [
   {
    "attendable": 13,
-   "date": "2026-11-02",
-   "dated": 13,
-   "distinct": 13,
-   "family": 6,
-   "source_items": {
-    "City Calendar": 2,
-    "Library Events": 99,
-    "Park District Events": 5
-   }
-  },
-  {
-   "attendable": 13,
    "date": "2026-11-03",
    "dated": 13,
    "distinct": 13,
@@ -481,6 +469,18 @@
    "source_items": {
     "City Calendar": 1,
     "Library Events": 223,
+    "Park District Events": 5
+   }
+  },
+  {
+   "attendable": 16,
+   "date": "2026-12-03",
+   "dated": 16,
+   "distinct": 16,
+   "family": 6,
+   "source_items": {
+    "City Calendar": 1,
+    "Library Events": 219,
     "Park District Events": 5
    }
   }

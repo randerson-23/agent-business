@@ -3,17 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Des Plaines</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 12 of 14 configured sources. 1 source is shown from its last update, up to 32 hours ago.</description>
-  <lastBuildDate>Wed, 02 Dec 2026 22:01:50 +0000</lastBuildDate>
-  <item>
-    <title>Des Plaines: The Physics Dimension</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-the-physics-dimension-2026-12-02</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-the-physics-dimension-2026-12-02</guid>
-    <description>Wednesday, December 02 2026 7:00pm - 8:00pm 
- The Physics Dimension is back for another fun science show! Registration required beginning November 25th. Best… Official listing: https://desplaines.libnet.info/event/17047869</description>
-    <pubDate>Wed, 02 Dec 2026 19:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17047869">Des Plaines Public Library — Events</source>
-  </item>
+  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 11 of 14 configured sources. 2 sources are shown from their last update, up to 8 hours ago.</description>
+  <lastBuildDate>Thu, 03 Dec 2026 06:09:25 +0000</lastBuildDate>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-03</link>
@@ -447,6 +438,16 @@
  Pick up the special ingredient and join the program to share your cooking experience. Official listing: https://desplaines.libnet.info/event/17625285</description>
     <pubDate>Thu, 10 Dec 2026 14:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/17625285">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Des Plaines: Hand Sewing</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-hand-sewing-2026-12-10</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-hand-sewing-2026-12-10</guid>
+    <description>Thursday, December 10 2026 4:30pm - 6:00pm 
+ Meet us in the Canvas for a hand sewing project.
+For ages 9-12. Official listing: https://desplaines.libnet.info/event/17585451</description>
+    <pubDate>Thu, 10 Dec 2026 16:30:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/17585451">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>

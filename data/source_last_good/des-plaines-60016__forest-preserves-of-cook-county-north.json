@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-02T22:01:50+00:00",
+ "fetched_at": "2026-12-03T06:09:25+00:00",
  "items": [
-  {
-   "date": "20261202T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20261202T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-02/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
   {
    "date": "20261203T133000",
    "detail": "Experience art and wellness in this interactive nature journaling class. Led by University of Illinois Extension.",
@@ -187,39 +176,6 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-16/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20261216T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20261216T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-16/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20261216T140000",
-   "detail": "Join us for a hike. Ages 18 & up.",
-   "end_date": "20261216T140000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "2 miles at 2",
-   "url": "https://fpdcc.com/event/2-miles-at-2/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20261217T093000",
-   "detail": "Join us for nature-themed interactive songs and stories. Ages 0-23 months w/ adult. Tickets on a first-come, first-serve basis.",
-   "end_date": "20261217T093000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Baby Buds",
-   "url": "https://fpdcc.com/event/baby-buds-4/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
   },
   {
    "date": "20261217T100000",
@@ -660,6 +616,48 @@
    "url": "https://fpdcc.com/event/wildlife-connections/2026-12-29/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20261229T130000",
+   "detail": "Create art with watercolor and words. Materials provided. Ages 13-19.",
+   "end_date": "20261229T130000",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "TED: Express Yourself Watercolors",
+   "url": "https://fpdcc.com/event/ted-express-yourself-watercolors/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20261229T160000",
+   "detail": "Celebrate Kwanzaa through the spirit of Ujamaa (Cooperative Economics). Join us at Dan Ryan Woods to honor Pan-African heritage and explore the seven principles of Kwanzaa. Through cultural learning and shared activities, consider how supporting one another strengthens our communities. Bring someone along and join the celebration.",
+   "end_date": "20261229T200000",
+   "lat": 41.73766183,
+   "lon": -87.68113707,
+   "title": "Kwanzaa Celebration",
+   "url": "https://fpdcc.com/event/kwanzaa-celebration/",
+   "venue_city": "",
+   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
+  },
+  {
+   "date": "20261229T170000",
+   "detail": "Learn about what local owls eat and animal digestion while dissecting a real owl pellet!",
+   "end_date": "20261229T170000",
+   "title": "Kid’s Owl Pellet Dissection",
+   "url": "https://fpdcc.com/event/kids-owl-pellet-dissection/",
+   "venue_city": "Brookfield",
+   "venue_name": "Brookfield Public Library"
+  },
+  {
+   "date": "20261230T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20261230T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-30/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"
