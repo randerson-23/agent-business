@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **613** (one archive page per issue; the duplicate Thanksgiving send has its own indexable copy), then **611** (on its probe), **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
 0. ~~**610**~~, ~~**612**~~ **DONE** (2026-12-03); **611** waits on its probe (a reservation page's structure), **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**608**~~ (Wheeling probe pending), ~~**609**~~ **DONE** (2026-12-02), then **547** and **606**'s email line, then **607**, **589**, **591**, **602**.
 0. ~~**311**~~, ~~**546**~~ **DONE**, **606** partly (2026-12-02), then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
@@ -23862,6 +23863,59 @@ re-checks whether search engines know the site.
 
      Tests: the Dec 23 preview's hero names as many towns as it counts;
      the two Des Plaines closures name their agencies.
+
+
+#### Research pass 2026-12-03 (hundred-and-eighty-first pass)
+
+The Dec 3 issue went out this morning (*"Des Plaines tree lighting with
+Santa · 45 things"*). The build loop shipped 610 and 612. 611 waits on its
+probe of an AHML reservation page. This pass revisits a parked growth
+channel whose first blocker has cleared, and checks the public issue
+archive, the one set of pages every send creates.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Peachjar, re-checked (item 211, parked)** (msd25.org/peachjar; Peachjar's *"All about Peachjar pricing for community partners"* and *Community Free guidelines*; Peninsula SD and St. Louis PS flyer pages) | **Arlington Heights SD 25 confirmed on Peachjar**: its own page says a flyer for an event with a charge costs *"no more than $25 per school"*, after district approval. Peachjar's **Community Free** program covers *"one flyer… to one school district every 28 days"* (some districts say 30), but only for **free charitable programs where children are the direct beneficiary**, with no vendor fees. A sponsor-funded newsletter doesn't qualify, as 211 said. D57, D15 and D62 weren't found. | 211's first blocker (*"unverified"*) is now cleared for D25, and its third (*"prove the signup and delivery path first"*) has cleared too: 12 sends, a confirmed signup flow, a duplicate-send guard. What's left is a **spend decision** of about $25 × D25's schools, which is the owner's, and best made with everything else ready. |
+| **The issue archive duplicates the double send (findability)** (`docs/issues/2026-11-25/` and `docs/issues/2026-11-26/`; `docs/sitemap.xml`; `docs/issues/index.html`) | The Thanksgiving issue's accidental second send (the Nov 26 incident) produced its **own archive page**: same title (*"Things to do Nov 27–29, 2026 in Arlington Heights, Des Plaines, Elk Grove Village, …"*), same content, self-canonical, indexable, **in the sitemap and the archive index**. Every archive title also lists **Elk Grove Village**, which the email doesn't cover (`email: false`). | Two indexable copies of one page, on a domain search engines haven't picked up yet, split whatever signal it has. The title also promises a town the issue doesn't contain. |
+
+#### P1 (new)
+
+613. **One archive page per issue.** Build loop:
+
+     - When two recorded deliveries share a subject within four days (the
+       repeat item 572 now blocks), or one is marked `cancelled`, build
+       only the first as `docs/issues/<date>/`. Redirect the second's
+       path to it with a meta refresh and `rel=canonical` to the first,
+       mark it `noindex`, and drop it from the sitemap and the archive
+       index.
+     - Archive titles list only the towns the email covered (the
+       `email: true` regions), not every region on the site.
+
+     Tests: with the Nov 25 and Nov 26 Thanksgiving entries, only
+     `/issues/2026-11-25/` is in the sitemap and index; the Nov 26 page is
+     noindex with a canonical to Nov 25; no archive title names Elk Grove
+     Village.
+
+#### P2 (new)
+
+614. **Make Peachjar a ten-minute owner decision (still parked).** Build
+     loop, no spend:
+
+     - Update item 211 with the confirmed D25 facts above. Count D25's
+       schools from its own site and put the cost (schools × $25) in the
+       *Needs Ryan → Parked* entry.
+     - Generate a one-page flyer per district (PNG and PDF, under
+       `docs/flyers/` with noindex): *"What's on this weekend in Arlington
+       Heights, every Thursday, free"*, three sample picks from the
+       current issue, and a QR code to the signup with
+       `utm_source=peachjar`. Peachjar's own tips ask for a clear
+       headline, a single call to action and a readable QR code.
+     - Probe D57, D15 and D62 for their flyer policy pages.
+     - Don't submit anything. Submitting is the owner's call: a paid send
+       and a list spike (item 155).
+
+     Tests: the flyer files exist for D25 with a working QR target; the
+     Parked entry states the cost from a counted number of schools.
 
 
 ## Working agreements for autonomous iteration
