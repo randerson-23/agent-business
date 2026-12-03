@@ -579,3 +579,12 @@ probes:
       - '(?i)<(?:div|p|span)[^>]{0,120}(?:description|summary|body|field--name)[^>]{0,120}>[^<]{0,200}'
       - '(?i)<script[^>]{0,40}type="application/ld\+json"[^>]{0,40}>[^<]{0,400}'
       - '(?i)<meta[^>]{0,40}(?:name|property)="(?:description|og:description)"[^>]{0,300}>'
+  # Item 611 follow-up (Dec 3): the first live read found no start time and took the
+  # "Event Description" label for the text. Capture the raw markup around both fields.
+  - url: https://www.ahml.info/scheduling/reservation/197929
+    item: 611
+    purpose: AHML reservation page - raw markup of the date/time and description fields
+    patterns:
+      - '(?s)field--name-field-start-end-date-range.{0,700}'
+      - '(?s)Event Description.{0,900}'
+      - '(?s)<time[^>]{0,200}>.{0,80}'

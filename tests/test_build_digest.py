@@ -8941,3 +8941,12 @@ def test_ahml_event_page_gives_time_and_blurb_once_a_day(monkeypatch):
     assert len(calls) == 1  # cached for the day
     far = {"title": "Later", "url": "https://www.ahml.info/scheduling/reservation/1", "date_iso": "2027-02-01T00:00:00", "detail": ""}
     assert not build_digest.enrich_from_event_page(far, date(2026, 12, 20), fetch) and len(calls) == 1  # beyond two weeks: no fetch
+
+
+def test_ahml_label_is_never_a_blurb(monkeypatch):
+    # Item 611 hotfix: the live page's "Event Description" label must not become the card's text.
+    monkeypatch.setattr(build_digest, "DATE_CHECKS", {"https://www.ahml.info/scheduling/reservation/1": {"checked": "2026-12-20", "start": "", "blurb": "Event Description"}})
+    ev = {"title": "Winter Games", "url": "https://www.ahml.info/scheduling/reservation/1", "date_iso": "2026-12-28T00:00:00", "detail": ""}
+    assert not build_digest.enrich_from_event_page(ev, date(2026, 12, 20), lambda u: "")
+    assert ev["detail"] == "" and not build_digest.usable_page_blurb("Event Description")
+    assert build_digest.usable_page_blurb("Drop in for open play with toys and friends.")
