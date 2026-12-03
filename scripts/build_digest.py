@@ -1477,6 +1477,10 @@ def fetch_region_sections(
                 event["date_conflict"] = conflict
                 logger.warning("Date conflict: %r (%s) is stored for %s but its text says %s; kept out of the email until they agree.",
                                event["title"], source["name"], event["date_iso"][:10], conflict)
+            if source.get("read_event_pages") and event["url"] and (event.get("date_iso") or "").endswith("T00:00:00"):  # item 611
+                if enrich_from_event_page(event, datetime.now(LOCAL_TZ).date()):
+                    event["ics_href"] = build_ics_data_uri(event)
+                    event["google_calendar_url"] = build_google_calendar_url(event, event_location_text(event), SITE_BASE_URL + region_cfg["region"]["id"] + "/this-weekend/")
             if item.get("series_count"):  # item 521: a regional series shown once
                 event["recurrence_note"] = f"{item['series_count']} dates coming up; this card shows the next"
             events.append(event)
@@ -2387,6 +2391,35 @@ def load_issues(directory: Path | None = None) -> list[dict]:
         title = re.search(r"<title>(.*?)</title>", html, re.DOTALL)
         issues.append({"date": m.group(1), "subject": unescape(title.group(1)).strip() if title else m.group(1), "html": html})
     return issues
+
+
+REPEAT_ISSUE_DAYS = 4  # item 613: send_newsletter's REPEAT_WINDOW
+
+
+def split_repeat_issues(issues: list[dict]) -> tuple[list[dict], list[dict]]:
+    """ROADMAP.md item 613: an issue sent again within four days with the same
+    subject (the Nov 26 Thanksgiving duplicate) gets no archive page of its
+    own: (kept, repeats), each repeat carrying `repeat_of` (the first one's
+    date). Both lists keep the newest-first order."""
+    kept, repeats, last = [], [], None
+    for issue in sorted(issues, key=lambda i: i["date"]):
+        day = date.fromisoformat(issue["date"])
+        if last and issue["subject"].strip().lower() == last["subject"].strip().lower() and (day - date.fromisoformat(last["date"])).days <= REPEAT_ISSUE_DAYS:
+            repeats.append(dict(issue, repeat_of=last["date"]))
+            continue
+        kept.append(issue)
+        last = issue
+    return sorted(kept, key=lambda i: i["date"], reverse=True), sorted(repeats, key=lambda i: i["date"], reverse=True)
+
+
+def render_repeat_issue_page(issue: dict) -> str:
+    """Item 613: the repeat's old URL forwards to the first copy: noindex,
+    canonical to it, and a meta refresh."""
+    target = f"{SITE_BASE_URL}issues/{issue['repeat_of']}/"
+    return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+            f"<meta name=\"robots\" content=\"noindex, follow\"><link rel=\"canonical\" href=\"{target}\">"
+            f"<meta http-equiv=\"refresh\" content=\"0; url={target}\"><title>{escape(issue['subject'])} | Within Ten</title></head>"
+            f"<body><p>This issue is archived at <a href=\"{target}\">{target}</a>.</p></body></html>\n")
 
 
 # ROADMAP.md item 368: the "Did you go?" poll is for subscribers; an archive
@@ -8078,6 +8111,59 @@ def _page_dates(url: str, today: date, fetch=None) -> list[str] | None:
     return DATE_CHECKS[url]["dates"]
 
 
+_PAGE_START = re.compile(r'field--name-field-start-end-date-range.{0,800}?<time[^>]*datetime="([^"]+)"', re.S)
+_PAGE_BODY = re.compile(r'field--name-(?:body|field-description|field-event-description|field-summary)[^>]*>(.{0,2000}?)</div>', re.S)
+EVENT_PAGE_DAYS = 14
+
+
+def read_event_page(url: str, today: date, fetch=None) -> dict | None:
+    """ROADMAP.md item 611: an event's own detail page (AHML's
+    /scheduling/reservation/<id>), read at most once a day and cached with item
+    598's checks: its start time (the date-range field's first <time>) and the
+    first sentence of its description. None when it can't be read."""
+    entry = DATE_CHECKS.get(url)
+    if entry and entry.get("checked") == today.isoformat() and "start" in entry:
+        return entry
+    try:
+        if fetch is None:
+            import fetchers
+            fetch = lambda u: fetchers._get(u).text  # noqa: E731
+        html = fetch(url) or ""
+    except Exception as exc:  # noqa: BLE001
+        logger.info("Event page: could not read %s (%s)", url, exc)
+        return None
+    m = _PAGE_START.search(html)
+    b = _PAGE_BODY.search(html)
+    blurb = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", b.group(1)))).strip() if b else ""
+    DATE_CHECKS[url] = {"checked": today.isoformat(), "start": m.group(1) if m else "", "blurb": sentence_cut(blurb)[:240] if blurb else ""}
+    return DATE_CHECKS[url]
+
+
+def enrich_from_event_page(event: dict, today: date, fetch=None) -> bool:
+    """Item 611: fill a date-only event's time, and an empty blurb, from its own
+    page, only when the page's date is the event's own date. Events more than
+    two weeks out are left for later days. Returns True when the time changed."""
+    day = _event_day(event)
+    if day is None or not (today <= day <= today + timedelta(days=EVENT_PAGE_DAYS)):
+        return False
+    page = read_event_page(event["url"], today, fetch)
+    if not page:
+        return False
+    if page.get("blurb") and not event.get("detail"):
+        event["detail"] = truncate(page["blurb"])
+        event["detail_long"] = page["blurb"]
+    start = page.get("start") or ""
+    try:
+        when = datetime.fromisoformat(start)
+    except ValueError:
+        return False
+    local = when.astimezone(LOCAL_TZ) if when.tzinfo else when
+    if local.date() != day or local.time() == time(0, 0):
+        return False
+    event["date_iso"] = local.replace(tzinfo=None).isoformat(timespec="seconds")
+    return True
+
+
 def resolve_date_conflict(event: dict, conflict: str, today: date, calendar_page: str | None = None, fetch=None) -> bool:
     """ROADMAP.md item 598: for an event `text_date_conflict` flagged, and only
     then, read its own page. When the page names the text's date and not the
@@ -11182,7 +11268,10 @@ def main() -> None:
     trick_or_treat_dir.mkdir(parents=True, exist_ok=True)
     (trick_or_treat_dir / "index.html").write_text(trick_or_treat_html, encoding="utf-8")
     logger.info("Wrote %s", trick_or_treat_dir / "index.html")
-    issues = load_issues()
+    issues, repeat_issues = split_repeat_issues(load_issues())  # item 613
+    for issue in repeat_issues:
+        (OUTPUT_DIR / "issues" / issue["date"]).mkdir(parents=True, exist_ok=True)
+        (OUTPUT_DIR / "issues" / issue["date"] / "index.html").write_text(render_repeat_issue_page(issue), encoding="utf-8")
     SHARE_NOTE_PATH.write_text(build_share_note(issues, [r["name"] for r in region_summaries]), encoding="utf-8")  # item 433
     for i, issue in enumerate(issues):
         issue_dir = OUTPUT_DIR / "issues" / issue["date"]
@@ -11196,7 +11285,7 @@ def main() -> None:
         (issue_dir / "index.html").write_text(
             render_issue_page(
                 issue, newer=issues[i - 1] if i > 0 else None, older=issues[i + 1] if i + 1 < len(issues) else None,
-                newsletter=newsletter, analytics=analytics, town_names=[r["name"] for r in region_summaries],
+                newsletter=newsletter, analytics=analytics, town_names=email_town_names,  # item 613: the towns the email covers
             ),
             encoding="utf-8",
         )

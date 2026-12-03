@@ -109,6 +109,10 @@ sources:
     # that as detail_link_pattern, same fix that corrected Mount
     # Prospect's library and Arlington Heights' own village news source.
     detail_link_pattern: "scheduling/reservation/\\d+"
+    # ROADMAP.md item 611: the calendar lists titles and dates only; each event's
+    # reservation page gives its start time and description (read once a day,
+    # for events in the next two weeks).
+    read_event_pages: true
     keywords: ["event", "class", "program", "story", "camp", "concert", "workshop", "book"]
     section: "Library Events"
     # ROADMAP.md item 238: schema.org Event location for this source.
