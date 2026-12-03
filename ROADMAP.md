@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **613** (one archive page per issue; the duplicate Thanksgiving send has its own indexable copy), then **611** (on its probe), **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
+0. ~~**613**~~, ~~**611**~~ **DONE** (2026-12-03), then **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
 0. ~~**610**~~, ~~**612**~~ **DONE** (2026-12-03); **611** waits on its probe (a reservation page's structure), **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**608**~~ (Wheeling probe pending), ~~**609**~~ **DONE** (2026-12-02), then **547** and **606**'s email line, then **607**, **589**, **591**, **602**.
 0. ~~**311**~~, ~~**546**~~ **DONE**, **606** partly (2026-12-02), then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
@@ -23835,7 +23835,7 @@ re-checks whether search engines know the site.
      Tests: the revue loses the 🧒 tag and shows *"Sun Dec 27 · 7:30 PM"*
      in the Dec 23 preview; a date-only library storytime keeps its tag.
 
-611. **PROBING (2026-12-03):** ahml.info has no feed (the item-471 probe found no feed or .ics links), so the source can't switch. A probe of one `/scheduling/reservation/<id>` page was added to learn where it keeps the time and the description, and the reader gets built on that answer. **Times and descriptions for Arlington Heights library events.**
+611. ✅ **DONE (2026-12-03):** the probe showed the reservation page's date-range field holds a `<time datetime>`; `read_event_pages: true` on AHML's source has the build read each date-only event's page in the next two weeks, once a day (cached in `data/date_checks.json`), taking its start time when the page's date matches and the description's first sentence for an empty blurb. *Earlier:* **PROBING (2026-12-03):** ahml.info has no feed (the item-471 probe found no feed or .ics links), so the source can't switch. A probe of one `/scheduling/reservation/<id>` page was added to learn where it keeps the time and the description, and the reader gets built on that answer. **Times and descriptions for Arlington Heights library events.**
      Build loop:
 
      - Probe first for a feed: ahml.info's calendar may offer iCal or RSS
@@ -23880,7 +23880,7 @@ archive, the one set of pages every send creates.
 
 #### P1 (new)
 
-613. **One archive page per issue.** Build loop:
+613. ✅ **DONE (2026-12-03):** `split_repeat_issues` keeps the first of two issues with the same subject within four days; the repeat's path (`/issues/2026-11-26/`) becomes a noindex page with `rel=canonical` and a meta refresh to the first, and is dropped from the sitemap, archive index, nav and llms.txt. Archive titles list only the email's towns (`email_town_names`), so Elk Grove Village is gone. **One archive page per issue.** Build loop:
 
      - When two recorded deliveries share a subject within four days (the
        repeat item 572 now blocks), or one is marked `cancelled`, build

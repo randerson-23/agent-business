@@ -8906,3 +8906,38 @@ def test_hero_counts_named_towns_and_closures_name_their_agency():
     row = html[m.end():].split("</td>", 2)[1]  # the hero's own row of town names
     named = sum(1 for n in ["Arlington Heights", "Des Plaines", "Mount Prospect", "Palatine", "Wheeling"] if f">{n}</a>" in row)
     assert m and int(m.group(1)) == named
+
+
+def test_one_archive_page_per_issue_and_titles_name_email_towns():
+    # ROADMAP.md item 613: the Nov 26 Thanksgiving duplicate.
+    issues = [{"date": d, "subject": s, "html": "<html><head><title>x</title></head><body></body></html>"} for d, s in
+              [("2026-12-03", "Des Plaines tree lighting"), ("2026-11-26", "Thanksgiving weekend: lights, shops & more"),
+               ("2026-11-25", "Thanksgiving weekend: lights, shops & more"), ("2026-11-19", "Something else")]]
+    kept, repeats = build_digest.split_repeat_issues(issues)
+    assert [i["date"] for i in kept] == ["2026-12-03", "2026-11-25", "2026-11-19"]
+    assert [(r["date"], r["repeat_of"]) for r in repeats] == [("2026-11-26", "2026-11-25")]
+    page = build_digest.render_repeat_issue_page(repeats[0])
+    assert 'content="noindex, follow"' in page and f'rel="canonical" href="{build_digest.SITE_BASE_URL}issues/2026-11-25/"' in page
+    urls = build_digest.collect_sitemap_urls([], kept, [])
+    assert build_digest.SITE_BASE_URL + "issues/2026-11-25/" in urls and build_digest.SITE_BASE_URL + "issues/2026-11-26/" not in urls
+    html = build_digest.render_issue_page(kept[1], town_names=["Arlington Heights", "Des Plaines", "Mount Prospect", "Palatine", "Wheeling"])
+    assert "Elk Grove Village" not in html.split("</title>")[0]
+
+
+def test_ahml_event_page_gives_time_and_blurb_once_a_day(monkeypatch):
+    # ROADMAP.md item 611.
+    monkeypatch.setattr(build_digest, "DATE_CHECKS", {})
+    page = ('<div class="h2 field field--name-field-event-title"><a href="/scheduling/reservation/196154">Stay &amp; Play</a></div>'
+            '<div class="field field--name-field-start-end-date-range field--type-daterange field--label-inline"><div class="field-title">Date/Time</div>'
+            '<div class="field__item"><time datetime="2026-12-28T16:00:00Z">Monday, December 28, 2026 - 10:00 AM</time></div></div>'
+            '<div class="field field--name-body"><p>Drop in for open play with toys and friends. Ages 0-5.</p></div>')
+    calls = []
+    fetch = lambda u: calls.append(u) or page  # noqa: E731
+    ev = {"title": "Stay & Play", "url": "https://www.ahml.info/scheduling/reservation/196154", "date_iso": "2026-12-28T00:00:00", "detail": ""}
+    assert build_digest.enrich_from_event_page(ev, date(2026, 12, 20), fetch)
+    assert ev["date_iso"] == "2026-12-28T10:00:00" and ev["detail"].startswith("Drop in for open play")
+    ev2 = dict(ev, date_iso="2026-12-28T00:00:00", detail="")
+    build_digest.enrich_from_event_page(ev2, date(2026, 12, 20), fetch)
+    assert len(calls) == 1  # cached for the day
+    far = {"title": "Later", "url": "https://www.ahml.info/scheduling/reservation/1", "date_iso": "2027-02-01T00:00:00", "detail": ""}
+    assert not build_digest.enrich_from_event_page(far, date(2026, 12, 20), fetch) and len(calls) == 1  # beyond two weeks: no fetch
