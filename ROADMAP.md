@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **615** (one owner issue, "This week's one thing", edited in place; still 1 subscriber after 12 issues), **616** (share note current and true), then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. ~~**613**~~, ~~**611**~~ **DONE** (2026-12-03), then **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
 0. ~~**610**~~, ~~**612**~~ **DONE** (2026-12-03); **611** waits on its probe (a reservation page's structure), **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
 0. ~~**608**~~ (Wheeling probe pending), ~~**609**~~ **DONE** (2026-12-02), then **547** and **606**'s email line, then **607**, **589**, **591**, **602**.
@@ -23916,6 +23917,59 @@ archive, the one set of pages every send creates.
 
      Tests: the flyer files exist for D25 with a working QR target; the
      Parked entry states the cost from a counted number of schools.
+
+
+#### Research pass 2026-12-03, evening (hundred-and-eighty-second pass)
+
+Today the build loop shipped 613 (one archive page per issue) and 611
+(with an evening hotfix for AHML's labels). The Dec 3 issue went to
+**one** subscriber, the same number as at the first send in October.
+After twelve issues the product is in good shape; the list is not. This
+pass steps back from the issue and looks at what actually moves the list,
+and at why nothing has moved it yet.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **How small local newsletters got their first 100** (Ghost, *"How to start a local newsletter"* and *"Knowing your neighbors"*; Buttondown, *"The non-scientific, non-scammy way to grow your newsletter"*; Substack's *"Tell us how you got your first…"* thread; a Boise founder's account; beehiiv's local-newsletter posts; Press Gazette on Kent's coastal-town newsletters) | The same three answers, in order of weight. (1) **Personal outreach**: the Boise founder sent *"at least 50–100 individual texts and DMs"* and had 260 subscribers before the first issue. (2) **Local Facebook groups**: one writer's first 100 came *"mostly from Facebook groups"*. (3) **Partners and referrals**: beehiiv's local list added about 100 through partner promotion. Nothing in these sources replaces the first two, and both need the owner's own phone and accounts. | The roadmap already has these as **Needs Ryan step 2** (send `SHARE_NOTE.md` to 20 parents) and item 584's paste-ready Facebook text. Neither has been done since Nov 22. Every other growth item depends on a list that only these steps start. |
+| **Where the owner's asks live (design/UX of the owner's side)** (`ROADMAP.md` *Needs Ryan*, last refreshed by pass 152; the repo's GitHub issues: workflows open issues for failures, e.g. #523 *"Workflow failing: Per-reader email test draft"*; 20+ build-loop PRs a week) | The five steps sit inside a 23,000-line roadmap. The owner's GitHub notifications are dozens of auto-merged PRs a week, so a failure issue or an ask is easy to miss. `config/newsletter.yaml` still has `owner_name: ""` and `mailing_address: ""` (step 4), so outreach can't legally go out. `SHARE_NOTE.md` hasn't changed since Nov 22, and its Elk Grove Village version offers *"one email on Thursdays"* for a town the email doesn't cover. | The binding constraint is the owner's attention, not features. The fix is to deliver one small, current ask where the owner already looks, and to make it obvious when it's done. |
+
+#### P1 (new)
+
+615. **One owner issue, kept current: "This week's one thing."** Build
+     loop:
+
+     - A workflow (Thursday, after the send) creates or **edits in place**
+       a single GitHub issue labelled `owner`, titled *"This week's one
+       thing (N left, about M min)"*. It shows only **the next undone
+       step** from *Needs Ryan*, in full, with the rest collapsed below.
+     - Detect done steps automatically where possible: `owner_name` and
+       `mailing_address` filled (step 4); `BING_WEBMASTER_API_KEY` and
+       `GOATCOUNTER_TOKEN` present (step 1); a Bing submission returning
+       200; any subscriber tagged `utm_source=friend` (step 2). A step
+       with no signal is ticked by the owner in the issue, and the
+       workflow reads the checkbox.
+     - Put step 2 first while subscribers are under 20 (pass 182's
+       research: personal outreach decides the first 100), followed by
+       the Facebook paste text for the two towns with the most events
+       this week.
+     - Add the issue's link to the top of *Needs Ryan* and keep the
+       existing 5-step cap (item 400).
+
+     Tests: with `owner_name` empty, step 4 is listed undone; filled, it
+     drops off; re-running edits the same issue instead of opening a new
+     one.
+
+#### P2 (new)
+
+616. **Keep the share note current and true.** Build loop: regenerate
+     `SHARE_NOTE.md` every Thursday with that week's top three picks per
+     town in each message (*"This weekend: the Des Plaines tree lighting,
+     the Santa Run, Family Photos with Santa."*). For a town not in the
+     email (Elk Grove Village), the note invites people to the site's town
+     page and doesn't promise the Thursday email.
+
+     Tests: the note names this week's picks; Elk Grove Village's message
+     has no *"one email on Thursdays"*.
 
 
 ## Working agreements for autonomous iteration
