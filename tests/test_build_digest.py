@@ -8867,3 +8867,42 @@ def test_winter_pages_for_every_town_with_a_sourced_rule_and_polish():
     html = build_digest.render_region_page(regions["elk-grove-village-60007"], [{"section": "Sled hills", "events": egv["sled_hills"]}], {"title": "Sponsor this spot", "detail": "", "url": ""}, [],
                                            datetime(2026, 12, 20, 18, tzinfo=timezone.utc), nav_current="winter-outdoors", canonical_suffix="winter-outdoors/", winter_panel=egv)
     assert "No status posted" not in html and "Live status:" in html and 'href="tel:+18476901179"' in html
+
+
+def test_ticketed_show_rated_for_adults_loses_kid_tag_and_takes_its_time(monkeypatch):
+    # ROADMAP.md item 610: Second City's revue at Metropolis.
+    detail = ("Purchase Tickets Sunday, December 27th, 2026 | 7:30pmMonday, December 28th, 2026 | 5:00pm & 7:30pm Tickets: $40 "
+              "ABOUT THE SHOW: Your classic holiday family gatherings will be lampooned. Recommended for ages 17+. This show will contain adult language.")
+    revue = {"title": "The Second City's Nut-Cracking Holiday Revue", "url": "https://www.metropolisarts.com/event/revue/", "date": "20261227", "end_date": "20270101", "detail": detail}
+    story = {"title": "Toddler Storytime for kids", "url": "https://library.example/story", "date": "20261228", "detail": "Stories and songs for ages 2-5."}
+    monkeypatch.setitem(build_digest.FETCHERS, "stub", lambda url, **kw: [revue, story])
+    cfg = {"region": {"id": "r", "name": "R", "state": "IL"}, "sources": [{"name": "S", "type": "stub", "url": "https://x/", "section": "Events", "enabled": True}]}
+    events = {e["url"]: e for e in build_digest.fetch_region_sections(cfg)[0]["events"]}
+    rev = events["https://www.metropolisarts.com/event/revue/"]
+    assert "kid_friendly" not in rev["tags"] and rev["date_iso"] == "2026-12-27T19:30:00"
+    st = events["https://library.example/story"]
+    assert "kid_friendly" in st["tags"] and st["date_iso"].endswith("T00:00:00")  # date-only library storytime unchanged
+    assert not build_digest._FAMILY_SIGNAL.search("Recommended for ages 17+") and build_digest._FAMILY_SIGNAL.search("for ages 3-10")
+
+
+def test_hero_counts_named_towns_and_closures_name_their_agency():
+    # ROADMAP.md item 612.
+    assert build_digest.closure_agency("City of Des Plaines — Calendar", "Des Plaines") == "Des Plaines city offices"
+    assert build_digest.closure_agency("Des Plaines Public Library — Events", "Des Plaines") == "Des Plaines library"
+    assert build_digest.closure_agency("Salt Creek Rural Park District — Events", "Palatine") == "Salt Creek Rural Park District"
+    assert build_digest.closure_agency("", "Wheeling") == "Wheeling"
+    now = datetime(2026, 12, 23, 2, tzinfo=timezone.utc)
+    sec = {"region_name": "Des Plaines", "region_url": "https://x/des-plaines-60016/", "closures": [
+        {"title": "Closed for the Christmas Holiday", "date": date(2026, 12, 24), "day_span": "Thu", "source": "City of Des Plaines — Calendar"},
+        {"title": "Library Closed", "date": date(2026, 12, 24), "day_span": "Thu–Fri", "source": "Des Plaines Public Library — Events"}]}
+    line = build_digest.build_closures_email_line([sec], now)["text"]
+    assert line == "🔒 Des Plaines city offices: closed Thu · Des Plaines library: closed Thu–Fri"
+    base = {"region_url": "https://x/a/", "weekend_events": [], "evergreen": [], "sponsor": None}
+    secs = [dict(base, region_name=n, region_url=f"https://x/{i}/", weekend_events=[{"title": "Fair", "url": f"https://x/{i}/f", "date_iso": "2026-12-05T10:00:00", "attendable": True}] if i < 3 else [])
+            for i, n in enumerate(["Arlington Heights", "Des Plaines", "Mount Prospect", "Palatine", "Wheeling"])]
+    html = build_digest.render_combined_email_digest(secs, "Dec 4–6", datetime(2026, 12, 3, 2, tzinfo=timezone.utc))
+    import re
+    m = re.search(r"to do in (\d+) towns", html)
+    row = html[m.end():].split("</td>", 2)[1]  # the hero's own row of town names
+    named = sum(1 for n in ["Arlington Heights", "Des Plaines", "Mount Prospect", "Palatine", "Wheeling"] if f">{n}</a>" in row)
+    assert m and int(m.group(1)) == named

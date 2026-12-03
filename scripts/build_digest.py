@@ -1448,6 +1448,12 @@ def fetch_region_sections(
                 "town": region_name,
                 "state": region_cfg["region"].get("state"),
             }
+            host = (urlparse(event["url"] or "").hostname or "").lower()
+            if event["date_iso"] and (len(event["date_iso"]) <= 10 or event["date_iso"].endswith("T00:00:00")) and any(host == d or host.endswith("." + d) for d in TICKETED_VENUE_DOMAINS):
+                # Item 610: a date-only show at a ticketed venue takes its first listed time that day.
+                t = first_time_on_day(item.get("detail") or "", date.fromisoformat(event["date_iso"][:10]))
+                if t:
+                    event["date_iso"] = f"{event['date_iso'][:10]}T{t.strftime('%H:%M:%S')}"
             matched = match_venue(venues, event["venue"], item.get("detail"))
             if matched:
                 event.update({"venue": matched["name"], "street_address": matched["street_address"], "postal_code": matched["postal_code"]})
@@ -1500,7 +1506,29 @@ def is_placeholder_title(title: str | None) -> bool:
 
 # ROADMAP.md item 567: a show at a ticketed venue (theatre, performing-arts centre)
 # is kid-friendly only when its own text says so, not from a keyword match.
-_FAMILY_SIGNAL = re.compile(r"family[- ]friendly|for (?:the )?(?:whole )?family|families|all ages|for kids|kids'? (?:show|price|tickets?)|children'?s (?:show|theatre|theater|price|tickets?)|child(?:ren)? (?:tickets?|price)|ages \d", re.IGNORECASE)
+_FAMILY_SIGNAL = re.compile(r"family[- ]friendly|for (?:the )?(?:whole )?family|families|all ages|for kids|kids'? (?:show|price|tickets?)|children'?s (?:show|theatre|theater|price|tickets?)|child(?:ren)? (?:tickets?|price)|\bages \d\b(?!\d)|\bages 1[0-2]\b|\bages \d\s*(?:-|–|to)\s*1?\d\b", re.IGNORECASE)  # item 610: "ages 17+" is not a family signal
+
+
+_TEXT_DAY = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(20\d\d)?", re.IGNORECASE)
+_TEXT_TIME = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m", re.IGNORECASE)  # "7:30pmMonday" has no word break
+
+
+def first_time_on_day(text: str, day: date) -> time | None:
+    """ROADMAP.md item 610: the first time listed right after the event's own
+    date in its text ("Sunday, December 27th, 2026 | 7:30pm" -> 7:30 PM)."""
+    for m in _TEXT_DAY.finditer(text or ""):
+        try:
+            named = datetime.strptime(f"{m.group(1)[:3]} {m.group(2)} {m.group(3) or day.year}", "%b %d %Y").date()
+        except ValueError:
+            continue
+        if named != day:
+            continue
+        t = _TEXT_TIME.search((text or "")[m.end():m.end() + 30])
+        if t:
+            h = int(t.group(1)) % 12 + (12 if t.group(3).lower() == "p" else 0)
+            if 0 <= h < 24 and int(t.group(2) or 0) < 60:
+                return time(h, int(t.group(2) or 0))
+    return None
 
 
 def theatre_show_without_family_signal(item: dict, source: dict) -> bool:
@@ -8850,6 +8878,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     if winter_break:  # item 553: the hero counts the two weeks, not one weekend
         event_total = sum(len(g["events"]) for b in all_blocks for g in b.get("week_groups") or [])
         town_total = sum(1 for b in all_blocks if any(g["events"] for g in b.get("week_groups") or []))
+    town_total = len(region_blocks)  # item 612: the hero counts the towns it names
     empty_regions_summary = None
     if collapse:
         empty_regions_summary = {
@@ -9426,7 +9455,7 @@ def build_closures(blocks: list[dict], local_today: date, removed: list[dict] | 
             continue
         if local_today <= day <= local_today + timedelta(days=7) and (e["title"], day) not in seen:
             seen.add((e["title"], day))
-            found.append({"title": e["title"].strip(), "url": e["url"], "date": day, "label": day.strftime("%a %b ") + str(day.day)})
+            found.append({"title": e["title"].strip(), "url": e["url"], "date": day, "label": day.strftime("%a %b ") + str(day.day), "source": e.get("source") or ""})
     if not window:
         found.sort(key=lambda c: c["date"])
         return merge_closures(found)[:CLOSURE_MAX_ITEMS]
@@ -9444,7 +9473,7 @@ def build_closures(blocks: list[dict], local_today: date, removed: list[dict] | 
             if not (max(start, local_today) <= day <= end) or (e["title"], day) in seen:
                 continue
             seen.add((e["title"], day))
-            found.append({"title": e["title"].strip(), "url": e["url"], "date": day, "label": day.strftime("%a %b ") + str(day.day)})
+            found.append({"title": e["title"].strip(), "url": e["url"], "date": day, "label": day.strftime("%a %b ") + str(day.day), "source": e.get("source") or ""})
     found.sort(key=lambda c: c["date"])
     return merge_closures(found)[:CLOSURE_MAX_ITEMS]
 
@@ -9483,12 +9512,35 @@ def text_friend_url() -> str:
     return "sms:?&body=" + quote(body, safe="")
 
 
+_PLAIN_CLOSED = re.compile(r"^\s*(?:[\w']+\s+){0,2}closed\b(?!\s+(?:early|at|until|from)\b)", re.IGNORECASE)
+
+
+def closure_agency(source: str, town: str) -> str:
+    """ROADMAP.md item 612: who is closed, from the source's name: "Des Plaines
+    library", "Des Plaines city offices", "Wheeling village offices", "<Name>
+    Park District"; the town alone when the source says nothing more."""
+    name = re.split(r"\s+[—–-]\s+", source or "")[0].strip()
+    low = name.lower()
+    if "library" in low:
+        return f"{town} library"
+    if "park district" in low:
+        return name
+    if low.startswith("city of"):
+        return f"{town} city offices"
+    if low.startswith("village of"):
+        return f"{town} village offices"
+    return town
+
+
 def build_closures_email_line(sections: list[dict], now: datetime) -> dict | None:
     """One email line when any town's feeds post a holiday closure this week."""
     parts, url = [], None
     for s in sections:
         for c in s.get("closures") or []:
-            part = f"{s['region_name']}: {display_title(c['title'])[:60]} {c.get('day_span') or c['date'].strftime('%a')}"  # items 557, 566
+            agency = closure_agency(c.get("source") or "", s["region_name"])  # item 612
+            span = c.get("day_span") or c["date"].strftime("%a")
+            what = "closed" if agency != s["region_name"] and _PLAIN_CLOSED.search(c["title"]) else display_title(c["title"])[:60]
+            part = f"{agency}: {what} {span}"  # items 557, 566, 612
             if part not in parts:
                 parts.append(part)
             url = url or s["region_url"] + "#closures"
