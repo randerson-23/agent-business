@@ -8139,6 +8139,17 @@ def read_event_page(url: str, today: date, fetch=None) -> dict | None:
     return DATE_CHECKS[url]
 
 
+_PAGE_LABEL = re.compile(r"^(?:event\s+)?(?:description|details|summary|about this event)[:.]?$", re.IGNORECASE)
+
+
+def usable_page_blurb(text: str | None) -> bool:
+    """Item 611 hotfix (Dec 3): the first live read took AHML's field label
+    ("Event Description") for the description. A blurb must be a sentence:
+    not a bare label, at least 40 characters and three words."""
+    t = (text or "").strip()
+    return bool(t) and not _PAGE_LABEL.match(t) and len(t) >= 40 and len(t.split()) >= 3
+
+
 def enrich_from_event_page(event: dict, today: date, fetch=None) -> bool:
     """Item 611: fill a date-only event's time, and an empty blurb, from its own
     page, only when the page's date is the event's own date. Events more than
@@ -8149,7 +8160,7 @@ def enrich_from_event_page(event: dict, today: date, fetch=None) -> bool:
     page = read_event_page(event["url"], today, fetch)
     if not page:
         return False
-    if page.get("blurb") and not event.get("detail"):
+    if usable_page_blurb(page.get("blurb")) and not event.get("detail"):
         event["detail"] = truncate(page["blurb"])
         event["detail_long"] = page["blurb"]
     start = page.get("start") or ""
