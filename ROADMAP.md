@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **617** (a multi-town event shows once), **618** (sold out says so; Metra train tickets are sold out), **619** (Night out is for grown-ups): from the Dec 10 preview, **before Wed Dec 9's build**. Then **615**, **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
+0. ~~**617**~~, ~~**618**~~, ~~**619**~~ **DONE** (2026-12-04). Then **615**, **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. **615** (one owner issue, "This week's one thing", edited in place; still 1 subscriber after 12 issues), ~~**616**~~ **DONE**, ~~**611**~~ fixed (2026-12-04), then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. ~~**613**~~, ~~**611**~~ **DONE** (2026-12-03), then **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
 0. ~~**610**~~, ~~**612**~~ **DONE** (2026-12-03); **611** waits on its probe (a reservation page's structure), **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
@@ -23989,7 +23989,7 @@ it, and checks the two seasonal items it leans on.
 
 #### P1 (new)
 
-617. **A multi-town event shows once.** Build loop, in the combined email:
+617. ✅ **DONE (2026-12-04):** `dedupe_multi_town_events` runs before the combined email's blocks: the same title on the same day stays in the first town with *"Also in <towns>"*; the others drop it, so it fills one slot and one pick at most. **A multi-town event shows once.** Build loop, in the combined email:
 
      - An event present in more than one town section with the same title
        and date (an `annual_events` entry like the Metra train, or the
@@ -24002,7 +24002,7 @@ it, and checks the two seasonal items it leans on.
      Arlington Heights, Palatine"*; three different towns' events fill the
      freed slots.
 
-618. **Sold out says so; a sold-out event isn't a pick.** Build loop:
+618. ✅ **DONE (2026-12-04):** metra.com/holidaytrains (as indexed) says *"All the specially ticketed trains are sold out"*; the four towns' Metra entries carry `status: sold_out` + `status_confirmed_via` and read *"Tickets sold out. Watch it pass: … UP Northwest line on Sat Dec 12 …"*. `_SOLD_OUT` already kept sold-out text out of picks, headliners and subjects; the share block's nearby fill and Night out now check it too. **Sold out says so; a sold-out event isn't a pick.** Build loop:
 
      - Add `status: sold_out` (with `confirmed_via`) to `annual_events`.
        For the Metra train, confirm on Metra's page (or its indexed text,
@@ -24017,7 +24017,7 @@ it, and checks the two seasonal items it leans on.
 
 #### P2 (new)
 
-619. **Night out is for grown-ups.** The *Night out* pick excludes events
+619. ✅ **DONE (2026-12-04):** `pick_night_out` skips `kid_friendly`/`toddler`/`elementary` tags and kid, family, storytime, teen or tween wording; with nothing left, no Night out. Also: preview-issue.yml's push retry now saves the fresh previews, resets to origin/main and recommits (the `-X theirs` rebase failed on a pruned-vs-rewritten folder on Dec 4). **Night out is for grown-ups.** The *Night out* pick excludes events
      tagged `kid_friendly`, `toddler` or `elementary`, and library
      storytimes. Prefer 6 PM or later, ticketed venues and *"21+"*,
      *"adults"* or *"date night"* text. With no fit, leave *Night out*
