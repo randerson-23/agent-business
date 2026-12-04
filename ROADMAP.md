@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. ~~**617**~~, ~~**618**~~, ~~**619**~~ **DONE** (2026-12-04). Then **615**, **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
+0. ~~**617**~~, ~~**618**~~, ~~**619**~~ **DONE** (2026-12-04), ~~**615**~~ **DONE** (2026-12-04). Then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. **615** (one owner issue, "This week's one thing", edited in place; still 1 subscriber after 12 issues), ~~**616**~~ **DONE**, ~~**611**~~ fixed (2026-12-04), then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. ~~**613**~~, ~~**611**~~ **DONE** (2026-12-03), then **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
 0. ~~**610**~~, ~~**612**~~ **DONE** (2026-12-03); **611** waits on its probe (a reservation page's structure), **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
@@ -286,6 +286,8 @@ Pick from the top unless the owner has flagged something else:
 0. **328** (probe first), **325** (by Nov 15), **385** (holiday creatives), **311** (winter outdoors, by Dec 15), **420, 421** (dentist and credit-union sponsor products), then the rest by priority.
 
 #### Needs Ryan
+
+> **Start here (item 615):** the open GitHub issue labelled `owner`, *"This week's one thing"*, shows just the next undone step below and is refreshed every Thursday. Tick its box when a step is done.
 
 **The whole ask (November 2026), about 55 minutes in total (items 399, 432).**
 Do these five, in this order. Everything else in this section is
@@ -23936,7 +23938,7 @@ and at why nothing has moved it yet.
 
 #### P1 (new)
 
-615. **One owner issue, kept current: "This week's one thing."** Build
+615. ✅ **DONE (2026-12-04):** `scripts/owner_issue.py` + `owner-issue.yml` (Thursdays 15:37 UTC, on push of either file, and by hand) create once, then edit in place, the issue labelled `owner`. It shows the next undone step of the five below in full (step 2 first while subscribers < 20, with the two busiest towns' `weekly-summary.txt` links) and the rest as checkboxes. Step 1 counts as done when both secrets exist (passed as true/false only), step 4 when `owner_name` and `mailing_address` are filled, and any step when its box is ticked. Not detected: a `utm_source=friend` subscriber (would need the Buttondown key in this workflow). **One owner issue, kept current: "This week's one thing."** Build
      loop:
 
      - A workflow (Thursday, after the send) creates or **edits in place**
