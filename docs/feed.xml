@@ -3,15 +3,15 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 32 of 42 configured sources. 5 sources are shown from their last update, up to 33 hours ago.</description>
-  <lastBuildDate>Fri, 04 Dec 2026 15:03:16 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 36 of 42 configured sources. 2 sources are shown from their last update, up to 40 hours ago.</description>
+  <lastBuildDate>Fri, 04 Dec 2026 22:05:16 +0000</lastBuildDate>
   <item>
-    <title>Arlington Heights: 日本語のストーリータイム | Japanese Language Storytime</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-japanese-language-storytime-2026-12-04</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-japanese-language-storytime-2026-12-04</guid>
-    <description>日本語での物語と歌、お遊びとソーシャルタイムを一緒に楽しみませんか。保護者同伴の 2 才以上のお子様が対象です。お子様の兄弟は歓迎です。事前申し込みは不要です。そのままお越しください。 Join us for stories and songs shared in the Japanese language,… Official listing: https://www.ahml.info/scheduling/reservation/227650</description>
+    <title>Arlington Heights: Senior Center: Travelogue</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-04</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-04</guid>
+    <description>Drop in and join us for a film about Santa's Wild Home (52 minutes). This program is held in person at the Senior Center. We strive to host inclusive,… Official listing: https://www.ahml.info/scheduling/reservation/233830</description>
     <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/227650">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/233830">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
@@ -41,14 +41,6 @@
     <source url="https://egvpl.libnet.info/event/17731393">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
-    <title>Palatine: Tales for Tots</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-tales-for-tots-2026-12-04</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-tales-for-tots-2026-12-04</guid>
-    <description>FREE interactive story time for tots and grown-ups https://www.palatine.il.us/calendar.aspx?EID=2300 Official listing: https://www.palatine.il.us/calendar.aspx?CID=14</description>
-    <pubDate>Fri, 04 Dec 2026 09:30:00 +0000</pubDate>
-    <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
-  </item>
-  <item>
     <title>Wheeling: Babytime!</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-babytime-2026-12-04</link>
     <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-babytime-2026-12-04</guid>
@@ -65,15 +57,6 @@
  Stories, songs, fingerplays and movement activities. Official listing: https://indiantrails.libnet.info/event/16930602</description>
     <pubDate>Fri, 04 Dec 2026 10:30:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/16930602">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Cook County Clerk's Office - Resource Table</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-cook-county-clerk-s-office-resource-table-2026-12-04</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-cook-county-clerk-s-office-resource-table-2026-12-04</guid>
-    <description>Friday, December 04 2026 11:00am - 3:00pm 
- Please call the 4th Floor desk at 847-376-2841. Official listing: https://desplaines.libnet.info/event/17847350</description>
-    <pubDate>Fri, 04 Dec 2026 11:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17847350">Des Plaines Public Library — Events</source>
   </item>
   <item>
     <title>Des Plaines: Holiday Tree Lighting at Metropolitan Square</title>
@@ -410,7 +393,7 @@
     <link>https://withintenmiles.com/wheeling-60090/#ev-community-weaving-project-2026-12-06</link>
     <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-community-weaving-project-2026-12-06</guid>
     <description>Sunday, December 06 2026 12:00am - 11:59pm 
- Participate in a community weaving activity in the library lobby in conjunction with One Book One Community. Official listing: https://indiantrails.libnet.info/event/17482788</description>
+ Participate in a community weaving activity in the main library lobby in conjunction with One Book One Community. Official listing: https://indiantrails.libnet.info/event/17482788</description>
     <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/17482788">Indian Trails Public Library — Events</source>
   </item>
@@ -430,6 +413,24 @@
  Kick off this year's One Book, One Community by receiving your copy of "The Orchard" by Peter Heller, register for… Official listing: https://indiantrails.libnet.info/event/17117288</description>
     <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/17117288">Indian Trails Public Library — Events</source>
+  </item>
+  <item>
+    <title>Wheeling: Resume Review &amp; Career Coaching Appointments</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-resume-review-career-coaching-appointments-2026-12-06</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-resume-review-career-coaching-appointments-2026-12-06</guid>
+    <description>Sunday, December 06 2026 12:15pm - 1:15pm 
+ Kickstart your career with a one-hour resume review with a career specialist. Resume Review and Career Coaching… Official listing: https://indiantrails.libnet.info/event/17101964</description>
+    <pubDate>Sun, 06 Dec 2026 12:15:00 +0000</pubDate>
+    <source url="https://indiantrails.libnet.info/event/17101964">Indian Trails Public Library — Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Storybook Cinema</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-storybook-cinema-2026-12-06</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-storybook-cinema-2026-12-06</guid>
+    <description>Sunday, December 06 2026 12:30pm - 4:30pm 
+ No registration requiredjust drop in and watch classic storybooks come to life on screen! Videos will loop… Official listing: https://egvpl.libnet.info/event/17569716</description>
+    <pubDate>Sun, 06 Dec 2026 12:30:00 +0000</pubDate>
+    <source url="https://egvpl.libnet.info/event/17569716">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>

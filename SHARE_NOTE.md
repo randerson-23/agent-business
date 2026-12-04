@@ -7,7 +7,7 @@ Paste into a text or an email. Plain text; the link carries `utm_source=friend&u
 ## If you're writing to someone in Arlington Heights
 
 ```text
-I've been building a free weekly email of what's on this weekend in Arlington Heights and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: 日本語のストーリータイム | Japanese Language Storytime and Rotary Santa Run Walk & Reindeer Dash. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Arlington Heights and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Rotary Santa Run Walk & Reindeer Dash. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Des Plaines
@@ -31,7 +31,7 @@ I've been building a free weekly email of what's on this weekend in Mount Prospe
 ## If you're writing to someone in Palatine
 
 ```text
-I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Tales for Tots, Palatine Winter Farmers' Market and One Starry Night - Christmas Bible School. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Palatine Winter Farmers' Market, One Starry Night - Christmas Bible School and Bethlehem Marketplace. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Wheeling

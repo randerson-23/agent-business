@@ -3,16 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 28 of 36 configured sources. 5 sources are shown from their last update, up to 33 hours ago.</description>
-  <lastBuildDate>Fri, 04 Dec 2026 15:03:16 +0000</lastBuildDate>
-  <item>
-    <title>Palatine: Tales for Tots</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-tales-for-tots-2026-12-04</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-tales-for-tots-2026-12-04</guid>
-    <description>FREE interactive story time for tots and grown-ups https://www.palatine.il.us/calendar.aspx?EID=2300 Official listing: https://www.palatine.il.us/calendar.aspx?CID=14</description>
-    <pubDate>Fri, 04 Dec 2026 09:30:00 +0000</pubDate>
-    <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
-  </item>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 31 of 36 configured sources. 2 sources are shown from their last update, up to 40 hours ago.</description>
+  <lastBuildDate>Fri, 04 Dec 2026 22:05:16 +0000</lastBuildDate>
   <item>
     <title>Palatine: Palatine Winter Farmers' Market</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2026-12-05</link>
@@ -158,6 +150,14 @@
     <source url="https://events.harpercollege.edu/event/the-harper-piano-ensemble-concert">Harper College — Public Events</source>
   </item>
   <item>
+    <title>Palatine: St. Paul Musical Christmas Program</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-st-paul-musical-christmas-program-2026-12-13</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-st-paul-musical-christmas-program-2026-12-13</guid>
+    <description>https://www.palatine.il.us/calendar.aspx?EID=2341 Official listing: https://www.palatine.il.us/calendar.aspx?CID=14</description>
+    <pubDate>Sun, 13 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
+  </item>
+  <item>
     <title>Palatine: Open Tot Play</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-open-tot-play-2026-12-14</link>
     <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-open-tot-play-2026-12-14</guid>
@@ -204,6 +204,14 @@
     <description>1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April. Official listing: https://www.palatine.il.us/217/Farmers-Market</description>
     <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
     <source url="https://www.palatine.il.us/217/Farmers-Market">Palatine</source>
+  </item>
+  <item>
+    <title>Palatine: St. Paul United Church Christmas Pageant</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-st-paul-united-church-christmas-pageant-2026-12-20</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-st-paul-united-church-christmas-pageant-2026-12-20</guid>
+    <description>https://www.palatine.il.us/calendar.aspx?EID=2342 Official listing: https://www.palatine.il.us/calendar.aspx?CID=14</description>
+    <pubDate>Sun, 20 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
   </item>
   <item>
     <title>Palatine: Service of Remembrance and Hope</title>
@@ -396,14 +404,6 @@
     <description>1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April. Official listing: https://www.palatine.il.us/217/Farmers-Market</description>
     <pubDate>Sat, 20 Feb 2027 09:00:00 +0000</pubDate>
     <source url="https://www.palatine.il.us/217/Farmers-Market">Palatine</source>
-  </item>
-  <item>
-    <title>Palatine: Puzzle Palooza</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-puzzle-palooza-2027-02-26</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-puzzle-palooza-2027-02-26</guid>
-    <description>Join us and compete in a jigsaw competition! Grab your team and get ready to compete against other teams to see who can complete the same jigsaw puzzle the… Official listing: https://www.saltcreekpd.com/event/puzzle-palooza-3/</description>
-    <pubDate>Fri, 26 Feb 2027 17:45:00 +0000</pubDate>
-    <source url="https://www.saltcreekpd.com/event/puzzle-palooza-3/">Salt Creek Rural Park District — Events</source>
   </item>
 </channel>
 </rss>

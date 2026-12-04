@@ -1,14 +1,6 @@
 {
- "fetched_at": "2026-12-04T15:03:16+00:00",
+ "fetched_at": "2026-12-04T22:05:16+00:00",
  "items": [
-  {
-   "date": "20261204T093000",
-   "detail": "FREE interactive story time for tots and grown-ups https://www.palatine.il.us/calendar.aspx?EID=2300",
-   "end_date": "20261204T110000",
-   "title": "Tales for Tots",
-   "uid": "2300",
-   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
   {
    "date": "20261205T090000",
    "detail": "Palatine Winter Farmers' Market: Feeding you through the off season https://www.palatine.il.us/calendar.aspx?EID=2223",
@@ -98,6 +90,14 @@
    "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {
+   "date": "20261213T100000",
+   "detail": "https://www.palatine.il.us/calendar.aspx?EID=2341",
+   "end_date": "20261213T235900",
+   "title": "St. Paul Musical Christmas Program",
+   "uid": "2341",
+   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
    "date": "20261214T093000",
    "detail": "Adult & tot drop-in playtime https://www.palatine.il.us/calendar.aspx?EID=2303",
    "end_date": "20261214T110000",
@@ -127,6 +127,14 @@
    "end_date": "20261219T130000",
    "title": "Palatine Winter Farmers' Market",
    "uid": "2225",
+   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20261220T100000",
+   "detail": "https://www.palatine.il.us/calendar.aspx?EID=2342",
+   "end_date": "20261220T235900",
+   "title": "St. Paul United Church Christmas Pageant",
+   "uid": "2342",
    "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {

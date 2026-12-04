@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Elk Grove Village</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 13 of 17 configured sources. 3 sources are shown from their last update, up to 33 hours ago.</description>
-  <lastBuildDate>Fri, 04 Dec 2026 15:03:16 +0000</lastBuildDate>
+  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 15 of 17 configured sources. 1 source is shown from its last update, up to 40 hours ago.</description>
+  <lastBuildDate>Fri, 04 Dec 2026 22:05:16 +0000</lastBuildDate>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-04</link>
@@ -430,14 +430,6 @@ Limited to 30 Official listing: https://egvpl.libnet.info/event/17821270</descri
     <source url="https://egvpl.libnet.info/event/17731401">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
-    <title>Elk Grove Village: Candy Cane Course - Greater Chicago</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-candy-cane-course-greater-chicago-2026-12-12</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-candy-cane-course-greater-chicago-2026-12-12</guid>
-    <description>Races: Kids Dash, 1 Mile, 5K, 10K, 15K, Virtual Race, Volunteer then Run, Candy Cane 5K 2027, Candy Cane 10K 2027, Candy Cane 15K 2027. Register on the race's… Official listing: https://runsignup.com/Race/IL/ElkGroveVillage/CandyCaneCourse</description>
-    <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
-    <source url="https://runsignup.com/Race/IL/ElkGroveVillage/CandyCaneCourse">RunSignup — races in Elk Grove Village</source>
-  </item>
-  <item>
     <title>Elk Grove Village: Fun Factory Saturday</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-fun-factory-saturday-2026-12-12</link>
     <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-fun-factory-saturday-2026-12-12</guid>
@@ -454,6 +446,15 @@ Limited to 30 Official listing: https://egvpl.libnet.info/event/17821270</descri
  We are accepting gently-used toys at the Youth Services Desk from 12/1 until 12/10 (no stuffed animals,… Official listing: https://egvpl.libnet.info/event/17653304</description>
     <pubDate>Sat, 12 Dec 2026 11:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17653304">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Word of the Week</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-13</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-13</guid>
+    <description>Sunday, December 13 2026 12:00am - 11:59pm 
+ Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up… Official listing: https://egvpl.libnet.info/event/17354454</description>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://egvpl.libnet.info/event/17354454">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
