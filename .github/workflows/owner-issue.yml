@@ -1,0 +1,43 @@
+name: Owner issue
+
+# ROADMAP.md item 615: one GitHub issue labelled `owner`, "This week's one thing",
+# created once and then edited in place every Thursday after the send. It shows
+# only the next undone owner step from ROADMAP.md's Needs Ryan block. Secrets are
+# passed only as "true"/"false" (is it set?), never their values.
+on:
+  schedule:
+    - cron: "37 15 * * 4"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "scripts/owner_issue.py"
+      - ".github/workflows/owner-issue.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: owner-issue
+  cancel-in-progress: false
+
+jobs:
+  owner-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create or update the owner issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HAS_BING_KEY: ${{ secrets.BING_WEBMASTER_API_KEY != '' }}
+          HAS_GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN != '' }}
+        run: python scripts/owner_issue.py
