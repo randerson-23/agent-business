@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **620** (per-reader test draft: 400 recipient_invalid; #523 red since Nov 25), **621** (owner asks expire; town names, not slugs), then **622** (lockstep source failures; CCSD 21 at 20/24), **547**, **606**'s email line, **607**, **623** (January "Start something new", by Jan 6), **614**, **589**, **591**, **602**.
 0. ~~**617**~~, ~~**618**~~, ~~**619**~~ **DONE** (2026-12-04), ~~**615**~~ **DONE** (2026-12-04). Then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. **615** (one owner issue, "This week's one thing", edited in place; still 1 subscriber after 12 issues), ~~**616**~~ **DONE**, ~~**611**~~ fixed (2026-12-04), then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. ~~**613**~~, ~~**611**~~ **DONE** (2026-12-03), then **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
@@ -24027,6 +24028,81 @@ it, and checks the two seasonal items it leans on.
 
      Test: the Dec 10 preview's Night out is not the Salt Creek craft
      night; with only kids' events, the section is omitted.
+
+
+#### Research pass 2026-12-04, evening (hundred-and-eighty-fourth pass)
+
+The build loop cleared 615 and 617–619 today. The owner issue is live
+(#529, *"This week's one thing (5 left, about 19 min)"*), the Metra train
+shows once and says sold out, and *Night out* is for grown-ups. This pass
+reads the owner issue as the owner will, checks the repo's open alarms, and
+looks at January, the month after the holiday content runs out.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The owner issue, read as the owner (design/UX)** (issue #529, Dec 4) | Clear and short. It leads with step 2 and links the live share note and Facebook text. Two faults. The Facebook links are labelled by **slug** (*"wheeling-60090"*, *"palatine-60067"*), not town name. Step 3, *"The $50 Meta test: reply 'holiday' or 'no'"*, runs *"until Dec 13"*, so it goes stale in nine days and will sit in the list after its window closes. Step 4's outreach offer (*"Holiday listing $20 through Dec 15"*) has the same problem. | The issue exists to cost the owner as little attention as possible. An expired ask in it teaches the owner to skim it. |
+| **The repo's open alarms** (issues #523, #379; Dependabot PRs #366, #500, #501; `test-send.yml` runs) | **#523, *"Workflow failing: Per-reader email test draft"*, has been open since Nov 25.** The Dec 2 run, after PR #521's fix, still fails: Buttondown returns `400 recipient_invalid` (*"One or more recipient email addresses are invalid"*). The same log shows **Wheeling CCSD 21's calendar failing transport on 20 of its last 24 builds**. It also logs *"lockstep transport failures"* across four park-district sources at once (Arlington Heights, Mount Prospect, Salt Creek, Wheeling). Issue #379 (*"Trick-or-treat page changed"*, October) is still open. So are three Dependabot PRs. | An alarm that stays red for nine days stops being read. The lockstep failures suggest one shared cause (a host or rate limit) rather than four broken sources. |
+| **January, after the holidays** (Baird & Warner's *"Chicagoland winter events to kick off the new year"*, Jan 2 2026; Patch's *"7 winter festivals Illinois residents shouldn't miss"*; Downers Grove Ice Festival; Time Out's January calendar; Enjoy Illinois' winter events) | Regional outlets fill January with **out-of-area winter festivals** (Downers Grove's ice festival, Eagle Ridge, Wisconsin snow sculpting). No 2027 festival turned up for the six towns. A search result for a *"Niles ice festival, Jan 22–24, 2027"* came from michigan.org, so it is **Niles, Michigan**, and isn't used. What these towns do have in January is **winter-session programs** starting (AHPD's winter and spring registration opened Dec 1 and Dec 8; libraries' new series). | After Jan 3 the email loses its holiday hooks. *"Start something new this month"* is the honest local January story, and it matches the categories that buy in Q1 (fitness, tutoring, swim lessons). |
+
+#### P1 (new)
+
+620. **Fix the per-reader test draft, or stand it down without failing.**
+     Build loop: the Dec 2 run fails with Buttondown's `400
+     recipient_invalid` after #521. Resolve the owner-tagged subscriber
+     to an **email address** through the API before calling send-draft,
+     and validate it. If no subscriber carries the owner tag, skip with
+     one line in the owner issue (*"Tag your own subscriber 'owner' in
+     Buttondown to get the per-reader test"*) and exit 0. Close #523
+     when a run succeeds, as it says it will.
+
+     Tests: a mocked subscriber list with an owner-tagged entry sends to
+     its email; with none, the job exits 0 and writes the owner-issue
+     line.
+
+621. **Owner asks expire, and read in plain words.** Build loop, in
+     `owner_issue.py` and *Needs Ryan*:
+
+     - Give dated steps an `expires:` date (step 3's Meta test: Dec 13;
+       step 4's holiday listing price: Dec 15). After it, the step drops
+       out or is replaced by its evergreen form (*"Send the emails in
+       OUTREACH_BATCH.md; the offer is the free first Event Promo"*), and
+       the step count and minutes update.
+     - Label links by town name (*"Wheeling"*), not slug.
+
+     Tests: on Dec 14 the issue lists four steps, without the Meta test;
+     no slug appears in the issue body.
+
+#### P2 (new)
+
+622. **Find the shared cause of the lockstep source failures.** Build
+     loop: from the last 30 builds' logs, list each failing source's host,
+     fetcher type and error. If the four park districts share a host or
+     platform (likely The Events Calendar's REST on WordPress hosts),
+     space their requests, add one retry with backoff, and send a
+     browser-like Accept header. For Wheeling CCSD 21 (20 of 24 failing),
+     probe the URL; if it moved, update it, and if it now blocks the
+     runner, use item 478's search fallback for its no-school days. Record
+     the finding in the source's YAML comment.
+
+     Test: a fixture of two hosts failing in the same minute retries each
+     once, spaced; CCSD 21's source either has a new URL or a documented
+     fallback.
+
+623. **January: "Start something new" instead of holiday hooks.** Build
+     loop, for issues delivered Jan 7 – Jan 28:
+
+     - A block listing **winter-session programs starting in the next two
+       weeks**, drawn from the feeds: titles or details with *class,
+       lessons, session, series, league, club* and a first date in range,
+       per town, up to 6. Each links its registration page.
+     - The sponsor page and kit get a *"New year, new class"* line for Q1
+       buyers (fitness studios, tutoring, swim and music lessons), with no
+       new price.
+     - Out-of-area winter festivals appear only under item 458's *"just
+       outside"* rule (10 miles), never as a town's lead.
+
+     Tests: a Jan 7 preview has the block, with only first sessions in
+     range; a Dec issue doesn't.
 
 
 ## Working agreements for autonomous iteration
