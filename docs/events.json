@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events across every region — Within Ten",
-  "dateModified": "2026-12-04T06:01:51+00:00",
+  "dateModified": "2026-12-04T14:01:52+00:00",
   "numberOfItems": 331,
   "itemListElement": [
     {
@@ -4498,9 +4498,9 @@
       "position": 147,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Current Events",
+        "name": "How to Use Your iPad/iPhone",
         "startDate": "2026-12-10",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-10",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-2026-12-10",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -4514,14 +4514,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233861",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237783",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
+        "description": "Learn to use your device’s settings, apps, web browser and much more. Bring your iPad or iPhone if you have one. We strive to host inclusive, accessible…"
       }
     },
     {
@@ -6309,7 +6309,7 @@
           "url": "https://metra.com"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets are on sale now; check the organiser's page for availability.…"
+        "description": "Tickets sold out. Watch it pass: Metra's decorated Holiday Train runs the UP Northwest line on Sat Dec 12, which stops in this town (it doesn't stop at every…"
       }
     },
     {
@@ -6370,7 +6370,7 @@
           "url": "https://metra.com"
         },
         "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets are on sale now; check the organiser's page for availability.…"
+        "description": "Tickets sold out. Watch it pass: Metra's decorated Holiday Train runs the UP Northwest line on Sat Dec 12, which stops in this town (it doesn't stop at every…"
       }
     },
     {
@@ -6554,7 +6554,7 @@
           "url": "https://metra.com"
         },
         "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets are on sale now; check the organiser's page for availability.…"
+        "description": "Tickets sold out. Watch it pass: Metra's decorated Holiday Train runs the UP Northwest line on Sat Dec 12, which stops in this town (it doesn't stop at every…"
       }
     },
     {
@@ -6584,7 +6584,7 @@
           "url": "https://metra.com"
         },
         "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Metra's decorated Holiday Train runs on the UP Northwest line, which stops in this town. Tickets are on sale now; check the organiser's page for availability.…"
+        "description": "Tickets sold out. Watch it pass: Metra's decorated Holiday Train runs the UP Northwest line on Sat Dec 12, which stops in this town (it doesn't stop at every…"
       }
     },
     {
@@ -8927,37 +8927,6 @@
       "position": 291,
       "item": {
         "@type": "Event",
-        "name": "Backing Up Your Data with Google Drive and iCloud",
-        "startDate": "2026-12-16",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237791",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Learn about the different ways you can back up photos, videos, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 292,
-      "item": {
-        "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
         "startDate": "2026-12-16",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-16",
@@ -8987,7 +8956,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 293,
+      "position": 292,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -9017,7 +8986,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 294,
+      "position": 293,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -9047,7 +9016,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 295,
+      "position": 294,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -9073,6 +9042,37 @@
         },
         "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
         "description": "Wednesday, December 16 2026 12:00am - 11:59pm \n Calling all Santas Helpers! Need a secret spot to wrap a special gift? Visit our Wrapping Station in Adult…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 295,
+      "item": {
+        "@type": "Event",
+        "name": "Winter Double Feature",
+        "startDate": "2026-12-16T10:00:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-winter-double-feature-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights Memorial Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL",
+            "streetAddress": "500 N. Dunton Ave."
+          }
+        },
+        "sameAs": "https://www.ahml.info/scheduling/reservation/229440",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arlington Heights Memorial Library",
+          "url": "https://www.ahml.info"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Get out of the cold and join us for a day of 2026's biggest movies. Popcorn and refreshments will be served. Come for one or stay for both. 10 a.m. -…"
       }
     },
     {
