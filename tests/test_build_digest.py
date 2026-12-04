@@ -6819,7 +6819,7 @@ def test_share_note_links_the_coming_weekend_never_an_archived_issue():
     note = build_digest.build_share_note([{"date": "2026-10-29", "subject": "n", "html": ""}], ["Arlington Heights", "Mount Prospect", "Palatine"])
     link = build_digest.SITE_BASE_URL + "this-weekend/?utm_source=friend&utm_campaign=seed"
     assert note.count(link) == 3 and "/issues/" not in note
-    assert "always shows the coming weekend" in note and "Here's what's on this weekend" in note
+    assert "Rewritten every build" in note and "Here's the rest" in note
     for block in note.split("```text")[1:]:
         text = block.split("```")[0].strip()
         assert len(text.split()) < 60 and "utm_source=friend" in text and "utm_campaign=seed" in text
@@ -8928,9 +8928,10 @@ def test_ahml_event_page_gives_time_and_blurb_once_a_day(monkeypatch):
     # ROADMAP.md item 611.
     monkeypatch.setattr(build_digest, "DATE_CHECKS", {})
     page = ('<div class="h2 field field--name-field-event-title"><a href="/scheduling/reservation/196154">Stay &amp; Play</a></div>'
-            '<div class="field field--name-field-start-end-date-range field--type-daterange field--label-inline"><div class="field-title">Date/Time</div>'
-            '<div class="field__item"><time datetime="2026-12-28T16:00:00Z">Monday, December 28, 2026 - 10:00 AM</time></div></div>'
-            '<div class="field field--name-body"><p>Drop in for open play with toys and friends. Ages 0-5.</p></div>')
+            '<div class="field field--name-field-start-end-date-range field--type-daterange field--label-inline">\n    <div class="field-title">Date/Time</div>\n'
+            '              <div class="field-item">Monday, Dec. 28, 2026, 10 a.m.&ndash;11 a.m.</div>\n          </div>'
+            '<div class="field field--name-field-description field--type-text-long field--label-above">\n    <div class="field-title">Event Description</div>\n'
+            '              <div class="field-item"><p>Drop in for open play with toys and friends. Ages 0-5.&nbsp;</p>\n</div>\n          </div>')
     calls = []
     fetch = lambda u: calls.append(u) or page  # noqa: E731
     ev = {"title": "Stay & Play", "url": "https://www.ahml.info/scheduling/reservation/196154", "date_iso": "2026-12-28T00:00:00", "detail": ""}
@@ -8950,3 +8951,24 @@ def test_ahml_label_is_never_a_blurb(monkeypatch):
     assert not build_digest.enrich_from_event_page(ev, date(2026, 12, 20), lambda u: "")
     assert ev["detail"] == "" and not build_digest.usable_page_blurb("Event Description")
     assert build_digest.usable_page_blurb("Drop in for open play with toys and friends.")
+
+
+def test_ahml_page_start_text_forms():
+    # Item 611: the live page's date-range text.
+    assert build_digest.page_start_iso("Saturday, Dec. 5, 2026, 9 a.m.&ndash;4 p.m.") == "2026-12-05T09:00:00"
+    assert build_digest.page_start_iso("Monday, Dec. 28, 2026, 6:30 p.m.–7:30 p.m.") == "2026-12-28T18:30:00"
+    assert build_digest.page_start_iso("Tuesday, Dec. 29, 2026, Noon–1 p.m.") == "2026-12-29T12:00:00"
+    assert build_digest.page_start_iso("Date TBD") == ""
+
+
+def test_share_note_names_this_weeks_picks_and_promises_no_email_outside_it():
+    # ROADMAP.md item 616.
+    picks = {"Des Plaines": ["Des Plaines tree lighting", "the Rotary Santa Run", "Family Photos with Santa"], "Elk Grove Village": ["Winter Market"]}
+    note = build_digest.build_share_note([], ["Des Plaines", "Elk Grove Village", "Mount Prospect"], picks, ["Des Plaines", "Mount Prospect"],
+                                         {"Elk Grove Village": build_digest.SITE_BASE_URL + "elk-grove-village-60007/"})
+    dp = note.split("someone in Des Plaines")[1].split("```")[1]
+    assert "This weekend: Des Plaines tree lighting, the Rotary Santa Run and Family Photos with Santa." in dp
+    egv = note.split("someone in Elk Grove Village")[1].split("```")[1]
+    assert "one email on Thursdays" not in egv and "elk-grove-village-60007/?utm_source=friend" in egv and "Winter Market" in egv
+    for block in note.split("```text")[1:]:
+        assert len(block.split("```")[0].split()) < 80
