@@ -76,9 +76,21 @@ jobs:
               echo "::error::Failed to push after $attempt attempts."
               exit 1
             fi
+            # Two preview runs can race (Nov 30, Dec 4). Rebasing can't settle a
+            # folder one run pruned and the other rewrote, so keep this run's
+            # freshly built docs/previews/, take everything else from main, and
+            # commit again on top of it.
+            saved="$(mktemp -d)"
+            cp -a docs/previews "$saved/"
             git fetch origin main
-            # Two preview runs can race (2026-11-30): this run's freshly built
-            # previews win any conflict under docs/previews/.
-            git rebase -X theirs origin/main || git rebase --abort
+            git reset -q --hard origin/main
+            rm -rf docs/previews
+            cp -a "$saved/previews" docs/
+            git add -A docs/previews/
+            if git diff --cached --quiet; then
+              echo "Main already has these previews."
+              exit 0
+            fi
+            git commit -q -m "Preview special issue [skip ci]"
             attempt=$((attempt + 1))
           done

@@ -8898,7 +8898,7 @@ def test_hero_counts_named_towns_and_closures_name_their_agency():
     line = build_digest.build_closures_email_line([sec], now)["text"]
     assert line == "🔒 Des Plaines city offices: closed Thu · Des Plaines library: closed Thu–Fri"
     base = {"region_url": "https://x/a/", "weekend_events": [], "evergreen": [], "sponsor": None}
-    secs = [dict(base, region_name=n, region_url=f"https://x/{i}/", weekend_events=[{"title": "Fair", "url": f"https://x/{i}/f", "date_iso": "2026-12-05T10:00:00", "attendable": True}] if i < 3 else [])
+    secs = [dict(base, region_name=n, region_url=f"https://x/{i}/", weekend_events=[{"title": f"Fair {i}", "url": f"https://x/{i}/f", "date_iso": "2026-12-05T10:00:00", "attendable": True}] if i < 3 else [])
             for i, n in enumerate(["Arlington Heights", "Des Plaines", "Mount Prospect", "Palatine", "Wheeling"])]
     html = build_digest.render_combined_email_digest(secs, "Dec 4–6", datetime(2026, 12, 3, 2, tzinfo=timezone.utc))
     import re
@@ -8972,3 +8972,26 @@ def test_share_note_names_this_weeks_picks_and_promises_no_email_outside_it():
     assert "one email on Thursdays" not in egv and "elk-grove-village-60007/?utm_source=friend" in egv and "Winter Market" in egv
     for block in note.split("```text")[1:]:
         assert len(block.split("```")[0].split()) < 80
+
+
+def test_multi_town_event_shows_once_sold_out_is_never_a_pick_and_night_out_is_grown_up():
+    # ROADMAP.md items 617, 618 and 619.
+    metra = {"title": "🚂 Metra Holiday Train (UP Northwest)", "date_iso": "2026-12-12", "attendable": True, "tags": ["kid_friendly"],
+             "detail": "Tickets sold out. Watch it pass: Metra's decorated Holiday Train runs the UP Northwest line on Sat Dec 12.", "url": "https://metra.com/holidaytrains"}
+    secs = [{"region_name": n, "region_url": f"https://x/{n}/", "evergreen": [], "sponsor": None,
+             "weekend_events": [dict(metra), {"title": f"{n} craft fair", "url": f"https://x/{n}/c", "date_iso": "2026-12-12T10:00:00", "attendable": True, "tags": ["kid_friendly", "free"]}]}
+            for n in ("Arlington Heights", "Mount Prospect", "Palatine")]
+    out = build_digest.dedupe_multi_town_events(secs)
+    assert [len(s["weekend_events"]) for s in out] == [2, 1, 1]
+    assert out[0]["weekend_events"][0]["also_in"] == "Mount Prospect and Palatine"
+    html = build_digest.render_combined_email_digest(secs, "Dec 11–13", datetime(2026, 12, 10, 2, tzinfo=timezone.utc))
+    assert html.count("Metra Holiday Train") == 1 and "Also in Mount Prospect and Palatine" in html
+    assert not build_digest.is_pick_worthy(metra)  # item 618: sold out is never a pick
+    regions = {c["region"]["id"]: c for c in build_digest.load_regions()}
+    ann = build_digest.prepare_annual_events(regions["mount-prospect-60056"], datetime(2026, 12, 4, 12, tzinfo=timezone.utc))
+    train = next(e for e in ann["events"] if "Holiday Train" in e["title"])
+    assert train.get("sold_out") and train["detail"].startswith("Tickets sold out")
+    craft = {"title": "Paint & Craft Night", "date_iso": "2026-12-11T18:30:00", "tags": ["art_culture", "kid_friendly"], "url": "https://x/p"}
+    show = {"title": "Jazz Trio", "date_iso": "2026-12-12T19:30:00", "tags": ["art_culture"], "url": "https://x/j"}
+    assert build_digest.pick_night_out([{"region_name": "Palatine", "attendable_events": [craft]}]) is None
+    assert build_digest.pick_night_out([{"region_name": "Palatine", "attendable_events": [craft, show]}])["title"] == "Jazz Trio"

@@ -356,6 +356,7 @@ DON'T MISS THIS WEEKEND
 {% elif not event.email_dow and event.date %}
 <div class="wt-muted" style="font-family:{{ sans }}; font-size:13px; color:{{ muted }}; padding-top:3px;">{{ event.date }}</div>
 {% endif %}
+{% if event.also_in %}<div class="wt-muted" style="font-family:{{ sans }}; font-size:13px; color:{{ muted }}; padding-top:3px;">Also in {{ event.also_in }}</div>{% endif %}
 {% if event.email_blurb %}
 <div class="wt-muted" style="font-family:{{ sans }}; font-size:14px; line-height:1.5; color:{{ body_ink }}; padding-top:4px;">{{ event.email_blurb }}</div>
 {% endif %}

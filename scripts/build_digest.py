@@ -2038,6 +2038,10 @@ def _build_annual_event_dict(
     }
     if item.get("venue"):  # item 415: an `annual_events` entry may name its place
         event["venue"] = str(item["venue"])
+    if item.get("status") == "sold_out" and str(item.get("status_confirmed_via") or "").strip():  # item 618
+        event["sold_out"] = True
+        if not _SOLD_OUT.search(event["detail"] or ""):
+            event["detail"] = truncate(f"Tickets sold out. {event['detail'] or ''}".strip())
     event["ics_href"] = build_ics_data_uri(event)
     event["google_calendar_url"] = build_google_calendar_url(event, region_name)
     return event
@@ -3132,7 +3136,7 @@ def select_share_picks(own: list[dict], nearby: list[dict], limit: int = SHARE_P
     for e in nearby:
         if len(picks) >= limit:
             break
-        if (e.get("title") or "").lower() not in titles:
+        if (e.get("title") or "").lower() not in titles and not _SOLD_OUT.search(f"{e.get('title') or ''} {e.get('detail') or ''}"):  # item 618
             picks.append(e)
     picks.sort(key=lambda e: e.get("date_iso") or "")
     return picks
@@ -8926,6 +8930,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
                 break
         return html
     per_week = per_week or WINTER_BREAK_PER_WEEK
+    sections = dedupe_multi_town_events(sections)  # item 617
     env = get_template_env()
     template = env.get_template("combined_email_digest.html.j2")
     all_blocks = []
@@ -9759,6 +9764,39 @@ def thin_week_ideas(evergreen: list[dict], attendable_count: int, limit: int = 3
     return indoor[:limit]
 
 
+NIGHT_OUT_KID_TAGS = {"kid_friendly", "toddler", "elementary"}
+_NIGHT_OUT_KIDS = re.compile(r"\bstory ?times?\b|\bkids?\b|\bchildren'?s?\b|\bfamil(?:y|ies)\b|\btoddlers?\b|\bteens?\b|\btweens?\b", re.IGNORECASE)
+
+
+def dedupe_multi_town_events(sections: list[dict]) -> list[dict]:
+    """ROADMAP.md item 617: an event in more than one town's weekend list (the
+    same title on the same day, like the Metra Holiday Train's UP Northwest
+    stops) stays in the first town only, marked "Also in <towns>"; the other
+    towns drop it, so it can't fill several slots or picks."""
+    first: dict[tuple, dict] = {}
+    out = []
+    for s in sections:
+        kept = []
+        for e in s.get("weekend_events") or []:
+            key = (re.sub(r"[^a-z0-9]+", " ", (e.get("title") or "").lower()).strip(), (e.get("date_iso") or "")[:10])
+            if not key[0] or not key[1] or e.get("sponsored_by"):
+                kept.append(e)
+                continue
+            if key in first:
+                owner = first[key]
+                if s["region_name"] not in owner["also"]:
+                    owner["also"].append(s["region_name"])
+                continue
+            e = dict(e)
+            first[key] = {"event": e, "also": []}
+            kept.append(e)
+        out.append(dict(s, weekend_events=kept))
+    for v in first.values():
+        if v["also"]:
+            v["event"]["also_in"] = _join_names(v["also"])
+    return out
+
+
 def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None) -> dict | None:
     """One "Night out" line for the email's adult readers (ROADMAP.md item
     284): the earliest arts-and-culture event across the towns that starts at
@@ -9769,6 +9807,10 @@ def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None) -> dic
     for block in blocks:
         for e in block.get("attendable_events") or []:
             if e.get("sponsored_by") or "art_culture" not in (e.get("tags") or []) or not e.get("date_iso") or (e.get("title"), e.get("url")) in skip:
+                continue
+            if set(e.get("tags") or []) & NIGHT_OUT_KID_TAGS or _NIGHT_OUT_KIDS.search(f"{e.get('title') or ''} {e.get('detail') or ''}"):
+                continue  # item 619: Night out is for grown-ups
+            if _SOLD_OUT.search(f"{e.get('title') or ''} {e.get('detail') or ''}"):
                 continue
             try:
                 start = datetime.fromisoformat(e["date_iso"])
