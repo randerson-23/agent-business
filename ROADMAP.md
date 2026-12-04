@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **617** (a multi-town event shows once), **618** (sold out says so; Metra train tickets are sold out), **619** (Night out is for grown-ups): from the Dec 10 preview, **before Wed Dec 9's build**. Then **615**, **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. **615** (one owner issue, "This week's one thing", edited in place; still 1 subscriber after 12 issues), ~~**616**~~ **DONE**, ~~**611**~~ fixed (2026-12-04), then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. ~~**613**~~, ~~**611**~~ **DONE** (2026-12-03), then **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
 0. ~~**610**~~, ~~**612**~~ **DONE** (2026-12-03); **611** waits on its probe (a reservation page's structure), **before Tue Dec 22's build**. Then **547**, **606**'s email line, **607**, **589**, **591**, **602**.
@@ -23970,6 +23971,60 @@ and at why nothing has moved it yet.
 
      Tests: the note names this week's picks; Elk Grove Village's message
      has no *"one email on Thursdays"*.
+
+
+#### Research pass 2026-12-04 (hundred-and-eighty-third pass)
+
+Overnight the build loop shipped 616 (the share note names each week's
+picks) and fixed 611 from AHML's live markup. 615, the owner issue, is
+next. Chanukah begins tonight. The **Dec 10 preview** now exists
+(*"Winter Wonderland in Mount Prospect · 55 things"*), so this pass reads
+it, and checks the two seasonal items it leans on.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 10 preview (design/UX)** (`docs/previews/2026-12-10/`, built Dec 4) | A strong issue: Mount Prospect's Winter Wonderland leads, then Fremd's craft fair and the Chanukah line. Two faults. (1) The **Metra Holiday Train appears three times**, as a card in Mount Prospect, Palatine *and* Arlington Heights, and again in Don't miss as *"Arlington Heights · Sat Dec 12"*, with no time. (2) **Night out** is *"Paint & Craft Night at Salt Creek Rural Park District"*, tagged kid-friendly. Night out is meant as the grown-ups' pick. | One event shown four times takes a slot from three others in the year's busiest weekend. A kids' craft as *Night out* undoes the section's point. |
+| **Metra Holiday Train, Dec 12, re-checked** (Metra's *Holiday Trains* page as indexed; Sun-Times, Nov 16; American Rails; mykidlist's *"How to catch a ride on the 2026 Metra Holiday Trains"*; WTTW) | The **UP Northwest** train runs **Sat Dec 12** (trains 7902 inbound, 7903 outbound, per mykidlist). **Tickets show as sold out** on Metra's own page as indexed, as in 2025 (WTTW: *"Metra Holiday Train tickets sold out"*). The holiday trains *"don't stop at every station"*, and no indexed source gives per-station times. | A Don't miss pick that families can't buy tickets for, with no time, is the wrong lead. The card should say so, and the train is still worth watching pass. |
+| **Chabad of Arlington Heights, item 554 round 6** (search for a 2026 North School Park lighting; Daily Herald and Patch on past years) | Chanukah starts tonight, and there's **still no 2026 page**. Past lightings: Sundays at North School Park, a fire-truck gelt drop. Old Orchard (542) stays the listed lighting. | No listing. After Sun Dec 6 the 2026 lead lapses; stop the weekly search then. |
+
+#### P1 (new)
+
+617. **A multi-town event shows once.** Build loop, in the combined email:
+
+     - An event present in more than one town section with the same title
+       and date (an `annual_events` entry like the Metra train, or the
+       same source item) renders **once**: in its earliest town, with
+       *"also stops in / also in <towns>"*. The other towns drop the card.
+     - In Don't miss, the same event appears at most once, and never as a
+       town's only representative.
+
+     Tests: the Dec 10 preview has one Metra card with *"also stops in
+     Arlington Heights, Palatine"*; three different towns' events fill the
+     freed slots.
+
+618. **Sold out says so; a sold-out event isn't a pick.** Build loop:
+
+     - Add `status: sold_out` (with `confirmed_via`) to `annual_events`.
+       For the Metra train, confirm on Metra's page (or its indexed text,
+       item 554), and set it.
+     - A sold-out event's card reads *"Tickets sold out. Watch it pass:
+       the train runs the UP Northwest line on Sat Dec 12"*, and it is
+       never a Don't miss pick, the subject, or a share-block pick.
+     - The same rule applies to any source text matching *"sold out"*.
+
+     Tests: the Metra card says sold out and isn't in Don't miss; a
+     fixture event with *"SOLD OUT"* in its text is excluded from picks.
+
+#### P2 (new)
+
+619. **Night out is for grown-ups.** The *Night out* pick excludes events
+     tagged `kid_friendly`, `toddler` or `elementary`, and library
+     storytimes. Prefer 6 PM or later, ticketed venues and *"21+"*,
+     *"adults"* or *"date night"* text. With no fit, leave *Night out*
+     out.
+
+     Test: the Dec 10 preview's Night out is not the Salt Creek craft
+     night; with only kids' events, the section is omitted.
 
 
 ## Working agreements for autonomous iteration
