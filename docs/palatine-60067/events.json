@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-04T14:01:52+00:00",
-  "numberOfItems": 27,
+  "dateModified": "2026-12-04T15:03:16+00:00",
+  "numberOfItems": 26,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -305,37 +305,6 @@
       "position": 11,
       "item": {
         "@type": "Event",
-        "name": "Tales for Tots",
-        "startDate": "2026-12-11T09:30:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-tales-for-tots-2026-12-11",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "FREE interactive story time for tots and grown-ups https://www.palatine.il.us/calendar.aspx?EID=2302",
-        "isAccessibleForFree": true
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 12,
-      "item": {
-        "@type": "Event",
         "name": "Paint & Craft Night",
         "startDate": "2026-12-11T18:30:00-06:00",
         "url": "https://withintenmiles.com/palatine-60067/#ev-paint-craft-night-2026-12-11",
@@ -363,7 +332,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Allegro Community Chorus Holiday Concert",
@@ -393,7 +362,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -423,7 +392,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "American Legion Santa Breakfast",
@@ -453,7 +422,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -483,7 +452,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Fremd Booster Club Holiday Craft Fair",
@@ -514,7 +483,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Breakfast with Santa",
@@ -544,7 +513,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Cookie Walk - also Santa & Christmas Treasures",
@@ -574,7 +543,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Christmas Fair",
@@ -604,7 +573,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "The Harper Piano Ensemble Concert",
@@ -635,7 +604,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Open Tot Play",
@@ -665,7 +634,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "MPAC Japanese 2027 ACCESS Information Session",
@@ -689,7 +658,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "MPAC Russian 2027 ACCESS Information Session",
@@ -713,7 +682,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -737,7 +706,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "MPAC Ukrainian 2027 ACCESS Information Session",
@@ -761,7 +730,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Harp Twins Rockin' Christmas hosted by The Rotary Club of Palatine",
