@@ -1,14 +1,6 @@
 {
- "fetched_at": "2026-12-03T21:59:42+00:00",
+ "fetched_at": "2026-12-04T06:01:51+00:00",
  "items": [
-  {
-   "date": "20261203T190000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2053",
-   "end_date": "20261203T235900",
-   "title": "Peer Jury - Cancelled",
-   "uid": "2053",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
   {
    "date": "20261204T180000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2239",
@@ -479,6 +471,14 @@
    "end_date": "20270802T235900",
    "title": "Village Board Regular Meeting",
    "uid": "2014",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20270802T183000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2220",
+   "end_date": "20270802T235959",
+   "title": "Village Board Meeting",
+   "uid": "2220",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

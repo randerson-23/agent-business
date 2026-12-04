@@ -2,73 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-03T21:59:42+00:00",
-  "numberOfItems": 25,
+  "dateModified": "2026-12-04T06:01:51+00:00",
+  "numberOfItems": 24,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Stay & Play",
-        "startDate": "2026-12-03",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-stay-play-2026-12-03",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/196154",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "A Christmas Carol",
-        "startDate": "2026-12-03",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-carol-2026-12-03",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Metropolis Performing Arts Centre",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "111 W Campbell Street"
-          }
-        },
-        "sameAs": "https://www.metropolisarts.com/event/christmas-carol-2026/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Metropolis Performing Arts Centre",
-          "url": "https://www.metropolisarts.com"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "This year, we have three evening and matinee performances of our Main Stage production. We also have daytime matinees as a part of our Family Series, which…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
       "item": {
         "@type": "Event",
         "name": "日本語のストーリータイム | Japanese Language Storytime",
@@ -93,16 +32,17 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "日本語での物語と歌、お遊びとソーシャルタイムを一緒に楽しみませんか。保護者同伴の 2 才以上のお子様が対象です。お子様の兄弟は歓迎です。事前申し込みは不要です。そのままお越しください。 Join us for stories and songs shared in the Japanese language,…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Friends of the Library Winter Sale",
-        "startDate": "2026-12-05",
+        "startDate": "2026-12-05T09:00:00-06:00",
         "url": "https://withintenmiles.com/arlington-heights-60005/#ev-friends-of-the-library-winter-sale-2026-12-05",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -123,12 +63,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "The Friends of the Library Holiday Book Sale will take place on December 5 th from 9:00-4:00 in the Cardinal Room. It is the perfect place to find thoughtful…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Rotary Santa Run Walk & Reindeer Dash",
@@ -158,7 +99,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Culinary: Cookiefest",
@@ -183,12 +124,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Cookiefest is back! Need a place to create your holiday cookies? The Makerplace has you covered, with an all-day make-and-take experience, where you will…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Holly Jolly Trolly - SOLD OUT",
@@ -218,7 +160,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Holiday Cabaret: A Joyful Twist",
@@ -249,7 +191,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Culture & Conversation (level: intermediate)",
@@ -274,12 +216,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Join other adult English language learners to learn new vocabulary and practice speaking & listening while discussing a new topic each session. We strive to…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "The 12 Dames of Christmas with Angela Ingersoll",
@@ -310,7 +253,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Canceled: Social Worker in the Library",
@@ -335,12 +278,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "The Village of Arlington Heights Social Services team has regular office hours to assist individuals who have questions about services in Arlington Heights.…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Non-Resident Registration",
@@ -370,7 +314,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "How to Use Your Android Device",
@@ -395,12 +339,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Learn how to install apps, manage your device settings, and more. Bring your Android device if you have one. We strive to host inclusive, accessible events…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Skate on Eastman Grand Opening",
@@ -431,7 +376,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Senior Center: Current Events",
@@ -456,12 +401,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Baby Play Time",
@@ -486,12 +432,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Bring your infant to our Baby Play Time and together you can explore different toys, climbing cushions, and the company of other babies and their caregivers.…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -521,7 +468,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Games & Gab",
@@ -546,12 +493,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Like to play games and learn in a fun way? Join us to play a game that will help develop your English language skills. We will also talk about how each game…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Frostival",
@@ -581,37 +529,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
-      "item": {
-        "@type": "Event",
-        "name": "Finals Study Lounge",
-        "startDate": "2026-12-13",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-finals-study-lounge-2026-12-13",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/231081",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 21,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "A Christmas Carol - Main Stage",
@@ -642,7 +560,38 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 19,
+      "item": {
+        "@type": "Event",
+        "name": "Finals Study Lounge",
+        "startDate": "2026-12-13T12:00:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-finals-study-lounge-2026-12-13",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights Memorial Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL",
+            "streetAddress": "500 N. Dunton Ave."
+          }
+        },
+        "sameAs": "https://www.ahml.info/scheduling/reservation/231081",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arlington Heights Memorial Library",
+          "url": "https://www.ahml.info"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Finals Study Lounge Saturday, December 12, 12-5 p.m. Sunday, December 13, 12-6 p.m. Monday, December 14, 3-9 p.m. Tuesday, December 15, 3-9 p.m. Wednesday,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Stay & Play",
@@ -667,16 +616,17 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Explore hands-on activities with your little one and mingle with other caregivers during this special play group. Enjoy different play experiences at each…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Digitize It: Slides and Photos",
-        "startDate": "2026-12-15",
+        "startDate": "2026-12-15T11:00:00-06:00",
         "url": "https://withintenmiles.com/arlington-heights-60005/#ev-digitize-it-slides-and-photos-2026-12-15",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -697,12 +647,13 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Have a box of photos you want to digitize? Learn how to organize and digitize your 35mm slides, photos, negatives and more. We will cover how you can utilize…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Great Moments in Vinyl Gives You The Hits of the Holidays",
@@ -733,7 +684,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Backing Up Your Data with Google Drive and iCloud",
@@ -758,7 +709,39 @@
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png"
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Learn about the different ways you can back up photos, videos, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+        "@type": "Event",
+        "name": "How to Use Your iPad/iPhone's Apps",
+        "startDate": "2026-12-17",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights Memorial Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL",
+            "streetAddress": "500 N. Dunton Ave."
+          }
+        },
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237793",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arlington Heights Memorial Library",
+          "url": "https://www.ahml.info"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Explore in-depth many of the default apps available on your iPad or iPhone. Bring your device if you have one. Requirement: Comfortable with the basic…"
       }
     }
   ]

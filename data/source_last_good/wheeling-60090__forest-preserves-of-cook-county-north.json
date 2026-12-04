@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-03T21:59:42+00:00",
+ "fetched_at": "2026-12-04T06:01:51+00:00",
  "items": [
-  {
-   "date": "20261203T133000",
-   "detail": "Experience art and wellness in this interactive nature journaling class. Led by University of Illinois Extension.",
-   "end_date": "20261203T150000",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Nature Arts for Health",
-   "url": "https://fpdcc.com/event/nature-arts-for-health-2/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
   {
    "date": "20261205T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
@@ -176,28 +165,6 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-16/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20261217T100000",
-   "detail": "S eniors E njoying N ature I nside/ O utside R ain or S hine! Seniors can deepen their connection to the outdoors with fresh, engaging nature programs offered each month. Ages 55 & up.",
-   "end_date": "20261217T100000",
-   "lat": 41.70896743,
-   "lon": -87.87715272,
-   "title": "S.E.N.I.O.R.S.",
-   "url": "https://fpdcc.com/event/s-e-n-i-o-r-s/",
-   "venue_city": "Willow Springs",
-   "venue_name": "Little Red Schoolhouse Nature Center"
-  },
-  {
-   "date": "20261217T100000",
-   "detail": "Take a guided walk to photograph nature. For all levels and camera types.",
-   "end_date": "20261217T100000",
-   "lat": 41.680335,
-   "lon": -87.9139462,
-   "title": "Photography Walk",
-   "url": "https://fpdcc.com/event/photography-walk-4/",
-   "venue_city": "",
-   "venue_name": "Palos Park Woods-North"
   },
   {
    "date": "20261217T160000",
@@ -658,6 +625,39 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-30/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20261230T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20261230T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-30/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20261230T100000",
+   "detail": "Learn by playing at this outdoor/indoor family fun event with self-guided activity stations.",
+   "end_date": "20261230T140000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Winter Play Date",
+   "url": "https://fpdcc.com/event/winter-play-date-2/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20261230T110000",
+   "detail": "Celebrate the magic of winter by learning about snow and creating your own snow globe.",
+   "end_date": "20261230T110000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "Snow Globes",
+   "url": "https://fpdcc.com/event/snow-globes/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

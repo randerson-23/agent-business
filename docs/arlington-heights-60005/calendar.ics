@@ -7,8 +7,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-12-metra-holiday-train-up-northwest@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261212T000000
 DTEND:20261212T010000
@@ -18,8 +18,8 @@ URL:https://metra.com/holidaytrains
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-05-rotary-santa-run-walk-reindeer-dash@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261205T093000
 DTEND:20261205T103000
@@ -28,169 +28,174 @@ DESCRIPTION:🦌 Reindeer Dash for kids 10 and under at 9:30 AM\, then the Santa
 URL:https://runsignup.com/Race/IL/ArlingtonHeights/RotaryClubSantaRun
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-03-stay-play@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
-SEQUENCE:0
-DTSTART:20261203T000000
-DTEND:20261203T010000
-SUMMARY:Stay & Play
-URL:https://www.ahml.info/scheduling/reservation/196154
-END:VEVENT
-BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-04-japanese-language-storytime@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261204T000000
 DTEND:20261204T010000
 SUMMARY:日本語のストーリータイム | Japanese Language Storytime
+DESCRIPTION:日本語での物語と歌、お遊びとソーシャルタイムを一緒に楽しみませんか。保護者同伴の 2 才以上のお子様が対象です。お子様の兄弟は歓迎です。事前申し込みは不要です。そのままお越しください。 Join us for stories and songs shared in the Japanese language\,…
 URL:https://www.ahml.info/scheduling/reservation/227650
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-05-friends-of-the-library-winter-sale@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
-DTSTART:20261205T000000
-DTEND:20261205T010000
+DTSTART:20261205T090000
+DTEND:20261205T100000
 SUMMARY:Friends of the Library Winter Sale
+DESCRIPTION:The Friends of the Library Holiday Book Sale will take place on December 5 th from 9:00-4:00 in the Cardinal Room. It is the perfect place to find thoughtful…
 URL:https://www.ahml.info/scheduling/reservation/197929
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-06-culinary-cookiefest@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261206T000000
 DTEND:20261206T010000
 SUMMARY:Culinary: Cookiefest
+DESCRIPTION:Cookiefest is back! Need a place to create your holiday cookies? The Makerplace has you covered\, with an all-day make-and-take experience\, where you will…
 URL:https://www.ahml.info/scheduling/reservation/237334
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-07-culture-conversation-level-intermediate@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261207T000000
 DTEND:20261207T010000
 SUMMARY:Culture & Conversation (level: intermediate)
+DESCRIPTION:Join other adult English language learners to learn new vocabulary and practice speaking & listening while discussing a new topic each session. We strive to…
 URL:https://www.ahml.info/scheduling/reservation/197982
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-08-canceled-social-worker-in-the-library@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261208T000000
 DTEND:20261208T010000
 SUMMARY:Canceled: Social Worker in the Library
+DESCRIPTION:The Village of Arlington Heights Social Services team has regular office hours to assist individuals who have questions about services in Arlington Heights.…
 URL:https://www.ahml.info/scheduling/reservation/218154
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-09-how-to-use-your-android-device@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261209T000000
 DTEND:20261209T010000
 SUMMARY:How to Use Your Android Device
+DESCRIPTION:Learn how to install apps\, manage your device settings\, and more. Bring your Android device if you have one. We strive to host inclusive\, accessible events…
 URL:https://www.ahml.info/scheduling/reservation/237781
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-10-senior-center-current-events@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261210T000000
 DTEND:20261210T010000
 SUMMARY:Senior Center: Current Events
+DESCRIPTION:Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…
 URL:https://www.ahml.info/scheduling/reservation/233861
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-11-baby-play-time@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261211T000000
 DTEND:20261211T010000
 SUMMARY:Baby Play Time
+DESCRIPTION:Bring your infant to our Baby Play Time and together you can explore different toys\, climbing cushions\, and the company of other babies and their caregivers.…
 URL:https://www.ahml.info/scheduling/reservation/236633
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-12-games-gab@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261212T000000
 DTEND:20261212T010000
 SUMMARY:Games & Gab
+DESCRIPTION:Like to play games and learn in a fun way? Join us to play a game that will help develop your English language skills. We will also talk about how each game…
 URL:https://www.ahml.info/scheduling/reservation/221911
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-13-finals-study-lounge@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
-DTSTART:20261213T000000
-DTEND:20261213T010000
+DTSTART:20261213T120000
+DTEND:20261213T130000
 SUMMARY:Finals Study Lounge
+DESCRIPTION:Finals Study Lounge Saturday\, December 12\, 12-5 p.m. Sunday\, December 13\, 12-6 p.m. Monday\, December 14\, 3-9 p.m. Tuesday\, December 15\, 3-9 p.m. Wednesday\,…
 URL:https://www.ahml.info/scheduling/reservation/231081
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-14-stay-play@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261214T000000
 DTEND:20261214T010000
 SUMMARY:Stay & Play
+DESCRIPTION:Explore hands-on activities with your little one and mingle with other caregivers during this special play group. Enjoy different play experiences at each…
 URL:https://www.ahml.info/scheduling/reservation/196155
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-15-digitize-it-slides-and-photos@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
-DTSTART:20261215T000000
-DTEND:20261215T010000
+DTSTART:20261215T110000
+DTEND:20261215T120000
 SUMMARY:Digitize It: Slides and Photos
+DESCRIPTION:Have a box of photos you want to digitize? Learn how to organize and digitize your 35mm slides\, photos\, negatives and more. We will cover how you can utilize…
 URL:https://www.ahml.info/scheduling/reservation/237789
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-16-backing-up-your-data-with-google-drive-and-icloud@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261216T000000
 DTEND:20261216T010000
 SUMMARY:Backing Up Your Data with Google Drive and iCloud
+DESCRIPTION:Learn about the different ways you can back up photos\, videos\, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…
 URL:https://www.ahml.info/scheduling/reservation/237791
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-17-senior-center-current-events@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+UID:arlington-heights-60005-2026-12-17-how-to-use-your-ipad-iphone-s-apps@withintenmiles.com
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261217T000000
 DTEND:20261217T010000
-SUMMARY:Senior Center: Current Events
-URL:https://www.ahml.info/scheduling/reservation/233862
+SUMMARY:How to Use Your iPad/iPhone's Apps
+DESCRIPTION:Explore in-depth many of the default apps available on your iPad or iPhone. Bring your device if you have one. Requirement: Comfortable with the basic…
+URL:https://www.ahml.info/scheduling/reservation/237793
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-18-senior-center-travelogue@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+UID:arlington-heights-60005-2026-12-18-improv-workshop-for-brain-health@withintenmiles.com
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
-DTSTART:20261218T000000
-DTEND:20261218T010000
-SUMMARY:Senior Center: Travelogue
-URL:https://www.ahml.info/scheduling/reservation/233834
+DTSTART:20261218T100000
+DTEND:20261218T110000
+SUMMARY:Improv Workshop for Brain Health
+DESCRIPTION:Improvisational theater exercises\, Improv\, is increasingly being used to improve the wellbeing of adults. Attend this workshop and engage in exercises aimed…
+URL:https://www.ahml.info/scheduling/reservation/195035
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-19-beginning-esl@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261219T000000
 DTEND:20261219T010000
@@ -199,8 +204,8 @@ URL:https://www.ahml.info/scheduling/reservation/239881
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-20-ukrainian-language-storytime@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261220T000000
 DTEND:20261220T010000
@@ -209,8 +214,8 @@ URL:https://www.ahml.info/scheduling/reservation/226528
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-21-lego-club@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261221T000000
 DTEND:20261221T010000
@@ -219,8 +224,8 @@ URL:https://www.ahml.info/scheduling/reservation/196159
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-22-social-worker-in-the-library@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261222T000000
 DTEND:20261222T010000
@@ -229,8 +234,8 @@ URL:https://www.ahml.info/scheduling/reservation/218156
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-27-winter-games@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261227T000000
 DTEND:20261227T010000
@@ -239,8 +244,8 @@ URL:https://www.ahml.info/scheduling/reservation/230878
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-29-virtual-creative-aging-art-with-alayne-hedgehog-meetup@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261229T000000
 DTEND:20261229T010000
@@ -249,8 +254,8 @@ URL:https://www.ahml.info/scheduling/reservation/233811
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-30-science-of-snow@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261230T000000
 DTEND:20261230T010000
@@ -259,8 +264,8 @@ URL:https://www.ahml.info/scheduling/reservation/237615
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-31-not-quite-new-year-s-dance-party@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261231T000000
 DTEND:20261231T010000
@@ -269,8 +274,8 @@ URL:https://www.ahml.info/scheduling/reservation/196163
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-06-holly-jolly-trolly-sold-out@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261206T164500
 DTEND:20261206T174500
@@ -280,8 +285,8 @@ URL:https://www.ahpd.org/event/holly-jolly-trolly/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-08-non-resident-registration@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261208T100000
 DTEND:20261208T110000
@@ -291,8 +296,8 @@ URL:https://www.ahpd.org/event/non-resident-registration/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-09-skate-on-eastman-grand-opening@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261209T163000
 DTEND:20261209T173000
@@ -302,8 +307,8 @@ URL:https://www.ahpd.org/event/skate-on-eastman-grand-opening/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-12-frostival@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261212T100000
 DTEND:20261212T110000
@@ -313,8 +318,8 @@ URL:https://www.ahpd.org/event/frostival-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-18-family-gingerbread-house-decorating@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261218T180000
 DTEND:20261218T190000
@@ -324,8 +329,8 @@ URL:https://www.ahpd.org/event/family-gingerbread-house-decorating-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-19-winter-express-storytime-train-sold-out@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261219T090000
 DTEND:20261219T100000
@@ -334,20 +339,9 @@ DESCRIPTION:All aboard our Storytime Train! On the train to and from Harvard\, o
 URL:https://www.ahpd.org/event/winter-express-storytime-train-am/
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-03-a-christmas-carol@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
-SEQUENCE:0
-DTSTART:20261203T000000
-DTEND:20261203T010000
-SUMMARY:A Christmas Carol
-DESCRIPTION:This year\, we have three evening and matinee performances of our Main Stage production. We also have daytime matinees as a part of our Family Series\, which…
-URL:https://www.metropolisarts.com/event/christmas-carol-2026/
-END:VEVENT
-BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-06-holiday-cabaret-a-joyful-twist@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261206T190000
 DTEND:20261206T200000
@@ -357,8 +351,8 @@ URL:https://www.metropolisarts.com/event/holiday-cabaret-a-joyful-twist/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-30-winter-camp-showcase@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261230T000000
 DTEND:20261230T010000
@@ -368,8 +362,8 @@ URL:https://www.metropolisarts.com/event/winter-camp-showcase-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-07-the-12-dames-of-christmas-with-angela-ingersoll@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261207T000000
 DTEND:20261207T010000
@@ -379,8 +373,8 @@ URL:https://www.metropolisarts.com/event/12-dames-of-christmas/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-13-a-christmas-carol-main-stage@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261213T000000
 DTEND:20261213T010000
@@ -390,8 +384,8 @@ URL:https://www.metropolisarts.com/event/a-christmas-carol-main-stage/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-15-great-moments-in-vinyl-gives-you-the-hits-of-the-holidays@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261215T193000
 DTEND:20261215T203000
@@ -401,8 +395,8 @@ URL:https://www.metropolisarts.com/event/greatest-hits-in-vinyl-plays-the-hits-o
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-27-the-second-city-s-nut-cracking-holiday-revue@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20261227T193000
 DTEND:20261227T203000
@@ -412,8 +406,8 @@ URL:https://www.metropolisarts.com/event/the-second-city-nut-cracking-holiday-re
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-17-hello-again-eric-gutman-sings-neil-diamond@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270117T000000
 DTEND:20270117T010000
@@ -423,8 +417,8 @@ URL:https://www.metropolisarts.com/event/hello-again-eric-gutman/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-27-disney-s-the-little-mermaid@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270127T000000
 DTEND:20270127T010000
@@ -434,8 +428,8 @@ URL:https://www.metropolisarts.com/event/the-little-mermaid/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-09-creole-stomp@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270209T193000
 DTEND:20270209T203000
@@ -445,8 +439,8 @@ URL:https://www.metropolisarts.com/event/creole-stomp-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-03-the-match-game@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270303T000000
 DTEND:20270303T010000
@@ -456,8 +450,8 @@ URL:https://www.metropolisarts.com/event/the-match-game/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-08-methtacular@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270308T193000
 DTEND:20270308T203000
@@ -467,8 +461,8 @@ URL:https://www.metropolisarts.com/event/methtacular/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-09-a-motown-celebration-with-chester-gregory@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270309T000000
 DTEND:20270309T010000
@@ -478,8 +472,8 @@ URL:https://www.metropolisarts.com/event/motown-celebration/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-15-next-page-productions-presents-pete-the-cat@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270315T100000
 DTEND:20270315T110000
@@ -489,8 +483,8 @@ URL:https://www.metropolisarts.com/event/pete-the-cat-next-page/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-03-a-rock-n-roll-tribute-from-elvis-to-the-beatles-featuring-the-neverly-brothers@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270403T140000
 DTEND:20270403T150000
@@ -500,8 +494,8 @@ URL:https://www.metropolisarts.com/event/the-neverly-brothers-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-28-rodgers-hammerstein-s-oklahoma@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270428T000000
 DTEND:20270428T010000
@@ -511,8 +505,8 @@ URL:https://www.metropolisarts.com/event/oklahoma/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-05-05-charlotte-s-web@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270505T000000
 DTEND:20270505T010000
@@ -522,8 +516,8 @@ URL:https://www.metropolisarts.com/event/charlottes-web/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-05-24-the-four-c-notes-the-premier-four-seasons-tribute@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270524T193000
 DTEND:20270524T203000
@@ -533,8 +527,8 @@ URL:https://www.metropolisarts.com/event/the-four-c-notes-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-05-24-mulberry-street-a-billy-joel-experience@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270524T000000
 DTEND:20270524T010000
@@ -544,8 +538,8 @@ URL:https://www.metropolisarts.com/event/mulberry-street-a-billy-joel-experience
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-05-24-second-hand-news-a-tribute-to-fleetwood-mac@withintenmiles.com
-DTSTAMP:20261203T215942Z
-LAST-MODIFIED:20261203T215942Z
+DTSTAMP:20261204T060151Z
+LAST-MODIFIED:20261204T060151Z
 SEQUENCE:0
 DTSTART:20270524T000000
 DTEND:20270524T010000
