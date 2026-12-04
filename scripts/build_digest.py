@@ -2483,34 +2483,41 @@ def render_issue_page(
 SHARE_NOTE_PATH = ROOT / "SHARE_NOTE.md"
 
 
-def build_share_note(issues: list[dict], towns: list[str]) -> str:
-    """ROADMAP.md items 433/435: a short personal note the owner can paste into
-    a text or email to someone they know. It links /this-weekend/, which always
-    shows the coming weekend, so the note works any day of the week. UTM fields
-    count the signups. One variant per town, that town named first. Plain text,
-    each note under 60 words."""
+def _join_titles(titles: list[str]) -> str:
+    return titles[0] if len(titles) == 1 else ", ".join(titles[:-1]) + f" and {titles[-1]}"
+
+
+def build_share_note(issues: list[dict], towns: list[str], picks: dict[str, list[str]] | None = None,
+                     email_towns: list[str] | None = None, town_urls: dict[str, str] | None = None) -> str:
+    """ROADMAP.md items 433/435/616: a short personal note the owner can paste
+    into a text or email to someone they know, rewritten every build with that
+    town's top picks this weekend. It links /this-weekend/ (or, for a town the
+    email doesn't cover, that town's own page, with no promise of an email).
+    UTM fields count the signups. One variant per town, that town named first."""
     link = f"{SITE_BASE_URL}this-weekend/?utm_source=friend&utm_campaign=seed"
+    email_towns = towns if email_towns is None else email_towns
     lines = [
         "# Share note",
         "",
-        "Links to /this-weekend/, which always shows the coming weekend, so this note works any day of the week.",
+        "Rewritten every build with each town's picks for the coming weekend (item 616). Copy it fresh before you send.",
         "",
         "Paste into a text or an email. Plain text; the link carries `utm_source=friend&utm_campaign=seed` so Buttondown's tags count the signups.",
         "",
     ]
     for town in towns:
-        rest = [t for t in towns if t != town]
+        rest = [t for t in email_towns if t != town]
         near = f"{town} and nearby" if rest else town
-        lines += [
-            f"## If you're writing to someone in {town}",
-            "",
-            "```text",
-            f"I've been building a free weekly email of what's on this weekend in {near}. "
-            f"Library, park district and village stuff, one email on Thursdays. Here's what's on this weekend: {link} "
-            "If it's useful, you can sign up near the top.",
-            "```",
-            "",
-        ]
+        titles = [t for t in (picks or {}).get(town, []) if t][:3]
+        this_weekend = f"This weekend: {_join_titles(titles)}. " if titles else ""
+        if town in email_towns:
+            text = (f"I've been building a free weekly email of what's on this weekend in {near}. "
+                    f"Library, park district and village stuff, one email on Thursdays. {this_weekend}Here's the rest: {link} "
+                    "If it's useful, you can sign up near the top.")
+        else:  # item 616: no Thursday email for this town; send people to its page
+            page = ((town_urls or {}).get(town) or SITE_BASE_URL) + "?utm_source=friend&utm_campaign=seed"
+            text = (f"I've been building a free page of what's on in {town}: library, park district and village events, "
+                    f"updated several times a week. {this_weekend}See it here: {page}")
+        lines += [f"## If you're writing to someone in {town}", "", "```text", text, "```", ""]
     return "\n".join(lines)
 
 
@@ -8111,8 +8118,32 @@ def _page_dates(url: str, today: date, fetch=None) -> list[str] | None:
     return DATE_CHECKS[url]["dates"]
 
 
-_PAGE_START = re.compile(r'field--name-field-start-end-date-range.{0,800}?<time[^>]*datetime="([^"]+)"', re.S)
-_PAGE_BODY = re.compile(r'field--name-(?:body|field-description|field-event-description|field-summary)[^>]*>(.{0,2000}?)</div>', re.S)
+# Item 611, from the live markup (probe, 2026-12-04): the date range is text,
+# "Saturday, Dec. 5, 2026, 9 a.m.&ndash;4 p.m.", and the description follows its
+# "Event Description" label in the next field-item.
+_PAGE_START = re.compile(r'field--name-field-start-end-date-range.{0,300}?class="field-item">([^<]+)</div>', re.S)
+_PAGE_BODY = re.compile(r'>\s*Event Description\s*</div>\s*<div class="field-item">(.{0,3000}?)</div>', re.S)
+_PAGE_WHEN = re.compile(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(20\d\d),?\s+(?:(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?|(noon))", re.IGNORECASE)
+
+
+def page_start_iso(text: str) -> str:
+    """"Saturday, Dec. 5, 2026, 9 a.m.–4 p.m." -> "2026-12-05T09:00:00"; "" if unreadable."""
+    m = _PAGE_WHEN.search(unescape(text or ""))
+    if not m:
+        return ""
+    try:
+        day = datetime.strptime(f"{m.group(1)[:3]} {m.group(2)} {m.group(3)}", "%b %d %Y").date()
+    except ValueError:
+        return ""
+    if m.group(7):
+        h, mi = 12, 0
+    else:
+        h, mi = int(m.group(4)) % 12 + (12 if m.group(6).lower() == "p" else 0), int(m.group(5) or 0)
+    if not (0 <= h < 24 and 0 <= mi < 60):
+        return ""
+    return datetime.combine(day, time(h, mi)).isoformat(timespec="seconds")
+
+
 EVENT_PAGE_DAYS = 14
 
 
@@ -8135,7 +8166,7 @@ def read_event_page(url: str, today: date, fetch=None) -> dict | None:
     m = _PAGE_START.search(html)
     b = _PAGE_BODY.search(html)
     blurb = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", b.group(1)))).strip() if b else ""
-    DATE_CHECKS[url] = {"checked": today.isoformat(), "start": m.group(1) if m else "", "blurb": sentence_cut(blurb)[:240] if blurb else ""}
+    DATE_CHECKS[url] = {"checked": today.isoformat(), "start": page_start_iso(m.group(1)) if m else "", "blurb": sentence_cut(blurb)[:240] if blurb else ""}
     return DATE_CHECKS[url]
 
 
@@ -11283,7 +11314,11 @@ def main() -> None:
     for issue in repeat_issues:
         (OUTPUT_DIR / "issues" / issue["date"]).mkdir(parents=True, exist_ok=True)
         (OUTPUT_DIR / "issues" / issue["date"] / "index.html").write_text(render_repeat_issue_page(issue), encoding="utf-8")
-    SHARE_NOTE_PATH.write_text(build_share_note(issues, [r["name"] for r in region_summaries]), encoding="utf-8")  # item 433
+    share_picks = {sec["region_name"]: [display_title(p["title"]) for p in hub_town_picks(sec.get("weekend_events") or [], 3)] for sec in combined_email_sections}  # item 616
+    for r in region_summaries:  # towns outside the email (Elk Grove Village) pick from their own weekend
+        share_picks.setdefault(r["name"], [display_title(p["title"]) for p in r.get("weekend_picks") or []])
+    SHARE_NOTE_PATH.write_text(build_share_note(issues, [r["name"] for r in region_summaries], share_picks, email_town_names,
+                                                {r["name"]: SITE_BASE_URL + r["path"] for r in region_summaries}), encoding="utf-8")  # items 433, 616
     for i, issue in enumerate(issues):
         issue_dir = OUTPUT_DIR / "issues" / issue["date"]
         issue_dir.mkdir(parents=True, exist_ok=True)
