@@ -754,6 +754,7 @@ def test_fetch_weather_parses_daily_forecast(mock_get):
         "label": "Mostly clear",
         "emoji": "\U0001f324️",
         "is_precip": False,
+        "snow_in": None,  # item 606: no snowfall_sum in this fixture
     }
     assert days[1]["label"] == "Light rain"
     assert days[1]["is_precip"] is True
