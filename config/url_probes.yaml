@@ -568,3 +568,20 @@ probes:
     patterns:
       - '(?i)sled(?:ding)?\s+hill[^<]{0,80}'
       - '(?i)(?:outdoor\s+)?ice\s+(?:rink|skating)[^<]{0,80}'
+  # Item 624: historical societies run each town's oldest signature events and no
+  # village feed carries them. mtphist.org's /event/ pages look like The Events
+  # Calendar (the park districts' plugin); does its iCal export answer?
+  - url: https://www.mtphist.org/events/?ical=1
+    item: 624
+    purpose: Mount Prospect Historical Society - Events Calendar iCal export (BEGIN:VCALENDAR? how many events?)
+    patterns:
+      - 'BEGIN:VCALENDAR'
+      - 'SUMMARY:[^\r\n]{0,80}'
+      - 'DTSTART[^\r\n]{0,40}'
+  - url: https://palatinehistoricalsociety.com/events/
+    item: 624
+    purpose: Palatine Historical Society - events page; any feed, iCal or dated 2026-27 events?
+    patterns:
+      - '(?i)<link[^>]{0,200}type="application/(?:rss|atom)\+xml"[^>]{0,200}>'
+      - '(?i)href="[^"]{0,200}(?:ical|\.ics|webcal:|/feed)[^"]{0,120}"'
+      - '(?i)(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+202[67][^<]{0,80}'

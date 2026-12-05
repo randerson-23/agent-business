@@ -8995,3 +8995,16 @@ def test_multi_town_event_shows_once_sold_out_is_never_a_pick_and_night_out_is_g
     show = {"title": "Jazz Trio", "date_iso": "2026-12-12T19:30:00", "tags": ["art_culture"], "url": "https://x/j"}
     assert build_digest.pick_night_out([{"region_name": "Palatine", "attendable_events": [craft]}]) is None
     assert build_digest.pick_night_out([{"region_name": "Palatine", "attendable_events": [craft, show]}])["title"] == "Jazz Trio"
+
+
+def test_signup_forms_link_the_latest_issue(monkeypatch):
+    # ROADMAP.md item 626.
+    issues = [{"date": "2026-12-03", "subject": "A", "html": ""}, {"date": "2026-11-26", "subject": "T", "html": ""}, {"date": "2026-11-25", "subject": "T", "html": ""}]
+    url = build_digest.latest_issue_url(issues)
+    assert url == build_digest.SITE_BASE_URL + "issues/2026-12-03/?utm_source=site&utm_content=signup-preview"
+    assert build_digest.latest_issue_url([]) is None
+    monkeypatch.setitem(build_digest.LATEST_ISSUE, "url", url)
+    mp = next(c for c in build_digest.load_regions() if c["region"]["id"] == "mount-prospect-60056")
+    html = build_digest.render_region_page(mp, [], {"title": "Sponsor this spot", "detail": "", "url": ""}, [], datetime(2026, 12, 5, 12, tzinfo=timezone.utc),
+                                           newsletter={"configured": True, "buttondown_username": "w", "headline": "h"})
+    assert html.count("See this week's email") >= 2 and "utm_content=signup-preview" in html
