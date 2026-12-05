@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-04T14:01:52+00:00",
+ "fetched_at": "2026-12-05T15:46:35+00:00",
  "items": [
   {
    "date": null,
@@ -48,12 +48,6 @@
    "detail": "",
    "title": "Upcoming Events",
    "url": "https://www.palatinelibrary.org/events/upcoming"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "Friday Morning Book Group",
-   "url": "https://www.palatinelibrary.org/event/friday-morning-book-group-49"
   },
   {
    "date": null,
@@ -174,6 +168,12 @@
    "detail": "",
    "title": "Preschool Storytime",
    "url": "https://www.palatinelibrary.org/event/preschool-storytime-240996"
+  },
+  {
+   "date": null,
+   "detail": "",
+   "title": "Toddler Storytime",
+   "url": "https://www.palatinelibrary.org/event/toddler-storytime-241020"
   }
  ],
  "source": "Palatine Public Library District — Events"
