@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **624** (historical societies as sources; Mount Prospect's Holiday Housewalk was missed), **625** (clear stale alarms: Dependabot PRs, #379), then **622**, **547**, **606**'s email line, **607**, **623** (by Jan 6), **626**, **614**, **589**, **591**, **602**.
 0. ~~**620**~~ (already fixed by #521; first real run Tue Dec 8), ~~**621**~~ **DONE** (2026-12-05), then **622** (lockstep source failures; CCSD 21 at 20/24), **547**, **606**'s email line, **607**, **623** (January "Start something new", by Jan 6), **614**, **589**, **591**, **602**.
 0. ~~**617**~~, ~~**618**~~, ~~**619**~~ **DONE** (2026-12-04), ~~**615**~~ **DONE** (2026-12-04). Then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. **615** (one owner issue, "This week's one thing", edited in place; still 1 subscriber after 12 issues), ~~**616**~~ **DONE**, ~~**611**~~ fixed (2026-12-04), then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
@@ -24103,6 +24104,70 @@ looks at January, the month after the holiday content runs out.
 
      Tests: a Jan 7 preview has the block, with only first sessions in
      range; a Dec issue doesn't.
+
+
+#### Research pass 2026-12-05 (hundred-and-eighty-fifth pass)
+
+The build loop shipped 621 (owner asks expire; town names, not slugs) and
+found that 620 was already fixed: the failing run this loop read in pass
+184 predated PR #521. That's a correction for the record: the next real
+run is Tue Dec 8. 622 has its finding. This pass looks for **sources the
+feeds miss**, checks the repo's open housekeeping, and looks at the
+signup from a doubtful visitor's side.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **AllEvents and the Mount Prospect Historical Society** (allevents.in/mount-prospect, /all and /festivals; mtphist.org *"Holiday Housewalk"* and *"Holiday family fun in December"*) | AllEvents' Mount Prospect pages are generic, with mostly off-month dates (its festivals page shows a July 2026 sample weekend). Nothing to take from it. But the search surfaced the **Mount Prospect Historical Society**: its own page dates the ***38th Annual Holiday Housewalk*** to **Fri Dec 4, 2026**. A *"Holiday Family Fun: Cocoa, Crafts, and Cheer"* page lists Dec 14 under a Sep 2025 header, so it may be last year's. Neither is on the site. `config/` has **no historical-society source for any town**; the roadmap mentions one once. | Historical societies run each town's oldest signature events (housewalks, holiday open houses, cemetery walks, ice-cream socials). They're exactly what a weekend guide should never miss, and the village feeds don't carry them. |
+| **The repo's stale alarms** (open issues #379 *"Trick-or-treat page changed"* from October, #523 until Tuesday's run; Dependabot PRs #366 (pillow ≥13, a major version, open since Oct 22), #500 (google-auth), #501 (pyyaml)) | Three dependency PRs have sat unmerged for weeks. The pillow one is a major version that the OG-image code uses. #379 belongs to a season that ended Oct 31. | Each stale item makes the next real alarm easier to ignore, which is the problem pass 184 found with #523. Clearing them is cheap and needs no owner time. |
+| **The signup, read by a doubtful visitor (design/UX)** (`docs/index.html`; town pages; beehiiv's and Swipe Pages' 2026 landing-page notes; Moosend; Omnisend's 2026 signup examples) | The homepage says what you get (*"From the village, library and park district… your weekend takes five minutes to plan"*), with one field and *"Get it Thursdays"*. The guides agree on value first and a single field, which the page has. One thing missing: **a look at the issue before you sign up**. *"Past weekly issues"* is a footer link only. (Subscriber-count social proof, which Moosend suggests, is wrong at one subscriber.) | Seeing the actual email is the cheapest trust signal a new list has. It costs one link. |
+
+#### P1 (new)
+
+624. **Historical societies as sources, Mount Prospect first.** Build
+     loop:
+
+     - Probe each town's historical society site for an events feed or
+       page: Mount Prospect Historical Society (mtphist.org, WordPress),
+       Palatine Historical Society, Des Plaines History Center, Wheeling
+       Historical Society, Arlington Heights Historical Museum (via AHPD's
+       feed, which may already carry it) and Elk Grove Village's
+       historical museum. Add the ones that answer as normal sources.
+     - Add their **signature annual events** to `annual_events` from
+       their own pages, dated only when the page gives the current year:
+       the Mount Prospect Holiday Housewalk (Fri Dec 4, 2026, already
+       past; record it for next year), and others found.
+     - Write each society to the warm list (reason
+       `"heritage_events"`, name only), since several sell event
+       sponsorships.
+
+     Tests: a fixture society page yields its dated events; an undated or
+     last-year page yields none.
+
+#### P2 (new)
+
+625. **Clear the stale alarms.** Build loop, once:
+
+     - Merge #500 and #501 after tests pass.
+     - For #366 (pillow 13): run the OG-image and icon generation tests.
+       Merge if they pass; otherwise close it with the failing test named
+       and pin `pillow<13` in requirements.
+     - Close #379 with a note that Halloween's page and watcher are out of
+       season (its watcher reopens it next October if the page changes).
+     - Add a monthly step to the workflow watchdog: list issues and PRs
+       older than 30 days in the owner issue's collapsed section.
+
+     Test: after the run, no Dependabot PR is older than 30 days, and the
+     watchdog fixture lists a 31-day-old issue.
+
+#### P3 (new)
+
+626. **"See this week's email" by every signup form.** Under each signup
+     form (homepage, town pages, hubs), add one link, *"See this week's
+     email →"*, to the latest `docs/issues/<date>/` page, with
+     `utm_content=signup-preview`. Don't show a subscriber count until it
+     passes 100.
+
+     Test: every page with a signup form links the latest issue.
 
 
 ## Working agreements for autonomous iteration
