@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **620** (per-reader test draft: 400 recipient_invalid; #523 red since Nov 25), **621** (owner asks expire; town names, not slugs), then **622** (lockstep source failures; CCSD 21 at 20/24), **547**, **606**'s email line, **607**, **623** (January "Start something new", by Jan 6), **614**, **589**, **591**, **602**.
+0. ~~**620**~~ (already fixed by #521; first real run Tue Dec 8), ~~**621**~~ **DONE** (2026-12-05), then **622** (lockstep source failures; CCSD 21 at 20/24), **547**, **606**'s email line, **607**, **623** (January "Start something new", by Jan 6), **614**, **589**, **591**, **602**.
 0. ~~**617**~~, ~~**618**~~, ~~**619**~~ **DONE** (2026-12-04), ~~**615**~~ **DONE** (2026-12-04). Then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. **615** (one owner issue, "This week's one thing", edited in place; still 1 subscriber after 12 issues), ~~**616**~~ **DONE**, ~~**611**~~ fixed (2026-12-04), then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. ~~**613**~~, ~~**611**~~ **DONE** (2026-12-03), then **547**, **606**'s email line, **607**, **614** (Peachjar ready as a ten-minute owner decision, nothing submitted), **589**, **591**, **602**.
@@ -317,12 +317,12 @@ reference, *not now*.
    subscribers came this way.
 3. **The $50 Meta test: reply "holiday" or "no" (1 min).** "Holiday"
    runs it from the day you reply until Dec 13, landing on `/holidays/`;
-   set it up from `META_AD_KIT.md` (about 10 min).
+   set it up from `META_AD_KIT.md` (about 10 min). <!-- expires: 2026-12-13 -->
 4. **First add `owner_name` and a mailing address (a registered mailbox is fine) to `config/newsletter.yaml` (1 min; required by law in commercial email, item 430). Then send the emails in `OUTREACH_BATCH.md` (about 15 min).** It exists
    now. Start with the warm hosts at the top (the Santa hosts and fair
    organisers, items 501 and 526); the rest when convenient. The offer
-   is the free first Event Promo, and the Holiday listing is $20 through
-   Dec 15 (item 499).
+   is the free first Event Promo<!-- until 2026-12-15 -->, and the Holiday listing is $20 through
+   Dec 15 (item 499)<!-- /until -->.
 5. **Buttondown settings (3 min, plus 2 min for item 532):** sender name "Within Ten"; paste
    `CONFIRMATION_EMAIL.md` into Settings → Subscribing → Confirmation
    (item 402) and `WELCOME_EMAIL.md` into Welcome email (this replaces
@@ -24046,7 +24046,7 @@ looks at January, the month after the holiday content runs out.
 
 #### P1 (new)
 
-620. **Fix the per-reader test draft, or stand it down without failing.**
+620. ✅ **ALREADY FIXED (by PR #521, 2026-12-02 22:00 UTC):** the Dec 2 run this pass read was at 13:53 UTC, before #521 merged. #521 resolves the owner-tagged subscriber to its **address** (send-draft takes addresses) and, with no `owner` tag or `BUTTONDOWN_TEST_RECIPIENT`, posts a notice and exits 0 before creating a draft. The first scheduled run on the fixed code is **Tue Dec 8**; #523 should close when the watchdog sees it pass. The owner-tag hint is already in step 5 of *Needs Ryan*, so the owner issue carries it. **Fix the per-reader test draft, or stand it down without failing.**
      Build loop: the Dec 2 run fails with Buttondown's `400
      recipient_invalid` after #521. Resolve the owner-tagged subscriber
      to an **email address** through the API before calling send-draft,
@@ -24059,7 +24059,7 @@ looks at January, the month after the holiday content runs out.
      its email; with none, the job exits 0 and writes the owner-issue
      line.
 
-621. **Owner asks expire, and read in plain words.** Build loop, in
+621. ✅ **DONE (2026-12-05):** steps in *Needs Ryan* can carry `<!-- expires: YYYY-MM-DD -->` (step 3's Meta test, Dec 13) and `<!-- until YYYY-MM-DD -->…<!-- /until -->` around dated wording (step 4's "$20 through Dec 15" Holiday listing); `owner_issue.py` drops them after the date, recounting steps and minutes, and hides the comments. Facebook links are labelled by town name. **Owner asks expire, and read in plain words.** Build loop, in
      `owner_issue.py` and *Needs Ryan*:
 
      - Give dated steps an `expires:` date (step 3's Meta test: Dec 13;
@@ -24074,7 +24074,7 @@ looks at January, the month after the holiday content runs out.
 
 #### P2 (new)
 
-622. **Find the shared cause of the lockstep source failures.** Build
+622. **STARTED (2026-12-05), finding only:** `data/source_failure_window.json` shows **all five** Events-Calendar park-district sources (Arlington Heights, Des Plaines, Mount Prospect, Salt Creek, Wheeling PD) failing on the **same** 8–9 of the last 24 builds, on five different hosts, while other sources don't: a shared platform/WAF or per-runner-IP limit, not five broken feeds. Readers aren't affected (item 262's last-good copies). `failure_details`' `route: month_ics` is recorded on success too, so it isn't the error. AHPD's 2027-01/02 month exports 404 (no events yet), which `_tribe_months` already skips. CCSD 21: 403 on 20 of 24 builds. **Next:** log the failing builds' exception class per source, then decide spacing/backoff or item 478's search fallback for CCSD 21. **Find the shared cause of the lockstep source failures.** Build
      loop: from the last 30 builds' logs, list each failing source's host,
      fetcher type and error. If the four park districts share a host or
      platform (likely The Events Calendar's REST on WordPress hosts),

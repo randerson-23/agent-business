@@ -49,3 +49,17 @@ def test_ticks_are_read_back_and_a_rerun_edits_the_same_issue(monkeypatch):
     calls.clear()
     assert oi.main({"GITHUB_REPOSITORY": "o/r", "GITHUB_TOKEN": "t"}, post=post, patch=patch, get=lambda url, **k: R([])) == 0
     assert calls[0][0] == "post" and calls[0][2]["labels"] == ["owner"]
+
+
+def test_dated_asks_expire_and_links_read_town_names():
+    # ROADMAP.md item 621.
+    from datetime import date
+    text = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+    assert [s["n"] for s in oi.parse_steps(text, date(2026, 12, 5))] == [1, 2, 3, 4, 5]
+    late = oi.parse_steps(text, date(2026, 12, 14))
+    assert [s["n"] for s in late] == [1, 2, 4, 5]  # the Meta test ran until Dec 13
+    step4 = {s["n"]: s for s in oi.parse_steps(text, date(2026, 12, 16))}[4]
+    assert "Holiday listing" not in step4["text"] and "free first Event Promo." in step4["text"] and "<!--" not in step4["text"]
+    title, body = oi.build_issue(late, set(), 1, [("Wheeling", "https://withintenmiles.com/wheeling-60090/weekly-summary.txt")])
+    assert "(4 left" in title and "- Wheeling: https://" in body
+    assert oi.town_names()["palatine-60067"] == "Palatine"
