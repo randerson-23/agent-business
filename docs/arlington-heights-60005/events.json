@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-05T15:46:35+00:00",
+  "dateModified": "2026-12-05T22:07:20+00:00",
   "numberOfItems": 25,
   "itemListElement": [
     {
@@ -348,9 +348,9 @@
       "position": 12,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Current Events",
+        "name": "How to Use Your iPad/iPhone",
         "startDate": "2026-12-10",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-10",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-2026-12-10",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -364,14 +364,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233861",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237783",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
+        "description": "Learn to use your device’s settings, apps, web browser and much more. Bring your iPad or iPhone if you have one. We strive to host inclusive, accessible…"
       }
     },
     {
@@ -718,9 +718,9 @@
       "position": 24,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Travelogue",
-        "startDate": "2026-12-18",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-18",
+        "name": "Improv Workshop for Brain Health",
+        "startDate": "2026-12-18T10:00:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-improv-workshop-for-brain-health-2026-12-18",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -734,14 +734,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233834",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/195035",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Drop in and join us for a presentation about Hong Kong Live (50 minutes). Rich Godin presents on his past travel to Hong Kong. This program is held in person…"
+        "description": "Improvisational theater exercises, Improv, is increasingly being used to improve the wellbeing of adults. Attend this workshop and engage in exercises aimed…"
       }
     },
     {
