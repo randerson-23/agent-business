@@ -95,6 +95,7 @@
       <button type="submit">Subscribe</button>
     </div>
   </form>
+  {% if latest_issue and latest_issue.url %}<p class="newsletter-note signup-preview"><a href="{{ latest_issue.url }}">See this week's email &rarr;</a></p>{% endif %}
   <div class="newsletter-done" hidden>
     <p class="newsletter-pending">Almost there — check your email and click the confirmation link.</p>
     <p class="newsletter-open-row"><a class="newsletter-open" href="#" target="_blank" rel="noopener" hidden></a></p>
@@ -131,6 +132,7 @@
       <button type="submit">Get it Thursdays</button>
     </div>
   </form>
+  {% if latest_issue and latest_issue.url %}<p class="newsletter-note signup-preview"><a href="{{ latest_issue.url }}">See this week's email &rarr;</a></p>{% endif %}
   <div class="newsletter-done" hidden>
     <p class="newsletter-pending">Almost there — check your email and click the confirmation link.</p>
     <p class="newsletter-open-row"><a class="newsletter-open" href="#" target="_blank" rel="noopener" hidden></a></p>

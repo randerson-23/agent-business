@@ -234,6 +234,16 @@ def webmail_provider(address: str) -> tuple[str, str] | None:
     return None
 
 
+LATEST_ISSUE: dict = {"url": None}  # item 626: "See this week's email" under each signup form
+
+
+def latest_issue_url(issues: list[dict]) -> str | None:
+    """Item 626: the newest archived issue page (repeats excluded), tagged so
+    the clicks are countable."""
+    kept, _ = split_repeat_issues(issues)
+    return f"{SITE_BASE_URL}issues/{kept[0]['date']}/?utm_source=site&utm_content=signup-preview" if kept else None
+
+
 @lru_cache(maxsize=1)
 def get_template_env() -> Environment:
     """The one Jinja2 Environment every render_* function in this module
@@ -252,6 +262,7 @@ def get_template_env() -> Environment:
     env.globals["email_inks"] = EMAIL_INKS
     env.globals["preferred_source_url"] = PREFERRED_SOURCE_URL
     env.globals["webmail_providers"] = [[label, url, list(domains)] for label, url, domains in WEBMAIL_PROVIDERS]
+    env.globals["latest_issue"] = LATEST_ISSUE  # item 626: filled in main(), read at render time
     return env
 
 
@@ -10414,6 +10425,7 @@ def main() -> None:
     if as_of:
         logger.info("AS_OF=%s: building as of %s for a preview; nothing is submitted.", as_of, now.isoformat())
     ANSWERED_SOURCES.clear()  # item 530: this build's answers only
+    LATEST_ISSUE["url"] = latest_issue_url(load_issues())  # item 626
     DATE_CHECKS.clear()  # item 598: event pages read at most once a day
     try:
         DATE_CHECKS.update(json.loads(DATE_CHECKS_PATH.read_text(encoding="utf-8")) if DATE_CHECKS_PATH.exists() else {})

@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **624** (historical societies as sources; Mount Prospect's Holiday Housewalk was missed), **625** (clear stale alarms: Dependabot PRs, #379), then **622**, **547**, **606**'s email line, **607**, **623** (by Jan 6), **626**, **614**, **589**, **591**, **602**.
+0. **624** (probes out, 2026-12-05), **625** (#379 closed; Dependabot merges are the owner's), ~~**626**~~ **DONE** (2026-12-05), then **622**, **547**, **606**'s email line, **607**, **623** (by Jan 6), **626**, **614**, **589**, **591**, **602**.
 0. ~~**620**~~ (already fixed by #521; first real run Tue Dec 8), ~~**621**~~ **DONE** (2026-12-05), then **622** (lockstep source failures; CCSD 21 at 20/24), **547**, **606**'s email line, **607**, **623** (January "Start something new", by Jan 6), **614**, **589**, **591**, **602**.
 0. ~~**617**~~, ~~**618**~~, ~~**619**~~ **DONE** (2026-12-04), ~~**615**~~ **DONE** (2026-12-04). Then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
 0. **615** (one owner issue, "This week's one thing", edited in place; still 1 subscriber after 12 issues), ~~**616**~~ **DONE**, ~~**611**~~ fixed (2026-12-04), then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
@@ -24123,7 +24123,7 @@ signup from a doubtful visitor's side.
 
 #### P1 (new)
 
-624. **Historical societies as sources, Mount Prospect first.** Build
+624. **PROBING (2026-12-05):** mtphist.org's `/event/` pages look like The Events Calendar, so its `?ical=1` export is probed; palatinehistoricalsociety.com/events/ is probed for a feed or 2026–27 dates (its indexed listing stops in mid-2025). Des Plaines, Wheeling and Elk Grove Village societies: no first-party site confirmed by search yet. The Holiday Housewalk (Fri Dec 4, 2026) is past; no 2027 date is posted, so nothing goes in `annual_events` yet. Warm-list entries wait for the sources. **Historical societies as sources, Mount Prospect first.** Build
      loop:
 
      - Probe each town's historical society site for an events feed or
@@ -24145,7 +24145,7 @@ signup from a doubtful visitor's side.
 
 #### P2 (new)
 
-625. **Clear the stale alarms.** Build loop, once:
+625. **PARTLY DONE (2026-12-05):** #379 closed with a note (out of season; `tot-watch.yml` opens a new issue if the page changes next Oct 24 – Nov 1). **Not done, by standing rule:** merging Dependabot PRs #366, #500 and #501 is the owner's call (the build loop never merges Dependabot PRs). The monthly stale list in the owner issue is still open. **Clear the stale alarms.** Build loop, once:
 
      - Merge #500 and #501 after tests pass.
      - For #366 (pillow 13): run the OG-image and icon generation tests.
@@ -24161,7 +24161,7 @@ signup from a doubtful visitor's side.
 
 #### P3 (new)
 
-626. **"See this week's email" by every signup form.** Under each signup
+626. ✅ **DONE (2026-12-05):** both signup macros (`signup_form`, `signup_hero`) end with *"See this week's email →"* to the newest kept archive issue (`latest_issue_url`, repeats excluded) with `utm_source=site&utm_content=signup-preview`, on every page with a signup. No subscriber count shown. **"See this week's email" by every signup form.** Under each signup
      form (homepage, town pages, hubs), add one link, *"See this week's
      email →"*, to the latest `docs/issues/<date>/` page, with
      `utm_content=signup-preview`. Don't show a subscriber count until it
