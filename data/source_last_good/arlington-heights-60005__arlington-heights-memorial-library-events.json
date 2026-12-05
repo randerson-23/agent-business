@@ -1,12 +1,6 @@
 {
- "fetched_at": "2026-12-04T22:05:16+00:00",
+ "fetched_at": "2026-12-05T06:00:33+00:00",
  "items": [
-  {
-   "date": "2026-12-04",
-   "detail": "",
-   "title": "Senior Center: Travelogue",
-   "url": "https://www.ahml.info/scheduling/reservation/233830"
-  },
   {
    "date": "2026-12-05",
    "detail": "",
@@ -34,8 +28,8 @@
   {
    "date": "2026-12-09",
    "detail": "",
-   "title": "Senior Center: iPhone & iPad Beyond Basics",
-   "url": "https://www.ahml.info/scheduling/reservation/234298"
+   "title": "How to Use Your Android Device",
+   "url": "https://www.ahml.info/scheduling/reservation/237781"
   },
   {
    "date": "2026-12-10",
@@ -82,8 +76,8 @@
   {
    "date": "2026-12-17",
    "detail": "",
-   "title": "Senior Center: Current Events",
-   "url": "https://www.ahml.info/scheduling/reservation/233862"
+   "title": "How to Use Your iPad/iPhone's Apps",
+   "url": "https://www.ahml.info/scheduling/reservation/237793"
   },
   {
    "date": "2026-12-18",
@@ -106,8 +100,8 @@
   {
    "date": "2026-12-21",
    "detail": "",
-   "title": "Senior Center: iPhone & iPad Settings 2",
-   "url": "https://www.ahml.info/scheduling/reservation/234304"
+   "title": "LEGO Club",
+   "url": "https://www.ahml.info/scheduling/reservation/196159"
   },
   {
    "date": "2026-12-22",
@@ -124,8 +118,8 @@
   {
    "date": "2026-12-29",
    "detail": "",
-   "title": "Tween Pajama Party",
-   "url": "https://www.ahml.info/scheduling/reservation/227135"
+   "title": "VIRTUAL: Creative Aging: Art with Alayne Hedgehog Meetup",
+   "url": "https://www.ahml.info/scheduling/reservation/233811"
   },
   {
    "date": "2026-12-30",
@@ -160,14 +154,14 @@
   {
    "date": null,
    "detail": "",
-   "title": "Senior Center: Android Phone Basics",
-   "url": "https://www.ahml.info/scheduling/reservation/234275"
+   "title": "Beginning ESL",
+   "url": "https://www.ahml.info/scheduling/reservation/198039"
   },
   {
    "date": null,
    "detail": "",
-   "title": "Beginning ESL",
-   "url": "https://www.ahml.info/scheduling/reservation/198039"
+   "title": "Senior Center: Android Phone Basics",
+   "url": "https://www.ahml.info/scheduling/reservation/234275"
   },
   {
    "date": null,
@@ -208,26 +202,26 @@
   {
    "date": null,
    "detail": "",
-   "title": "Beginning ESL",
-   "url": "https://www.ahml.info/scheduling/reservation/240298"
-  },
-  {
-   "date": null,
-   "detail": "",
    "title": "Culture & Conversation (intermediate +)",
    "url": "https://www.ahml.info/scheduling/reservation/240297"
   },
   {
    "date": null,
    "detail": "",
-   "title": "Image Design Help Drop In",
-   "url": "https://www.ahml.info/scheduling/reservation/237979"
+   "title": "Beginning ESL",
+   "url": "https://www.ahml.info/scheduling/reservation/240298"
   },
   {
    "date": null,
    "detail": "",
    "title": "Makerplace Make Do and Mend",
    "url": "https://www.ahml.info/scheduling/reservation/233564"
+  },
+  {
+   "date": null,
+   "detail": "",
+   "title": "Image Design Help Drop In",
+   "url": "https://www.ahml.info/scheduling/reservation/237979"
   },
   {
    "date": null,
@@ -244,8 +238,8 @@
   {
    "date": null,
    "detail": "",
-   "title": "日本語のストーリータイム | Japanese Language Storytime",
-   "url": "https://www.ahml.info/scheduling/reservation/227650"
+   "title": "Senior Center: Travelogue",
+   "url": "https://www.ahml.info/scheduling/reservation/233830"
   },
   {
    "date": null,
@@ -334,14 +328,14 @@
   {
    "date": null,
    "detail": "",
-   "title": "Genealogy Gumshoes: Family History Discussion Group",
-   "url": "https://www.ahml.info/scheduling/reservation/201134"
+   "title": "Hablemos Español (Let's Speak Spanish)",
+   "url": "https://www.ahml.info/scheduling/reservation/234203"
   },
   {
    "date": null,
    "detail": "",
-   "title": "Hablemos Español (Let's Speak Spanish)",
-   "url": "https://www.ahml.info/scheduling/reservation/234203"
+   "title": "Genealogy Gumshoes: Family History Discussion Group",
+   "url": "https://www.ahml.info/scheduling/reservation/201134"
   },
   {
    "date": null,
@@ -360,6 +354,12 @@
    "detail": "",
    "title": "Our Time: Developmental Playgroup",
    "url": "https://www.ahml.info/scheduling/reservation/216186"
+  },
+  {
+   "date": null,
+   "detail": "",
+   "title": "ESL Gingerbread Fun",
+   "url": "https://www.ahml.info/scheduling/reservation/240249"
   }
  ],
  "source": "Arlington Heights Memorial Library — Events"

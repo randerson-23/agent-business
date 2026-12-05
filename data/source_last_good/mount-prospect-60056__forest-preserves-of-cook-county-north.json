@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-04T22:05:16+00:00",
+ "fetched_at": "2026-12-05T06:00:33+00:00",
  "items": [
   {
    "date": "20261205T150000",
@@ -165,17 +165,6 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-16/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20261217T160000",
-   "detail": "Scale the indoor climbing wall! Participants must be over 40lbs. Adult supervision and waivers required. Accessible climbing equipment available. Open 4 to 8 pm.",
-   "end_date": "20261217T200000",
-   "lat": 41.62547112,
-   "lon": -87.7875399,
-   "title": "Winter Open Climb",
-   "url": "https://fpdcc.com/event/winter-open-climb/",
-   "venue_city": "Oak Forest",
-   "venue_name": "Camp Sullivan"
   },
   {
    "date": "20261217T190000",
@@ -658,6 +647,17 @@
    "url": "https://fpdcc.com/event/snow-globes/",
    "venue_city": "Willow Springs",
    "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20261230T130000",
+   "detail": "Learn about animal behavior and craft enrichment items for our ambassador animals! Ages 10 & up.",
+   "end_date": "20261230T130000",
+   "lat": 41.89324535,
+   "lon": -87.82630546,
+   "title": "Animal Enrichment Studio",
+   "url": "https://fpdcc.com/event/animal-enrichment-studio/",
+   "venue_city": "River Forest",
+   "venue_name": "Trailside Museum of Natural History"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

@@ -1,14 +1,6 @@
 {
- "fetched_at": "2026-12-04T22:05:16+00:00",
+ "fetched_at": "2026-12-05T06:00:33+00:00",
  "items": [
-  {
-   "date": "20261204T180000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2239",
-   "end_date": "20261204T200000",
-   "title": "Lollipop Lane",
-   "uid": "2239",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
   {
    "date": "20261205T140000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2240",
@@ -479,6 +471,14 @@
    "end_date": "20270802T235959",
    "title": "Village Board Meeting",
    "uid": "2220",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20270805T190000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2061",
+   "end_date": "20270805T235900",
+   "title": "Peer Jury",
+   "uid": "2061",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

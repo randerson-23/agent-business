@@ -13,19 +13,19 @@ I've been building a free weekly email of what's on this weekend in Arlington He
 ## If you're writing to someone in Des Plaines
 
 ```text
-I've been building a free weekly email of what's on this weekend in Des Plaines and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Holiday Tree Lighting at Metropolitan Square, Des Plaines Winter Fair and Film Screening. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Des Plaines and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Des Plaines Winter Fair and Film Screening. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. This weekend: Minecraft Club (Session A), Fun Factory Saturday and Sketchbook Saturdays. See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
+I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. This weekend: Fun Factory Saturday, Sketchbook Saturdays and Winter Whimsy Family Photo. See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
 ```
 
 ## If you're writing to someone in Mount Prospect
 
 ```text
-I've been building a free weekly email of what's on this weekend in Mount Prospect and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Minute to Win It, Teddy Bear Walk and Family Photos with Santa. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Mount Prospect and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Teddy Bear Walk, Family Photos with Santa and Winter Makers Market. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Palatine
@@ -37,5 +37,5 @@ I've been building a free weekly email of what's on this weekend in Palatine and
 ## If you're writing to someone in Wheeling
 
 ```text
-I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Family Movie: Minions and Monsters, What’s On The Menu? and Winter Bonfire. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: What’s On The Menu? and Winter Bonfire. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
