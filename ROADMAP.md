@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **627** (GENEROC.I.T.Y. sensory Santa and Buddy Foundation; probe **before Fri Dec 11**), then **624**, **622**, **547**, **607**, **623** (by Jan 6), **628**, **614**, **589**, **591**, **602**.
 0. **624** (round-2 probes out: Mount Prospect REST and category feed; Palatine has no source), **625** (#379 closed; Dependabot merges are the owner's), ~~**626**~~ **DONE** (2026-12-05), then **622**, **547**, ~~**606**'s email line~~ **DONE** (2026-12-05), **607**, **623** (by Jan 6), **614**, **589**, **591**, **602**.
 0. ~~**620**~~ (already fixed by #521; first real run Tue Dec 8), ~~**621**~~ **DONE** (2026-12-05), then **622** (lockstep source failures; CCSD 21 at 20/24), **547**, **606**'s email line, **607**, **623** (January "Start something new", by Jan 6), **614**, **589**, **591**, **602**.
 0. ~~**617**~~, ~~**618**~~, ~~**619**~~ **DONE** (2026-12-04), ~~**615**~~ **DONE** (2026-12-04). Then **547**, **606**'s email line, **607**, **614**, **589**, **591**, **602**.
@@ -24168,6 +24169,50 @@ signup from a doubtful visitor's side.
      passes 100.
 
      Test: every page with a signup form links the latest issue.
+
+
+#### Research pass 2026-12-05, evening (hundred-and-eighty-sixth pass)
+
+Today the build loop shipped 626 (a *"See this week's email"* link under
+every signup form) and 606's email line (*"❄️ Snow day?"* on a 2-inch
+forecast). It also sent 624's second-round probes and closed #379. It
+left the Dependabot merges to the owner (625). This pass re-checks the
+Santa search a week before the last Santa weekends, and compares the
+email's top with two peer weekend newsletters.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Who answers *"where to see Santa"* here, re-checked** (Patch Arlington Heights' yearly *"where to see Santa"* roundups, 2025 and earlier; Daily Herald Santa lists; UIC's Division of Specialized Care for Children events page) | Still Patch's 2025 roundup and older Daily Herald lists; **no 2026 page** from anyone. Two hosts not yet in `config/past_hosts.yaml`: **GENEROC.I.T.Y. toy shop** (E. Palatine Rd, Arlington Heights), with a ***"Gentle Greeting with Santa"*** for children with disabilities on Dec 11, 2025 (listed by UIC's DSCC), and **The Buddy Foundation** (65 W. Seegers Rd), with *"Mr. & Mrs. Santa Paws"* photos on select Saturdays (older listing). Berry Yo, Golden Brunch and the Wildbird Shack are already there (items 501 and 559). | A sensory-friendly Santa is the single most useful listing for the families `/sensory-friendly/` exists for. A toy shop and a pet rescue are both natural Event Promo buyers. |
+| **Peer weekend newsletters: how their top reads** (Axios Chicago and Twin Cities *Weekender*; City Cast Chicago's *Hey Chicago*; Juneautown's *Thursday Brief*, a Milwaukee weekend guide **on Buttondown**, sent Thursdays; CityBeat Cincinnati's Thursday roundup) | Axios opens with one *"1 big thing"* and states the length: ***"Today's newsletter is 766 words — a 3-minute read."*** Juneautown, the closest peer (same platform, same day, same weekend format), leads with three picks, the weather and *"Build your weekend plan"* links to its own guides. That is the shape Within Ten already uses. City Cast puts events as one section of a daily. | The format is confirmed; nothing to copy wholesale. One cheap borrow: telling a reader up front how long the email takes, which matters more when an issue holds 45–55 things. |
+
+#### P2 (new)
+
+627. **Two more Santa hosts, one of them sensory-friendly.** Build loop:
+
+     - Add **GENEROC.I.T.Y.** (Arlington Heights) and **The Buddy
+       Foundation** (Arlington Heights) to `config/past_hosts.yaml` and
+       `config/seasonal_candidates.yaml` (category *santa*), sourced to
+       the listings above, so both join the warm list by business name.
+     - Probe each one's own site and social page for 2026 Santa dates.
+       List a date on `/santa/` only from the host's own page (item 478).
+       A sensory-friendly Santa also appears on `/sensory-friendly/`.
+     - Run this probe before Fri Dec 11, since the 2025 sensory greeting
+       was on that date.
+
+     Tests: both hosts appear in the warm list by name only; no 2026
+     listing without a first-party page; a fixture *"Gentle Greeting with
+     Santa"* event appears on both `/santa/` and `/sensory-friendly/`.
+
+#### P3 (new)
+
+628. **Say how long the email takes.** In the combined email, under the
+     hero line, add one line computed from the issue: *"A 3-minute read:
+     the picks are up top, then your town."* (word count ÷ 230 wpm,
+     rounded, minimum 2). Keep it out of the preheader, which already
+     carries the towns.
+
+     Test: a fixture issue of 700 words reads *"A 3-minute read"*; the
+     line appears once.
 
 
 ## Working agreements for autonomous iteration
