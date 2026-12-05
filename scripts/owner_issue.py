@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import date, datetime, timezone
 import re
 import sys
 from pathlib import Path
@@ -39,8 +40,25 @@ _STEP = re.compile(r"^(\d)\. (.*?)(?=^\d\. |\Z)", re.M | re.S)
 _MINUTES = re.compile(r"\((?:about )?(\d+)\s*min", re.I)
 
 
-def parse_steps(roadmap: str) -> list[dict]:
-    """The numbered steps of the "whole ask" block, in order."""
+_EXPIRES = re.compile(r"<!--\s*expires:\s*(\d{4}-\d{2}-\d{2})\s*-->")
+_UNTIL = re.compile(r"<!--\s*until\s+(\d{4}-\d{2}-\d{2})\s*-->(.*?)<!--\s*/until\s*-->", re.S)
+
+
+def apply_dates(text: str, today: date) -> str | None:
+    """Item 621: a step marked `<!-- expires: YYYY-MM-DD -->` is gone after that
+    day (None); text wrapped in `<!-- until YYYY-MM-DD -->...<!-- /until -->`
+    is kept through that day and dropped after it. Other comments are hidden."""
+    m = _EXPIRES.search(text)
+    if m and today > date.fromisoformat(m.group(1)):
+        return None
+    text = _UNTIL.sub(lambda u: u.group(2) if today <= date.fromisoformat(u.group(1)) else "", text)
+    return re.sub(r"\s*<!--.*?-->", "", text, flags=re.S)
+
+
+def parse_steps(roadmap: str, today: date | None = None) -> list[dict]:
+    """The numbered steps of the "whole ask" block, in order; dated steps and
+    sentences drop out after their date (item 621)."""
+    today = today or datetime.now(timezone.utc).date()
     start = roadmap.find("**The whole ask")
     if start < 0:
         return []
@@ -49,7 +67,10 @@ def parse_steps(roadmap: str) -> list[dict]:
     block = block[block.find("\n1. "):] if "\n1. " in block else ""
     steps = []
     for m in _STEP.finditer(block.lstrip("\n")):
-        text = re.sub(r"\n\s+", "\n", m.group(2)).strip()
+        text = apply_dates(m.group(2), today)
+        if text is None:
+            continue
+        text = re.sub(r"\n\s+", "\n", text).strip()
         bold = re.match(r"\*\*(.+?)\*\*", text, re.S)
         title = re.sub(r"\s+", " ", bold.group(1) if bold else text.split("\n", 1)[0])
         title = re.sub(r"\s*\([^)]*\)", "", title).split(". ")[0].strip(" :.*")
@@ -88,7 +109,20 @@ def busiest_towns(docs: Path = DOCS, limit: int = 2) -> list[tuple[str, str]]:
         text = path.read_text(encoding="utf-8")
         found.append((text.count("\n- "), path.parent.name))
     found.sort(reverse=True)
-    return [(rid, f"{SITE}{rid}/weekly-summary.txt") for n, rid in found[:limit] if n]
+    names = town_names()
+    return [(names.get(rid, rid), f"{SITE}{rid}/weekly-summary.txt") for n, rid in found[:limit] if n]
+
+
+def town_names() -> dict[str, str]:
+    """Item 621: region id -> town name, so the issue never shows a slug."""
+    out = {}
+    for path in (ROOT / "config" / "regions").glob("*.yaml"):
+        if path.name.startswith("_"):
+            continue
+        region = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("region") or {}
+        if region.get("id") and region.get("name"):
+            out[str(region["id"])] = str(region["name"])
+    return out
 
 
 def build_issue(steps: list[dict], done: set[int], subscribers: int | None, towns: list[tuple[str, str]]) -> tuple[str, str]:
