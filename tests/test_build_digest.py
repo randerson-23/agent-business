@@ -5030,9 +5030,9 @@ def _wx(day, high, precip, emoji="☀️"):
 def test_email_weather_line_dry_wet_and_missing():
     # ROADMAP.md item 291.
     dry = build_digest.build_email_weather_line([_wx("Friday", 60, 0), _wx("Saturday", 58.4, 10), _wx("Sunday", 61, 20)])
-    assert dry == {"text": "☀️ Sat 58° · ☀️ Sun 61°", "rain": False, "snow": None}
+    assert dry == {"text": "☀️ Sat 58° · ☀️ Sun 61°", "rain": False, "snow": None, "snow_day": False}
     wet = build_digest.build_email_weather_line([_wx("Saturday", 58, 10), _wx("Sunday", 55, 70, "🌧️")])
-    assert wet == {"text": "☀️ Sat 58° · 🌧️ Sun 55° 70% rain", "rain": True, "snow": None}
+    assert wet == {"text": "☀️ Sat 58° · 🌧️ Sun 55° 70% rain", "rain": True, "snow": None, "snow_day": False}
     assert build_digest.build_email_weather_line([_wx("Saturday", 50, 30)])["rain"] is False  # 30% is shown, not a rain plan
     assert build_digest.build_email_weather_line([]) is None
     assert build_digest.build_email_weather_line(None) is None
@@ -9008,3 +9008,16 @@ def test_signup_forms_link_the_latest_issue(monkeypatch):
     html = build_digest.render_region_page(mp, [], {"title": "Sponsor this spot", "detail": "", "url": ""}, [], datetime(2026, 12, 5, 12, tzinfo=timezone.utc),
                                            newsletter={"configured": True, "buttondown_username": "w", "headline": "h"})
     assert html.count("See this week's email") >= 2 and "utm_content=signup-preview" in html
+
+
+def test_snow_day_email_line_from_two_inches():
+    # ROADMAP.md item 606: the email links the snow-day block on a 2-inch forecast, not on 0.5.
+    base = [{"day_name": "Saturday", "high_f": 28, "label": "Snow", "emoji": "❄️", "precip_percent": 80},
+            {"day_name": "Sunday", "high_f": 30, "label": "Cloudy", "emoji": "☁️", "precip_percent": 10}]
+    heavy = build_digest.build_email_weather_line([dict(base[0], snow_in=3.0), base[1]])
+    assert heavy["snow_day"] and heavy["snow"].startswith("❄️ Snow day? About 3 in. forecast Saturday")
+    light = build_digest.build_email_weather_line([dict(base[0], snow_in=0.5), base[1]])
+    assert not light["snow_day"] and light["snow"].startswith("❄️ Snow likely Saturday")
+    sec = {"region_name": "Mount Prospect", "region_url": "https://x/mount-prospect-60056/", "weekend_events": [], "evergreen": [], "sponsor": None}
+    html = build_digest.render_combined_email_digest([sec], "Dec 11–13", datetime(2026, 12, 10, 2, tzinfo=timezone.utc), weather=[dict(base[0], snow_in=3.0), base[1]])
+    assert "mount-prospect-60056/winter-outdoors/#snow-day-h" in html

@@ -9075,6 +9075,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         edition_block=edition_block,
         weather_line=weather_line["text"] if weather_line else None,
         snow_line=weather_line.get("snow") if weather_line else None,  # item 506
+        snow_day_url=(f"{SITE_BASE_URL}{snow_day_town(reader_town)}/winter-outdoors/#snow-day-h" if weather_line and weather_line.get("snow_day") else None),  # item 606
         days_off_line=days_off_line,
         closures_line=closures_line,
         info_keys=info_box_keys({
@@ -9844,6 +9845,20 @@ def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None) -> dic
     }
 
 
+SNOW_DAY_INCHES = 2.0
+
+
+@lru_cache(maxsize=1)
+def _winter_page_towns() -> frozenset:
+    return frozenset(c["region"]["id"] for c in load_regions() if (c.get("winter_outdoors") or {}).get("snow_day"))
+
+
+def snow_day_town(reader_town: str | None) -> str:
+    """Item 606: the reader's own town when it has a snow-day block, else
+    Mount Prospect's (the shared issue's home town)."""
+    return reader_town if reader_town in _winter_page_towns() else "mount-prospect-60056"
+
+
 def build_email_weather_line(weather: list[dict] | None) -> dict | None:
     """The email's one weather line (ROADMAP.md item 291) from a region's
     Friday-Sunday forecast: "☀️ Sat 58° · 🌧️ Sun 70% rain". Saturday and
@@ -9864,7 +9879,11 @@ def build_email_weather_line(weather: list[dict] | None) -> dict | None:
     icy = next((d for d in days if re.search(r"snow|sleet|freezing|ice", d.get("label") or "", re.IGNORECASE)), None)
     snow = (f"❄️ Snow likely {icy['day_name']}. Check the listing before you go; we mark cancellations as sources post them."
             if icy else None)
-    return {"text": " · ".join(parts), "rain": rain, "snow": snow}
+    # ROADMAP.md item 606: 2 inches or more on a weekend day links the snow-day block.
+    heavy = next((d for d in days if (d.get("snow_in") or 0) >= SNOW_DAY_INCHES), None)
+    if heavy:
+        snow = f"❄️ Snow day? About {heavy['snow_in']:g} in. forecast {heavy['day_name']}: parking rules, closings and sled hills"
+    return {"text": " · ".join(parts), "rain": rain, "snow": snow, "snow_day": bool(heavy)}
 
 
 def pick_rain_plan(blocks: list[dict], exclude: list[dict] | None = None, limit: int = 3) -> list[dict]:

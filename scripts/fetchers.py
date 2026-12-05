@@ -957,8 +957,9 @@ def fetch_weather(lat: float, lon: float, timezone_name: str = "America/Chicago"
             params={
                 "latitude": lat,
                 "longitude": lon,
-                "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode",
+                "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode,snowfall_sum",
                 "temperature_unit": "fahrenheit",
+                "precipitation_unit": "inch",  # ROADMAP.md item 606: snowfall_sum in inches
                 "timezone": timezone_name,
                 "forecast_days": 10,
             },
@@ -972,6 +973,7 @@ def fetch_weather(lat: float, lon: float, timezone_name: str = "America/Chicago"
         lows = daily.get("temperature_2m_min", [])
         precip = daily.get("precipitation_probability_max", [])
         codes = daily.get("weathercode", [])
+        snowfall = daily.get("snowfall_sum", [])
 
         def _round_or_none(values, i):
             value = values[i] if i < len(values) else None
@@ -990,6 +992,7 @@ def fetch_weather(lat: float, lon: float, timezone_name: str = "America/Chicago"
                     "label": label,
                     "emoji": emoji,
                     "is_precip": is_precip,
+                    "snow_in": round(snowfall[i], 1) if i < len(snowfall) and snowfall[i] is not None else None,
                 }
             )
         return days
