@@ -24074,7 +24074,7 @@ looks at January, the month after the holiday content runs out.
 
 #### P2 (new)
 
-622. **Find the shared cause of the lockstep source failures.** Build
+622. **STARTED (2026-12-05), finding only:** `data/source_failure_window.json` shows **all five** Events-Calendar park-district sources (Arlington Heights, Des Plaines, Mount Prospect, Salt Creek, Wheeling PD) failing on the **same** 8–9 of the last 24 builds, on five different hosts, while other sources don't: a shared platform/WAF or per-runner-IP limit, not five broken feeds. Readers aren't affected (item 262's last-good copies). `failure_details`' `route: month_ics` is recorded on success too, so it isn't the error. AHPD's 2027-01/02 month exports 404 (no events yet), which `_tribe_months` already skips. CCSD 21: 403 on 20 of 24 builds. **Next:** log the failing builds' exception class per source, then decide spacing/backoff or item 478's search fallback for CCSD 21. **Find the shared cause of the lockstep source failures.** Build
      loop: from the last 30 builds' logs, list each failing source's host,
      fetcher type and error. If the four park districts share a host or
      platform (likely The Events Calendar's REST on WordPress hosts),
