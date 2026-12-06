@@ -172,6 +172,17 @@ sources:
     section: "Park District Events"
     enabled: true
 
+  # ROADMAP.md item 624: the Historical Society runs the town's oldest signature
+  # events (the Holiday Housewalk, the Cemetery Walk, the model train show), which
+  # no village feed carries. Its site runs The Events Calendar: the REST route
+  # answered JSON with no upcoming events (probe, 2026-12-05), so this reads empty
+  # until the society posts its next events.
+  - name: "Mount Prospect Historical Society — Events"
+    type: tribe_events
+    url: "https://www.mtphist.org/?post_type=tribe_events&ical=1&eventDisplay=list"
+    section: "Community Events"
+    enabled: true
+
   - name: "Mount Prospect School District 57 — Calendar"
     type: ics
     # ROADMAP.md Phase 11 #32: the district-wide export from D57's own

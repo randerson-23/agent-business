@@ -38,3 +38,26 @@ candidates:
     found_in: "https://www.dailyherald.com/?p=211861"
     warm_reason: santa_host_past
     confirmed: null
+  # Item 627: a sensory-friendly Santa ("limited noise, gentle lighting, no waiting
+  # in line") hosted by C.I.T.Y. of Support at its GENEROC.I.T.Y. toy shop, 1423 E.
+  # Palatine Rd, Arlington Heights: Thu Dec 11, 2025, 4-8 PM (UIC DSCC's listing). No
+  # 2026 date found on the host's pages or by search (2026-12-06); probe round asks.
+  - name: "Gentle Greeting with Santa"
+    organiser: "C.I.T.Y. of Support (GENEROC.I.T.Y. toy shop)"
+    town: arlington-heights-60005
+    category: santa
+    organiser_url: "https://cityofsupport.org/"
+    found_in: "https://dscc.uic.edu/events/gentle-greeting-with-santa-in-arlington-heights/"
+    warm_reason: santa_host_past
+    confirmed: null
+  # Item 627: past "Mr. & Mrs. Santa Paws" pet photos on select Saturdays at The
+  # Buddy Foundation (65 W. Seegers Rd); the Daily Herald listing is undated, and no
+  # 2026 date was found by search (2026-12-06).
+  - name: "Santa Paws photos at The Buddy Foundation"
+    organiser: "The Buddy Foundation"
+    town: arlington-heights-60005
+    category: santa
+    organiser_url: "https://thebuddyfoundation.org/"
+    found_in: "https://www.dailyherald.com/?p=884151"
+    warm_reason: santa_host_past
+    confirmed: null

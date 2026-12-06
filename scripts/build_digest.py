@@ -3440,6 +3440,17 @@ def select_nye_events(blocks: list[dict], today: date) -> list[dict]:
 SENSORY_WINDOW_DAYS = 30
 
 
+def sensory_candidates(region_id: str, today: date) -> list[dict]:
+    """ROADMAP.md item 627: a confirmed Santa candidate whose name says it's
+    sensory-friendly ("Gentle Greeting with Santa") also belongs on
+    /sensory-friendly/, the page built for the families it serves."""
+    out = []
+    for e in confirmed_candidate_events(load_seasonal_candidates(), region_id, "santa", today):
+        if SENSORY_FRIENDLY.search(e["title"]):
+            out.append(dict(e, tags=["sensory_friendly", "kid_friendly"]))
+    return out
+
+
 def select_sensory_events(blocks: list[dict], today: date) -> list[dict]:
     """ROADMAP.md item 502: a town's events tagged sensory_friendly in the next
     SENSORY_WINDOW_DAYS days, soonest first, one row per title and start."""
@@ -8902,6 +8913,22 @@ def _pick_evergreen_highlights(evergreen: list[dict], limit: int) -> list[dict]:
     return (free + rest)[:limit]
 
 
+READ_MIN_TOKEN = "__WT_READ_MINUTES__"
+WORDS_PER_MINUTE = 230
+
+
+def add_reading_time(html: str) -> str:
+    """ROADMAP.md item 628: "A 3-minute read" under the hero, from the issue's
+    own words (word count / 230, rounded, at least 2). The template leaves a
+    token; this fills it once the whole issue is rendered."""
+    if READ_MIN_TOKEN not in html:
+        return html
+    body = re.sub(r"<style.*?</style>|<head.*?</head>", " ", html, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", body.replace(READ_MIN_TOKEN, ""))
+    words = len(re.findall(r"[A-Za-z0-9][\w'’-]*", unescape(text)))
+    return html.replace(READ_MIN_TOKEN, str(max(2, round(words / WORDS_PER_MINUTE))))
+
+
 def render_combined_email_digest(sections: list[dict], weekend_date_range: str, now: datetime, newsletter: dict | None = None, *, preview: bool = False, halloween: dict | None = None, holiday: dict | None = None, weather: list[dict] | None = None, halloween_extras: dict | None = None, give: list[dict] | None = None, on_sale: list[dict] | None = None, new_towns: list[dict] | None = None, reader_town: str | None = None, per_week: int | None = None) -> str:
     """The combined, all-regions email (ROADMAP.md Phase 11 #105) - the
     signup form is on every region page, but the automated send (item
@@ -9048,7 +9075,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     used_urls = {e.get("url") for e in [*top_picks, *([night_out] if night_out else []), *rain_plan] if e.get("url")}
     signups = [dict(e, color=town_colors.get(e["town"], EMAIL_TOWN_COLORS[0][0])) for e in pick_signups_across_towns(sections) if e.get("url") not in used_urls]
     signups.sort(key=lambda e: (e.get("kind") != "deadline", e.get("opens") or date.max))  # item 597: deadlines first
-    return template.render(
+    return add_reading_time(template.render(
         signups=signups,
         signups_heading=signups_heading(signups, email_delivery_time(now).date()) if signups and now else "📝 SIGN-UPS THIS WEEK",
         region_blocks=region_blocks,
@@ -9095,7 +9122,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         night_out=night_out,
         election_line=election_day_line(now, email=True),
         rain_plan=rain_plan,
-    )
+    ))  # item 628
 
 
 # ROADMAP.md item 296: a "Days off school" box. The district's own wording is
@@ -10994,7 +11021,7 @@ def main() -> None:
         give_entries.append({"name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "links": santa_look_links(region_cfg), "drives": prepare_give_drives(region_id, give_cfg, local_today), "events": give_events, "volunteer": give_volunteer})
         warm_found += warm_prospects.collect_hosts([e for b in blocks for e in b.get("events", [])], region["name"])
         nye_entries.append({"region_name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "events": select_nye_events(blocks, local_today)})
-        sensory_entries.append({"region_name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "events": select_sensory_events(blocks, local_today)})
+        sensory_entries.append({"region_name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "events": select_sensory_events(blocks, local_today) + sensory_candidates(region_id, local_today)})  # item 627
         santa_entries.append({"region_name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "tree": tree_lighting, "links": santa_look_links(region_cfg), "events": [dict(e, town=e.get("town") or region["name"], state=e.get("state") or region.get("state")) for e in select_santa_events(blocks, local_today, (region_cfg.get("tree_lighting") or {}).get("match") or ()) + confirmed_candidate_events(load_seasonal_candidates(), region_id, "santa", local_today)]})  # item 535
         # ROADMAP.md item 258: the town's holiday page - free events from its
         # own feeds plus any paid, labelled listings.
