@@ -23749,7 +23749,7 @@ with **546** and **547**, using the sources above.
 
 #### P3 (new)
 
-607. ✅ **DONE (2026-12-06):** light displays keep their lat/lon; the town holiday page's answer box measures each from that town's centre (*"Willow Hill Lights (≈ 10 mi)"* on Palatine's page) and lists the nearest first; the combined email and `/holidays/` keep the *"≈ 3 mi from Wheeling"* form. Nearby cards already measured from the page's town. **Distances measured from the page's own town.** On a town page
+607. ✅ **DONE (2026-12-06):** light displays keep their lat/lon; the town holiday page's answer box measures each from that town's centre (*"Willow Hill Lights (≈ 9 mi)"* on Palatine's page) and lists the nearest first; the combined email and `/holidays/` keep the *"≈ 3 mi from Wheeling"* form. Nearby cards already measured from the page's town. **Distances measured from the page's own town.** On a town page
      (holiday answer box, lights, nearby cards), compute *"≈ N mi"* from
      that town's own center, not from the nearest covered town. The
      combined email keeps the nearest-town form.
