@@ -9021,3 +9021,21 @@ def test_snow_day_email_line_from_two_inches():
     sec = {"region_name": "Mount Prospect", "region_url": "https://x/mount-prospect-60056/", "weekend_events": [], "evergreen": [], "sponsor": None}
     html = build_digest.render_combined_email_digest([sec], "Dec 11–13", datetime(2026, 12, 10, 2, tzinfo=timezone.utc), weather=[dict(base[0], snow_in=3.0), base[1]])
     assert "mount-prospect-60056/winter-outdoors/#snow-day-h" in html
+
+
+def test_email_says_how_long_it_takes_and_gentle_santa_reaches_sensory_page(monkeypatch):
+    # ROADMAP.md items 628 and 627.
+    html = "<html><body><p>" + "word " * 700 + "</p><div>A __WT_READ_MINUTES__-minute read: the picks are up top, then your town.</div></body></html>"
+    out = build_digest.add_reading_time(html)
+    assert "A 3-minute read" in out and out.count("-minute read") == 1
+    assert "A 2-minute read" in build_digest.add_reading_time("<p>short</p><div>A __WT_READ_MINUTES__-minute read</div>")
+    sec = {"region_name": "Mount Prospect", "region_url": "https://x/mount-prospect-60056/", "weekend_events": [], "evergreen": [], "sponsor": None}
+    full = build_digest.render_combined_email_digest([sec], "Dec 11–13", datetime(2026, 12, 10, 2, tzinfo=timezone.utc))
+    assert "__WT_READ_MINUTES__" not in full and full.count("-minute read: the picks are up top") == 1
+    cand = [{"name": "Gentle Greeting with Santa", "town": "arlington-heights-60005", "category": "santa",
+             "confirmed": {"date": "2026-12-10", "url": "https://cityofsupport.org/santa", "place": "GENEROC.I.T.Y., 1423 E. Palatine Rd", "time": "4-8 PM"}}]
+    monkeypatch.setattr(build_digest, "load_seasonal_candidates", lambda *a, **k: cand)
+    got = build_digest.sensory_candidates("arlington-heights-60005", date(2026, 12, 6))
+    assert [e["title"] for e in got] == ["Gentle Greeting with Santa"] and "sensory_friendly" in got[0]["tags"]
+    monkeypatch.setattr(build_digest, "load_seasonal_candidates", lambda *a, **k: [dict(cand[0], confirmed=None)])
+    assert build_digest.sensory_candidates("arlington-heights-60005", date(2026, 12, 6)) == []  # no first-party date, no listing

@@ -92,6 +92,7 @@ PREVIEW ONLY, NOT PART OF THE EMAIL — SUBJECT LINE: {{ subject_line }}
 <tr>
 <td class="wt-muted" style="font-family:{{ sans }}; font-size:15px; line-height:1.5; color:{{ muted }};">
 <strong class="wt-ink" style="color:{{ ink }};">{{ winter_break.span if winter_break else weekend_date_range }}</strong>{% if event_total %} &nbsp;·&nbsp; {{ event_total }} thing{{ 's' if event_total != 1 else '' }} to do{% if town_total > 1 %} in {{ town_total }} towns{% endif %}{% endif %}
+<div class="wt-muted" style="font-size:13px; padding-top:2px;">A __WT_READ_MINUTES__-minute read: the picks are up top, then your town.</div>
 </td>
 </tr>
 <tr>

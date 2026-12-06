@@ -568,19 +568,18 @@ probes:
     patterns:
       - '(?i)sled(?:ding)?\s+hill[^<]{0,80}'
       - '(?i)(?:outdoor\s+)?ice\s+(?:rink|skating)[^<]{0,80}'
-  # Item 624, round 2 (Dec 5): mtphist.org's ?ical=1 answered HTML, not iCal, and
-  # Palatine Historical Society's /events/ is a static page with no 2026-27 dates
-  # (only a blog RSS feed): no Palatine source. Try Mount Prospect's REST route and
-  # its "events" category feed.
-  - url: https://www.mtphist.org/wp-json/tribe/events/v1/events?per_page=20
-    item: 624
-    purpose: Mount Prospect Historical Society - Events Calendar REST route (JSON events with start_date?)
+  # Item 627 (before Fri Dec 11): 2026 Santa dates on the hosts' own sites.
+  - url: https://cityofsupport.org/
+    item: 627
+    purpose: C.I.T.Y. of Support - a 2026 "Gentle Greeting with Santa" date, time and place?
+    follow: '(?i)event|santa|calendar'
     patterns:
-      - '"title":"[^"]{0,80}"'
-      - '"start_date":"[^"]{0,25}"'
-  - url: https://www.mtphist.org/category/events/feed/
-    item: 624
-    purpose: Mount Prospect Historical Society - "Events" category RSS (posts announcing events, with dates in the text?)
+      - '(?i)(?:gentle greeting|santa)[^<]{0,120}'
+      - '(?i)December\s+\d{1,2},?\s+2026[^<]{0,80}'
+  - url: https://thebuddyfoundation.org/
+    item: 627
+    purpose: The Buddy Foundation - 2026 Santa Paws photo dates?
+    follow: '(?i)event|santa|calendar'
     patterns:
-      - '<title>[^<]{0,100}</title>'
-      - '(?i)(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+202[67][^<]{0,60}'
+      - '(?i)santa[^<]{0,120}'
+      - '(?i)December\s+\d{1,2},?\s+2026[^<]{0,80}'

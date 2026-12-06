@@ -4,6 +4,16 @@
 # repository is public, so no people, emails or phone numbers. OUTREACH_PROSPECTS.md
 # lists them under Warm with `note`.
 hosts:
+  - name: "GENEROC.I.T.Y. toy shop (C.I.T.Y. of Support)"
+    town: "Arlington Heights"
+    reason: santa_host_2025
+    event: "Gentle Greeting with Santa (sensory-friendly), Dec 11, 2025"
+    source: "https://dscc.uic.edu/events/gentle-greeting-with-santa-in-arlington-heights/"
+  - name: "The Buddy Foundation"
+    town: "Arlington Heights"
+    reason: santa_host_past
+    event: "Mr. & Mrs. Santa Paws pet photos"
+    source: "https://www.dailyherald.com/?p=884151"
   - name: "Berry Yo"
     town: "Arlington Heights"
     reason: santa_host_2025
