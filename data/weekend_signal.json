@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-05T22:07:20.915071+00:00",
+  "generated_at": "2026-12-06T06:01:39.099050+00:00",
   "region_counts": {
-    "arlington-heights-60005": 5,
-    "des-plaines-60016": 9,
-    "elk-grove-village-60007": 11,
-    "mount-prospect-60056": 4,
-    "palatine-60067": 3,
-    "wheeling-60090": 9
+    "arlington-heights-60005": 3,
+    "des-plaines-60016": 3,
+    "elk-grove-village-60007": 3,
+    "mount-prospect-60056": 0,
+    "palatine-60067": 2,
+    "wheeling-60090": 6
   },
-  "total": 41
+  "total": 17
 }

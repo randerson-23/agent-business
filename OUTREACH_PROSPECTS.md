@@ -26,7 +26,18 @@ Hosted Santa in 2025: offer the free founding Event Promo for 2026.
 | Host | Town | Event |
 |---|---|---|
 | Berry Yo | Arlington Heights | Santa visit with a hot-cocoa bar |
+| GENEROC.I.T.Y. toy shop (C.I.T.Y. of Support) | Arlington Heights | Gentle Greeting with Santa (sensory-friendly), Dec 11, 2025 |
 | Golden Brunch | Arlington Heights | Breakfast for Dinner with Santa |
+
+### Hosted Santa in past seasons (from config/seasonal_candidates.yaml)
+
+Hosted Santa in past seasons (from config/seasonal_candidates.yaml): offer the free founding Event Promo for 2026 Santa dates, and ask for the dates so the site can list them.
+
+| Host | Town | Event |
+|---|---|---|
+| C.I.T.Y. of Support (GENEROC.I.T.Y. toy shop) | Arlington Heights | Gentle Greeting with Santa |
+| The Buddy Foundation | Arlington Heights | Mr. & Mrs. Santa Paws pet photos |
+| The Wildbird Shack | Mount Prospect | Santa at the Wildbird Shack |
 
 ### Holiday fair organisers
 
@@ -59,14 +70,6 @@ Winter attractions (rinks, indoor play): offer a Weekly Spot for the December-Fe
 | Host | Town | Event |
 |---|---|---|
 | Nicholas Sportsplex (Mt. Prospect Ice Arena) | Mount Prospect | Public skate sessions, linked from the Mount Prospect page |
-
-### Hosted Santa in past seasons (from config/seasonal_candidates.yaml)
-
-Hosted Santa in past seasons (from config/seasonal_candidates.yaml): offer the free founding Event Promo for 2026 Santa dates, and ask for the dates so the site can list them.
-
-| Host | Town | Event |
-|---|---|---|
-| The Wildbird Shack | Mount Prospect | Santa at the Wildbird Shack |
 
 ### Fair organisers
 

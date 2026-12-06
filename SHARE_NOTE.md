@@ -7,35 +7,35 @@ Paste into a text or an email. Plain text; the link carries `utm_source=friend&u
 ## If you're writing to someone in Arlington Heights
 
 ```text
-I've been building a free weekly email of what's on this weekend in Arlington Heights and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Rotary Santa Run Walk & Reindeer Dash. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Arlington Heights and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Des Plaines
 
 ```text
-I've been building a free weekly email of what's on this weekend in Des Plaines and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Des Plaines Winter Fair and Film Screening. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Des Plaines and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Film Screening. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. This weekend: Fun Factory Saturday, Sketchbook Saturdays and Winter Whimsy Family Photo. See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
+I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
 ```
 
 ## If you're writing to someone in Mount Prospect
 
 ```text
-I've been building a free weekly email of what's on this weekend in Mount Prospect and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Teddy Bear Walk, Family Photos with Santa and Winter Makers Market. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Mount Prospect and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Palatine
 
 ```text
-I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Palatine Winter Farmers' Market. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Wheeling
 
 ```text
-I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: What’s On The Menu? and Winter Bonfire. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: What’s On The Menu?. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```

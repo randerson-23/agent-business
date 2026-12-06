@@ -2,222 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Elk Grove Village — Within Ten",
-  "dateModified": "2026-12-05T22:07:20+00:00",
-  "numberOfItems": 78,
+  "dateModified": "2026-12-06T06:01:39+00:00",
+  "numberOfItems": 74,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2026-12-05",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17354446",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Saturday, December 05 2026 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Gift-Wrapping Station",
-        "startDate": "2026-12-05",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-gift-wrapping-station-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17731394",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Saturday, December 05 2026 12:00am - 11:59pm \n Calling all Santas Helpers! Need a secret spot to wrap a special gift? Visit our Wrapping Station in Adult…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Fun Factory Saturday",
-        "startDate": "2026-12-05T09:30:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-fun-factory-saturday-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/15584329",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Saturday, December 05 2026 9:30am - 4:30pm \n Drop by the library to make a simple craft on your own or with the help of a parent/caregiver. The craft will be…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Sketchbook Saturdays",
-        "startDate": "2026-12-05T09:30:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-sketchbook-saturdays-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17937281",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Saturday, December 05 2026 9:30am - 4:30pm \n Drop in to Youth Services and spend some time this Saturday creating art!"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "Winter Whimsy Family Photo",
-        "startDate": "2026-12-05T10:00:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-winter-whimsy-family-photo-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17242112",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Saturday, December 05 2026 10:00am - 11:30am \n Gather your family and visit the library for a fun, seasonal photo! Upon arrival, you can choose from a variety…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Minecraft Club (Session B)",
-        "startDate": "2026-12-05T12:00:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-minecraft-club-session-b-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17638187",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Saturday, December 05 2026 12:00pm - 1:30pm \n Play and create with friends during Minecraft Club. Pick either Friday (Session A), Saturday (Session B), or…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "Minecraft Club (SessionC )",
-        "startDate": "2026-12-05T14:30:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-minecraft-club-sessionc-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17638279",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Saturday, December 05 2026 2:30pm - 4:00pm \n Play and create with friends during Minecraft Club. Pick either Friday (Session A), Saturday (Session B), or…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -247,7 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -277,37 +67,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
-      "item": {
-        "@type": "Event",
-        "name": "Storybook Cinema",
-        "startDate": "2026-12-06T12:30:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-storybook-cinema-2026-12-06",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17569716",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Sunday, December 06 2026 12:30pm - 4:30pm \n No registration requiredjust drop in and watch classic storybooks come to life on screen! Videos will loop…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 11,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Crochet Corner",
@@ -337,7 +97,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -367,7 +127,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -397,7 +157,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Babys 1st Art",
@@ -427,7 +187,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Session 2 - Holiday Gift Bags",
@@ -457,7 +217,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -487,7 +247,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -517,7 +277,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -547,7 +307,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -577,7 +337,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Pop in and Create: Holiday Painting",
@@ -607,7 +367,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Relaxation Station",
@@ -637,7 +397,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Uke Jam Holiday Tunes",
@@ -667,7 +427,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -697,7 +457,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -727,7 +487,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -757,7 +517,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Make and Take Craft: Holiday Wreath Ornament",
@@ -787,7 +547,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Resume & Job Hunting Help",
@@ -817,7 +577,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "The Book Nook",
@@ -847,7 +607,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Gingerbread Dreamhouse",
@@ -877,7 +637,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -907,7 +667,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -937,7 +697,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -967,7 +727,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Moments to Remember",
@@ -997,7 +757,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Holiday Science Magic",
@@ -1027,7 +787,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "BYOC Club",
@@ -1057,7 +817,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Pastel & Paint Poinsettias",
@@ -1087,7 +847,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Money Smart for the Holidays",
@@ -1117,7 +877,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1147,7 +907,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1177,7 +937,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1207,7 +967,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Gaming Group",
@@ -1237,7 +997,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1267,7 +1027,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1297,7 +1057,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1327,7 +1087,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -1357,7 +1117,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Toy Swap",
@@ -1388,7 +1148,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1418,7 +1178,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1448,7 +1208,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1478,7 +1238,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1508,7 +1268,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1538,7 +1298,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1568,7 +1328,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Monday Matinee Movie",
@@ -1598,7 +1358,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1628,7 +1388,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1658,7 +1418,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1688,7 +1448,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Candy Land Playland",
@@ -1718,7 +1478,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -1748,7 +1508,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Test Fest!",
@@ -1778,7 +1538,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Winter Ornaments",
@@ -1808,7 +1568,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Bill the Baker",
@@ -1838,7 +1598,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1868,7 +1628,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1898,7 +1658,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1928,7 +1688,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Art Class: Alpaca Planter",
@@ -1958,7 +1718,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Cartooning with Mark Anderson - Wacky Winter Sports -",
@@ -1988,7 +1748,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "Test Fest!",
@@ -2018,7 +1778,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Bring the Joy to the Holiday Season Through Meditation",
@@ -2048,7 +1808,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2078,7 +1838,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -2108,7 +1868,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -2138,7 +1898,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "Workshop Nights",
@@ -2168,7 +1928,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 65,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Tech Help",
@@ -2198,7 +1958,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 66,
       "item": {
         "@type": "Event",
         "name": "Winter Weaving",
@@ -2228,7 +1988,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 67,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2258,7 +2018,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 68,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -2288,7 +2048,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 69,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -2318,7 +2078,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 70,
       "item": {
         "@type": "Event",
         "name": "Youth Services Registration for January Programs",
@@ -2344,6 +2104,126 @@
         },
         "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
         "description": "Friday, December 18 2026 9:00am - 9:00am \n Registration for Youth Services January programs begins Friday, December 18, 9 am, unless otherwise noted. Our…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 71,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17354460",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Saturday, December 19 2026 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 72,
+      "item": {
+        "@type": "Event",
+        "name": "Winter Wonderland Seek and Find",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17575390",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Saturday, December 19 2026 12:00am - 11:59pm \n Search for hidden items in our wintry display case."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 73,
+      "item": {
+        "@type": "Event",
+        "name": "Gift-Wrapping Station",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-gift-wrapping-station-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17731409",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Saturday, December 19 2026 12:00am - 11:59pm \n Calling all Santas Helpers! Need a secret spot to wrap a special gift? Visit our Wrapping Station in Adult…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 74,
+      "item": {
+        "@type": "Event",
+        "name": "Fun Factory Saturday",
+        "startDate": "2026-12-19T09:30:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-fun-factory-saturday-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/15584331",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Saturday, December 19 2026 9:30am - 4:30pm \n Drop by the library to make a simple craft on your own or with the help of a parent/caregiver. The craft will be…"
       }
     }
   ]

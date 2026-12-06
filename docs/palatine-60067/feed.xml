@@ -3,16 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 32 of 36 configured sources. 1 source is shown from its last update, up to 64 hours ago.</description>
-  <lastBuildDate>Sat, 05 Dec 2026 22:07:20 +0000</lastBuildDate>
-  <item>
-    <title>Palatine: Palatine Winter Farmers' Market</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2026-12-05</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2026-12-05</guid>
-    <description>1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April. Official listing: https://www.palatine.il.us/217/Farmers-Market</description>
-    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
-    <source url="https://www.palatine.il.us/217/Farmers-Market">Palatine</source>
-  </item>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 29 of 37 configured sources. 5 sources are shown from their last update, up to 72 hours ago.</description>
+  <lastBuildDate>Sun, 06 Dec 2026 06:01:39 +0000</lastBuildDate>
   <item>
     <title>Palatine: Pet Pictures with Santa</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-pet-pictures-with-santa-2026-12-06</link>
@@ -164,14 +156,6 @@
     <description>Join us and compete in a jigsaw competition! Grab your team and get ready to compete against other teams to see who can complete the same jigsaw puzzle the… Official listing: https://www.saltcreekpd.com/event/holiday-puzzle-palooza/</description>
     <pubDate>Fri, 18 Dec 2026 17:45:00 +0000</pubDate>
     <source url="https://www.saltcreekpd.com/event/holiday-puzzle-palooza/">Salt Creek Rural Park District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Winter Solstice Night of Lights</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-winter-solstice-night-of-lights-2026-12-18</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winter-solstice-night-of-lights-2026-12-18</guid>
-    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Celebrate the solstice with a campfire and self-guided walk along our candlelit paths. Official listing: https://fpdcc.com/event/winter-solstice-night-of-lights/</description>
-    <pubDate>Fri, 18 Dec 2026 18:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/winter-solstice-night-of-lights/">Forest Preserves of Cook County — north</source>
   </item>
   <item>
     <title>Palatine: Palatine Winter Farmers' Market</title>
@@ -403,6 +387,22 @@
     <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2027-03-20</guid>
     <description>1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April. Official listing: https://www.palatine.il.us/217/Farmers-Market</description>
     <pubDate>Sat, 20 Mar 2027 09:00:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/217/Farmers-Market">Palatine</source>
+  </item>
+  <item>
+    <title>Palatine: Palatine Winter Farmers' Market</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2027-03-27</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2027-03-27</guid>
+    <description>Palatine Winter Farmers' Market: Feeding you through the off season https://www.palatine.il.us/calendar.aspx?EID=2231 Official listing: https://www.palatine.il.us/calendar.aspx?CID=14</description>
+    <pubDate>Sat, 27 Mar 2027 09:00:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
+  </item>
+  <item>
+    <title>Palatine: Palatine Winter Farmers' Market</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2027-04-03</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2027-04-03</guid>
+    <description>1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April. Official listing: https://www.palatine.il.us/217/Farmers-Market</description>
+    <pubDate>Sat, 03 Apr 2027 09:00:00 +0000</pubDate>
     <source url="https://www.palatine.il.us/217/Farmers-Market">Palatine</source>
   </item>
 </channel>

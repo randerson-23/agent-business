@@ -1,28 +1,6 @@
 {
- "fetched_at": "2026-12-05T22:07:20+00:00",
+ "fetched_at": "2026-12-06T06:01:39+00:00",
  "items": [
-  {
-   "date": "20261205T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261205T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-05/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261205T160000",
-   "detail": "Celebrate the start of winter with a giant bonfire. Enjoy s’mores and other snacks, games, and stargazing (weather permitting). Park at Potawatomi Woods (E Dundee Rd, east of N Milwaukee Ave, Northbrook). Shuttle to event provided.",
-   "end_date": "20261205T200000",
-   "lat": 42.1502767,
-   "lon": -87.89777876,
-   "title": "Winter Bonfire",
-   "url": "https://fpdcc.com/event/winter-bonfire-2/",
-   "venue_city": "Northbrook",
-   "venue_name": "Camp Dan Beard"
-  },
   {
    "date": "20261206T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
@@ -167,72 +145,6 @@
    "venue_name": "Caldwell Woods Wellness Center"
   },
   {
-   "date": "20261217T190000",
-   "detail": "Enjoy a book discussion on “A World Appears” by Michael Pollan. Presented with the Forest Park Public Library. Ages 18 & up.",
-   "end_date": "20261217T203000",
-   "lat": 41.89324535,
-   "lon": -87.82630546,
-   "title": "Nature Book Club",
-   "url": "https://fpdcc.com/event/nature-book-club/",
-   "venue_city": "River Forest",
-   "venue_name": "Trailside Museum of Natural History"
-  },
-  {
-   "date": "20261218T180000",
-   "detail": "Celebrate the solstice with a campfire and self-guided walk along our candlelit paths.",
-   "end_date": "20261218T210000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Winter Solstice Night of Lights",
-   "url": "https://fpdcc.com/event/winter-solstice-night-of-lights/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20261219T100000",
-   "detail": "Fitness Hikes are for those looking to get some exercise outdoors. Fitness hikes will be faster paced with little to no stopping or interpretation. 1.6 miles.",
-   "end_date": "20261219T100000",
-   "lat": 41.56119318,
-   "lon": -87.86618206,
-   "title": "Fitness Hike",
-   "url": "https://fpdcc.com/event/fitness-hike-10/",
-   "venue_city": "",
-   "venue_name": "Orland Grassland South"
-  },
-  {
-   "date": "20261219T100000",
-   "detail": "Celebrate the winter solstice with a bonfire and fun indoor/outdoor activities. Presented with the American Indian Center. Paper Snowflake Making Workshop: 10 am to 12 pm Indigenous Storytelling & Reflection: 12 pm to 2 pm",
-   "end_date": "20261219T140000",
-   "lat": 41.89585788,
-   "lon": -87.83089023,
-   "title": "Winter Solstice Day",
-   "url": "https://fpdcc.com/event/winter-solstice-day/",
-   "venue_city": "River Forest",
-   "venue_name": "Thatcher Woods Pavilion"
-  },
-  {
-   "date": "20261219T130000",
-   "detail": "Discover the fascinating story of our national bird before searching for it outdoors.",
-   "end_date": "20261219T130000",
-   "lat": 41.70896743,
-   "lon": -87.87715272,
-   "title": "Bald Eagle Watch",
-   "url": "https://fpdcc.com/event/bald-eagle-watch/",
-   "venue_city": "Willow Springs",
-   "venue_name": "Little Red Schoolhouse Nature Center"
-  },
-  {
-   "date": "20261219T140000",
-   "detail": "Join us during feeding time to learn about Trailside’s ambassador animals.",
-   "end_date": "20261219T140000",
-   "lat": 41.89324535,
-   "lon": -87.82630546,
-   "title": "Bone Appétit",
-   "url": "https://fpdcc.com/event/bone-appetit-4/",
-   "venue_city": "River Forest",
-   "venue_name": "Trailside Museum of Natural History"
-  },
-  {
    "date": "20261219T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
    "end_date": "20261219T150000",
@@ -242,39 +154,6 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-19/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261219T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261219T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-19/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261220T090000",
-   "detail": "Restore local habitat and control invasive species. Equipment provided. Ages 12 & up. Ages 12-17 w/ adult.",
-   "end_date": "20261220T120000",
-   "lat": 41.89324535,
-   "lon": -87.82630546,
-   "title": "Restoration Workday",
-   "url": "https://fpdcc.com/event/restoration-workday-14/",
-   "venue_city": "River Forest",
-   "venue_name": "Trailside Museum of Natural History"
-  },
-  {
-   "date": "20261220T093000",
-   "detail": "Join a naturalist and clear the trails in preparation for ski season.",
-   "end_date": "20261220T113000",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Clear the Trails",
-   "url": "https://fpdcc.com/event/clear-the-trails/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
   },
   {
    "date": "20261220T133000",
@@ -658,6 +537,125 @@
    "url": "https://fpdcc.com/event/animal-enrichment-studio/",
    "venue_city": "River Forest",
    "venue_name": "Trailside Museum of Natural History"
+  },
+  {
+   "date": "20261231T103000",
+   "detail": "Explore the wild side of creativity! Kids ages 3–6 with an adult can enjoy hands-on nature-inspired art and activities. Supplies provided.",
+   "end_date": "20261231T103000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "Nature’s Art Box",
+   "url": "https://fpdcc.com/event/natures-art-box-4/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20261231T110000",
+   "detail": "Ring in the new year indoors with activities, games and refreshments inspired by the Danish practice.",
+   "end_date": "20261231T130000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "Hygge Hangout",
+   "url": "https://fpdcc.com/event/hygge-hangout/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20270102",
+   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Beginner Cross-Country Ski Lessons",
+   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-02/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270102T070000",
+   "detail": "Join us for a hike to start the new year in nature!",
+   "end_date": "20270102T070000",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "New Year Nature Hike",
+   "url": "https://fpdcc.com/event/new-year-nature-hike/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270102T083000",
+   "detail": "Connect with nature and the energy of the natural world. Provided by Unity Temple of Oak Park. People with physical challenges are easily accommodated. For more info, email mindful@unitytemple.org .",
+   "end_date": "20270102T103000",
+   "lat": 41.89585788,
+   "lon": -87.83089023,
+   "title": "Sacred Wanderings in Thatcher Woods",
+   "url": "https://fpdcc.com/event/sacred-wanderings-in-thatcher-woods-5/",
+   "venue_city": "River Forest",
+   "venue_name": "Thatcher Woods Pavilion"
+  },
+  {
+   "date": "20270102T100000",
+   "detail": "Get active by taking a brisk guided walk on Trailside’s trails. Ages 18 & up.",
+   "end_date": "20270102T100000",
+   "lat": 41.89324535,
+   "lon": -87.82630546,
+   "title": "New Year’s Resolution Walk",
+   "url": "https://fpdcc.com/event/new-years-resolution-walk/",
+   "venue_city": "River Forest",
+   "venue_name": "Trailside Museum of Natural History"
+  },
+  {
+   "date": "20270102T133000",
+   "detail": "Venture out on our scenic trails for a 3- to 4-mile guided walk.",
+   "end_date": "20270102T133000",
+   "lat": 41.60593301,
+   "lon": -87.56574946,
+   "title": "Live Healthy, Discover Nature! Walk",
+   "url": "https://fpdcc.com/event/live-healthy-discover-nature-walk-6/",
+   "venue_city": "South Holland",
+   "venue_name": "Sand Ridge Nature Center"
+  },
+  {
+   "date": "20270102T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270102T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-02/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270102T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270102T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-02/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270102T170000",
+   "detail": "Join a naturalist as we look for local birds. A limited supply of binoculars available for loan at select events. 2 miles.",
+   "end_date": "20270102T170000",
+   "lat": 41.72661602,
+   "lon": -87.85297377,
+   "title": "Evening Owl Prowl",
+   "url": "https://fpdcc.com/event/evening-owl-prowl-3/",
+   "venue_city": "",
+   "venue_name": "Spears Woods"
+  },
+  {
+   "date": "20270103",
+   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Beginner Cross-Country Ski Lessons",
+   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-03/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

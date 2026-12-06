@@ -2,133 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Wheeling — Within Ten",
-  "dateModified": "2026-12-05T22:07:20+00:00",
-  "numberOfItems": 67,
+  "dateModified": "2026-12-06T06:01:39+00:00",
+  "numberOfItems": 65,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Puzzle Exchange",
-        "startDate": "2026-12-05T11:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-puzzle-exchange-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17100987",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Saturday, December 05 2026 11:00am - 11:30am \n Bring your used, well-loved puzzles (no missing pieces) to trade with other puzzle enthusiasts. Puzzles may be…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Lollipop Lane",
-        "startDate": "2026-12-05T14:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-lollipop-lane-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.wheelingil.gov/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Wheeling",
-          "url": "https://www.wheelingil.gov"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "https://www.wheelingil.gov/calendar.aspx?EID=2240"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "What’s On The Menu?",
-        "startDate": "2026-12-05T15:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://fpdcc.com/event/whats-on-the-menu/2026-12-05/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Forest Preserves of Cook County",
-          "url": "https://fpdcc.com"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join us at feeding time to learn about our outdoor ambassador animals and their habits. Also…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Winter Bonfire",
-        "startDate": "2026-12-05T16:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-winter-bonfire-2026-12-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://fpdcc.com/event/winter-bonfire-2/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Forest Preserves of Cook County",
-          "url": "https://fpdcc.com"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Camp Dan Beard (Northbrook) · ≈ 2 mi from Wheeling. Celebrate the start of winter with a giant bonfire. Enjoy s’mores and other snacks, games, and stargazing…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Community Weaving Project",
@@ -159,7 +38,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "One Book One Community Open House",
@@ -190,7 +69,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Resume Review & Career Coaching Appointments",
@@ -221,7 +100,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Foundation Pop Up Shop",
@@ -252,7 +131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -282,7 +161,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 6,
+      "item": {
+        "@type": "Event",
+        "name": "What’s On The Menu?",
+        "startDate": "2026-12-06T15:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-06",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Wheeling, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://fpdcc.com/event/whats-on-the-menu/2026-12-06/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Forest Preserves of Cook County",
+          "url": "https://fpdcc.com"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join us at feeding time to learn about our outdoor ambassador animals and their habits. Also…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "High School Volunteer Kits",
@@ -313,7 +222,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -344,7 +253,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance / Assistencia de Tech",
@@ -375,7 +284,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "K9 Reading Buddies",
@@ -406,7 +315,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Holiday Napkins",
@@ -437,7 +346,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 1",
@@ -467,7 +376,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Village Board Regular Meeting",
@@ -497,7 +406,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Dungeons And Dragons",
@@ -528,7 +437,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Genealogy Interest Group Meeting",
@@ -559,7 +468,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Tenant Rights",
@@ -590,7 +499,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Small Serendipity",
@@ -620,7 +529,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Noisy Time",
@@ -651,7 +560,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Wildlife Connections",
@@ -681,7 +590,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Rise & Read Morning Book Discussion",
@@ -712,7 +621,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Eastern European Dessert",
@@ -743,7 +652,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Paper Craft Happy Hour",
@@ -774,7 +683,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Cooking 101: Mug Pizza",
@@ -805,7 +714,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Spanish Conversation Practice | At the Branch",
@@ -836,7 +745,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 2",
@@ -866,7 +775,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "'Tis the Season",
@@ -897,7 +806,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Resume Review & Career Coaching Appointments",
@@ -928,7 +837,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "12/9/26 Agenda-Special BOFPC",
@@ -958,7 +867,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Knitting for Beginners",
@@ -989,7 +898,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Office Hours w/ Cook County Clerk's Office",
@@ -1020,7 +929,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Watercolor Secret Techniques",
@@ -1051,7 +960,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Chess Club",
@@ -1082,7 +991,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 3",
@@ -1112,7 +1021,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Google Docs",
@@ -1144,7 +1053,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Chat & Play Cafe",
@@ -1175,7 +1084,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "12/10/26 Agenda-Special BOFPC",
@@ -1205,7 +1114,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "An Offer You Can't Refuse",
@@ -1236,7 +1145,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 4",
@@ -1266,7 +1175,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Coloring Club",
@@ -1297,7 +1206,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Rage Room - Kind of",
@@ -1328,7 +1237,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -1359,7 +1268,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -1390,7 +1299,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Movie Matinee: Michael (2026)",
@@ -1421,7 +1330,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Family Craft Fridays | At The Branch",
@@ -1452,7 +1361,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -1482,7 +1391,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 5",
@@ -1512,7 +1421,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Chats & Food",
@@ -1543,7 +1452,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Dungeons & Dragons Adults",
@@ -1574,7 +1483,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Evening Owl Prowl",
@@ -1604,7 +1513,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -1634,7 +1543,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "After Hours Finals Night Study Session",
@@ -1665,7 +1574,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Guided Wildlife Sketching: Coyote",
@@ -1695,7 +1604,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance",
@@ -1726,7 +1635,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -1756,7 +1665,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "After Hours Finals Night Study Session",
@@ -1787,7 +1696,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "New Year's Celebration Kit",
@@ -1818,7 +1727,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Holiday Napkins",
@@ -1849,7 +1758,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Paint and Steep Tea",
@@ -1880,7 +1789,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "Office Hours with IL State Representative Mary Beth Canty",
@@ -1911,7 +1820,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -1942,7 +1851,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Plan Commission Meeting",
@@ -1972,7 +1881,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "Office Hours with Congressman Brad Schneider's Office",
@@ -2003,7 +1912,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Office Hours IL State Treasurer Michael Frerich's Office",
@@ -2034,7 +1943,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "Holiday Cookie Decorating | At the Branch",
@@ -2061,6 +1970,37 @@
         },
         "image": "https://withintenmiles.com/og/wheeling-60090.png",
         "description": "Friday, December 18 2026 5:30pm - 7:00pm \n Unleash your creativity during the festive season. We'll provide the cookies, icing and sprinkles to decorate your…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 65,
+      "item": {
+        "@type": "Event",
+        "name": "Super Saturday: Magician Bill Cook",
+        "startDate": "2026-12-19T11:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-super-saturday-magician-bill-cook-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17109199",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Saturday, December 19 2026 11:00am - 12:00pm \n Ages 5 and older with a caregiver. Combining music with mind-blowing magic, Bill Cooks high-energy show…"
       }
     }
   ]
