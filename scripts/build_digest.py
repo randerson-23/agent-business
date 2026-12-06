@@ -1411,7 +1411,10 @@ def fetch_region_sections(
             # populated when transport_failed is true (fetchers.py only
             # fills it in the except branch), so no extra guard needed.
             if transport_failure_details is not None:
-                update_transport_failure_details(transport_failure_details, source_key, failure_info)
+                # Item 622: failure_info also carries item 468's `route` on success,
+                # which used to overwrite the real error with {"route": ...}; record
+                # only an actual failure, and clear the entry on success.
+                update_transport_failure_details(transport_failure_details, source_key, failure_info if transport_failed else None)
 
         if source.get("nearest_town_only"):  # item 520: a regional source, placed by venue
             raw_items = keep_nearest_town(raw_items, region_cfg["region"]["name"], TOWN_CENTRES)
@@ -2827,9 +2830,19 @@ def holiday_answer_box(town: str, tree: dict | None, menorahs: list[dict], santa
         lines.append({"label": "Menorah lighting", "text": "not posted yet", "url": SITE_BASE_URL + "holidays/#menorah"})
     lines.append({"label": "Santa", "text": f"{santa_count} visit{'' if santa_count == 1 else 's'} in {town} listed" if santa_count else "no visits posted yet in town; see nearby",
                   "url": SITE_BASE_URL + "santa/"})
-    ordered = [d for d in lights if d.get("town") == town] + [d for d in lights if d.get("town") != town]
+    centre = next((t for t in TOWN_CENTRES if t.get("name") == town and t.get("lat") is not None), None)
+
+    def miles(d: dict) -> float | None:  # item 607: from this page's own town
+        return _haversine_miles(d["lat"], d["lon"], centre["lat"], centre["lon"]) if centre and d.get("lat") is not None else None
+
+    def where(d: dict) -> str:
+        m = miles(d)
+        return f" (≈ {round(m)} mi)" if m is not None else (f" ({d['distance']})" if d.get("distance") else "")
+    own = [d for d in lights if d.get("town") == town]
+    others = sorted((d for d in lights if d.get("town") != town), key=lambda d: miles(d) if miles(d) is not None else 99)
+    ordered = own + others
     if ordered:
-        lines.append({"label": "Holiday lights", "text": "; ".join(f"{d['name']}" + (f" ({d['distance']})" if d.get("distance") else "") for d in ordered[:2]),
+        lines.append({"label": "Holiday lights", "text": "; ".join(f"{d['name']}{where(d)}" for d in ordered[:2]),
                       "url": SITE_BASE_URL + "holidays/#lights"})
     else:
         lines.append({"label": "Holiday lights", "text": "none listed yet", "url": SITE_BASE_URL + "holidays/"})
@@ -3365,6 +3378,7 @@ def load_light_displays(today: date, towns: list[dict] | None = None) -> list[di
             near = nearest_town(float(raw["lat"]), float(raw["lon"]), towns)
             if near:
                 entry["distance"] = f"≈ {round(near[1])} mi from {near[0]}"
+            entry["lat"], entry["lon"] = float(raw["lat"]), float(raw["lon"])  # item 607: for a page's own distance
         out.append(entry)
     return out
 

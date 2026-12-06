@@ -9047,3 +9047,35 @@ def test_venue_status_notices_are_not_events():
         assert build_digest.is_venue_status_title(t), t
     for t in ("Closing Night Gala", "Closed Captioned Screening: Elf", "Library Closed", "Dark Sky Stargazing", "Private Lessons Open House"):
         assert not build_digest.is_venue_status_title(t), t
+
+
+def test_town_page_distances_are_from_that_town(monkeypatch):
+    # ROADMAP.md item 607: Willow Hill (Northbrook) on Palatine's page.
+    monkeypatch.setattr(build_digest, "TOWN_CENTRES", [{"name": "Palatine", "lat": 42.1103, "lon": -88.0342}, {"name": "Wheeling", "lat": 42.1392, "lon": -87.9290}])
+    willow = {"name": "Willow Hill Lights", "town": "Northbrook", "lat": 42.1069, "lon": -87.8566, "distance": "≈ 3 mi from Wheeling"}
+    box = build_digest.holiday_answer_box("Palatine", None, [], 0, [willow], date(2026, 12, 6))
+    lights = box[3]["text"]
+    expected = round(build_digest._haversine_miles(42.1069, -87.8566, 42.1103, -88.0342))
+    assert lights == f"Willow Hill Lights (≈ {expected} mi)" and "Wheeling" not in lights and expected >= 8
+    assert willow["distance"] == "≈ 3 mi from Wheeling"  # the email keeps the nearest-town form
+
+
+def test_failure_details_keep_the_real_error_not_the_route(monkeypatch):
+    # ROADMAP.md item 622: a success's route label no longer overwrites the last error.
+    def ok(url, failure_info=None, **kw):
+        if failure_info is not None:
+            failure_info["route"] = "month_ics"
+        return [{"title": "Skate night", "url": "https://x/s", "date": "2026-12-12T18:00:00", "detail": ""}]
+
+    def bad(url, failure_info=None, **kw):
+        if failure_info is not None:
+            failure_info.update(route="list_ics", exception_class="HTTPError", status_code=403)
+        return None
+    cfg = {"region": {"id": "r", "name": "R", "state": "IL"}, "sources": [{"name": "S", "type": "stub", "url": "https://x/", "section": "Events", "enabled": True}]}
+    details: dict = {}
+    monkeypatch.setitem(build_digest.FETCHERS, "stub", bad)
+    build_digest.fetch_region_sections(cfg, transport_failure_details=details)
+    assert details["r:S"]["status_code"] == 403 and details["r:S"]["route"] == "list_ics"
+    monkeypatch.setitem(build_digest.FETCHERS, "stub", ok)
+    build_digest.fetch_region_sections(cfg, transport_failure_details=details)
+    assert "r:S" not in details  # a success clears it, and never records {"route": ...} as an error
