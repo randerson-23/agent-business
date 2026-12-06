@@ -1420,6 +1420,9 @@ def fetch_region_sections(
             if is_placeholder_title(item.get("title")):  # item 565: "test", "TBD"... never an event
                 logger.info("Dropped placeholder event %r from %s", item.get("title"), source["name"])
                 continue
+            if is_venue_status_title(item.get("title")):  # item 629: a venue's closure notice, not an event
+                logger.info("Dropped venue-status notice %r from %s", item.get("title"), source["name"])
+                continue
             tags = infer_tags(item.get("title", ""), item.get("detail", ""), section=source["section"])
             tags = merge_default_tags(source.get("default_tags"), tags)
             # ROADMAP.md item 354: a venue-type override (theatres and libraries are indoors).
@@ -1513,6 +1516,16 @@ def fetch_region_sections(
 
 # ROADMAP.md item 565: a feed's placeholder entries ("test", "TBD") are never events.
 _PLACEHOLDER_TITLE = re.compile(r"^(?:test(?:ing)?|tbd|tba|placeholder|do not use|delete|.)$", re.IGNORECASE)
+
+
+_VENUE_STATUS = re.compile(r"(?:^|[:–—|-]\s*)(?:closed for (?:a |the )?private (?:party|event|function|rental)|private (?:party|event|function|rental)|closed to the public|venue (?:is )?closed|no show tonight|dark(?: tonight)?)\s*[.!]?\s*$", re.IGNORECASE)
+
+
+def is_venue_status_title(title: str | None) -> bool:
+    """ROADMAP.md item 629: "Bourbon 'N Brass Speakeasy: Closed for a Private
+    Party" says the venue is unavailable; it isn't something to go to. Holiday
+    closures ("Library Closed") are handled elsewhere as notices."""
+    return bool(_VENUE_STATUS.search((title or "").strip()))
 
 
 def is_placeholder_title(title: str | None) -> bool:
@@ -11756,9 +11769,12 @@ def main() -> None:
             region_id, ZERO_WEEKEND_ALERT_THRESHOLD,
         )
 
-    regressions = detect_source_regressions(source_health)
+    # Item 629 follow-up (Dec 6): a source marked `may_be_empty: true` (RunSignup's
+    # races within 60 days, empty all winter) is never a regression for reaching 0.
+    may_be_empty = {f"{c['region']['id']}:{src['name']}" for c in regions for src in c.get("sources") or [] if src.get("may_be_empty")}
+    regressions = [k for k in detect_source_regressions(source_health) if k not in may_be_empty]
     truncated = detect_truncated_sources(source_health, caps=SOURCE_ITEM_CAPS)
-    newly_broken = detect_newly_broken_sources(source_health)
+    newly_broken = [k for k in detect_newly_broken_sources(source_health) if k not in may_be_empty]
     if regressions or truncated or newly_broken:
         # Deliberately fails the build *after* every other file above is
         # already written to disk (ROADMAP.md Phase 11 #51) - the

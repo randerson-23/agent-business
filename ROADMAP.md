@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **629** (venue-closure notices aren't events; one is in the Dec 10 preview, **before Wed Dec 9**), then **627**, **630** (Des Plaines History Center), **622**, **547**, **607**, **623** (by Jan 6), **614**, **589**, **591**, **602**.
+0. ~~**629**~~ **DONE**, **627** (Buddy Foundation listed; C.I.T.Y. of Support a source), **630** (probes out) (2026-12-06), then **622**, **547**, **607**, **623** (by Jan 6), **614**, **589**, **591**, **602**.
 0. **627** (hosts in, probes out **before Fri Dec 11**), ~~**624**~~ (Mount Prospect source in), ~~**628**~~ **DONE** (2026-12-06), then **622**, **547**, **607**, **623** (by Jan 6), **628**, **614**, **589**, **591**, **602**.
 0. **624** (round-2 probes out: Mount Prospect REST and category feed; Palatine has no source), **625** (#379 closed; Dependabot merges are the owner's), ~~**626**~~ **DONE** (2026-12-05), then **622**, **547**, ~~**606**'s email line~~ **DONE** (2026-12-05), **607**, **623** (by Jan 6), **614**, **589**, **591**, **602**.
 0. ~~**620**~~ (already fixed by #521; first real run Tue Dec 8), ~~**621**~~ **DONE** (2026-12-05), then **622** (lockstep source failures; CCSD 21 at 20/24), **547**, **606**'s email line, **607**, **623** (January "Start something new", by Jan 6), **614**, **589**, **591**, **602**.
@@ -24188,7 +24188,7 @@ email's top with two peer weekend newsletters.
 
 #### P2 (new)
 
-627. **IN PROGRESS (2026-12-06):** both hosts are in `past_hosts.yaml` and `seasonal_candidates.yaml` (category santa, `confirmed: null`). The sensory Santa's 2025 edition was Thu Dec 11, 4–8 PM, hosted by C.I.T.Y. of Support at GENEROC.I.T.Y., 1423 E. Palatine Rd (UIC DSCC listing); no 2026 date on any page found by search. Probes of cityofsupport.org and thebuddyfoundation.org are out. A confirmed sensory-named Santa candidate now also lists on `/sensory-friendly/` (`sensory_candidates`). **Two more Santa hosts, one of them sensory-friendly.** Build loop:
+627. **MOSTLY DONE (2026-12-06):** the probes answered. The Buddy Foundation's own events page gives *Photos with Santa, Dec 12, 2026, 11 AM – 3 PM*, now confirmed and on `/santa/`. C.I.T.Y. of Support runs The Events Calendar with an iCal feed, now an Arlington Heights source, so a 2026 Gentle Greeting will arrive when posted (and reach `/sensory-friendly/` by its title). *Before:* **IN PROGRESS (2026-12-06):** both hosts are in `past_hosts.yaml` and `seasonal_candidates.yaml` (category santa, `confirmed: null`). The sensory Santa's 2025 edition was Thu Dec 11, 4–8 PM, hosted by C.I.T.Y. of Support at GENEROC.I.T.Y., 1423 E. Palatine Rd (UIC DSCC listing); no 2026 date on any page found by search. Probes of cityofsupport.org and thebuddyfoundation.org are out. A confirmed sensory-named Santa candidate now also lists on `/sensory-friendly/` (`sensory_candidates`). **Two more Santa hosts, one of them sensory-friendly.** Build loop:
 
      - Add **GENEROC.I.T.Y.** (Arlington Heights) and **The Buddy
        Foundation** (Arlington Heights) to `config/past_hosts.yaml` and
@@ -24231,7 +24231,7 @@ heritage groups.
 
 #### P1 (new)
 
-629. **Venue-status notices aren't events.** Build loop, in the shared
+629. ✅ **DONE (2026-12-06):** `is_venue_status_title` drops a title (or its part after a colon or dash) that is only a venue notice (*closed for a private party/event, private event, closed to the public, venue closed, no show tonight, dark*), logged per drop; *Closing Night Gala*, *Closed Captioned…*, *Library Closed* (a closure notice) and *Dark Sky…* stay. Also: the Dec 6 06:01 build failed on RunSignup Arlington Heights' first empty week (races within 60 days only), a false regression; `may_be_empty: true` on all six RunSignup sources now exempts them from the zero-count alarms. **Venue-status notices aren't events.** Build loop, in the shared
      filter (item 565's): drop items whose title says a venue is closed or
      unavailable, not that something is happening. Match *"closed for a
      private party"*, *"private event"*, *"closed to the public"*,
@@ -24246,7 +24246,7 @@ heritage groups.
 
 #### P2 (new)
 
-630. **The Des Plaines History Center as a source.** Build loop: probe
+630. **PROBING (2026-12-06):** Des Plaines History Center's Squarespace `?format=ical` export and the Wheeling Historical Society's news page are probed. Wheeling's society runs **Lollipop Lane** (children's Santa event, each December; its news page was last updated ~2019), added as a Santa candidate with no date. Palatine: none found (624). Arlington Heights: the museum comes through AHPD's feed. **The Des Plaines History Center as a source.** Build loop: probe
      `desplaineshistory.org/programs/calendar?format=ical` (Squarespace's
      calendar export). If it answers, add it as Des Plaines' heritage
      source with `default_tags: ["indoor"]`, and its signature annual

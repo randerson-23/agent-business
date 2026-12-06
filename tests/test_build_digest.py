@@ -9039,3 +9039,11 @@ def test_email_says_how_long_it_takes_and_gentle_santa_reaches_sensory_page(monk
     assert [e["title"] for e in got] == ["Gentle Greeting with Santa"] and "sensory_friendly" in got[0]["tags"]
     monkeypatch.setattr(build_digest, "load_seasonal_candidates", lambda *a, **k: [dict(cand[0], confirmed=None)])
     assert build_digest.sensory_candidates("arlington-heights-60005", date(2026, 12, 6)) == []  # no first-party date, no listing
+
+
+def test_venue_status_notices_are_not_events():
+    # ROADMAP.md item 629.
+    for t in ("Bourbon 'N Brass Speakeasy: Closed for a Private Party", "Private Event", "Main Stage - Dark", "Closed to the public", "No show tonight"):
+        assert build_digest.is_venue_status_title(t), t
+    for t in ("Closing Night Gala", "Closed Captioned Screening: Elf", "Library Closed", "Dark Sky Stargazing", "Private Lessons Open House"):
+        assert not build_digest.is_venue_status_title(t), t

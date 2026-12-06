@@ -88,6 +88,8 @@ sources:
   # address is in Wheeling and its next date is within 60 days; recurring races a year out are dropped.
   - name: "RunSignup — races in Wheeling"
     type: runsignup
+    # Races within 60 days only: empty for weeks in winter is normal, not a broken source.
+    may_be_empty: true
     url: "https://runsignup.com/Rest/races?format=json&zipcode=60090&radius=5&events=T&results_per_page=100"
     cities: ["Wheeling"]
     section: "Races"

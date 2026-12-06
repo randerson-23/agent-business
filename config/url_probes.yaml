@@ -568,18 +568,18 @@ probes:
     patterns:
       - '(?i)sled(?:ding)?\s+hill[^<]{0,80}'
       - '(?i)(?:outdoor\s+)?ice\s+(?:rink|skating)[^<]{0,80}'
-  # Item 627 (before Fri Dec 11): 2026 Santa dates on the hosts' own sites.
-  - url: https://cityofsupport.org/
-    item: 627
-    purpose: C.I.T.Y. of Support - a 2026 "Gentle Greeting with Santa" date, time and place?
-    follow: '(?i)event|santa|calendar'
+  # Item 630: heritage groups beyond Mount Prospect. Des Plaines History Center runs
+  # a Squarespace calendar, which exports iCal with ?format=ical.
+  - url: https://desplaineshistory.org/programs/calendar?format=ical
+    item: 630
+    purpose: Des Plaines History Center - Squarespace calendar iCal export (BEGIN:VCALENDAR? 2026-27 events?)
     patterns:
-      - '(?i)(?:gentle greeting|santa)[^<]{0,120}'
-      - '(?i)December\s+\d{1,2},?\s+2026[^<]{0,80}'
-  - url: https://thebuddyfoundation.org/
-    item: 627
-    purpose: The Buddy Foundation - 2026 Santa Paws photo dates?
-    follow: '(?i)event|santa|calendar'
+      - 'BEGIN:VCALENDAR'
+      - 'SUMMARY:[^\r\n]{0,80}'
+      - 'DTSTART[^\r\n]{0,40}'
+  - url: https://www.wheelinghistoricalsociety.com/news.htm
+    item: 630
+    purpose: Wheeling Historical Society - a 2026 Lollipop Lane date (Santa), or any 2026-27 event dates?
     patterns:
-      - '(?i)santa[^<]{0,120}'
-      - '(?i)December\s+\d{1,2},?\s+2026[^<]{0,80}'
+      - '(?i)lollipop lane[^<]{0,160}'
+      - '(?i)(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+202[67][^<]{0,80}'
