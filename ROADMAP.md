@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **631** (`/sponsor/` leads with three small products; dated offers expire; Holiday listing gone after Dec 15), then **627**, **630**, **622**, **547**, **623** (by Jan 6), **632**, **614**, **589**, **591**, **602**.
 0. ~~**629**~~ **DONE**, **627** (Buddy Foundation listed; C.I.T.Y. of Support a source), **630** (round-2 probes out) (2026-12-06), then **622** (details now recorded), **547**, ~~**607**~~ **DONE** (2026-12-06), **623** (by Jan 6), **614**, **589**, **591**, **602**.
 0. **627** (hosts in, probes out **before Fri Dec 11**), ~~**624**~~ (Mount Prospect source in), ~~**628**~~ **DONE** (2026-12-06), then **622**, **547**, **607**, **623** (by Jan 6), **628**, **614**, **589**, **591**, **602**.
 0. **624** (round-2 probes out: Mount Prospect REST and category feed; Palatine has no source), **625** (#379 closed; Dependabot merges are the owner's), ~~**626**~~ **DONE** (2026-12-05), then **622**, **547**, ~~**606**'s email line~~ **DONE** (2026-12-05), **607**, **623** (by Jan 6), **614**, **589**, **591**, **602**.
@@ -24258,6 +24259,59 @@ heritage groups.
 
      Tests: a fixture Squarespace iCal yields dated events; a 2014 or
      2017 event is ignored as past.
+
+
+#### Research pass 2026-12-06, evening (hundred-and-eighty-eighth pass)
+
+Today the build loop shipped 607 (distances from the page's own town) and
+629 (venue-closure notices filtered). It recorded the real errors for 622,
+listed The Buddy Foundation's Santa photos (627), and sent 630's
+second-round probes. The issue side keeps getting better. The money side
+hasn't been read as a buyer would since the Welcome sponsor and Featured
+camp were added, so this pass reads `/sponsor/` as a local business owner.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **`/sponsor/`, read as a local business owner (design/UX)** (`docs/sponsor/index.html`, Dec 6) | Honest proof at the top: *"186 events listed for the next 7 days across 6 towns · 13 weekly email issues sent since Sep 17"*, and *"Reader numbers are published once the list passes 50"*. Then **seven products**: Event Promo $20, Weekly Spot $25/wk, Starter 3 weeks $65, Holiday listing $20, Annual Partner **$1,200/yr**, Welcome sponsor $150/qtr, Neighborhood Authority **$5,000/yr**, with Featured camp coming in February. The intro still calls **Annual Partner *"the flagship"***, at one subscriber. *"Holiday listing $20 through Dec 15"* will read as stale in nine days. *"13 issues"* counts the accidental Nov 26 duplicate (12 real). | A first sponsor at this size buys something small, now, with little reading. Seven options led by a $1,200 tier make the page about the publisher's ambitions, not the buyer's next step. |
+| **How small newsletters sell their first sponsor** (beehiiv, *"How to book your first newsletter sponsor even with a small list"* and *"Newsletter sponsorship packages and rates"*; Paved's rate benchmarks; Letterhead's packages guide; Lion Publishers' *"Dear Penda: How do I set prices?"*; a 2026 dev.to piece on sponsors under 1,000 subscribers) | They agree on the shape. **Flat fees, not CPM**, under ~5,000 subscribers. A **one-page web media kit with a clear rate card**, no PDF. **A few placements**, with a **10–20% multi-issue bundle**. Lead with **engagement and relevance**, not list size. Pitches under 150 words. Suggested flat fees (per issue, at a few thousand readers) are $50–$300, well above where Within Ten is today. | The site already prices flat and offers a 3-week bundle (Starter, 10% off). What the guides add is *fewer options, the small one first*. That's an edit, not a new product. |
+
+#### P1 (new)
+
+631. **`/sponsor/` leads with what a first sponsor buys today.** Build
+     loop:
+
+     - Order the page as: the free founding Event Promo, then **three**
+       cards (Event Promo $20, Starter 3 weeks $65, Welcome sponsor
+       $150/quarter), then Weekly Spot. Seasonal products (Holiday
+       listing, Featured camp) appear only inside their sale window.
+     - Move Annual Partner and Neighborhood Authority under a closing *"For
+       a year-round presence"* section (same prices, same text), and drop
+       *"the flagship"* from the intro until the list passes 50 (when
+       reader numbers appear).
+     - Dated offers expire by themselves, as owner asks do (item 621):
+       the Holiday listing leaves the page after Dec 15, and the founding
+       offer after Dec 31 or when its five spots are gone.
+     - *"N weekly email issues sent"* counts issues, not deliveries: the
+       repeat item 613 recognises is excluded (12, not 13).
+
+     Tests: on Dec 16 the page has no Holiday listing card; the first three
+     priced cards are the ones above; the issue count excludes the Nov 26
+     repeat.
+
+#### P2 (new)
+
+632. **A 150-word pitch per product, next to each card.** In
+     `SPONSOR_KIT.md` and behind a *"Copy a pitch"* toggle on `/sponsor/`
+     (for the owner's own outreach emails), one pitch per sellable product
+     under 150 words. Each opens with the buyer's own event or category
+     (*"Your Santa breakfast on Dec 12 could lead Palatine's section…"*),
+     gives one proof number (events listed this week in their town), and
+     ends with a single reply action. `OUTREACH_BATCH.md` (item 499) uses
+     the matching pitch per prospect's reason (`santa_host_past`,
+     `camp_provider`, `new_mover_advertiser`).
+
+     Test: each pitch is 150 words or fewer, and the outreach batch's
+     emails match their prospect's reason.
 
 
 ## Working agreements for autonomous iteration
