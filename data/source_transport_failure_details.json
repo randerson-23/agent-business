@@ -8,9 +8,6 @@
     "exception_class": "HTTPError",
     "status_code": 403
   },
-  "arlington-heights-60005:C.I.T.Y. of Support \u2014 Events": {
-    "route": "rest"
-  },
   "des-plaines-60016:Community Consolidated School District 62 \u2014 Calendar": {
     "exception_class": "HTTPError",
     "status_code": 403
@@ -19,15 +16,9 @@
     "exception_class": "ConnectTimeout",
     "status_code": null
   },
-  "des-plaines-60016:Des Plaines Theatre \u2014 Events": {
-    "route": "month_ics"
-  },
   "mount-prospect-60056:Experience Mount Prospect \u2014 Events": {
     "exception_class": "HTTPError",
     "status_code": 403
-  },
-  "mount-prospect-60056:Mount Prospect Historical Society \u2014 Events": {
-    "route": "rest"
   },
   "mount-prospect-60056:Mount Prospect Park District \u2014 Events": {
     "exception_class": "ConnectTimeout",
