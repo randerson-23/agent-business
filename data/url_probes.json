@@ -4,7 +4,7 @@
       "url": "https://withintenmiles.com/f3b7799bed06aac4295ec9134d53b014.txt",
       "purpose": "IndexNow key file on the live domain - still served and still equal to the key?",
       "item": 224,
-      "probed_at": "2026-12-06T21:53:35+00:00",
+      "probed_at": "2026-12-06T22:01:00+00:00",
       "status": 200,
       "final_url": "https://withintenmiles.com/f3b7799bed06aac4295ec9134d53b014.txt",
       "content_type": "text/plain; charset=utf-8",
@@ -22,7 +22,7 @@
       "url": "https://www.ahpd.org/parks/",
       "purpose": "Arlington Heights Park District - park list; does Pioneer Park's page give its street address?",
       "item": 376,
-      "probed_at": "2026-12-06T21:53:35+00:00",
+      "probed_at": "2026-12-06T22:01:00+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/parks/",
       "content_type": "text/html; charset=UTF-8",
@@ -95,7 +95,7 @@
       "url": "https://events.harpercollege.edu/api/2/events?days=60&pp=100",
       "purpose": "Harper College (Localist) - venue ids, venue names and event types in use",
       "item": 286,
-      "probed_at": "2026-12-06T21:53:37+00:00",
+      "probed_at": "2026-12-06T22:01:00+00:00",
       "status": 200,
       "final_url": "https://events.harpercollege.edu/api/2/events?days=60&pp=100",
       "content_type": "application/json; charset=utf-8",
@@ -323,11 +323,11 @@
       "url": "https://www.sd25.org/calendar",
       "purpose": "Arlington Heights District 25 - does the calendar page list no-school dates in the HTML?",
       "item": 300,
-      "probed_at": "2026-12-06T21:53:39+00:00",
+      "probed_at": "2026-12-06T22:01:04+00:00",
       "status": 403,
       "final_url": "https://www.sd25.org/calendar",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5411,
+      "bytes": 5395,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -341,29 +341,127 @@
       "url": "https://ccsd21.org/parent-resources/calendars/",
       "purpose": "Wheeling CCSD 21 - does the calendars page link a 2026-27 calendar and list no-school dates?",
       "item": 300,
-      "probed_at": "2026-12-06T21:53:40+00:00",
-      "status": 403,
+      "probed_at": "2026-12-06T22:01:05+00:00",
+      "status": 200,
       "final_url": "https://ccsd21.org/parent-resources/calendars/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 8234,
-      "title": "Access denied | ccsd21.org used Cloudflare to restrict access | ccsd21.org | Cloudflare",
-      "feed_links": [],
-      "calendar_links": [],
+      "bytes": 76060,
+      "title": "CCSD21 - Calendars",
+      "feed_links": [
+        {
+          "href": "https://ccsd21.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fccsd21.org%2Fparent-resources%2Fcalendars%2F",
+          "type": "application/json+oembed",
+          "title": "oEmbed (JSON)"
+        },
+        {
+          "href": "https://ccsd21.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fccsd21.org%2Fparent-resources%2Fcalendars%2F&format=xml",
+          "type": "text/xml+oembed",
+          "title": "oEmbed (XML)"
+        },
+        {
+          "href": "https://ccsd21.org/wp-json/wp/v2/pages/1759",
+          "type": "application/json",
+          "title": "JSON"
+        }
+      ],
+      "calendar_links": [
+        "https://www.parentsquare.com/feeds/34098112"
+      ],
       "pattern_matches": {
         "(?i)no school[^<]{0,80}": [],
-        "(?i)2026[-–/ ]?(?:20)?27[^<]{0,60}": []
+        "(?i)2026[-–/ ]?(?:20)?27[^<]{0,60}": [
+          {
+            "match": "2026-2027 School Year English Español Русский Україн ська &nbsp;\" />\n",
+            "context": "ars. CCSD 21 Google Calendar (events and activities) &nbsp; 2026-2027 School Year English Español Русский Україн ська &nbsp;\" /> <meta property=\"og:url\" content=\"https://ccsd21.org/parent-"
+          },
+          {
+            "match": "2026-2027 School Year",
+            "context": "ts and activities)</li> </ul> <hr> <p>&nbsp;</p> <p><strong>2026-2027 School Year</strong></p> <ul> <li><a href=\"https://ccsd21.org/wp-conten"
+          },
+          {
+            "match": "2026-2027-Academic-Calendar-ENG.pdf\">",
+            "context": "href=\"https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-ENG.pdf\"><strong>English</strong></a></li> <li><a href=\"https://ccsd2"
+          },
+          {
+            "match": "2026-2027-Academic-Calendar-SPA_FINAL.pdf\">",
+            "context": "href=\"https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-SPA_FINAL.pdf\"><strong>Español</strong></a></li> <li><a href=\"https://ccsd2"
+          },
+          {
+            "match": "2026-2027-Academic-Calendar-RUS_NEW.pdf\">",
+            "context": "href=\"https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-RUS_NEW.pdf\"><strong>Русский</strong></a></li> <li><strong><a href=\"https"
+          },
+          {
+            "match": "2026-2027-Academic-Calendar-UKR_NEW.pdf\">Україн ська",
+            "context": "href=\"https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-UKR_NEW.pdf\">Україн ська</a></strong></li> </ul> <hr> <p>&nbsp;</p> <div class=\""
+          }
+        ]
       },
-      "followed": null
+      "followed": {
+        "url": "https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-ENG.pdf",
+        "purpose": "",
+        "item": null,
+        "probed_at": "2026-12-06T22:01:05+00:00",
+        "status": 200,
+        "final_url": "https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-ENG.pdf",
+        "content_type": "application/pdf",
+        "bytes": 292323,
+        "pattern_matches": {
+          "(?i)no school[^<]{0,80}": [
+            {
+              "match": "No School\\))\n/Pg 10 0 R\n/K [337]\n>>\nendobj\n570 0 obj\n",
+              "context": "9 0 obj << /Type /StructElem /S /P /P 230 0 R /E (Holiday \\(No School\\)) /Pg 10 0 R /K [337] >> endobj 570 0 obj << /Type /StructElem /S /P /P 230 0 R /E (Institute Day \\(No"
+            },
+            {
+              "match": "No School\\))\n/Pg 10 0 R\n/K [338]\n>>\nendobj\n571 0 obj\n",
+              "context": "j << /Type /StructElem /S /P /P 230 0 R /E (Institute Day \\(No School\\)) /Pg 10 0 R /K [338] >> endobj 571 0 obj << /Type /StructElem /S /P /P 230 0 R /E (School Improvement"
+            },
+            {
+              "match": "No School for K-B No School for K-A)\n/E (No School for K-B No School for K-A)\n/Pg 11 0 R\n",
+              "context": "endobj 685 0 obj << /Type /StructElem /S /H4 /P 231 0 R /T (No School for K-B No School for K-A) /E (No School for K-B No School for K-A) /Pg 11 0 R /K [6] >> endobj 686 0 obj << /Type /StructElem /S /H4 /P 23"
+            },
+            {
+              "match": "No School for K-B No School for K-A)\n/Dest [11 0 R /Fit]\n/Parent 1381 0 R\n/Prev 1404 0 R\n",
+              "context": "ent 1381 0 R /Next 1405 0 R >> endobj 1405 0 obj << /Title (No School for K-B No School for K-A) /Dest [11 0 R /Fit] /Parent 1381 0 R /Prev 1404 0 R >> endobj 1406 0 obj << /Title (Labor Day Yom Kippur School"
+            }
+          ],
+          "(?i)2026[-–/ ]?(?:20)?27[^<]{0,60}": [
+            {
+              "match": "2026-2027 Academic Calendar \\(ENG\\))\n/Creator (Canva)\n/Producer (Canv",
+              "context": "/OutputIntents [8 0 R] >> endobj 9 0 obj << /Title (Amended 2026-2027 Academic Calendar \\(ENG\\)) /Creator (Canva) /Producer (Canva) /CreationDate (D:20260820201651+00'00') /ModDate (D:20260"
+            },
+            {
+              "match": "2026-2027 Academic Calendar (ENG)",
+              "context": "<rdf:Alt> <rdf:li xml:lang=\"x-default\">Amended 2026-2027 Academic Calendar (ENG)</rdf:li> <rdf:li xml:lang=\"en\">Amended 2026-2027 Ac"
+            },
+            {
+              "match": "2026-2027 ACADEMIC CALENDAR)\n/E (2026-2027 ACADEMIC CALENDAR)\n/Pg 10 ",
+              "context": "endobj 234 0 obj << /Type /StructElem /S /H2 /P 230 0 R /T (2026-2027 ACADEMIC CALENDAR) /E (2026-2027 ACADEMIC CALENDAR) /Pg 10 0 R /K [2] >> endobj 235 0 obj << /Type /StructElem /S /P /P"
+            },
+            {
+              "match": "2026-2027 ACADEMIC CALENDAR)\n/E (2026-2027 ACADEMIC CALENDAR)\n/Pg 11 ",
+              "context": "endobj 679 0 obj << /Type /StructElem /S /H2 /P 231 0 R /T (2026-2027 ACADEMIC CALENDAR) /E (2026-2027 ACADEMIC CALENDAR) /Pg 11 0 R /K [0] >> endobj 680 0 obj << /Type /StructElem /S /H1 /"
+            },
+            {
+              "match": "2026-2027 ACADEMIC CALENDAR)\n/Dest [10 0 R /Fit]\n/Parent 15 0 R\n/Firs",
+              "context": "0 R /A [1375 0 R 0] /K [57] >> endobj 735 0 obj << /Title (2026-2027 ACADEMIC CALENDAR) /Dest [10 0 R /Fit] /Parent 15 0 R /First 1376 0 R /Last 1377 0 R /Count -2 /Next 1378 0 R >> endobj"
+            },
+            {
+              "match": "2026-2027 ACADEMIC CALENDAR)\n/Dest [11 0 R /Fit]\n/Parent 15 0 R\n/Prev",
+              "context": "0 R /Count -2 /Next 1378 0 R >> endobj 736 0 obj << /Title (2026-2027 ACADEMIC CALENDAR) /Dest [11 0 R /Fit] /Parent 15 0 R /Prev 1379 0 R >> endobj 737 0 obj << /Title (AUGUST 2026) /Dest"
+            }
+          ]
+        }
+      }
     },
     {
       "url": "https://www.d62.org/calendars",
       "purpose": "Des Plaines District 62 - official 2026-27 calendar",
       "item": 300,
-      "probed_at": "2026-12-06T21:53:40+00:00",
+      "probed_at": "2026-12-06T22:01:05+00:00",
       "status": 403,
       "final_url": "https://www.d62.org/calendars",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5412,
+      "bytes": 5391,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -377,7 +475,7 @@
       "url": "https://www.d214.org/calendar",
       "purpose": "High School District 214 - official 2026-27 calendar",
       "item": 300,
-      "probed_at": "2026-12-06T21:53:40+00:00",
+      "probed_at": "2026-12-06T22:01:05+00:00",
       "status": 404,
       "final_url": "https://www.d214.org/calendar",
       "content_type": "text/html;charset=utf-8",
@@ -420,7 +518,7 @@
       "url": "https://www.mountprospect.org/",
       "purpose": "Village of Mount Prospect - home page; a 2026 tree-lighting notice",
       "item": 427,
-      "probed_at": "2026-12-06T21:53:40+00:00",
+      "probed_at": "2026-12-06T22:01:05+00:00",
       "status": 200,
       "final_url": "https://www.mountprospect.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -438,7 +536,7 @@
         "url": "https://www.mountprospect.org/services/tree_care.php",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:53:41+00:00",
+        "probed_at": "2026-12-06T22:01:06+00:00",
         "status": 200,
         "final_url": "https://www.mountprospect.org/services/tree_care.php",
         "content_type": "text/html; charset=UTF-8",
@@ -458,39 +556,13 @@
       "url": "https://mpdowntown.com/events/",
       "purpose": "Downtown Mount Prospect - events page; tree lighting or Christkindlmarket dates",
       "item": 427,
-      "probed_at": "2026-12-06T21:53:41+00:00",
+      "probed_at": "2026-12-06T22:01:06+00:00",
       "status": 200,
       "final_url": "https://mpdowntown.com/events/",
-      "content_type": "text/html; charset=UTF-8",
-      "bytes": 124907,
-      "title": "Events | Mount Prospect Downtown Merchants",
-      "feed_links": [
-        {
-          "href": "https://mpdowntown.com/feed/",
-          "type": "application/rss+xml",
-          "title": "Mount Prospect Downtown Merchants » Feed"
-        },
-        {
-          "href": "https://mpdowntown.com/comments/feed/",
-          "type": "application/rss+xml",
-          "title": "Mount Prospect Downtown Merchants » Comments Feed"
-        },
-        {
-          "href": "https://mpdowntown.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmpdowntown.com%2Fevents%2F",
-          "type": "application/json+oembed",
-          "title": "oEmbed (JSON)"
-        },
-        {
-          "href": "https://mpdowntown.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmpdowntown.com%2Fevents%2F&format=xml",
-          "type": "text/xml+oembed",
-          "title": "oEmbed (XML)"
-        },
-        {
-          "href": "https://mpdowntown.com/wp-json/wp/v2/pages/2477",
-          "type": "application/json",
-          "title": "JSON"
-        }
-      ],
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 11974,
+      "title": "One moment, please...Loader",
+      "feed_links": [],
       "calendar_links": [],
       "pattern_matches": {
         "(?i)(?:tree[- ]lighting|christkindlmarket|busse pocket park)[^<]{0,200}": []
@@ -500,7 +572,7 @@
       "url": "https://www.wheelingil.gov/",
       "purpose": "Village of Wheeling - home page; Lights Around Wheeling or a tree-lighting notice",
       "item": 427,
-      "probed_at": "2026-12-06T21:53:44+00:00",
+      "probed_at": "2026-12-06T22:01:06+00:00",
       "status": 200,
       "final_url": "https://www.wheelingil.gov/",
       "content_type": "text/html; charset=utf-8",
@@ -529,11 +601,11 @@
       "url": "https://www.desplainesil.gov/",
       "purpose": "City of Des Plaines - home page; a 2026 tree-lighting or holiday-event notice (also item 367)",
       "item": 427,
-      "probed_at": "2026-12-06T21:53:45+00:00",
+      "probed_at": "2026-12-06T22:01:07+00:00",
       "status": 200,
       "final_url": "https://www.desplainesil.gov/Home",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 280482,
+      "bytes": 280479,
       "title": "Home | City of Des Plaines, IL",
       "feed_links": [],
       "calendar_links": [
@@ -609,11 +681,11 @@
         "url": "https://www.desplainesil.gov/Departments/Public-Works-and-Engineering/Street-Maintenance",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:53:47+00:00",
+        "probed_at": "2026-12-06T22:01:09+00:00",
         "status": 200,
         "final_url": "https://www.desplainesil.gov/Departments/Public-Works-and-Engineering/Street-Maintenance",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 77438,
+        "bytes": 77439,
         "title": "Street Maintenance | City of Des Plaines, IL",
         "feed_links": [],
         "calendar_links": [
@@ -629,11 +701,11 @@
       "url": "https://www.desplainesil.gov/Departments/Media-Services/Events/Tree-Lighting-and-Winter-Fair",
       "purpose": "City of Des Plaines - Holiday Tree Lighting and Winter Fair page, the 2026 date, time and place",
       "item": 427,
-      "probed_at": "2026-12-06T21:53:47+00:00",
+      "probed_at": "2026-12-06T22:01:09+00:00",
       "status": 200,
       "final_url": "https://www.desplainesil.gov/Departments/Media-Services/Events/Tree-Lighting-and-Winter-Fair",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 87949,
+      "bytes": 87946,
       "title": "Holiday Tree Lighting and Winter Fair | City of Des Plaines, IL",
       "feed_links": [],
       "calendar_links": [
@@ -680,7 +752,7 @@
       "url": "https://www.rtpd.org/",
       "purpose": "River Trails Park District - home page; an events calendar, a camp page, an ICS/webcal feed",
       "item": 439,
-      "probed_at": "2026-12-06T21:53:48+00:00",
+      "probed_at": "2026-12-06T22:01:09+00:00",
       "status": 200,
       "final_url": "https://www.rtpd.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -785,7 +857,7 @@
         "url": "https://www.rtpd.org/programs/athletics/youth-leagues-classes/sports-camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:53:48+00:00",
+        "probed_at": "2026-12-06T22:01:11+00:00",
         "status": 200,
         "final_url": "https://www.rtpd.org/programs/athletics/youth-leagues-classes/sports-camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -920,11 +992,11 @@
       "url": "https://www.mppd.org/",
       "purpose": "Mount Prospect Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-06T21:53:49+00:00",
+      "probed_at": "2026-12-06T22:01:11+00:00",
       "status": 200,
       "final_url": "https://www.mppd.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 101479,
+      "bytes": 101480,
       "title": "Home - Mt. Prospect Park District",
       "feed_links": [
         {
@@ -972,7 +1044,7 @@
         "url": "https://www.mppd.org/summer-camp/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:53:49+00:00",
+        "probed_at": "2026-12-06T22:01:11+00:00",
         "status": 200,
         "final_url": "https://www.mppd.org/summer-camp/",
         "content_type": "text/html; charset=UTF-8",
@@ -1102,7 +1174,7 @@
       "url": "https://www.ahpd.org/",
       "purpose": "Arlington Heights Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-06T21:53:49+00:00",
+      "probed_at": "2026-12-06T22:01:11+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -1166,7 +1238,7 @@
         "url": "https://www.ahpd.org/programs/camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:53:50+00:00",
+        "probed_at": "2026-12-06T22:01:11+00:00",
         "status": 200,
         "final_url": "https://www.ahpd.org/programs/camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -1323,7 +1395,7 @@
       "url": "https://www.dpparks.org/",
       "purpose": "Des Plaines Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-06T21:53:51+00:00",
+      "probed_at": "2026-12-06T22:01:12+00:00",
       "status": 200,
       "final_url": "https://www.dpparks.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -1384,7 +1456,7 @@
         "url": "https://www.dpparks.org/preschool-summer-camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:53:52+00:00",
+        "probed_at": "2026-12-06T22:01:12+00:00",
         "status": 200,
         "final_url": "https://www.dpparks.org/preschool-summer-camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -1519,7 +1591,7 @@
       "url": "https://www.wheelingparkdistrict.com/",
       "purpose": "Wheeling Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-06T21:53:52+00:00",
+      "probed_at": "2026-12-06T22:01:12+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/",
       "content_type": "text/html; charset=UTF-8",
@@ -1563,7 +1635,7 @@
         "url": "https://www.wheelingparkdistrict.com/summer-camp/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:53:52+00:00",
+        "probed_at": "2026-12-06T22:01:12+00:00",
         "status": 200,
         "final_url": "https://www.wheelingparkdistrict.com/summer-camp/",
         "content_type": "text/html; charset=UTF-8",
@@ -1685,7 +1757,7 @@
       "url": "https://www.palatineparks.org/",
       "purpose": "Palatine Park District - the href behind the home page's Winter Break Programming link",
       "item": 438,
-      "probed_at": "2026-12-06T21:53:52+00:00",
+      "probed_at": "2026-12-06T22:01:12+00:00",
       "status": 200,
       "final_url": "https://www.palatineparks.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -1738,7 +1810,7 @@
       "url": "https://www.vah.com/",
       "purpose": "Village of Arlington Heights - home page; a 2026 toy, coat or food drive notice",
       "item": 441,
-      "probed_at": "2026-12-06T21:53:52+00:00",
+      "probed_at": "2026-12-06T22:01:12+00:00",
       "status": 200,
       "final_url": "https://www.vah.com/",
       "content_type": "text/html; charset=UTF-8",
@@ -1794,7 +1866,7 @@
       "url": "https://www.palatine.il.us/",
       "purpose": "Village of Palatine - home page; a 2026 toy, coat or food drive notice",
       "item": 441,
-      "probed_at": "2026-12-06T21:53:53+00:00",
+      "probed_at": "2026-12-06T22:01:12+00:00",
       "status": 200,
       "final_url": "https://www.palatine.il.us/",
       "content_type": "text/html; charset=utf-8",
@@ -1818,7 +1890,7 @@
       "url": "https://chicago-il.toysfortots.org/",
       "purpose": "Toys for Tots Chicago campaign - home page; 2026 drop-off locations, last day, and the local drop form",
       "item": 447,
-      "probed_at": "2026-12-06T21:53:53+00:00",
+      "probed_at": "2026-12-06T22:01:13+00:00",
       "status": 200,
       "final_url": "https://chicago-il.toysfortots.org/local-coordinator-sites/lco-sites/default.aspx?nPageID=0&nPreviewInd=0&nRedirectInd=3",
       "content_type": "text/html; charset=utf-8",
@@ -1834,7 +1906,7 @@
         "url": "https://secure.toysfortots.org/a/donatelocal?campaign_code=ILCHIC&campaign_name=Chicago IL",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:53:54+00:00",
+        "probed_at": "2026-12-06T22:01:13+00:00",
         "status": 200,
         "final_url": "https://secure.toysfortots.org/a/donatelocal?campaign_code=ILCHIC&campaign_name=Chicago%20IL",
         "content_type": "text/html; charset=utf-8",
@@ -1852,7 +1924,7 @@
       "url": "https://www.chicagolandtft.org/",
       "purpose": "Chicagoland Toys for Tots - drop box locations across the region (2026)",
       "item": 447,
-      "probed_at": "2026-12-06T21:53:54+00:00",
+      "probed_at": "2026-12-06T22:01:13+00:00",
       "status": 200,
       "final_url": "https://chicagolandtft.org/",
       "content_type": "text/html;charset=utf-8",
@@ -1883,7 +1955,7 @@
       "url": "https://www.vah.com/news_detail_T13_R609.php",
       "purpose": "Village of Arlington Heights - Community Food Drive Nov 9-18 news item (organiser, drop-off sites, last day)",
       "item": 441,
-      "probed_at": "2026-12-06T21:53:55+00:00",
+      "probed_at": "2026-12-06T22:01:13+00:00",
       "status": 200,
       "final_url": "https://www.vah.com/news_detail_T13_R609.php",
       "content_type": "text/html; charset=UTF-8",
@@ -2084,7 +2156,7 @@
       "url": "https://www.dpparks.org/how-to-register/",
       "purpose": "Des Plaines Park District - how to register page; the registration platform and catalogue link",
       "item": 456,
-      "probed_at": "2026-12-06T21:53:55+00:00",
+      "probed_at": "2026-12-06T22:01:13+00:00",
       "status": 200,
       "final_url": "https://www.dpparks.org/how-to-register/",
       "content_type": "text/html; charset=UTF-8",
@@ -2144,7 +2216,7 @@
       "url": "https://www.wheelingparkdistrict.com/registration/",
       "purpose": "Wheeling Park District - registration page; the registration platform and catalogue link",
       "item": 456,
-      "probed_at": "2026-12-06T21:53:57+00:00",
+      "probed_at": "2026-12-06T22:01:13+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/registration/",
       "content_type": "text/html; charset=UTF-8",
@@ -2183,27 +2255,27 @@
       "url": "https://register.desplainesparks.org/webtrac/web/search.html?Action=Start&keyword=santa&keywordoption=Match+One&search=yes",
       "purpose": "Des Plaines Park District WebTrac - keyword search for Santa programmes (names, dates, registration links)",
       "item": 456,
-      "probed_at": "2026-12-06T21:53:58+00:00",
+      "probed_at": "2026-12-06T22:01:14+00:00",
       "status": 403,
       "final_url": "https://register.desplainesparks.org/webtrac/web/search.html?Action=Start&keyword=santa&keywordoption=Match+One&search=yes",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5760,
+      "bytes": 5741,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
       "pattern_matches": {
         "(?is)santa.{0,300}": [
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=CgX89B5eAWz-u0zB41rtNOiATa-ZBRU_ku9EE44G_of2HIwBTwKu3-VwKs8X811dGLNWyWzlVtYq7UXSdGISDFNyq9rE39-aa-cIFd6cnn6X0ZS8CGz1PICc49F8tZjh3r6Yfq2hYHqGSt392Bp1XrlCby4tyz8jpMwscBkPRR5nma9m589Wuw\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/",
-            "context": "cUPMDTk:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=CgX89B5eAWz-u0zB41rtNOiATa-ZBRU_ku9EE44G_of2HIwBTwKu3-VwKs8X811dGLNWyWzlVtYq7UXSdGISDFNyq9rE39-aa-cIFd6cnn6X0ZS8CGz1PICc49F8tZjh3r6Yfq2hYHqGSt392Bp1XrlCby4tyz8jpMwscBkPRR5nma9m589Wuw\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u002"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=Cs64pbDde9PuWuHFWUrDdrMMVLhz0C1d-9JPnTVoJg4GjCvJNkGL3xqGRNzXluu9ObZpn9-zOsuBFw-zynvfcrGo68SubemnDr06_ec9B99iQzpLyb2gm-EVAFXIBpoCv7JvvpNW0S4QylZYH-K49gjVmfS63xiV-FRqttKGoB2wwBPL\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/webtra",
+            "context": "cUPMDTk:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=Cs64pbDde9PuWuHFWUrDdrMMVLhz0C1d-9JPnTVoJg4GjCvJNkGL3xqGRNzXluu9ObZpn9-zOsuBFw-zynvfcrGo68SubemnDr06_ec9B99iQzpLyb2gm-EVAFXIBpoCv7JvvpNW0S4QylZYH-K49gjVmfS63xiV-FRqttKGoB2wwBPL\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywo"
           },
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=CgX89B5eAWz-u0zB41rtNOiATa-ZBRU_ku9EE44G_of2HIwBTwKu3-VwKs8X811dGLNWyWzlVtYq7UXSdGISDFNyq9rE39-aa-cIFd6cnn6X0ZS8CGz1PICc49F8tZjh3r6Yfq2hYHqGSt392Bp1XrlCby4tyz8jpMwscBkPRR5nma9m589Wuw\",md: 'Cqh-Y4Hy4ohp6j6srpWYwGTzdQLvFVqXMSFgN7kGxE6sSg",
-            "context": "org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=CgX89B5eAWz-u0zB41rtNOiATa-ZBRU_ku9EE44G_of2HIwBTwKu3-VwKs8X811dGLNWyWzlVtYq7UXSdGISDFNyq9rE39-aa-cIFd6cnn6X0ZS8CGz1PICc49F8tZjh3r6Yfq2hYHqGSt392Bp1XrlCby4tyz8jpMwscBkPRR5nma9m589Wuw\",md: 'Cqh-Y4Hy4ohp6j6srpWYwGTzdQLvFVqXMSFgN7kGxE6sSg513z9anqMFIfT-txmSfZAzC5pNUFTu1X0x_FbYdcxFJSBrN0kxxgXRP3P9LI"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=Cs64pbDde9PuWuHFWUrDdrMMVLhz0C1d-9JPnTVoJg4GjCvJNkGL3xqGRNzXluu9ObZpn9-zOsuBFw-zynvfcrGo68SubemnDr06_ec9B99iQzpLyb2gm-EVAFXIBpoCv7JvvpNW0S4QylZYH-K49gjVmfS63xiV-FRqttKGoB2wwBPL\",md: 'Cl3AEbfGvcV90ZV8aPDeU74Ujx_028DXZJ1L9b-KmoLSMkpfiAPp",
+            "context": "org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=Cs64pbDde9PuWuHFWUrDdrMMVLhz0C1d-9JPnTVoJg4GjCvJNkGL3xqGRNzXluu9ObZpn9-zOsuBFw-zynvfcrGo68SubemnDr06_ec9B99iQzpLyb2gm-EVAFXIBpoCv7JvvpNW0S4QylZYH-K49gjVmfS63xiV-FRqttKGoB2wwBPL\",md: 'Cl3AEbfGvcV90ZV8aPDeU74Ujx_028DXZJ1L9b-KmoLSMkpfiAPpBvzZUFKY38UCNSudkHDS35WVki44CSF8Ze8HaIczCMqp6x22tHFD_sIHJaIk"
           },
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=CgX89B5eAWz-u0zB41rtNOiATa-ZBRU_ku9EE44G_of2HIwBTwKu3-VwKs8X811dGLNWyWzlVtYq7UXSdGISDFNyq9rE39-aa-cIFd6cnn6X0ZS8CGz1PICc49F8tZjh3r6Yfq2hYHqGSt392Bp1XrlCby4tyz8jpMwscBkPRR5nma9m589Wuw\"+ window._cf_chl_opt.cOgUHash);a.onload = function(",
-            "context": "l, null,\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=CgX89B5eAWz-u0zB41rtNOiATa-ZBRU_ku9EE44G_of2HIwBTwKu3-VwKs8X811dGLNWyWzlVtYq7UXSdGISDFNyq9rE39-aa-cIFd6cnn6X0ZS8CGz1PICc49F8tZjh3r6Yfq2hYHqGSt392Bp1XrlCby4tyz8jpMwscBkPRR5nma9m589Wuw\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getEleme"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=Cs64pbDde9PuWuHFWUrDdrMMVLhz0C1d-9JPnTVoJg4GjCvJNkGL3xqGRNzXluu9ObZpn9-zOsuBFw-zynvfcrGo68SubemnDr06_ec9B99iQzpLyb2gm-EVAFXIBpoCv7JvvpNW0S4QylZYH-K49gjVmfS63xiV-FRqttKGoB2wwBPL\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {his",
+            "context": "l, null,\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=Cs64pbDde9PuWuHFWUrDdrMMVLhz0C1d-9JPnTVoJg4GjCvJNkGL3xqGRNzXluu9ObZpn9-zOsuBFw-zynvfcrGo68SubemnDr06_ec9B99iQzpLyb2gm-EVAFXIBpoCv7JvvpNW0S4QylZYH-K49gjVmfS63xiV-FRqttKGoB2wwBPL\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByT"
           }
         ],
         "(?i)(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.? \\d{1,2}[^<]{0,80}": [],
@@ -2214,7 +2286,7 @@
       "url": "https://www.skokieparks.org/events/breakfast-with-santa/26/",
       "purpose": "Skokie Park District - Breakfast with Santa 2026 page (date, time, place, registration)",
       "item": 458,
-      "probed_at": "2026-12-06T21:53:58+00:00",
+      "probed_at": "2026-12-06T22:01:14+00:00",
       "status": 200,
       "final_url": "https://www.skokieparks.org/events/breakfast-with-santa-26",
       "content_type": "text/html; charset=utf-8",
@@ -2313,7 +2385,7 @@
       "url": "https://niles-parks.org/calendar-list/event/7-breakfast-with-santa",
       "purpose": "Niles Park District - Breakfast with Santa page (is there a 2026 date?)",
       "item": 458,
-      "probed_at": "2026-12-06T21:53:59+00:00",
+      "probed_at": "2026-12-06T22:01:14+00:00",
       "status": 404,
       "final_url": "https://niles-parks.org/calendar-list/event/7-breakfast-with-santa",
       "content_type": "text/html; charset=utf-8",
@@ -2330,7 +2402,7 @@
       "url": "https://www.palatineparks.org/wp-json/tribe/events/v1/events?per_page=3",
       "purpose": "Palatine Park District - The Events Calendar REST route (JSON with an \"events\" list?)",
       "item": 465,
-      "probed_at": "2026-12-06T21:53:59+00:00",
+      "probed_at": "2026-12-06T22:01:15+00:00",
       "status": 404,
       "final_url": "https://www.palatineparks.org/wp-json/tribe/events/v1/events?per_page=3",
       "content_type": "application/json; charset=UTF-8",
@@ -2345,7 +2417,7 @@
       "url": "https://www.palatineparks.org/events/?ical=1",
       "purpose": "Palatine Park District - The Events Calendar iCal export (BEGIN:VCALENDAR?)",
       "item": 465,
-      "probed_at": "2026-12-06T21:54:00+00:00",
+      "probed_at": "2026-12-06T22:01:15+00:00",
       "status": 200,
       "final_url": "https://www.palatineparks.org/events/?ical=1",
       "content_type": "text/html; charset=UTF-8",
@@ -2373,11 +2445,11 @@
       "url": "https://runsignup.com/Race/IL/ArlingtonHeights/RotaryClubSantaRun",
       "purpose": "Arlington Heights Rotary Santa Run Walk & Reindeer Dash - registration page (2026 date, start times, place)",
       "item": 466,
-      "probed_at": "2026-12-06T21:54:02+00:00",
+      "probed_at": "2026-12-06T22:01:15+00:00",
       "status": 200,
       "final_url": "https://runsignup.com/Race/IL/ArlingtonHeights/RotaryClubSantaRun",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 59932,
+      "bytes": 59933,
       "title": "Rotary Santa Run Walk & Reindeer Dash",
       "feed_links": [],
       "calendar_links": [],
@@ -2438,8 +2510,8 @@
             "context": "vents/IL/ArlingtonHeights/RotaryClubSantaRun#event-1147714\">Reindeer Dash (10 and under)</a> </h2> <div class=\"rsuEventTile__information\">"
           },
           {
-            "match": "Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1796594042,\"recaptchaSi",
-            "context": "ace\\/Contact\\/48627\",\"contactName\":\"Rotary Santa Run Walk & Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1796594042,\"recaptchaSiteKey\":\"6LcdnRATAAAAAA4C48ibTO2oi9ikfu_Avc1VfsZP\",\"contactPr"
+            "match": "Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1796594475,\"recaptchaSi",
+            "context": "ace\\/Contact\\/48627\",\"contactName\":\"Rotary Santa Run Walk & Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1796594475,\"recaptchaSiteKey\":\"6LcdnRATAAAAAA4C48ibTO2oi9ikfu_Avc1VfsZP\",\"contactPr"
           },
           {
             "match": "Reindeer Dash\",\"location\":{\"@type\":\"Place\",\"name\":\"Arlington Heights\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"220 West Campbell\",\"addressLocality\":\"Arlington Hei",
@@ -2486,14 +2558,134 @@
       "url": "https://www.palatinelibrary.org/events",
       "purpose": "Palatine Public Library - events page head and links; LibraryCalendar export paths (rss, ical, json, webcal)",
       "item": 471,
-      "probed_at": "2026-12-06T21:54:02+00:00",
-      "status": 403,
-      "final_url": "https://www.palatinelibrary.org/events",
-      "content_type": "text/plain; charset=utf-8",
-      "bytes": 72,
+      "probed_at": "2026-12-06T22:01:15+00:00",
+      "status": 200,
+      "final_url": "https://www.palatinelibrary.org/events/month",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 175042,
+      "title": "Month Calendar | Palatine Library District",
+      "feed_links": [],
+      "calendar_links": [
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-11-29&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-11-30&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-01&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-02&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-03&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-04&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-05&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-06&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-07&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-08&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-09&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-10&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-11&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-12&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-13&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-14&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-15&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-16&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-17&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-18&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-19&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-20&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-21&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-22&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-23&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-24&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-25&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-26&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-27&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-28&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-29&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-30&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-31&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2027-01-01&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2027-01-02&ongoing_events=hide"
+      ],
       "pattern_matches": {
         "(?i)<link[^>]{0,200}type=\"application/(?:rss|atom)\\+xml\"[^>]{0,200}>": [],
-        "(?i)href=\"[^\"]{0,200}(?:feed|\\.ics|ical|webcal:|_format=json|/rss)[^\"]{0,120}\"": [],
+        "(?i)href=\"[^\"]{0,200}(?:feed|\\.ics|ical|webcal:|_format=json|/rss)[^\"]{0,120}\"": [
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-11-29&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-11-29&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-11-29\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-11-30&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-11-30&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-11-30\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-01&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-01&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-01\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-02&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-02&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-02\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-03&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-03&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-03\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-04&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-04&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-04\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-05&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-05&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-05\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-06&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-06&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-06\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-07&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-07&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-07\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-08&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-08&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-08\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-09&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-09&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-09\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-10&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-10&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-10\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-11&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-11&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-11\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-12&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-12&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-12\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-13&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-13&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-13\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-14&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-14&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-14\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-15&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-15&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-15\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-16&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-16&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-16\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-17&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-17&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-17\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-18&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-18&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-18\""
+          }
+        ],
         "(?i)href=\"[^\"]{0,120}[?&]page=\\d+[^\"]{0,60}\"": []
       }
     },
@@ -2501,11 +2693,14 @@
       "url": "https://www.palatinelibrary.org/events/feed",
       "purpose": "Palatine Public Library - LibraryCalendar feed path (RSS/XML?)",
       "item": 471,
-      "probed_at": "2026-12-06T21:54:02+00:00",
-      "status": 403,
+      "probed_at": "2026-12-06T22:01:16+00:00",
+      "status": 404,
       "final_url": "https://www.palatinelibrary.org/events/feed",
-      "content_type": "text/plain; charset=utf-8",
-      "bytes": 72,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 70278,
+      "title": "Page not found | Palatine Library District",
+      "feed_links": [],
+      "calendar_links": [],
       "pattern_matches": {
         "(?i)<rss|<feed|BEGIN:VCALENDAR": [],
         "(?i)<item>|<entry>": []
@@ -2515,11 +2710,11 @@
       "url": "https://www.ahml.info/events",
       "purpose": "Arlington Heights Memorial Library - events page; same export patterns (238 events, 22-day horizon)",
       "item": 471,
-      "probed_at": "2026-12-06T21:54:03+00:00",
+      "probed_at": "2026-12-06T22:01:16+00:00",
       "status": 200,
       "final_url": "https://www.ahml.info/attend/events",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 228979,
+      "bytes": 228980,
       "title": "Program Calendar | Arlington Heights Memorial Library",
       "feed_links": [],
       "calendar_links": [],
@@ -2532,7 +2727,7 @@
       "url": "https://metra.com/HolidayTrains",
       "purpose": "Metra Holiday Trains 2026 - UP Northwest date, ticket sale date and time, price",
       "item": 474,
-      "probed_at": "2026-12-06T21:54:04+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 403,
       "final_url": "https://metra.com/HolidayTrains",
       "content_type": "text/html",
@@ -2552,7 +2747,7 @@
       "url": "https://metra.com/newsroom/nita-holiday-trains-and-buses",
       "purpose": "Metra newsroom - NITA holiday trains and buses (Holiday Train dates, ticket sale date and time)",
       "item": 474,
-      "probed_at": "2026-12-06T21:54:04+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 403,
       "final_url": "https://metra.com/newsroom/nita-holiday-trains-and-buses",
       "content_type": "text/html",
@@ -2569,7 +2764,7 @@
       "url": "https://www.metra.com/holidaytrains",
       "purpose": "Metra Holiday Trains 2026 page via the www host (UP-NW date, sale time, price)",
       "item": 474,
-      "probed_at": "2026-12-06T21:54:04+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 403,
       "final_url": "https://www.metra.com/holidaytrains",
       "content_type": "text/html",
@@ -2587,7 +2782,7 @@
       "url": "https://assets.metra.com/s3fs-public/2026-10/2026.12.12_Holiday_UPNW.pdf?VersionId=qtLgWz3HYWGhD0ojhIgFiPHLk7Rx.lY6",
       "purpose": "Metra's own UP-NW Dec 12, 2026 Holiday Train timetable (PDF) - does it exist and name train 7902?",
       "item": 474,
-      "probed_at": "2026-12-06T21:54:04+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 403,
       "final_url": "https://assets.metra.com/s3fs-public/2026-10/2026.12.12_Holiday_UPNW.pdf?VersionId=qtLgWz3HYWGhD0ojhIgFiPHLk7Rx.lY6",
       "content_type": "text/html",
@@ -2604,11 +2799,11 @@
       "url": "https://www.cpkcr.com/",
       "purpose": "CPKC home page - link to the Holiday Train schedule page; Franklin Park stop date, time and place",
       "item": 475,
-      "probed_at": "2026-12-06T21:54:04+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 200,
       "final_url": "https://www.cpkcr.com/en",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 254374,
+      "bytes": 252995,
       "title": "",
       "feed_links": [],
       "calendar_links": [],
@@ -2622,7 +2817,7 @@
       "url": "https://www.elkgrove.org/Home/Components/Calendar/Event/8782/17",
       "purpose": "Village of Elk Grove Village - Holiday Tree Lighting Ceremony 2026 (date, time, place)",
       "item": 482,
-      "probed_at": "2026-12-06T21:54:04+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 403,
       "final_url": "https://www.elkgrove.org/Home/Components/Calendar/Event/8782/17",
       "content_type": "text/html",
@@ -2639,7 +2834,7 @@
       "url": "https://rainoutline.com/search/dnis/8475742233",
       "purpose": "AHPD Rainout Line organisation page - list of programmes/facilities and their statuses",
       "item": 505,
-      "probed_at": "2026-12-06T21:54:05+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/dnis/8475742233",
       "content_type": "text/html",
@@ -2739,7 +2934,7 @@
       "url": "https://rainoutline.com/search/extension/8475742233/31",
       "purpose": "AHPD Rainout Line extension 31 - one programme's status and note as served",
       "item": 505,
-      "probed_at": "2026-12-06T21:54:05+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/extension/8475742233/31",
       "content_type": "text/html",
@@ -2774,7 +2969,7 @@
       "url": "https://rainoutline.com/search/extension/8475742233/5",
       "purpose": "AHPD Rainout Line extension 5 - one programme's status and note as served",
       "item": 505,
-      "probed_at": "2026-12-06T21:54:05+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/extension/8475742233/5",
       "content_type": "text/html",
@@ -2790,7 +2985,7 @@
       "url": "https://rainoutline.com/search/dnis_refresh/8475742233",
       "purpose": "AHPD Rainout Line extension list as loaded by the organisation page's script (names, extensions, statuses)",
       "item": 505,
-      "probed_at": "2026-12-06T21:54:05+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/dnis_refresh/8475742233",
       "content_type": "text/html",
@@ -2849,7 +3044,7 @@
       "url": "https://runsignup.com/Rest/races?format=json&zipcode=60056&radius=10&events=T&results_per_page=50",
       "purpose": "RunSignup races within 10 miles of 60056, no API key (name, next_date, address.city, url, events)",
       "item": 511,
-      "probed_at": "2026-12-06T21:54:05+00:00",
+      "probed_at": "2026-12-06T22:01:17+00:00",
       "status": 200,
       "final_url": "https://runsignup.com/Rest/races?format=json&zipcode=60056&radius=10&events=T&results_per_page=50",
       "content_type": "application/json; charset=utf-8",
@@ -3010,7 +3205,7 @@
       "url": "https://fpdcc.com/wp-json/tribe/events/v1/events?per_page=50&categories=north",
       "purpose": "FPCC Events Calendar REST, north category - titles, dates, venue name/city/lat-lng",
       "item": 519,
-      "probed_at": "2026-12-06T21:54:05+00:00",
+      "probed_at": "2026-12-06T22:01:18+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/wp-json/tribe/events/v1/events?per_page=50&categories=north",
       "content_type": "application/json; charset=UTF-8",
@@ -3128,7 +3323,7 @@
       "url": "https://fpdcc.com/events/?ical=1",
       "purpose": "FPCC iCal export (all categories) - VEVENTs with LOCATION and GEO",
       "item": 519,
-      "probed_at": "2026-12-06T21:54:06+00:00",
+      "probed_at": "2026-12-06T22:01:19+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/events/?ical=1",
       "content_type": "text/calendar; charset=UTF-8",
@@ -3255,7 +3450,7 @@
       "url": "https://fpdcc.com/events/category/north/?ical=1",
       "purpose": "FPCC iCal export, north category",
       "item": 519,
-      "probed_at": "2026-12-06T21:54:07+00:00",
+      "probed_at": "2026-12-06T22:01:20+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/events/category/north/?ical=1",
       "content_type": "text/calendar; charset=UTF-8",
@@ -3284,11 +3479,11 @@
       "url": "https://www.amctheatres.com/programs/sensory-friendly-films",
       "purpose": "AMC Sensory Friendly Films - how often, which theatres, Randhurst named?",
       "item": 518,
-      "probed_at": "2026-12-06T21:54:07+00:00",
+      "probed_at": "2026-12-06T22:01:20+00:00",
       "status": 403,
       "final_url": "https://www.amctheatres.com/programs/sensory-friendly-films",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5666,
+      "bytes": 5663,
       "title": "Attention Required! | Cloudflare",
       "feed_links": [],
       "calendar_links": [],
@@ -3301,11 +3496,11 @@
       "url": "https://www.wheelingchabad.com/",
       "purpose": "Chabad of Wheeling - 2026 public menorah lighting (date, time, place)",
       "item": 533,
-      "probed_at": "2026-12-06T21:54:07+00:00",
+      "probed_at": "2026-12-06T22:01:20+00:00",
       "status": 403,
       "final_url": "https://www.wheelingchabad.com/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5337,
+      "bytes": 5318,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -3318,7 +3513,7 @@
       "url": "https://www.parkfun.com/wp-json/tribe/events/v1/events?per_page=50",
       "purpose": "Schaumburg Park District Events Calendar REST - venues (Spring Valley Nature Center?) and geo",
       "item": 522,
-      "probed_at": "2026-12-06T21:54:08+00:00",
+      "probed_at": "2026-12-06T22:01:20+00:00",
       "status": 404,
       "final_url": "https://www.parkfun.com/wp-json/tribe/events/v1/events?per_page=50",
       "content_type": "text/html; charset=utf-8",
@@ -3335,7 +3530,7 @@
       "url": "https://www.ahml.info/youth-reading-programs",
       "purpose": "AHML winter reading 2026-27 - dates and wording",
       "item": 548,
-      "probed_at": "2026-12-06T21:54:08+00:00",
+      "probed_at": "2026-12-06T22:01:20+00:00",
       "status": 200,
       "final_url": "https://www.ahml.info/youth-reading-programs",
       "content_type": "text/html; charset=UTF-8",
@@ -3368,20 +3563,109 @@
       "url": "https://www.palatinelibrary.org/",
       "purpose": "Palatine library winter reading 2026-27 - dates and wording",
       "item": 548,
-      "probed_at": "2026-12-06T21:54:08+00:00",
-      "status": 403,
+      "probed_at": "2026-12-06T22:01:21+00:00",
+      "status": 200,
       "final_url": "https://www.palatinelibrary.org/",
-      "content_type": "text/plain; charset=utf-8",
-      "bytes": 72,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 94634,
+      "title": "Home | Palatine Library District",
+      "feed_links": [
+        {
+          "href": "https://www.palatinelibrary.org/",
+          "type": "",
+          "title": ""
+        }
+      ],
+      "calendar_links": [],
       "pattern_matches": {
-        "(?i)winter reading[^<]{0,160}": []
+        "(?i)winter reading[^<]{0,160}": [
+          {
+            "match": "Winter Reading Challenge. Tuesday, December 15 – Sunday, January 31. Read S&#039;more Stories logo. JOURNEYS logo.\"  width=\"5383\" heigth=\"2171\" />\n        ",
+            "context": "chocolate illustrated characters around a fire. Text reads: Winter Reading Challenge. Tuesday, December 15 – Sunday, January 31. Read S&#039;more Stories logo. JOURNEYS logo.\" width=\"5383\" heigth=\"2171\" /> </picture> </div> </a> </div> </a"
+          },
+          {
+            "match": "Winter Reading Challenge. Tuesday, December 15 – Sunday, January 31. Read S&#039;more Stories logo. JOURNEYS logo.\" />\n            ",
+            "context": "chocolate illustrated characters around a fire. Text reads: Winter Reading Challenge. Tuesday, December 15 – Sunday, January 31. Read S&#039;more Stories logo. JOURNEYS logo.\" /> <img class=\"ie-2\" typeof=\"foaf:Image\" src=\"https://www.palat"
+          },
+          {
+            "match": "Winter Reading Challenge. Tuesday, December 15 – Sunday, January 31. Read S&#039;more Stories logo. JOURNEYS logo.\" />\n          ",
+            "context": "chocolate illustrated characters around a fire. Text reads: Winter Reading Challenge. Tuesday, December 15 – Sunday, January 31. Read S&#039;more Stories logo. JOURNEYS logo.\" /> </picture> </div> </div> <div cla"
+          },
+          {
+            "match": "Winter Reading Challenge",
+            "context": "\"news__link\"> <p class=\"news__type news__title\">Winter Reading Challenge</p> </a> </div> </div> </art"
+          }
+        ]
+      },
+      "followed": {
+        "url": "https://www.palatinelibrary.org/winterreadingchallenge",
+        "purpose": "",
+        "item": null,
+        "probed_at": "2026-12-06T22:01:21+00:00",
+        "status": 200,
+        "final_url": "https://www.palatinelibrary.org/winterreadingchallenge",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 90685,
+        "title": "Winter Reading Challenge 2026 - 2027 | Palatine Library District",
+        "feed_links": [
+          {
+            "href": "https://www.palatinelibrary.org/winterreadingchallenge?language_content_entity=en",
+            "type": "",
+            "title": ""
+          }
+        ],
+        "calendar_links": [],
+        "pattern_matches": {
+          "(?i)winter reading[^<]{0,160}": [
+            {
+              "match": "Winter Reading Challenge, you help the community!\" />\n",
+              "context": "<meta name=\"description\" content=\"When you take part in the Winter Reading Challenge, you help the community!\" /> <meta name=\"geo.placename\" content=\"Palatine, IL\" /> <meta n"
+            },
+            {
+              "match": "Winter Reading Challenge 2026 - 2027 | Palatine Library District\" />\n",
+              "context": "ent, and community.\" /> <meta name=\"twitter:title\" content=\"Winter Reading Challenge 2026 - 2027 | Palatine Library District\" /> <meta name=\"twitter:image\" content=\"https://www.palatinelibr"
+            },
+            {
+              "match": "Winter Reading Challenge 2026 - 2027 | Palatine Library District",
+              "context": "readingchallenge?language_content_entity=en\" /> <title>Winter Reading Challenge 2026 - 2027 | Palatine Library District</title> <link rel=\"apple-touch-icon\" sizes=\"180x180\" hr"
+            },
+            {
+              "match": "Winter Reading Challenge 2026 - 2027",
+              "context": "d field--name-title field--type-string field--label-hidden\">Winter Reading Challenge 2026 - 2027</span> </h1> </div> <div id=\"block-lm-custom-site-theme"
+            },
+            {
+              "match": "Winter Reading Challenge",
+              "context": "xt-with-summary field--label-hidden field__item\"><p><strong>Winter Reading Challenge</strong><br><strong>Tuesday, December 15 – Sunday, January"
+            },
+            {
+              "match": "Winter Reading Challenge.\">\n\n",
+              "context": "with northern lights background. Text: Read S'more Stories Winter Reading Challenge.\"> </div> </article> </div> </div> <div class"
+            },
+            {
+              "match": "Winter Reading Challenge, you help the community! When we all read a total of 12,000 books, these generous partners will donate to JOURNEYS.&nbsp;",
+              "context": "d--label-hidden field__item\"><p>When you participate in the Winter Reading Challenge, you help the community! When we all read a total of 12,000 books, these generous partners will donate to JOURNEYS.&nbsp;</p><p><strong>$500 – </strong><a href=\"https://www.cnbtc.ba"
+            },
+            {
+              "match": "Winter Reading Donation",
+              "context": "xt-with-summary field--label-hidden field__item\"><p><strong>Winter Reading Donation</strong><br><strong>Tuesday, December 15 – Sunday, January"
+            },
+            {
+              "match": "Winter Reading Take Home Craft&quot; on Tuesday, December 15, 2026 @ 12:00am - Library Grounds @ Main Library\" href=\"/event/winter-reading-take-home-craft-244982\" title=\"View",
+              "context": "<a aria-label=\"View Details - &quot;Winter Reading Take Home Craft&quot; on Tuesday, December 15, 2026 @ 12:00am - Library Grounds @ Main Library\" href=\"/event/winter-reading-take-home-craft-244982\" title=\"View more about this event\" class=\"lc-event__link\"> Winter R"
+            },
+            {
+              "match": "Winter Reading Take Home Craft\n  ",
+              "context": "le=\"View more about this event\" class=\"lc-event__link\"> Winter Reading Take Home Craft </a> </h3> <div class=\"lc-event__date\">"
+            }
+          ]
+        }
       }
     },
     {
       "url": "https://mppl.org/",
       "purpose": "Mount Prospect library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-06T21:54:08+00:00",
+      "probed_at": "2026-12-06T22:01:21+00:00",
       "status": 200,
       "final_url": "https://mppl.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3421,7 +3705,7 @@
       "url": "https://www.dppl.org/",
       "purpose": "Des Plaines library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-06T21:54:09+00:00",
+      "probed_at": "2026-12-06T22:01:22+00:00",
       "status": 200,
       "final_url": "https://www.dppl.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3444,7 +3728,7 @@
       "url": "https://www.indiantrailslibrary.org/",
       "purpose": "Indian Trails (Wheeling) library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-06T21:54:11+00:00",
+      "probed_at": "2026-12-06T22:01:23+00:00",
       "status": 200,
       "final_url": "https://www.indiantrailslibrary.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3485,7 +3769,7 @@
         "url": "https://www.indiantrailslibrary.org/winter-reading-challenge-2/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:54:12+00:00",
+        "probed_at": "2026-12-06T22:01:24+00:00",
         "status": 200,
         "final_url": "https://www.indiantrailslibrary.org/winter-reading-challenge-2/",
         "content_type": "text/html; charset=UTF-8",
@@ -3564,12 +3848,12 @@
       "url": "https://www.egvpl.org/",
       "purpose": "Elk Grove Village library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-06T21:54:13+00:00",
+      "probed_at": "2026-12-06T22:01:26+00:00",
       "status": 200,
       "final_url": "https://www.egvpl.org/",
-      "content_type": "text/html; charset=UTF-8",
-      "bytes": 135115,
-      "title": "Home | Elk Grove Village Public Library",
+      "content_type": "text/html",
+      "bytes": 12055,
+      "title": "One moment, please...Loader",
       "feed_links": [],
       "calendar_links": [],
       "pattern_matches": {
@@ -3581,7 +3865,7 @@
       "url": "https://www.nicholassportsplex.com/",
       "purpose": "Mt. Prospect Ice Arena - public skate schedule page or feed",
       "item": 545,
-      "probed_at": "2026-12-06T21:54:14+00:00",
+      "probed_at": "2026-12-06T22:01:26+00:00",
       "status": 200,
       "final_url": "https://www.nicholassportsplex.com/",
       "content_type": "text/html;charset=utf-8",
@@ -3651,7 +3935,7 @@
         "url": "https://www.nicholassportsplex.com/public-skate",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:54:14+00:00",
+        "probed_at": "2026-12-06T22:01:26+00:00",
         "status": 200,
         "final_url": "https://www.nicholassportsplex.com/public-skate",
         "content_type": "text/html;charset=utf-8",
@@ -3739,11 +4023,11 @@
       "url": "https://wildbirdshack.com/",
       "purpose": "Wildbird Shack (Mount Prospect) - 2026 Santa visit dates on its own site?",
       "item": 559,
-      "probed_at": "2026-12-06T21:54:14+00:00",
+      "probed_at": "2026-12-06T22:01:26+00:00",
       "status": 200,
       "final_url": "https://wildbirdshack.com/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 139602,
+      "bytes": 139525,
       "title": "The Wildbird Shack Speakeasy",
       "feed_links": [
         {
@@ -3767,7 +4051,7 @@
       "url": "https://www.dppd.org/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-06T21:54:14+00:00",
+      "probed_at": "2026-12-06T22:01:26+00:00",
       "status": 200,
       "final_url": "https://www.dpparks.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3819,7 +4103,7 @@
         "url": "https://www.dpparks.org/preschool-summer-camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:54:17+00:00",
+        "probed_at": "2026-12-06T22:01:26+00:00",
         "status": 200,
         "final_url": "https://www.dpparks.org/preschool-summer-camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -3905,11 +4189,11 @@
       "url": "https://www.elkgroveparks.org/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-06T21:54:17+00:00",
+      "probed_at": "2026-12-06T22:01:26+00:00",
       "status": 403,
       "final_url": "https://www.elkgroveparks.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5328,
+      "bytes": 5309,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -3923,7 +4207,7 @@
       "url": "https://www.ahpd.org/programs/camps/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-06T21:54:17+00:00",
+      "probed_at": "2026-12-06T22:01:27+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/programs/camps/",
       "content_type": "text/html; charset=UTF-8",
@@ -3977,7 +4261,7 @@
         "url": "https://anc.apm.activecommunities.com/ahpd/activity/search?onlineSiteId=0&activity_select_param=2&activity_keyword=aces%20camp&viewMode=list",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-06T21:54:18+00:00",
+        "probed_at": "2026-12-06T22:01:27+00:00",
         "status": 200,
         "final_url": "https://anc.apm.activecommunities.com/ahpd/activity/search?onlineSiteId=0&activity_select_param=2&activity_keyword=aces%20camp&viewMode=list&locale=en-US",
         "content_type": "text/html;charset=utf-8",
@@ -3995,7 +4279,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/154/Soccer-Registration",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-06T21:54:18+00:00",
+      "probed_at": "2026-12-06T22:01:27+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/154/Soccer-Registration",
       "content_type": "text/html; charset=utf-8",
@@ -4023,7 +4307,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/14840/Baseball-Registration-Information",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-06T21:54:19+00:00",
+      "probed_at": "2026-12-06T22:01:27+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/14840/Baseball-Registration-Information",
       "content_type": "text/html; charset=utf-8",
@@ -4051,7 +4335,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/14841/Girls-Softball-Registration-Information",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-06T21:54:19+00:00",
+      "probed_at": "2026-12-06T22:01:28+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/14841/Girls-Softball-Registration-Information",
       "content_type": "text/html; charset=utf-8",
@@ -4079,7 +4363,7 @@
       "url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=sled",
       "purpose": "Wheeling Park District - any page about a sled hill (and its park and rules)?",
       "item": 608,
-      "probed_at": "2026-12-06T21:54:19+00:00",
+      "probed_at": "2026-12-06T22:01:28+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=sled",
       "content_type": "application/json; charset=UTF-8",
@@ -4093,7 +4377,7 @@
       "url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=skating",
       "purpose": "Wheeling Park District - any page about outdoor skating or a rink?",
       "item": 608,
-      "probed_at": "2026-12-06T21:54:21+00:00",
+      "probed_at": "2026-12-06T22:01:29+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=skating",
       "content_type": "application/json; charset=UTF-8",
@@ -4125,7 +4409,7 @@
       "url": "https://www.wheelingparkdistrict.com/?s=sledding",
       "purpose": "Wheeling Park District - site search for sledding (HTML fallback)",
       "item": 608,
-      "probed_at": "2026-12-06T21:54:22+00:00",
+      "probed_at": "2026-12-06T22:01:29+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/?s=sledding",
       "content_type": "text/html; charset=UTF-8",
@@ -4152,93 +4436,187 @@
       }
     },
     {
-      "url": "https://desplaineshistory.org/programs/calendar?format=ical",
-      "purpose": "Des Plaines History Center - Squarespace calendar iCal export (BEGIN:VCALENDAR? 2026-27 events?)",
+      "url": "https://desplaineshistory.org/programs/calendar?format=json",
+      "purpose": "Des Plaines History Center - Squarespace calendar JSON (upcoming items with startDate?)",
       "item": 630,
-      "probed_at": "2026-12-06T21:54:23+00:00",
+      "probed_at": "2026-12-06T22:01:29+00:00",
       "status": 200,
-      "final_url": "https://www.desplaineshistory.org/programs/calendar?format=ical",
-      "content_type": "text/html;charset=utf-8",
-      "bytes": 536131,
-      "title": "Calendar — Des Plaines History Center",
-      "feed_links": [],
-      "calendar_links": [
-        "https://www.desplaineshistory.org/programs/calendar/2026/11/4/artguild26?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/december-2026-coffee-talk?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/january-2027-coffee-talk?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026-winter-fair?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026-holiday-tree-lighting?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/november-2026-coffee-talk?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/railroad-ties-documentary?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026/11/5/artguild26-reception?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/trunk-or-treat?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026/10/22/camera-club-exhibit-reception-artist-talk?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/october-2026-coffee-talk?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/forest-preserve-fall-festival?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/oddities-night?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/community-bike-ride?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/veterans-exhibit-reception?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/september-2026-coffee-talk?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026-fall-fest?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/liberty-in-action-challenge?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026/9/2/des-plaines-camera-club-show?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/august-2026-coffee-talk?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/food-truck-round-up?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/library-books-boba?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/networking-after-hours?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026/8/9/extended-sunday-hours?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026/8/4/national-night-out?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/history-huddle-4?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/kinder-picnic?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/july-2026-coffee-talk?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/history-huddle-3?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/fourth-of-july-party?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026-independence-day-parade?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/2026/7/1/the-ken-project?format=ical",
-        "https://www.desplaineshistory.org/programs/calendar/history-huddle-2?format=ical"
-      ],
+      "final_url": "https://www.desplaineshistory.org/programs/calendar?format=json",
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 356049,
       "pattern_matches": {
-        "BEGIN:VCALENDAR": [],
-        "SUMMARY:[^\\r\\n]{0,80}": [],
-        "DTSTART[^\\r\\n]{0,40}": []
+        "\"title\":\"[^\"]{0,80}\"": [
+          {
+            "match": "\"title\":\"\"",
+            "context": "BgColor\":\"52432b\"},\"urlId\":\"yu5v6ab5jy9dxhw6x4ne0fqcq3525n\",\"title\":\"\",\"body\":null,\"likeCount\":0,\"commentCount\":0,\"publicCommentCo"
+          },
+          {
+            "match": "\"title\":\"Calendar\"",
+            "context": "rce\":1,\"enabled\":true,\"starred\":false,\"type\":1,\"ordering\":4,\"title\":\"Calendar\",\"navigationTitle\":\"Calendar\",\"urlId\":\"programs/calendar\",\"i"
+          },
+          {
+            "match": "\"title\":\"ARTGUILD26\"",
+            "context": "{\"x\":0.5,\"y\":0.5,\"source\":3},\"urlId\":\"2026/11/4/artguild26\",\"title\":\"ARTGUILD26\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Rising Up from Indian Country Coffee Talk\"",
+            "context": "estedBgColor\":\"c3bfb8\"},\"urlId\":\"december-2026-coffee-talk\",\"title\":\"Rising Up from Indian Country Coffee Talk\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Women and the Holocaust: Subversive Resisters\"",
+            "context": "gestedBgColor\":\"807c71\"},\"urlId\":\"january-2027-coffee-talk\",\"title\":\"Women and the Holocaust: Subversive Resisters\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Winter Fair\"",
+            "context": "7d\",\"suggestedBgColor\":\"a29e99\"},\"urlId\":\"2026-winter-fair\",\"title\":\"Winter Fair\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Holiday Tree Lighting\"",
+            "context": "stedBgColor\":\"696556\"},\"urlId\":\"2026-holiday-tree-lighting\",\"title\":\"Holiday Tree Lighting\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Legacy of Marshall Fields\"",
+            "context": "estedBgColor\":\"868686\"},\"urlId\":\"november-2026-coffee-talk\",\"title\":\"Legacy of Marshall Fields\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Railroad Ties Documentary Film Screening\"",
+            "context": "estedBgColor\":\"b5ae99\"},\"urlId\":\"railroad-ties-documentary\",\"title\":\"Railroad Ties Documentary Film Screening\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"ARTGUILD26 Reception\"",
+            "context": "y\":0.5,\"source\":3},\"urlId\":\"2026/11/5/artguild26-reception\",\"title\":\"ARTGUILD26 Reception\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Trunk or Treat\"",
+            "context": "5e6b\",\"suggestedBgColor\":\"9c7c5f\"},\"urlId\":\"trunk-or-treat\",\"title\":\"Trunk or Treat\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Camera Club Exhibit: Reception & Artist Talk\"",
+            "context": "lId\":\"2026/10/22/camera-club-exhibit-reception-artist-talk\",\"title\":\"Camera Club Exhibit: Reception & Artist Talk\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Chicago: Shaping the Airline Industry\"",
+            "context": "gestedBgColor\":\"8e8b85\"},\"urlId\":\"october-2026-coffee-talk\",\"title\":\"Chicago: Shaping the Airline Industry\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Forest Preserve Fall Festival\"",
+            "context": "dBgColor\":\"86857c\"},\"urlId\":\"forest-preserve-fall-festival\",\"title\":\"Forest Preserve Fall Festival\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Oddities Night\"",
+            "context": "504f\",\"suggestedBgColor\":\"717b7a\"},\"urlId\":\"oddities-night\",\"title\":\"Oddities Night\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Community Bike Ride  and Walk\"",
+            "context": ",\"suggestedBgColor\":\"6d7964\"},\"urlId\":\"community-bike-ride\",\"title\":\"Community Bike Ride and Walk\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"\\u201CVoicing Our Veterans\\u2019 Stories\\u201D Opening Reception\"",
+            "context": "stedBgColor\":\"90826f\"},\"urlId\":\"veterans-exhibit-reception\",\"title\":\"\\u201CVoicing Our Veterans\\u2019 Stories\\u201D Opening Reception\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Sir Ernest Shackleton and the Heroic Age of Antarctic Exploration\"",
+            "context": "stedBgColor\":\"7e7e7e\"},\"urlId\":\"september-2026-coffee-talk\",\"title\":\"Sir Ernest Shackleton and the Heroic Age of Antarctic Exploration\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Fall Fest\"",
+            "context": "9394\",\"suggestedBgColor\":\"666760\"},\"urlId\":\"2026-fall-fest\",\"title\":\"Fall Fest\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          },
+          {
+            "match": "\"title\":\"Liberty in Action Challenge\"",
+            "context": "tedBgColor\":\"d4c8cc\"},\"urlId\":\"liberty-in-action-challenge\",\"title\":\"Liberty in Action Challenge\",\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" da"
+          }
+        ],
+        "\"startDate\":\\d{10,13}": [
+          {
+            "match": "\"startDate\":1793635200473",
+            "context": "e\":\"text/html\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1793635200473,\"endDate\":1798754400473},\"startDate\":1793635200473,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1797449400592",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1797449400592,\"endDate\":1797454800592},\"startDate\":1797449400592,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1800430200193",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1800430200193,\"endDate\":1800478800193},\"startDate\":1800430200193,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1796490000010",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1796490000010,\"endDate\":1796504400010},\"startDate\":1796490000010,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1796423400169",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1796423400169,\"endDate\":1796430600169},\"startDate\":1796423400169,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1795030200176",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1795030200176,\"endDate\":1795035600176},\"startDate\":1795030200176,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1794531600012",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1794531600012,\"endDate\":1794537000012},\"startDate\":1794531600012,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1793921400555",
+            "context": "e\":\"text/html\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1793921400555,\"endDate\":1793930400555},\"startDate\":1793921400555,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1792861200976",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1792861200976,\"endDate\":1792872000976},\"startDate\":1792861200976,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1792708200072",
+            "context": "e\":\"text/html\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1792708200072,\"endDate\":1792717200072},\"startDate\":1792708200072,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1792607400425",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1792607400425,\"endDate\":1792612800425},\"startDate\":1792607400425,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1792335600239",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1792335600239,\"endDate\":1792958400239},\"startDate\":1792335600239,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1792195200266",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1792195200266,\"endDate\":1792202400266},\"startDate\":1792195200266,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1790431200772",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1790431200772,\"endDate\":1790438400772},\"startDate\":1790431200772,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1790290800675",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1790290800675,\"endDate\":1790298000675},\"startDate\":1790290800675,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1790188200841",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1790188200841,\"endDate\":1790193600841},\"startDate\":1790188200841,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1789772400689",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1789772400689,\"endDate\":1789948800689},\"startDate\":1789772400689,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1788714000350",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1788714000350,\"endDate\":1788728400350},\"startDate\":1788714000350,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1788318000789",
+            "context": "e\":\"text/html\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1788318000789,\"endDate\":1793322000789},\"startDate\":1788318000789,\"endDate"
+          },
+          {
+            "match": "\"startDate\":1787164200784",
+            "context": "\":\"image/jpeg\",\"structuredContent\":{\"_type\":\"CalendarEvent\",\"startDate\":1787164200784,\"endDate\":1787169600784},\"startDate\":1787164200784,\"endDate"
+          }
+        ]
       }
     },
     {
-      "url": "https://www.wheelinghistoricalsociety.com/news.htm",
-      "purpose": "Wheeling Historical Society - a 2026 Lollipop Lane date (Santa), or any 2026-27 event dates?",
+      "url": "https://www.lollipop-lane.org/",
+      "purpose": "Lollipop Lane (Wheeling Historical Society) - 2026 date, time and place?",
       "item": 630,
-      "probed_at": "2026-12-06T21:54:25+00:00",
-      "status": 200,
-      "final_url": "https://www.wheelinghistoricalsociety.com/news.htm",
-      "content_type": "text/html",
-      "bytes": 11802,
-      "title": "Wheeling Historical Society & Museum - News and Events | LolliPop Lane | Newsletters",
-      "feed_links": [],
-      "calendar_links": [
-        "http://wheelinghistoricalsociety.com/underconstr/index.htm",
-        "http://wheelinghistoricalsociety.com"
-      ],
-      "pattern_matches": {
-        "(?i)lollipop lane[^<]{0,160}": [
-          {
-            "match": "LolliPop Lane | Newsletters",
-            "context": "le>Wheeling Historical Society & Museum - News and Events | LolliPop Lane | Newsletters</title> <link href=\"style.css\" type=\"text/css\" rel=\"styl"
-          },
-          {
-            "match": "LolliPop Lane.\">\r\n  ",
-            "context": "l events that we have during the year including our fameous LolliPop Lane.\"> <meta http-equiv=\"Content-Type\" content=\"text/html; charset"
-          },
-          {
-            "match": "Lollipop Lane for the delight of children in December. Click Here:\r\n                ",
-            "context": "and Entertainment Dinner in May. </li> <li>Lollipop Lane for the delight of children in December. Click Here: <ul> <li><a href=\"http://www.lollipop-lan"
-          },
-          {
-            "match": "Lollipop Lane web site",
-            "context": "<a href=\"http://www.lollipop-lane.org\" class=\"text\"><strong>Lollipop Lane web site<br> <br> </strong><"
-          }
-        ],
-        "(?i)(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},?\\s+202[67][^<]{0,80}": []
-      }
+      "probed_at": "2026-12-06T22:01:31+00:00",
+      "error": "ConnectionError"
     }
   ]
 }
