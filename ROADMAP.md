@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **629** (venue-closure notices aren't events; one is in the Dec 10 preview, **before Wed Dec 9**), then **627**, **630** (Des Plaines History Center), **622**, **547**, **607**, **623** (by Jan 6), **614**, **589**, **591**, **602**.
 0. **627** (hosts in, probes out **before Fri Dec 11**), ~~**624**~~ (Mount Prospect source in), ~~**628**~~ **DONE** (2026-12-06), then **622**, **547**, **607**, **623** (by Jan 6), **628**, **614**, **589**, **591**, **602**.
 0. **624** (round-2 probes out: Mount Prospect REST and category feed; Palatine has no source), **625** (#379 closed; Dependabot merges are the owner's), ~~**626**~~ **DONE** (2026-12-05), then **622**, **547**, ~~**606**'s email line~~ **DONE** (2026-12-05), **607**, **623** (by Jan 6), **614**, **589**, **591**, **602**.
 0. ~~**620**~~ (already fixed by #521; first real run Tue Dec 8), ~~**621**~~ **DONE** (2026-12-05), then **622** (lockstep source failures; CCSD 21 at 20/24), **547**, **606**'s email line, **607**, **623** (January "Start something new", by Jan 6), **614**, **589**, **591**, **602**.
@@ -24213,6 +24214,50 @@ email's top with two peer weekend newsletters.
 
      Test: a fixture issue of 700 words reads *"A 3-minute read"*; the
      line appears once.
+
+
+#### Research pass 2026-12-06 (hundred-and-eighty-seventh pass)
+
+Overnight the build loop shipped 628 (*"A 4-minute read…"* now opens the
+email) and 624 for Mount Prospect (the historical society via The Events
+Calendar's REST). 627's Santa-host probes are out. This pass re-reads the
+Dec 10 preview with those changes in, and extends 624 to the other towns'
+heritage groups.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 10 preview, re-read (design/UX)** (`docs/previews/2026-12-10/`, built Dec 6) | Better than Dec 4's. Arlington Heights' **Frostival** (Sat Dec 12, 10 AM, at the historical museum) now makes Don't miss. The Metra train is gone after 618. *Night out* is omitted rather than filled with a kids' craft (619). Des Plaines' *"Youth Commission Holiday Hoopla"* (Santa, crafts, cookies; Sat 1 PM at the library) is listed and on `/santa/`. One fault: Des Plaines' first card is ***"Bourbon 'N Brass Speakeasy: Closed for a Private Party"*** from Des Plaines Theatre, a **venue-closure notice listed as an event**. | A *"closed"* notice in a weekend list is the same class of fault as the *"test"* event (565). It's cheap to catch by title. |
+| **Heritage groups in the other towns** (desplaineshistory.org *Programs → Calendar*, and its past *"Holiday open house"* and *"Oddities night"* pages; ahpd.org's *Arlington Heights Historical Museum* venue page; Patch on the museum's holiday teas and Frostival; Palatine Historical Society, nothing found) | **Des Plaines History Center** runs a public calendar (Squarespace, at `/programs/calendar`). Past entries include a **Members and Community Holiday Open House**, *"Sunday, Dec. 20, 2–4:30 PM, 781 Pearson St."*, year not shown. Squarespace calendars expose an **iCal feed** (`?format=ical`). The **Arlington Heights Historical Museum** is a park-district venue, so its events (Frostival, Banta House holiday teas) already arrive through AHPD's feed. Nothing indexed for Palatine's or Wheeling's societies. | One new first-party source (Des Plaines), one already covered (Arlington Heights). It completes 624 without guesswork. |
+
+#### P1 (new)
+
+629. **Venue-status notices aren't events.** Build loop, in the shared
+     filter (item 565's): drop items whose title says a venue is closed or
+     unavailable, not that something is happening. Match *"closed for a
+     private party"*, *"private event"*, *"closed to the public"*,
+     *"venue closed"*, *"no show tonight"* and *"dark"* as a whole title,
+     case-insensitive, and log each drop. A real event that mentions
+     closing (*"Closing Night Gala"*, *"Closed Captioned Screening"*) is
+     kept.
+
+     Tests: *"Bourbon 'N Brass Speakeasy: Closed for a Private Party"* is
+     gone from the Dec 10 preview and Des Plaines' pages; *"Closing Night
+     Gala"* stays.
+
+#### P2 (new)
+
+630. **The Des Plaines History Center as a source.** Build loop: probe
+     `desplaineshistory.org/programs/calendar?format=ical` (Squarespace's
+     calendar export). If it answers, add it as Des Plaines' heritage
+     source with `default_tags: ["indoor"]`, and its signature annual
+     events (the holiday open house) to `annual_events` when the 2026 page
+     gives the date. Palatine and Wheeling: one probe each for a
+     historical-society events page, then record *"none found"* in their
+     YAML so later passes don't repeat it. Arlington Heights needs nothing:
+     its museum comes through AHPD's feed.
+
+     Tests: a fixture Squarespace iCal yields dated events; a 2014 or
+     2017 event is ignored as past.
 
 
 ## Working agreements for autonomous iteration
