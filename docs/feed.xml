@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 33 of 43 configured sources. 5 sources are shown from their last update, up to 72 hours ago.</description>
-  <lastBuildDate>Sun, 06 Dec 2026 06:01:39 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 39 of 44 configured sources.</description>
+  <lastBuildDate>Sun, 06 Dec 2026 14:03:09 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Culinary: Cookiefest</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-culinary-cookiefest-2026-12-06</link>
@@ -428,21 +428,20 @@ Complete and return a volunteer craft kit by the end of the month to count towar
     <source url="https://desplaines.libnet.info/event/15202446">Des Plaines Public Library — Events</source>
   </item>
   <item>
+    <title>Arlington Heights: Developmental Playgroup at Arlington Heights Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2026-12-08</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2026-12-08</guid>
+    <description>An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2026-12-08/</description>
+    <pubDate>Tue, 08 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2026-12-08/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
     <title>Arlington Heights: Non-Resident Registration</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-non-resident-registration-2026-12-08</link>
     <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-non-resident-registration-2026-12-08</guid>
     <description>Non-resident registration for Winter and Spring programs opens Tuesday, December 8 at 10AM. Check your household’s online profile in advance to ensure you can… Official listing: https://www.ahpd.org/event/non-resident-registration/</description>
     <pubDate>Tue, 08 Dec 2026 10:00:00 +0000</pubDate>
     <source url="https://www.ahpd.org/event/non-resident-registration/">Arlington Heights Park District — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Makerspace Orientations: On-Zoom 2026-2027</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-makerspace-orientations-on-zoom-2026-2027-2026-12-08</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-makerspace-orientations-on-zoom-2026-2027-2026-12-08</guid>
-    <description>Tuesday, December 08 2026 10:00am - 11:30am 
- Interested in using the machines in the brand new Canvas Makerspace? Des Plaines Public Library cardholders must… Official listing: https://desplaines.libnet.info/event/15981573</description>
-    <pubDate>Tue, 08 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/15981573">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>

@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Arlington Heights</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Arlington Heights, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 5 of 7 configured sources. 1 source is shown from its last update, up to 8 hours ago.</description>
-  <lastBuildDate>Sun, 06 Dec 2026 06:01:39 +0000</lastBuildDate>
+  <description>Upcoming events in Arlington Heights, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 7 of 8 configured sources.</description>
+  <lastBuildDate>Sun, 06 Dec 2026 14:03:09 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Culinary: Cookiefest</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-culinary-cookiefest-2026-12-06</link>
@@ -54,12 +54,28 @@
     <source url="https://www.ahml.info/scheduling/reservation/218154">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
+    <title>Arlington Heights: Developmental Playgroup at Arlington Heights Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2026-12-08</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2026-12-08</guid>
+    <description>An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2026-12-08/</description>
+    <pubDate>Tue, 08 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2026-12-08/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
     <title>Arlington Heights: Non-Resident Registration</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-non-resident-registration-2026-12-08</link>
     <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-non-resident-registration-2026-12-08</guid>
     <description>Non-resident registration for Winter and Spring programs opens Tuesday, December 8 at 10AM. Check your household’s online profile in advance to ensure you can… Official listing: https://www.ahpd.org/event/non-resident-registration/</description>
     <pubDate>Tue, 08 Dec 2026 10:00:00 +0000</pubDate>
     <source url="https://www.ahpd.org/event/non-resident-registration/">Arlington Heights Park District — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Developmental Playgroup at Elmhurst Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-elmhurst-library-2026-12-08</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-elmhurst-library-2026-12-08</guid>
+    <description>An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-elmhurst-library/2026-12-08/</description>
+    <pubDate>Tue, 08 Dec 2026 16:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-elmhurst-library/2026-12-08/">C.I.T.Y. of Support — Events</source>
   </item>
   <item>
     <title>Arlington Heights: How to Use Your Android Device</title>
@@ -110,6 +126,14 @@
     <source url="https://www.ahml.info/scheduling/reservation/221911">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
+    <title>Arlington Heights: Developmental Playgroup at Gail Borden Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-gail-borden-library-2026-12-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-gail-borden-library-2026-12-12</guid>
+    <description>This in-person program will be held in the Main Library: Sally Lee Fox &amp; Eagle Rooms. Play and connect with other families who have children in therapy or are… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-gail-borden-library-2/2026-12-12/</description>
+    <pubDate>Sat, 12 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-gail-borden-library-2/2026-12-12/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
     <title>Arlington Heights: Frostival</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-frostival-2026-12-12</link>
     <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-frostival-2026-12-12</guid>
@@ -150,6 +174,14 @@
     <source url="https://www.ahml.info/scheduling/reservation/241097">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
+    <title>Arlington Heights: Developmental Playgroup at the Skokie Public Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-the-skokie-public-library-2026-12-15</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-the-skokie-public-library-2026-12-15</guid>
+    <description>This drop-in inclusive playgroup is for children younger than six who receive or are considering therapy services. Children play while families meet and find… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-the-skokie-public-library-3/2026-12-15/</description>
+    <pubDate>Tue, 15 Dec 2026 10:30:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-the-skokie-public-library-3/2026-12-15/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
     <title>Arlington Heights: Great Moments in Vinyl Gives You The Hits of the Holidays</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-great-moments-in-vinyl-gives-you-the-hits-of-the-holidays-2026-12-15</link>
     <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-great-moments-in-vinyl-gives-you-the-hits-of-the-holidays-2026-12-15</guid>
@@ -158,20 +190,20 @@
     <source url="https://www.metropolisarts.com/event/greatest-hits-in-vinyl-plays-the-hits-of-the-holidays/">Metropolis Performing Arts Centre — Shows</source>
   </item>
   <item>
-    <title>Arlington Heights: Winter Double Feature</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-winter-double-feature-2026-12-16</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-winter-double-feature-2026-12-16</guid>
-    <description>Get out of the cold and join us for a day of 2026's biggest movies. Popcorn and refreshments will be served. Come for one or stay for both. 10 a.m. -… Official listing: https://www.ahml.info/scheduling/reservation/229440</description>
-    <pubDate>Wed, 16 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/229440">Arlington Heights Memorial Library — Events</source>
+    <title>Arlington Heights: Memory Café</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16</guid>
+    <description>The Arlington Heights Memory Café is a free monthly social gathering for individuals living with dementia and a family member, friend or care partner. Each… Official listing: https://www.ahml.info/scheduling/reservation/195055</description>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.ahml.info/scheduling/reservation/195055">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
-    <title>Arlington Heights: Senior Center: Current Events</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17</guid>
-    <description>Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host… Official listing: https://www.ahml.info/scheduling/reservation/233862</description>
+    <title>Arlington Heights: How to Use Your iPad/iPhone's Apps</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17</guid>
+    <description>Explore in-depth many of the default apps available on your iPad or iPhone. Bring your device if you have one. Requirement: Comfortable with the basic… Official listing: https://www.ahml.info/scheduling/reservation/237793</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/233862">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/237793">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
     <title>Arlington Heights: Improv Workshop for Brain Health</title>
@@ -246,12 +278,12 @@
     <source url="https://www.metropolisarts.com/event/the-second-city-nut-cracking-holiday-revue/">Metropolis Performing Arts Centre — Shows</source>
   </item>
   <item>
-    <title>Arlington Heights: Tween Pajama Party</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-tween-pajama-party-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-tween-pajama-party-2026-12-29</guid>
-    <description>Official listing: https://www.ahml.info/scheduling/reservation/227135</description>
+    <title>Arlington Heights: Virtual: Creative Aging: Art with Alayne Hedgehog Meetup</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-virtual-creative-aging-art-with-alayne-hedgehog-meetup-2026-12-29</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-virtual-creative-aging-art-with-alayne-hedgehog-meetup-2026-12-29</guid>
+    <description>Official listing: https://www.ahml.info/scheduling/reservation/233811</description>
     <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.ahml.info/scheduling/reservation/227135">Arlington Heights Memorial Library — Events</source>
+    <source url="https://www.ahml.info/scheduling/reservation/233811">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
     <title>Arlington Heights: Winter Camp Showcase</title>
@@ -278,12 +310,52 @@
     <source url="https://www.ahml.info/scheduling/reservation/196163">Arlington Heights Memorial Library — Events</source>
   </item>
   <item>
+    <title>Arlington Heights: Provider Night</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-provider-night-2027-01-07</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-provider-night-2027-01-07</guid>
+    <description>Use this time on the 1st Thursday of every month (7-8pm) to collaborate with other providers (and stock up on good deals)! No need to RSVP–just stop in! Official listing: https://cityofsupport.org/event/provider-night/2027-01-07/</description>
+    <pubDate>Thu, 07 Jan 2027 19:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/provider-night/2027-01-07/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Developmental Playgroup at Gail Borden Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-gail-borden-library-2027-01-09</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-gail-borden-library-2027-01-09</guid>
+    <description>This in-person program will be held in the Main Library: Sally Lee Fox &amp; Eagle Rooms. Play and connect with other families who have children in therapy or are… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-gail-borden-library-2/2027-01-09/</description>
+    <pubDate>Sat, 09 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-gail-borden-library-2/2027-01-09/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Developmental Playgroup at Arlington Heights Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2027-01-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2027-01-12</guid>
+    <description>An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2027-01-12/</description>
+    <pubDate>Tue, 12 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2027-01-12/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Developmental Playgroup at Elmhurst Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-elmhurst-library-2027-01-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-elmhurst-library-2027-01-12</guid>
+    <description>An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-elmhurst-library/2027-01-12/</description>
+    <pubDate>Tue, 12 Jan 2027 16:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-elmhurst-library/2027-01-12/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
     <title>Arlington Heights: Hello Again: Eric Gutman Sings Neil Diamond</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-hello-again-eric-gutman-sings-neil-diamond-2027-01-17</link>
     <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-hello-again-eric-gutman-sings-neil-diamond-2027-01-17</guid>
     <description>In an electrifying concert full of humor and soul, Broadway performer Eric Gutman (Jersey Boys) authentically rocks the anthemic hits of Neil Diamond. A… Official listing: https://www.metropolisarts.com/event/hello-again-eric-gutman/</description>
     <pubDate>Sun, 17 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://www.metropolisarts.com/event/hello-again-eric-gutman/">Metropolis Performing Arts Centre — Shows</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Developmental Playgroup at the Skokie Public Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-the-skokie-public-library-2027-01-19</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-the-skokie-public-library-2027-01-19</guid>
+    <description>This drop-in inclusive playgroup is for children younger than six who receive or are considering therapy services. Children play while families meet and find… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-the-skokie-public-library-3/2027-01-19/</description>
+    <pubDate>Tue, 19 Jan 2027 10:30:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-the-skokie-public-library-3/2027-01-19/">C.I.T.Y. of Support — Events</source>
   </item>
   <item>
     <title>Arlington Heights: Disney's The Little Mermaid</title>
@@ -294,6 +366,30 @@
     <source url="https://www.metropolisarts.com/event/the-little-mermaid/">Metropolis Performing Arts Centre — Shows</source>
   </item>
   <item>
+    <title>Arlington Heights: Provider Night</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-provider-night-2027-02-04</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-provider-night-2027-02-04</guid>
+    <description>Use this time on the 1st Thursday of every month (7-8pm) to collaborate with other providers (and stock up on good deals)! No need to RSVP–just stop in! Official listing: https://cityofsupport.org/event/provider-night/2027-02-04/</description>
+    <pubDate>Thu, 04 Feb 2027 19:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/provider-night/2027-02-04/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Developmental Playgroup at Arlington Heights Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2027-02-09</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2027-02-09</guid>
+    <description>An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2027-02-09/</description>
+    <pubDate>Tue, 09 Feb 2027 10:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2027-02-09/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Developmental Playgroup at Elmhurst Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-elmhurst-library-2027-02-09</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-elmhurst-library-2027-02-09</guid>
+    <description>An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-elmhurst-library/2027-02-09/</description>
+    <pubDate>Tue, 09 Feb 2027 16:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-elmhurst-library/2027-02-09/">C.I.T.Y. of Support — Events</source>
+  </item>
+  <item>
     <title>Arlington Heights: Creole Stomp</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-creole-stomp-2027-02-09</link>
     <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-creole-stomp-2027-02-09</guid>
@@ -302,84 +398,12 @@
     <source url="https://www.metropolisarts.com/event/creole-stomp-2027/">Metropolis Performing Arts Centre — Shows</source>
   </item>
   <item>
-    <title>Arlington Heights: The Match Game</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-the-match-game-2027-03-03</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-the-match-game-2027-03-03</guid>
-    <description>– March 21, 2027 American Sign Language interpreted performance: March 18, 2027, 7:30 pm Open Captioned performance: March 13, 2027, 2:00 pm A part of our… Official listing: https://www.metropolisarts.com/event/the-match-game/</description>
-    <pubDate>Wed, 03 Mar 2027 00:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/the-match-game/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Methtacular!</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-methtacular-2027-03-08</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-methtacular-2027-03-08</guid>
-    <description>: 7:30 PM Tickets: $25 ABOUT THE SHOW: METHTACULAR! is Steven Strafford’s hilarious, harrowing, and ultimately hopeful autobiographical solo show about… Official listing: https://www.metropolisarts.com/event/methtacular/</description>
-    <pubDate>Mon, 08 Mar 2027 19:30:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/methtacular/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: A Motown Celebration with Chester Gregory</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-a-motown-celebration-with-chester-gregory-2027-03-09</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-a-motown-celebration-with-chester-gregory-2027-03-09</guid>
-    <description>Broadway extraordinaire and recording artist Chester Gregory captivates in a soulful tribute to the legends of Motown. Gregory starred on Broadway as Berry… Official listing: https://www.metropolisarts.com/event/motown-celebration/</description>
-    <pubDate>Tue, 09 Mar 2027 00:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/motown-celebration/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Next Page Productions presents Pete the Cat</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-next-page-productions-presents-pete-the-cat-2027-03-15</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-next-page-productions-presents-pete-the-cat-2027-03-15</guid>
-    <description>A part of Metropolis Family Series March 15 – March 17, 2027, 10:00 am &amp; 12:00 pm March 18, 2027, 10:00 am Sensory-Friendly Show: March 17, 2027, 12:00 pm… Official listing: https://www.metropolisarts.com/event/pete-the-cat-next-page/</description>
-    <pubDate>Mon, 15 Mar 2027 10:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/pete-the-cat-next-page/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: A Rock ‘n’ Roll Tribute – From Elvis to the Beatles featuring The Neverly Brothers</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-a-rock-n-roll-tribute-from-elvis-to-the-beatles-featuring-th-2027-04-03</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-a-rock-n-roll-tribute-from-elvis-to-the-beatles-featuring-th-2027-04-03</guid>
-    <description>The Neverly Brothers concerts take you on a guided musical VIRTUAL TOUR of the birth, near-death, and resurrection of rock n’ roll – from 1955 to 1965. You’ll… Official listing: https://www.metropolisarts.com/event/the-neverly-brothers-2027/</description>
-    <pubDate>Sat, 03 Apr 2027 14:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/the-neverly-brothers-2027/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Rodgers &amp; Hammerstein's Oklahoma</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-rodgers-hammerstein-s-oklahoma-2027-04-28</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-rodgers-hammerstein-s-oklahoma-2027-04-28</guid>
-    <description>– May 30, 2027 **American Sign Language interpreted performance: May 6, 2027, 7:30 pm **Open Captioned performance: May 8, 2027, 2:00 pm A part of our Main… Official listing: https://www.metropolisarts.com/event/oklahoma/</description>
-    <pubDate>Wed, 28 Apr 2027 00:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/oklahoma/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Charlotte's Web</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-charlotte-s-web-2027-05-05</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-charlotte-s-web-2027-05-05</guid>
-    <description>Charlotte’s Web A part of Metropolis Family Series May 5, 2027 – May 29, 2027 American Sign Language interpreted performance: by request Sensory-Friendly… Official listing: https://www.metropolisarts.com/event/charlottes-web/</description>
-    <pubDate>Wed, 05 May 2027 00:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/charlottes-web/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Mulberry Street, A Billy Joel Experience</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-mulberry-street-a-billy-joel-experience-2027-05-24</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-mulberry-street-a-billy-joel-experience-2027-05-24</guid>
-    <description>MULBERRY STREET is the premier Billy Joel tribute! MULBERRY STREET brings the music of the Piano Man to life in an exciting concert led by Chicago pianist and… Official listing: https://www.metropolisarts.com/event/mulberry-street-a-billy-joel-experience-2027/</description>
-    <pubDate>Mon, 24 May 2027 00:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/mulberry-street-a-billy-joel-experience-2027/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Second Hand News: A Tribute to Fleetwood Mac</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-second-hand-news-a-tribute-to-fleetwood-mac-2027-05-24</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-second-hand-news-a-tribute-to-fleetwood-mac-2027-05-24</guid>
-    <description>Second Hand News recreates the experience of seeing Fleetwood Mac in their heyday. Powerful vocals, fiery guitar solos, a dynamic rhythm section, and… Official listing: https://www.metropolisarts.com/event/second-hand-news/</description>
-    <pubDate>Mon, 24 May 2027 00:00:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/second-hand-news/">Metropolis Performing Arts Centre — Shows</source>
-  </item>
-  <item>
-    <title>Arlington Heights: The Four C-Notes: The Premier Four Seasons Tribute</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-the-four-c-notes-the-premier-four-seasons-tribute-2027-05-24</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-the-four-c-notes-the-premier-four-seasons-tribute-2027-05-24</guid>
-    <description>THE FOUR C NOTES are the Midwest’s ONLY tribute recreating the iconic sounds of Frankie Valli and The Four Seasons! Based right here in Chicagoland, THE FOUR… Official listing: https://www.metropolisarts.com/event/the-four-c-notes-2027/</description>
-    <pubDate>Mon, 24 May 2027 19:30:00 +0000</pubDate>
-    <source url="https://www.metropolisarts.com/event/the-four-c-notes-2027/">Metropolis Performing Arts Centre — Shows</source>
+    <title>Arlington Heights: Developmental Playgroup at Gail Borden Library</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-gail-borden-library-2027-02-13</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-gail-borden-library-2027-02-13</guid>
+    <description>This in-person program will be held in the Main Library: Sally Lee Fox &amp; Eagle Rooms. Play and connect with other families who have children in therapy or are… Official listing: https://cityofsupport.org/event/developmental-playgroup-at-gail-borden-library-2/2027-02-13/</description>
+    <pubDate>Sat, 13 Feb 2027 10:00:00 +0000</pubDate>
+    <source url="https://cityofsupport.org/event/developmental-playgroup-at-gail-borden-library-2/2027-02-13/">C.I.T.Y. of Support — Events</source>
   </item>
 </channel>
 </rss>
