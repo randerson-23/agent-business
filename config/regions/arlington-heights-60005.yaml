@@ -82,10 +82,21 @@ sources:
   # address is in Arlington Heights and its next date is within 60 days; recurring races a year out are dropped.
   - name: "RunSignup — races in Arlington Heights"
     type: runsignup
+    # Races within 60 days only: empty for weeks in winter is normal, not a broken source.
+    may_be_empty: true
     url: "https://runsignup.com/Rest/races?format=json&zipcode=60005&radius=5&events=T&results_per_page=100"
     cities: ["Arlington Heights"]
     section: "Races"
     default_tags: ["outdoor"]
+    enabled: true
+  # ROADMAP.md item 627: C.I.T.Y. of Support (therapeutic toys and family programs;
+  # its GENEROC.I.T.Y. shop hosted the sensory-friendly "Gentle Greeting with
+  # Santa" in 2025). Its site runs The Events Calendar with an iCal feed (probe,
+  # 2026-12-06: /all-events/?ical=1 and the tribe REST route).
+  - name: "C.I.T.Y. of Support — Events"
+    type: tribe_events
+    url: "https://cityofsupport.org/all-events/?ical=1"
+    section: "Community Events"
     enabled: true
   - name: "Village of Arlington Heights — News"
     type: html_events

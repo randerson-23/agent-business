@@ -53,11 +53,28 @@ candidates:
   # Item 627: past "Mr. & Mrs. Santa Paws" pet photos on select Saturdays at The
   # Buddy Foundation (65 W. Seegers Rd); the Daily Herald listing is undated, and no
   # 2026 date was found by search (2026-12-06).
-  - name: "Santa Paws photos at The Buddy Foundation"
+  - name: "Pet photos with Santa at The Buddy Foundation"
     organiser: "The Buddy Foundation"
     town: arlington-heights-60005
     category: santa
     organiser_url: "https://thebuddyfoundation.org/"
     found_in: "https://www.dailyherald.com/?p=884151"
     warm_reason: santa_host_past
+    # Probe 2026-12-06: the foundation's own events page, "Photos with Santa",
+    # December 12, 2026, 11:00 am - 3:00 pm.
+    confirmed:
+      date: 2026-12-12
+      time: "11 AM-3 PM"
+      place: "The Buddy Foundation, Arlington Heights"
+      url: "https://www.thebuddyfoundation.org/events/photos-with-santa-4/"
+      confirmed_via: probe
+  # Item 630: the Wheeling Historical Society's "Lollipop Lane" for children each
+  # December, with Santa (society's news page, last updated ~2019; Wheeling Park
+  # District's historical-museum page). No 2026 date found by search (2026-12-06).
+  - name: "Lollipop Lane"
+    organiser: "Wheeling Historical Society"
+    town: wheeling-60090
+    category: santa
+    organiser_url: "https://www.wheelinghistoricalsociety.com/news.htm"
+    found_in: "https://wheelingparkdistrict.com/historical-museum"
     confirmed: null
