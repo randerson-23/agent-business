@@ -120,7 +120,7 @@ PREVIEW ONLY, NOT PART OF THE EMAIL — SUBJECT LINE: {{ subject_line }}
 <tr><td style="padding:0 0 14px 0;"></td></tr>
 {% endfor %}
 
-{% if weather_line or election_line or closures_line or days_off_line or give_line or new_towns or lights_line or giving_tuesday_line or shop_small or winter_reading_line or chanukah_line %}
+{% if winter_outdoors_links or weather_line or election_line or closures_line or days_off_line or give_line or new_towns or lights_line or giving_tuesday_line or shop_small or winter_reading_line or chanukah_line %}
 {# ROADMAP.md items 291, 296, 307: the week's short notices, as plain lines in one card. #}
 <tr>
 <td bgcolor="#ffffff" class="wt-paper" style="background-color:#ffffff; border-radius:12px; padding:14px 22px; font-family:{{ sans }}; font-size:15px; line-height:1.5;">
@@ -133,6 +133,7 @@ PREVIEW ONLY, NOT PART OF THE EMAIL — SUBJECT LINE: {{ subject_line }}
 {% if 'election' in info_keys.show %}{% if election_line %}<div style="padding:3px 0;"><a href="{{ election_line.url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">{{ election_line.text }} &rarr;</a></div>{% endif %}{% endif %}
 {% if 'days_off' in info_keys.show %}{% if days_off_line %}<div style="padding:3px 0;"><a href="{{ days_off_line.url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">{{ days_off_line.text }} &rarr;</a></div>{% endif %}{% endif %}
 {% if 'snow' in info_keys.show %}{% if snow_line %}<div class="wt-ink" style="color:{{ ink }}; padding:3px 0;">{% if snow_day_url %}<a href="{{ snow_day_url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">{{ snow_line }} &rarr;</a>{% else %}{{ snow_line }}{% endif %}</div>{% endif %}{% endif %}
+{% if 'winter_outdoors' in info_keys.show %}{% if winter_outdoors_links %}<div class="wt-ink" style="color:{{ ink }}; padding:3px 0;">⛸ Sledding hills and outdoor rinks: {% for t in winter_outdoors_links %}<a href="{{ t.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ t.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}{% endif %}
 {% if 'winter_reading' in info_keys.show %}{% if winter_reading_line %}<div class="wt-ink" style="color:{{ ink }}; padding:3px 0;"><a href="{{ winter_reading_line.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ winter_reading_line.text }}</a> &rarr;</div>{% endif %}{% endif %}
 {% if 'lights' in info_keys.show %}{% if lights_line %}<div class="wt-ink" style="color:{{ ink }}; padding:3px 0;"><a href="{{ lights_line.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ lights_line.text }}</a> &rarr;</div>{% endif %}{% endif %}
 {% if 'new_towns' in info_keys.show %}{% for n in new_towns %}<div style="padding:3px 0;"><a href="{{ n.url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;"><strong>New:</strong> {{ n.name }} &rarr;</a></div>{% endfor %}{% endif %}
@@ -243,7 +244,7 @@ PREVIEW ONLY, NOT PART OF THE EMAIL — SUBJECT LINE: {{ subject_line }}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>
 <td class="wt-accent" style="font-family:{{ sans }}; font-size:12px; font-weight:600; letter-spacing:1.5px; color:{{ accent }}; padding-bottom:12px;">
-DON'T MISS THIS WEEKEND
+DON'T MISS {% if winter_break %}OVER THE BREAK{% else %}THIS WEEKEND{% endif %}
 </td>
 </tr>
 {% for pick in top_picks %}

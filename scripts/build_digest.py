@@ -8828,7 +8828,24 @@ def headliner_subject(pick: dict, count: int, limit: int = 50) -> str:
     return truncate(candidates[-1], limit)
 
 
-def pick_email_top_picks(blocks: list[dict], limit: int = 3) -> list[dict]:
+def winter_outdoors_email_links(now: datetime) -> list[dict]:
+    """ROADMAP.md item 634: in the winter-break and New Year's issues, one line
+    linking each town's sledding-and-rinks page (item 311) while it's live."""
+    if not winter_outdoors_season(now):
+        return []
+    return [{"name": c["region"]["name"], "url": f"{SITE_BASE_URL}{c['region']['id']}/winter-outdoors/?utm_source=email&utm_campaign=winter"}
+            for c in load_regions() if prepare_winter_outdoors(c, [], now.astimezone(LOCAL_TZ).date())]
+
+
+def is_moved_delivery(now: datetime) -> bool:
+    """Item 633: this issue is a special edition, delivered on a date moved by
+    config/newsletter.yaml's delivery_overrides (Thanksgiving, winter break,
+    New Year's)."""
+    delivery = email_delivery_time(now)
+    return any(moved == delivery for moved in load_delivery_overrides().values())
+
+
+def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2) -> list[dict]:
     """Up to `limit` "Don't miss" events for the top of the combined email,
     at most one per town: the most family-relevant attendable event in each
     town (paid promotions excluded, since they already lead their own town's
@@ -8849,7 +8866,7 @@ def pick_email_top_picks(blocks: list[dict], limit: int = 3) -> list[dict]:
         color = block.get("color", EMAIL_TOWN_COLORS[0][0])
         candidates.append(dict(ranked[0], pick_town=block["region_name"], pick_color=color))
         spare += [dict(e, pick_town=block["region_name"], pick_color=color) for e in ranked[1:]]
-    if len(candidates) < 2:
+    if len(candidates) < min_towns or not candidates:  # item 633: a special edition needs only one town
         return []
     key = lambda e: (not e.get("_headliner", False), e.get("_recurring", False), bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999")  # noqa: E731
     candidates.sort(key=key)
@@ -9051,6 +9068,8 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         }
         if winter_break:
             block["week_groups"] = winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], per_week)
+            # Item 633: Don't miss draws from the whole two-week window, not only its first (Christmas) weekend.
+            block["pick_pool"] = [e for g in winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], 50) for e in g["events"]]
         all_blocks.append(block)
         has_break_events = any(g["events"] for g in block.get("week_groups") or [])
         if not attendable_events and not informational_events and not is_sponsored and not has_break_events:
@@ -9095,7 +9114,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         weeks = winter_break["weeks"]
         span = f"{weeks[0]['start'].strftime('%b')} {weeks[0]['start'].day} \u2013 {weeks[-1]['end'].strftime('%b')} {weeks[-1]['end'].day}"
         winter_break = dict(winter_break, camps=winter_break_camp_line(sections), span=span)
-    top_picks = pick_email_top_picks(region_blocks)
+    special_edition = bool(winter_break) or is_moved_delivery(now)  # item 633: never without picks
+    winter_outdoors_links = winter_outdoors_email_links(now) if special_edition else []  # item 634
+    top_picks = pick_email_top_picks(region_blocks, min_towns=1 if special_edition else 2)
     tonight = select_tonight(sections, now)  # item 497
     new_years_eve = select_new_years_eve(sections, now)  # item 538
     thanksgiving = thanksgiving_morning(sections, now)  # items 510, 512
@@ -9165,8 +9186,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
             "closures": closures_line, "give": build_give_email_line(give or [], now), "shop_small": shop_small_email_block(build_shop_small(sections, now.astimezone(LOCAL_TZ).date()), now),
             "giving_tuesday": giving_tuesday_email_line(now), "chanukah": chanukah_email_line(now), "election": election_day_line(now, email=True), "days_off": days_off_line,
             "snow": weather_line.get("snow") if weather_line else None, "winter_reading": build_winter_reading_email_line(load_winter_reading(email_delivery_time(now).date())),
-            "lights": lights_line, "new_towns": new_towns,
+            "lights": lights_line, "new_towns": new_towns, "winter_outdoors": winter_outdoors_links,
         }),
+        winter_outdoors_links=winter_outdoors_links,  # item 634
         more_url=SITE_BASE_URL + "this-weekend/?utm_source=email&utm_campaign=more",
         give_line=build_give_email_line(give or [], now),
         giving_tuesday_line=giving_tuesday_email_line(now),  # item 534
@@ -9757,7 +9779,10 @@ def closure_agency(source: str, town: str) -> str:
         return f"{town} city offices"
     if low.startswith("village of"):
         return f"{town} village offices"
-    return town
+    if low.startswith("city of") or " city " in f" {low} ":
+        return f"{town} city offices"
+    # Item 634: any other named source ("Des Plaines Theatre") names itself, never a bare town.
+    return name or town
 
 
 def build_closures_email_line(sections: list[dict], now: datetime) -> dict | None:
@@ -9779,7 +9804,7 @@ def build_closures_email_line(sections: list[dict], now: datetime) -> dict | Non
 
 # ROADMAP.md item 561: the information box, most time-critical first; four lines
 # show (weather rides on top as a prefix), the rest fold into "More this week".
-INFO_BOX_PRIORITY = ("closures", "give", "shop_small", "giving_tuesday", "chanukah", "election", "days_off", "snow", "winter_reading", "lights", "new_towns")
+INFO_BOX_PRIORITY = ("closures", "give", "shop_small", "giving_tuesday", "chanukah", "election", "days_off", "snow", "winter_outdoors", "winter_reading", "lights", "new_towns")
 INFO_BOX_MAX = 4
 
 
