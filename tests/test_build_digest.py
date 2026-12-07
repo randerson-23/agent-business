@@ -9096,3 +9096,22 @@ def test_sponsor_page_leads_with_what_a_first_sponsor_buys(tmp_path):
     hist.write_text(json.dumps([{"timestamp": "2026-11-19T01:00:00+00:00", "subject": "A"}, {"timestamp": "2026-11-25T01:00:00+00:00", "subject": "Thanksgiving"},
                                 {"timestamp": "2026-11-26T13:00:00+00:00", "subject": "Thanksgiving"}, {"timestamp": "2026-12-03T01:00:00+00:00", "subject": "B"}]))
     assert build_digest.sponsor_issue_stats(datetime(2026, 12, 7, tzinfo=timezone.utc), hist)["issues_sent"] == 3
+
+
+def test_winter_break_issue_keeps_picks_and_links_winter_pages(monkeypatch):
+    # ROADMAP.md items 633 and 634.
+    now = datetime(2026, 12, 23, 2, tzinfo=timezone.utc)  # the Dec 23 winter-break build
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {date(2026, 12, 24): datetime(2026, 12, 23, 7, 0)})
+    show = {"title": "Winter Camp Showcase", "url": "https://x/show", "date_iso": "2026-12-30T12:00:00", "attendable": True, "tags": ["kid_friendly", "art_culture"]}
+    dance = {"title": "Not-Quite New Year's Dance Party", "url": "https://x/dance", "date_iso": "2026-12-31T10:00:00", "attendable": True, "tags": ["kid_friendly", "free"]}
+    secs = [{"region_name": "Arlington Heights", "region_url": "https://x/arlington-heights-60005/", "weekend_events": [], "upcoming_events": [show, dance], "evergreen": [], "sponsor": None},
+            {"region_name": "Palatine", "region_url": "https://x/palatine-60067/", "weekend_events": [], "upcoming_events": [], "evergreen": [], "sponsor": None}]
+    html = build_digest.render_combined_email_digest(secs, "Dec 25–27", now)
+    assert "DON'T MISS" in html  # the winter-break edition draws picks from the whole window
+    if True:
+        assert "OVER THE BREAK" in html and ("Not-Quite New Year" in html.split("DON'T MISS")[1][:4000] or "Winter Camp Showcase" in html.split("DON'T MISS")[1][:4000])
+    assert build_digest.is_moved_delivery(now)
+    blocks = [{"region_name": "Arlington Heights", "pick_pool": [dict(show, email_when="Wed Dec 30")], "series": set()}]
+    assert build_digest.pick_email_top_picks(blocks) == [] and len(build_digest.pick_email_top_picks(blocks, min_towns=1)) == 1
+    assert "Sledding hills and outdoor rinks" in html and "winter-outdoors/?utm_source=email" in html
+    assert build_digest.closure_agency("Des Plaines Theatre — Events", "Des Plaines") == "Des Plaines Theatre"

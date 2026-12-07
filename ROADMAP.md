@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **633** (the Dec 23 and Dec 30 previews have no Don't miss; draw picks from the whole window), **634** (winter-outdoors line; city offices named in closures), **before Tue Dec 22**. Then **627**, **547**, **623** (by Jan 6), **632**, **635**, **614**, **589**, **591**, **602**.
+0. ~~**633**~~, ~~**634**~~ **DONE** (2026-12-07), **635** (probe out). Then **627**, **547**, **623** (by Jan 6), **632**, **635**, **614**, **589**, **591**, **602**.
 0. ~~**631**~~, ~~**630**~~ (Des Plaines), ~~**622**~~ **DONE** (2026-12-07), then **627**, **547**, **623** (by Jan 6), **632**, **614**, **589**, **591**, **602**.
 0. ~~**629**~~ **DONE**, **627** (Buddy Foundation listed; C.I.T.Y. of Support a source), **630** (round-2 probes out) (2026-12-06), then **622** (details now recorded), **547**, ~~**607**~~ **DONE** (2026-12-06), **623** (by Jan 6), **614**, **589**, **591**, **602**.
 0. **627** (hosts in, probes out **before Fri Dec 11**), ~~**624**~~ (Mount Prospect source in), ~~**628**~~ **DONE** (2026-12-06), then **622**, **547**, **607**, **623** (by Jan 6), **628**, **614**, **589**, **591**, **602**.
@@ -24330,7 +24330,7 @@ six towns.
 
 #### P1 (new)
 
-633. **A two-week issue always has picks.** Build loop:
+633. ✅ **DONE (2026-12-07):** the winter-break edition's towns pick from their whole two-week window (`pick_pool` from all week groups), heading *"DON'T MISS OVER THE BREAK"*, each pick labelled with its day; a special edition (winter break, or any delivery moved by `delivery_overrides`, `is_moved_delivery`) keeps the section with picks from even one town (`min_towns=1`). Regular issues still need two towns. **A two-week issue always has picks.** Build loop:
 
      - In an issue whose window is longer than a weekend (the winter-break
        edition, item 539), draw *Don't miss* from the **whole window**,
@@ -24347,7 +24347,7 @@ six towns.
 
 #### P2 (new)
 
-634. **Winter-break issue: point to winter outdoors; name the city's
+634. ✅ **DONE (2026-12-07):** special editions in Dec–Feb carry *"⛸ Sledding hills and outdoor rinks: <towns>"* in the info box, each linking its `/winter-outdoors/` page. `closure_agency` now names any other source itself (*"Des Plaines Theatre: closed Thu"*) and reads *city offices* for a "City …" source, so no closure line leads with a bare town (except a source with no name at all). **Winter-break issue: point to winter outdoors; name the city's
      closure.** Build loop:
 
      - In the winter-break and New Year's issues, add one information-box
