@@ -104,6 +104,8 @@ commitment.
 | **Annual Partner** ⭐ recommended | $1,200 / year | Site traffic & search presence | A permanent listing on the region's business directory, a spotlight placement inside one relevant seasonal guide, a live SEO backlink, and priority consideration for Editor's Pick. |
 | **Neighborhood Authority** | $5,000 / year, one business per region | Site traffic & search presence | Everything in Annual Partner, held exclusively for your region year-round. Built for real estate and other locally-budgeted categories after neighborhood-level presence, not just leads. |
 
+**New year, new class (Q1).** January is when families sign up for winter sessions, and the Jan 7 – Jan 28 issues carry a "Start something new" block of programs starting in the next two weeks (ROADMAP.md item 623). For fitness studios, tutoring, swim and music lessons, a Starter or an Event Promo on the first session is the fit; same prices as above.
+
 Payment: Venmo/Zelle/check. Annual and month-to-month options — no
 long-term contract on Weekly Spot or Event Promo, cancel anytime.
 

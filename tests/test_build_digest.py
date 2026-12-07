@@ -9115,3 +9115,23 @@ def test_winter_break_issue_keeps_picks_and_links_winter_pages(monkeypatch):
     assert build_digest.pick_email_top_picks(blocks) == [] and len(build_digest.pick_email_top_picks(blocks, min_towns=1)) == 1
     assert "Sledding hills and outdoor rinks" in html and "winter-outdoors/?utm_source=email" in html
     assert build_digest.closure_agency("Des Plaines Theatre — Events", "Des Plaines") == "Des Plaines Theatre"
+
+
+def test_january_issues_list_programs_starting_soon():
+    # ROADMAP.md item 623.
+    ev = lambda t, d: {"title": t, "url": f"https://x/{t[:5]}{d}", "date_iso": f"2027-01-{d:02d}T18:00:00", "attendable": True}  # noqa: E731
+    sec = {"region_name": "Palatine", "region_url": "https://x/palatine-60067/", "weekend_events": [], "evergreen": [], "sponsor": None,
+           "upcoming_events": [ev("Beginner Pottery Class", 12), ev("Beginner Pottery Class", 19), ev("Youth Basketball League", 16),
+                               ev("Chess Club", 30), ev("Story Time", 9)]}
+    jan7 = datetime(2027, 1, 7, 2, tzinfo=timezone.utc)
+    rows = build_digest.select_new_programs([sec], jan7)
+    assert [(r["title"], r["date_label"]) for r in rows] == [("Beginner Pottery Class", "Tue Jan 12"), ("Youth Basketball League", "Sat Jan 16")]
+    assert build_digest.select_new_programs([sec], datetime(2026, 12, 10, 2, tzinfo=timezone.utc)) == []  # a December issue doesn't
+    html = build_digest.render_combined_email_digest([sec], "Jan 8–10", jan7)
+    assert "START SOMETHING NEW" in html and "starts Tue Jan 12" in html
+
+
+def test_sponsor_page_new_year_note_in_season():
+    # ROADMAP.md item 623.
+    assert "New year, new class" in build_digest.render_sponsor_page([], datetime(2027, 1, 10, 18, tzinfo=timezone.utc), list_size=1)
+    assert "New year, new class" not in build_digest.render_sponsor_page([], datetime(2026, 11, 10, 18, tzinfo=timezone.utc), list_size=1)

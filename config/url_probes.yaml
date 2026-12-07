@@ -568,12 +568,3 @@ probes:
     patterns:
       - '(?i)sled(?:ding)?\s+hill[^<]{0,80}'
       - '(?i)(?:outdoor\s+)?ice\s+(?:rink|skating)[^<]{0,80}'
-  # Item 635: Faith in Place once ran winter indoor farmers' markets at First United
-  # Methodist and Our Saviour's Lutheran in Arlington Heights (LocalHarvest, no year).
-  - url: https://www.faithinplace.org/farmers-markets
-    item: 635
-    purpose: Faith in Place - a 2026-27 Arlington Heights winter indoor market (dates, church)?
-    follow: '(?i)market|winter'
-    patterns:
-      - '(?i)arlington heights[^<]{0,160}'
-      - '(?i)(?:winter|indoor)[^<]{0,40}market[^<]{0,120}'
