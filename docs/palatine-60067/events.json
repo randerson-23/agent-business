@@ -2,72 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-06T22:01:18+00:00",
+  "dateModified": "2026-12-07T06:05:22+00:00",
   "numberOfItems": 25,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Pet Pictures with Santa",
-        "startDate": "2026-12-06T10:00:00-06:00",
-        "url": "https://withintenmiles.com/e/2026-12-06-pet-pictures-with-santa/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.saltcreekpd.com/event/pet-pictures-with-santa/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Salt Creek Rural Park District",
-          "url": "https://www.saltcreekpd.com"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-06-pet-pictures-with-santa.png",
-        "description": "We’re offering a chance for your pet to actually meet Santa and have their picture taken by you! Register for your 10-minute time slot as soon as possible –…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "The Festival Chorus Christmas Concert 2026",
-        "startDate": "2026-12-06T15:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-the-festival-chorus-christmas-concert-2026-2026-12-06",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Harper College",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://events.harpercollege.edu/event/the-festival-chorus-christmas-concert-2026",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Harper College",
-          "url": "https://events.harpercollege.edu"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "The Harper College Community Music Center presents THE FESTIVAL CHORUS CHRISTMAS CONCERT 2026 at the Harper College Performing Arts Center. Experiemce the…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Kindergarten Spotlight at Immanuel Palatine",
@@ -97,7 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -121,7 +61,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Graphic Arts Design & Technology - Fall Portfolio Show & Photo Showcase",
@@ -151,7 +91,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Paint & Craft Night",
@@ -181,7 +121,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Allegro Community Chorus Holiday Concert",
@@ -211,7 +151,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -241,7 +181,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "American Legion Santa Breakfast",
@@ -271,7 +211,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -301,12 +241,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Fremd Booster Club Holiday Craft Fair",
         "startDate": "2026-12-12T09:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-fremd-booster-club-holiday-craft-fair-2026-12-12",
+        "url": "https://withintenmiles.com/e/2026-12-12-fremd-booster-club-holiday-craft-fair/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -325,14 +265,14 @@
           "name": "Village of Palatine",
           "url": "https://www.palatine.il.us"
         },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-12-fremd-booster-club-holiday-craft-fair.png",
         "description": "Holiday craft fair at Fremd High School - Free admission, free parking and free shuttles https://www.palatine.il.us/calendar.aspx?EID=2310",
         "isAccessibleForFree": true
       }
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Breakfast with Santa",
@@ -362,7 +302,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Cookie Walk - also Santa & Christmas Treasures",
@@ -392,7 +332,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Christmas Fair",
@@ -422,7 +362,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "The Harper Piano Ensemble Concert",
@@ -453,7 +393,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "St. Paul Musical Christmas Program",
@@ -483,7 +423,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Open Tot Play",
@@ -513,7 +453,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "MPAC Japanese 2027 ACCESS Information Session",
@@ -537,7 +477,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "MPAC Russian 2027 ACCESS Information Session",
@@ -561,7 +501,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -585,7 +525,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "MPAC Ukrainian 2027 ACCESS Information Session",
@@ -609,7 +549,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Harp Twins Rockin' Christmas hosted by The Rotary Club of Palatine",
@@ -639,7 +579,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Tales for Tots",
@@ -670,7 +610,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Holiday Puzzle Palooza",
@@ -700,7 +640,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -726,6 +666,66 @@
         },
         "image": "https://withintenmiles.com/og/palatine-60067.png",
         "description": "1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+        "@type": "Event",
+        "name": "St. Paul United Church Christmas Pageant",
+        "startDate": "2026-12-20T10:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-st-paul-united-church-christmas-pageant-2026-12-20",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Village of Palatine",
+          "url": "https://www.palatine.il.us"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "https://www.palatine.il.us/calendar.aspx?EID=2342"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 25,
+      "item": {
+        "@type": "Event",
+        "name": "Service of Remembrance and Hope",
+        "startDate": "2026-12-20T16:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-service-of-remembrance-and-hope-2026-12-20",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Village of Palatine",
+          "url": "https://www.palatine.il.us"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "A special Christmas service especially for those who are grieving https://www.palatine.il.us/calendar.aspx?EID=2304"
       }
     }
   ]

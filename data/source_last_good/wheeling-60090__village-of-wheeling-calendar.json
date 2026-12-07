@@ -1,14 +1,6 @@
 {
- "fetched_at": "2026-12-06T22:01:18+00:00",
+ "fetched_at": "2026-12-07T06:05:22+00:00",
  "items": [
-  {
-   "date": "20261206T140000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2241",
-   "end_date": "20261206T170000",
-   "title": "Lollipop Lane",
-   "uid": "2241",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
   {
    "date": "20261207T180000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2238",
@@ -479,6 +471,14 @@
    "end_date": "20270811T235900",
    "title": "Plan Commission Meeting",
    "uid": "2145",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20270816T183000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2169",
+   "end_date": "20270816T235900",
+   "title": "Village Board Regular Meeting",
+   "uid": "2169",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

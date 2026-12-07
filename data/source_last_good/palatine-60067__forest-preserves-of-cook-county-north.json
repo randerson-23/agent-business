@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-06T22:01:18+00:00",
+ "fetched_at": "2026-12-07T06:05:22+00:00",
  "items": [
-  {
-   "date": "20261206T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261206T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-06/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261208T100000",
    "detail": "Nature stories, crafts, and activities. Children ages 3-6 w/ adult.",
@@ -167,17 +156,6 @@
    "venue_name": "River Trail Nature Center"
   },
   {
-   "date": "20261220T133000",
-   "detail": "Join a guided walk to learn about wildlife while looking for tracks and evidence of animals.",
-   "end_date": "20261220T133000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Winter Wildlife Walk",
-   "url": "https://fpdcc.com/event/winter-wildlife-walk/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
    "date": "20261220T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
    "end_date": "20261220T150000",
@@ -187,28 +165,6 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-20/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261220T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261220T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-20/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261220T150000",
-   "detail": "Remove invasives and celebrate the solstice. Ages 8 & up w/ adult. High schoolers may earn service hours.",
-   "end_date": "20261220T180000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Solstice Restoration Workday",
-   "url": "https://fpdcc.com/event/solstice-restoration-workday/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
   },
   {
    "date": "20261221T070000",
@@ -656,6 +612,50 @@
    "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-03/",
    "venue_city": "Lemont",
    "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270103T083000",
+   "detail": "Drop in to join the Crabtree Nature Photographers’ Meetup Group to explore the grounds and capture nature. Meet in the parking lot.",
+   "end_date": "20270103T083000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Crabtree Photography Meetups",
+   "url": "https://fpdcc.com/event/crabtree-photography-meetups-2/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270103T130000",
+   "detail": "Enjoy a self-guided scavenger hunt and look for signs of animals and plant life. Followed by snacks around a campfire.",
+   "end_date": "20270103T143000",
+   "lat": 41.89324535,
+   "lon": -87.82630546,
+   "title": "Family Winter Scavenger Hunt & Campfire",
+   "url": "https://fpdcc.com/event/family-winter-scavenger-hunt-campfire/",
+   "venue_city": "River Forest",
+   "venue_name": "Trailside Museum of Natural History"
+  },
+  {
+   "date": "20270103T130000",
+   "detail": "Enjoy a fresh start to the new year by practicing mindfulness with journal writing.",
+   "end_date": "20270103T130000",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "New Year Nature Journaling",
+   "url": "https://fpdcc.com/event/new-year-nature-journaling/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270103T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270103T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-03/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

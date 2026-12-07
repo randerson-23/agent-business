@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Mount Prospect — Within Ten",
-  "dateModified": "2026-12-06T22:01:18+00:00",
+  "dateModified": "2026-12-07T06:05:22+00:00",
   "numberOfItems": 35,
   "itemListElement": [
     {
@@ -600,7 +600,7 @@
         "@type": "Event",
         "name": "Winter Wonderland",
         "startDate": "2026-12-11T16:30:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-winter-wonderland-2026-12-11",
+        "url": "https://withintenmiles.com/e/2026-12-11-winter-wonderland/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -619,7 +619,7 @@
           "name": "Mount Prospect Park District",
           "url": "https://www.mppd.org"
         },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-11-winter-wonderland.png",
         "description": "Winter Wonderland – Free Family Event 4:30-5:00 PM Sensory Friendly 5:00-7:00 PM Open House Step into the Jingle Bell Spirit and let the magic of the season…",
         "isAccessibleForFree": true
       }

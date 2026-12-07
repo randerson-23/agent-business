@@ -1,12 +1,6 @@
 {
- "fetched_at": "2026-12-06T22:01:18+00:00",
+ "fetched_at": "2026-12-07T06:05:22+00:00",
  "items": [
-  {
-   "date": "2026-12-06",
-   "detail": "",
-   "title": "Culinary: Cookiefest",
-   "url": "https://www.ahml.info/scheduling/reservation/237334"
-  },
   {
    "date": "2026-12-07",
    "detail": "",
@@ -28,8 +22,8 @@
   {
    "date": "2026-12-10",
    "detail": "",
-   "title": "How to Use Your iPad/iPhone",
-   "url": "https://www.ahml.info/scheduling/reservation/237783"
+   "title": "Senior Center: Current Events",
+   "url": "https://www.ahml.info/scheduling/reservation/233861"
   },
   {
    "date": "2026-12-11",
@@ -70,14 +64,14 @@
   {
    "date": "2026-12-17",
    "detail": "",
-   "title": "How to Use Your iPad/iPhone's Apps",
-   "url": "https://www.ahml.info/scheduling/reservation/237793"
+   "title": "Senior Center: Current Events",
+   "url": "https://www.ahml.info/scheduling/reservation/233862"
   },
   {
    "date": "2026-12-18",
    "detail": "",
-   "title": "Improv Workshop for Brain Health",
-   "url": "https://www.ahml.info/scheduling/reservation/195035"
+   "title": "Senior Center: Travelogue",
+   "url": "https://www.ahml.info/scheduling/reservation/233834"
   },
   {
    "date": "2026-12-19",
@@ -360,6 +354,12 @@
    "detail": "",
    "title": "Digitize It: Reel to Reel Film",
    "url": "https://www.ahml.info/scheduling/reservation/237780"
+  },
+  {
+   "date": null,
+   "detail": "",
+   "title": "Culinary: Cookiefest",
+   "url": "https://www.ahml.info/scheduling/reservation/237346"
   }
  ],
  "source": "Arlington Heights Memorial Library — Events"
