@@ -617,7 +617,8 @@ def fetch_tribe_events(
     if failure_info is not None:
         failure_info["route"] = "list_ics"
     got = fetch_ics(url, limit, failure_info=failure_info)
-    if got is None and _is_connection_failure(failure_info if failure_info is not None else err):
+    last = failure_info if failure_info is not None else (err or {})
+    if got is None and _is_connection_failure(last) and "Timeout" in str(last.get("exception_class") or ""):
         # ROADMAP.md item 622: the five Events-Calendar park districts time out
         # (ConnectTimeout) on the same builds, together; a short wait and one more
         # try rides out a passing network blip without hammering the hosts.
