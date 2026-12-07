@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-07T06:05:22+00:00",
-  "numberOfItems": 27,
+  "dateModified": "2026-12-07T14:02:44+00:00",
+  "numberOfItems": 28,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -255,6 +255,37 @@
       "position": 9,
       "item": {
         "@type": "Event",
+        "name": "Improv Comedy Winter Showcase 2026",
+        "startDate": "2026-12-09T19:00:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-improv-comedy-winter-showcase-2026-2026-12-09",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Metropolis Performing Arts Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL",
+            "streetAddress": "111 W Campbell Street"
+          }
+        },
+        "sameAs": "https://www.metropolisarts.com/event/improv-comedy-winter-showcase-2026/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Metropolis Performing Arts Centre",
+          "url": "https://www.metropolisarts.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Wednesday, December 9, 2026 | 7:00 pm Metropolis Performing Arts Centre Tickets: Pay-What-You-Will ABOUT THE SHOW: Hey! Hey you! Yeah, you! Is this warm…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "Event",
         "name": "Senior Center: Current Events",
         "startDate": "2026-12-10",
         "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-10",
@@ -283,7 +314,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Baby Play Time",
@@ -314,7 +345,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -344,7 +375,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Games & Gab",
@@ -375,7 +406,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Developmental Playgroup at Gail Borden Library",
@@ -405,7 +436,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Frostival",
@@ -435,7 +466,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "A Christmas Carol - Main Stage",
@@ -466,7 +497,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Finals Study Lounge",
@@ -497,7 +528,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Stay & Play",
@@ -528,7 +559,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Rescheduled: Social Worker in the Library",
@@ -559,7 +590,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Developmental Playgroup at the Skokie Public Library",
@@ -590,7 +621,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Great Moments in Vinyl Gives You The Hits of the Holidays",
@@ -621,7 +652,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Backing Up Your Data with Google Drive and iCloud",
@@ -652,43 +683,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
-      "item": {
-        "@type": "Event",
-        "name": "Senior Center: Current Events",
-        "startDate": "2026-12-17",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233862",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
-      }
-    },
-    {
-      "@type": "ListItem",
       "position": 23,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Travelogue",
-        "startDate": "2026-12-18",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-18",
+        "name": "How to Use Your iPad/iPhone's Apps",
+        "startDate": "2026-12-17",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -702,19 +702,50 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233834",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237793",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Drop in and join us for a presentation about Hong Kong Live (50 minutes). Rich Godin presents on his past travel to Hong Kong. This program is held in person…"
+        "description": "Explore in-depth many of the default apps available on your iPad or iPhone. Bring your device if you have one. Requirement: Comfortable with the basic…"
       }
     },
     {
       "@type": "ListItem",
       "position": 24,
+      "item": {
+        "@type": "Event",
+        "name": "Improv Workshop for Brain Health",
+        "startDate": "2026-12-18T10:00:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-improv-workshop-for-brain-health-2026-12-18",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights Memorial Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL",
+            "streetAddress": "500 N. Dunton Ave."
+          }
+        },
+        "sameAs": "https://www.ahml.info/scheduling/reservation/195035",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arlington Heights Memorial Library",
+          "url": "https://www.ahml.info"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Improvisational theater exercises, Improv, is increasingly being used to improve the wellbeing of adults. Attend this workshop and engage in exercises aimed…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Family Gingerbread House Decorating - SOLD OUT",
@@ -744,7 +775,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Beginning ESL",
@@ -775,7 +806,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Winter Express Storytime Train - SOLD OUT",
@@ -805,7 +836,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Сторітайм українською | Ukrainian Language Storytime",
