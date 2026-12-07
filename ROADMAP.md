@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **633** (the Dec 23 and Dec 30 previews have no Don't miss; draw picks from the whole window), **634** (winter-outdoors line; city offices named in closures), **before Tue Dec 22**. Then **627**, **547**, **623** (by Jan 6), **632**, **635**, **614**, **589**, **591**, **602**.
 0. ~~**631**~~, ~~**630**~~ (Des Plaines), ~~**622**~~ **DONE** (2026-12-07), then **627**, **547**, **623** (by Jan 6), **632**, **614**, **589**, **591**, **602**.
 0. ~~**629**~~ **DONE**, **627** (Buddy Foundation listed; C.I.T.Y. of Support a source), **630** (round-2 probes out) (2026-12-06), then **622** (details now recorded), **547**, ~~**607**~~ **DONE** (2026-12-06), **623** (by Jan 6), **614**, **589**, **591**, **602**.
 0. **627** (hosts in, probes out **before Fri Dec 11**), ~~**624**~~ (Mount Prospect source in), ~~**628**~~ **DONE** (2026-12-06), then **622**, **547**, **607**, **623** (by Jan 6), **628**, **614**, **589**, **591**, **602**.
@@ -24312,6 +24313,63 @@ camp were added, so this pass reads `/sponsor/` as a local business owner.
 
      Test: each pitch is 150 words or fewer, and the outreach batch's
      emails match their prospect's reason.
+
+
+#### Research pass 2026-12-07 (hundred-and-eighty-ninth pass)
+
+Overnight the build loop shipped 631 (`/sponsor/` leads small), 622 (a
+timeout retry for the park districts) and 630 for Des Plaines. 627 and
+632 are open. This pass re-reads the two holiday previews with sixteen
+days to go, and checks whether any winter farmers' market runs inside the
+six towns.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The winter-break and New Year's previews lost their picks (design/UX)** (`docs/previews/2026-12-23/` and `2026-12-30/`, built Dec 7; `2026-12-10/` for comparison) | **Neither the Dec 23 nor the Dec 30 preview has a *"Don't miss"* section any more.** Dec 10's still does. The winter-break issue goes from the information box and camps straight to *"Did you go?"* and *Night out*. Its likely cause: since 610 untagged the Second City revue, nothing in the **first** weekend (Dec 25–27, Christmas) qualifies, and the section is skipped rather than drawn from the two-week window, which has the Winter Camp Showcase (Dec 30), AHML's *"Not-Quite New Year's Dance Party"* (Dec 31) and Winter Nature Day. The closures line still reads *"**Des Plaines:** Closed for the Christmas Holiday Thu"* next to *"Des Plaines library: closed Thu–Fri"*: 612 named the library but not the city offices. The issue also never points to the **sledding and rinks pages** (311), which is the obvious winter-break link. | These are the two biggest issues of the season: twelve days of break and the New Year's weekend. Without picks, the top of the email is all logistics. |
+| **Winter farmers' markets near the six towns** (Choose Chicago's Wicker Park indoor market series; Patch's and the Sun-Times' 2026 suburban market guides; WBEZ's 2025 suburban guide; LocalHarvest's *Faith in Place Winter Farmers Markets*; Evanston's indoor market) | Only **Palatine's** winter market (1st and 3rd Saturdays, through Apr 30) is in the six towns and already listed. Arlington Heights, Mount Prospect and Wheeling run outdoor seasons only (May–Oct). **Faith in Place** once ran winter indoor markets at **First United Methodist** and **Our Saviour's Lutheran** in Arlington Heights; the LocalHarvest listing shows no year. Wicker Park and Evanston are outside ten miles. | One lead worth one probe; otherwise the current coverage is complete. |
+
+#### P1 (new)
+
+633. **A two-week issue always has picks.** Build loop:
+
+     - In an issue whose window is longer than a weekend (the winter-break
+       edition, item 539), draw *Don't miss* from the **whole window**,
+       not only its first weekend, labelling each pick with its day
+       (*"Wed Dec 30"*).
+     - In any issue, when fewer than two events qualify, widen to the
+       whole window before omitting the section, and never omit it from a
+       special edition.
+     - Christmas Day and closed-day events stay excluded (item 565).
+
+     Tests: the Dec 23 and Dec 30 previews each have *Don't miss* with 2–3
+     picks; with only Dec 30–31 events qualifying, the Dec 23 picks are
+     those, labelled by day.
+
+#### P2 (new)
+
+634. **Winter-break issue: point to winter outdoors; name the city's
+     closure.** Build loop:
+
+     - In the winter-break and New Year's issues, add one information-box
+       line: *"⛸ Sledding hills and outdoor rinks in every town →"*,
+       linking each town's `/winter-outdoors/` page (311), and AHPD's rink
+       status when the Rainout Line has one.
+     - The closure label for a village or city source reads *"Des Plaines
+       city offices"* (or *"Village of Palatine offices"*), matching
+       612's agency names for libraries and park districts.
+
+     Tests: the Dec 23 preview has the winter-outdoors line; no closure
+     line starts with a bare town name.
+
+#### P3 (new)
+
+635. **Probe Faith in Place's winter markets.** One probe of Faith in
+     Place's markets page for a 2026–27 Arlington Heights indoor market
+     (First United Methodist, Our Saviour's Lutheran). List it only with a
+     first-party 2026–27 date. Otherwise record *"none this season"* in
+     `config/seasonal_candidates.yaml`.
+
+     Test: no listing without a 2026–27 date.
 
 
 ## Working agreements for autonomous iteration
