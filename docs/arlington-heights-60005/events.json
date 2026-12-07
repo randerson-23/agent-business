@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-07T14:02:44+00:00",
+  "dateModified": "2026-12-07T19:54:43+00:00",
   "numberOfItems": 28,
   "itemListElement": [
     {
@@ -286,9 +286,9 @@
       "position": 10,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Current Events",
+        "name": "How to Use Your iPad/iPhone",
         "startDate": "2026-12-10",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-10",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-2026-12-10",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -302,14 +302,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233861",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237783",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
+        "description": "Learn to use your device’s settings, apps, web browser and much more. Bring your iPad or iPhone if you have one. We strive to host inclusive, accessible…"
       }
     },
     {
@@ -655,9 +655,9 @@
       "position": 22,
       "item": {
         "@type": "Event",
-        "name": "Backing Up Your Data with Google Drive and iCloud",
+        "name": "Memory Café",
         "startDate": "2026-12-16",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -671,14 +671,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237791",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/195055",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Learn about the different ways you can back up photos, videos, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…"
+        "description": "The Arlington Heights Memory Café is a free monthly social gathering for individuals living with dementia and a family member, friend or care partner. Each…"
       }
     },
     {
