@@ -4512,6 +4512,7 @@ def render_sponsor_page(
     return template.render(
         year_round_tiers=year_round,
         small_first=small_first,
+        new_year_note=(today.month in (1, 2, 3) or (today.month == 12 and today.day >= 15)),  # item 623
         launch_line=launch_line,
         sample_holiday=SAMPLE_HOLIDAY_LISTING,
         founding=(dict(offer, mailto_url=build_contact_mailto_url(contact_email, "Founding Event Promo", FOUNDING_PROMO_FIELDS)) if (offer := founding_offer(founding_promos_used, today)) else None),
@@ -8828,6 +8829,41 @@ def headliner_subject(pick: dict, count: int, limit: int = 50) -> str:
     return truncate(candidates[-1], limit)
 
 
+_NEW_PROGRAM = re.compile(r"\b(?:class(?:es)?|lessons?|session|series|league|club|course|workshop series|program begins|bootcamp)\b", re.IGNORECASE)
+NEW_PROGRAMS_WINDOW = ((1, 7), (1, 28))  # item 623: issues delivered Jan 7 - Jan 28
+NEW_PROGRAMS_DAYS = 14
+
+
+def select_new_programs(sections: list[dict], now: datetime, limit: int = 6, per_town: int = 2) -> list[dict]:
+    """ROADMAP.md item 623: "Start something new" in the January issues: winter
+    programs (class, lessons, session, series, league, club...) whose first
+    listed date falls in the two weeks after delivery, one row per program
+    (its earliest date), up to `per_town` per town and `limit` in all. Empty
+    outside Jan 7 - Jan 28 deliveries."""
+    delivery = email_delivery_time(now).date()
+    (m1, d1), (m2, d2) = NEW_PROGRAMS_WINDOW
+    if not (date(delivery.year, m1, d1) <= delivery <= date(delivery.year, m2, d2)):
+        return []
+    end = delivery + timedelta(days=NEW_PROGRAMS_DAYS)
+    out = []
+    for sec in sections:
+        firsts: dict[str, tuple] = {}
+        for e in sec.get("upcoming_events") or []:
+            title = e.get("title") or ""
+            if not _NEW_PROGRAM.search(title) or e.get("online") or e.get("date_conflict") or not e.get("url") or is_service_listing(title):
+                continue
+            day = _event_day(e)
+            if day is None or day < delivery:
+                continue
+            key = " ".join(_title_words(title, keep_order=True))
+            if key not in firsts or day < firsts[key][0]:
+                firsts[key] = (day, e)
+        picked = sorted((v for v in firsts.values() if v[0] <= end), key=lambda v: (v[0], v[1].get("title") or ""))[:per_town]
+        out += [{"town": sec["region_name"], "title": display_title(e["title"]), "url": e["url"], "date_label": f"{d.strftime('%a %b')} {d.day}", "_day": d} for d, e in picked]
+    out.sort(key=lambda r: (r["_day"], r["town"]))
+    return out[:limit]
+
+
 def winter_outdoors_email_links(now: datetime) -> list[dict]:
     """ROADMAP.md item 634: in the winter-break and New Year's issues, one line
     linking each town's sledding-and-rinks page (item 311) while it's live."""
@@ -9189,6 +9225,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
             "lights": lights_line, "new_towns": new_towns, "winter_outdoors": winter_outdoors_links,
         }),
         winter_outdoors_links=winter_outdoors_links,  # item 634
+        new_programs=select_new_programs(sections, now),  # item 623
         more_url=SITE_BASE_URL + "this-weekend/?utm_source=email&utm_campaign=more",
         give_line=build_give_email_line(give or [], now),
         giving_tuesday_line=giving_tuesday_email_line(now),  # item 534
