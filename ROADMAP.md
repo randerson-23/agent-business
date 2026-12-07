@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **637** (a complete archive: 4 issues missing; subjects readable), **636** (family dances: registration matcher now, page from Jan 1, probes from Dec 15), then **627**, **547**, **632**, **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**633**~~, ~~**634**~~ **DONE** (2026-12-07), ~~**635**~~, ~~**623**~~ **DONE** (2026-12-07). Then **627**, **547**, **632**, **614**, **589**, **591**, **602**.
 0. ~~**631**~~, ~~**630**~~ (Des Plaines), ~~**622**~~ **DONE** (2026-12-07), then **627**, **547**, **623** (by Jan 6), **632**, **614**, **589**, **591**, **602**.
 0. ~~**629**~~ **DONE**, **627** (Buddy Foundation listed; C.I.T.Y. of Support a source), **630** (round-2 probes out) (2026-12-06), then **622** (details now recorded), **547**, ~~**607**~~ **DONE** (2026-12-06), **623** (by Jan 6), **614**, **589**, **591**, **602**.
@@ -24370,6 +24371,68 @@ six towns.
      `config/seasonal_candidates.yaml`.
 
      Test: no listing without a 2026–27 date.
+
+
+#### Research pass 2026-12-07, evening (hundred-and-ninetieth pass)
+
+Today the build loop cleared 623 (January's *"Start something new"*),
+633, 634 and 635: both holiday issues have picks again and link the
+winter-outdoors pages. The queue is down to 627, 547, 632 and the parked
+or seasonal items. That's thin, so this pass looks further out, at the
+**February–March family calendar**, the next stretch the email has to
+fill, and at the public archive.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Daddy-daughter and mother-son dances** (searches across the six towns' park districts for 2027 daddy-daughter and 2026 mother-son dances; Glen Ellyn PD's *"Enchanted Evening"*, formerly Daddy Daughter Dance, Feb 6 2026; Wildwood PD, Feb 6 2026; out-of-state city pages marked *"SOLD OUT"* or *"tickets sell out quickly, not available at the door"*) | A suburban park-district staple: **daddy-daughter dances around Valentine's weekend** (Feb), **mother-son dances in spring** (Mar–May). Registration opens weeks ahead, and the dances routinely **sell out**. None of the six districts' 2027 pages is indexed yet. The roadmap mentions these dances once and has no item. | A dated, sell-out family event with an early registration window is exactly what the *Sign-ups* block (597) and registration days (460) exist for. It's also a strong search term each January (*"daddy daughter dance Arlington Heights"*). |
+| **Lunar New Year and Valentine's weekend, 2027** (calendar: Lunar New Year falls on **Sat Feb 6, 2027**; Valentine's Day on **Sun Feb 14**) | Libraries here run Lunar New Year crafts and performances. Valentine's weekend carries the dances and family crafts. The roadmap has Lunar New Year twice, in passing, and Valentine's not at all. | Two February hooks for the subject line and Don't miss, in a month with no school breaks or big civic events. |
+| **The public archive, read as a visitor (design/UX)** (`docs/issues/index.html`; `data/send_history.json`; `data/issues/`) | It lists **8 issues** (Oct 15 – Dec 3) under *"Every weekly email, exactly as it was sent"*, but `send_history.json` records **12 issues** from **Sep 17**. The first four (Sep 17 – Oct 8) have no stored HTML. Entries show only the subject line, including an all-caps one (*"ITALIAN BRED: A CELEBRATION OF FAMILY, CULTURE &… + 51 more"*), and no weekend dates. | The archive is the trust page item 626 now links from every signup form. *"Every weekly email"* that is missing a third of them, with a shouted subject, undercuts it. |
+
+#### P2 (new)
+
+636. **Family dances, 2027: catch registration early.** Build loop:
+
+     - Add *daddy-daughter*, *father-daughter*, *mother-son*, *family
+       dance*, *Valentine dance* and *sweetheart dance* to the
+       registration-days matcher (items 328 and 460), so each district's
+       dance shows in *Sign-ups this week and next* the week registration
+       opens, and as *"register by"* when a deadline is given.
+     - From Jan 1, a page `/family-dances/` lists each town's 2027 dances
+       (date, ages, registration date, sold-out status per item 618),
+       sourced to the district's own page. Noindex until three towns have
+       one (item 516).
+     - Probe each district's registration system (WebTrac, RecDesk,
+       ActiveNet, TeamSideline as item 460 found) for the 2027 listings
+       from Dec 15.
+
+     Tests: a fixture *"Daddy Daughter Dance — registration opens Jan 5"*
+     reaches the sign-ups block that week; a sold-out dance reads *"Sold
+     out"* and isn't a pick.
+
+637. **A complete, readable archive.** Build loop:
+
+     - Backfill the four missing issues (Sep 17, Sep 24, Oct 1, Oct 8)
+       from Buttondown's API (`/v1/emails/{id}`, body and subject) into
+       `data/issues/`, so the archive matches *"every weekly email"*.
+     - Each archive entry shows the weekend it covered and the count
+       (*"Dec 4–6 · 45 things"*) under its subject. Subjects go through
+       `display_title` (*"Italian Bred: A Celebration of Family, Culture
+       &…"*).
+
+     Tests: the archive lists 12 issues (the Nov 26 repeat excluded, per
+     613); no entry is in all capitals.
+
+#### P3 (new)
+
+638. **February hooks: Lunar New Year and Valentine's weekend.** For the
+     Feb 4 and Feb 11, 2027 issues, add *"Lunar New Year"* (Sat Feb 6) and
+     *"Valentine's weekend"* as occasion matchers for the subject and
+     Don't miss (item 222's occasion lead), so library celebrations and
+     dances lead those issues when the feeds carry them. No event is
+     invented; with none in the feeds, nothing changes.
+
+     Test: a fixture library *"Lunar New Year Celebration"* on Feb 6 leads
+     the Feb 4 preview's subject.
 
 
 ## Working agreements for autonomous iteration
