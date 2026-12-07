@@ -260,7 +260,11 @@
 
   <section class="block">
     <h2>Placements &amp; pricing</h2>
+    {% if small_first %}
+    <p style="color: var(--muted); font-size: 13.5px; margin: 0 0 14px;">Start small: an Event Promo puts one event first for $20, a Starter runs three weeks, and a Welcome sponsor sits on your town's New to Town guide. Year-round memberships are at the end.</p>
+    {% else %}
     <p style="color: var(--muted); font-size: 13.5px; margin: 0 0 14px;">Annual Partner is the flagship option — a permanent listing, guide placement, and SEO backlink that work for you year-round instead of needing to be renewed every week. Prefer to start smaller? Weekly Spot and Event Promo get you the same recommendation on a shorter commitment.</p>
+    {% endif %}
     <div class="tier-grid">
       {% for tier in tiers %}
       <div class="tier{{ ' recommended' if tier.recommended else '' }}"{% if tier.anchor %} id="{{ tier.anchor }}"{% endif %}>
@@ -294,6 +298,20 @@
       </div>
       {% endfor %}
     </div>
+    {% if year_round_tiers %}
+    <h3 style="margin: 22px 0 10px;">For a year-round presence</h3>
+    <div class="tier-grid">
+      {% for tier in year_round_tiers %}
+      <div class="tier"{% if tier.anchor %} id="{{ tier.anchor }}"{% endif %}>
+        <h3>{{ tier.name }}</h3>
+        <div class="price">{{ tier.price }}</div>
+        {% if tier.gated_by %}<div class="gated-by">Value grows with: {{ tier.gated_by }}</div>{% endif %}
+        <p class="detail">{{ tier.detail }}</p>
+        {% if tier.buy_url %}<p style="margin: 12px 0 0;"><a class="cta" href="{{ tier.buy_url }}" rel="noopener">Buy now &rarr;</a></p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
     <p class="note" style="margin-top: 12px;">{{ payment_line }} Annual and month-to-month options — no long-term contract on Weekly Spot or Event Promo, cancel anytime.</p>
     <p class="note" style="margin-top: 8px;">Every town also has a free weekly events block that agents, HOAs and churches paste into their own newsletters, credited to Within Ten: <a href="{{ hub_url }}share/">see how it works</a>.</p>
     <p class="note" style="margin-top: 8px;"><strong>Founding partner rate:</strong> the first 3 businesses per region get 25% off Annual Partner or Neighborhood Authority, held for your first two years, in exchange for a short testimonial and permission to name you as a founding partner. Ask when you reach out how many spots remain in your region.</p>

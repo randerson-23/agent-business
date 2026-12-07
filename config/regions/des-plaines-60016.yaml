@@ -78,6 +78,16 @@ region:
   # editors_pick_url: "https://www.dppl.org/"
 
 sources:
+  # ROADMAP.md item 630: the Des Plaines History Center (781 Pearson St.) runs the
+  # town's heritage events (holiday open house, coffee talks, Winter Fair). Its
+  # Squarespace calendar's JSON lists upcoming events (probe, 2026-12-06).
+  - name: "Des Plaines History Center — Events"
+    type: squarespace_events
+    url: "https://desplaineshistory.org/programs/calendar?format=json"
+    section: "Community Events"
+    default_tags: ["indoor"]
+    venue_name: "Des Plaines History Center"
+    enabled: true
   # ROADMAP.md items 519/520: the Forest Preserves of Cook County's north-region programmes (nature
   # centres, story trails, animal encounters; mostly free, all winter). One REST response serves every
   # town; each event is kept only by the town nearest its venue, within ten miles, with the distance shown.

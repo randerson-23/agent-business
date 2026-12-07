@@ -4170,6 +4170,24 @@ SAMPLE_HOLIDAY_LISTING = format_holiday_listing(
 )
 
 
+SMALL_FIRST_ORDER = ("event_promo", "starter", "welcome", "weekly_spot", "holiday")  # item 631
+YEAR_ROUND_TIERS = ("Annual Partner", "Neighborhood Authority")
+
+
+def order_sponsor_tiers(tiers: list[dict], small_first: bool) -> tuple[list[dict], list[dict]]:
+    """ROADMAP.md item 631: while the list is small, the page leads with what a
+    first sponsor buys today (Event Promo, Starter, Welcome sponsor, then Weekly
+    Spot, and the Holiday listing in its window) and closes with the year-round
+    memberships, unbadged. Same prices and text."""
+    if not small_first:
+        return tiers, []
+    rank = {k: i for i, k in enumerate(SMALL_FIRST_ORDER)}
+    year = [dict(t, recommended=False, detail=re.sub(r"\s*[—-]\s*the flagship membership", "", t.get("detail") or "")) for t in tiers if t["name"] in YEAR_ROUND_TIERS]
+    rest = [t for t in tiers if t["name"] not in YEAR_ROUND_TIERS]
+    rest.sort(key=lambda t: rank.get(t.get("payment_key") or "", len(rank)))
+    return rest, year
+
+
 def holiday_tier_visible(tier: dict, today: date) -> bool:
     season = tier.get("season")
     if not season:
@@ -4338,7 +4356,14 @@ def sponsor_issue_stats(now: datetime, path: Path | None = None) -> dict:
         history = json.loads((path or ROOT / "data" / "send_history.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"issues_sent": 0, "issues_since": None}
-    days = sorted(h["timestamp"][:10] for h in history if isinstance(h, dict) and str(h.get("timestamp") or "")[:10] <= now.date().isoformat())
+    sent = sorted((h for h in history if isinstance(h, dict) and str(h.get("timestamp") or "")[:10] <= now.date().isoformat()), key=lambda h: h["timestamp"])
+    days, last = [], None
+    for h in sent:  # item 631: an issue sent again within four days (Nov 26) counts once
+        day = date.fromisoformat(h["timestamp"][:10])
+        if last and h.get("subject") == last[1] and (day - last[0]).days <= REPEAT_ISSUE_DAYS:
+            continue
+        days.append(day.isoformat())
+        last = (day, h.get("subject"))
     since = datetime.fromisoformat(days[0]).strftime("%b %-d, %Y") if days else None
     return {"issues_sent": len(days), "issues_since": since}
 
@@ -4482,7 +4507,11 @@ def render_sponsor_page(
     ]
     apply_reader_rate(tiers, reader_rate_prices(reader_rate, list_size, weekly_spot_price))  # item 549
     launch_line = apply_launch_rate(tiers, launch_rate, list_size)  # item 487
+    small_first = list_size is None or list_size < AUDIENCE_MIN_SUBSCRIBERS  # item 631
+    tiers, year_round = order_sponsor_tiers(tiers, small_first)
     return template.render(
+        year_round_tiers=year_round,
+        small_first=small_first,
         launch_line=launch_line,
         sample_holiday=SAMPLE_HOLIDAY_LISTING,
         founding=(dict(offer, mailto_url=build_contact_mailto_url(contact_email, "Founding Event Promo", FOUNDING_PROMO_FIELDS)) if (offer := founding_offer(founding_promos_used, today)) else None),

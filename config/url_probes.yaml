@@ -568,18 +568,3 @@ probes:
     patterns:
       - '(?i)sled(?:ding)?\s+hill[^<]{0,80}'
       - '(?i)(?:outdoor\s+)?ice\s+(?:rink|skating)[^<]{0,80}'
-  # Item 630, round 2 (Dec 6): desplaineshistory.org/programs/calendar?format=ical
-  # answered HTML; Wheeling Historical Society's news page links Lollipop Lane's own
-  # site. Ask Squarespace for the collection's JSON, and Lollipop Lane for 2026.
-  - url: https://desplaineshistory.org/programs/calendar?format=json
-    item: 630
-    purpose: Des Plaines History Center - Squarespace calendar JSON (upcoming items with startDate?)
-    patterns:
-      - '"title":"[^"]{0,80}"'
-      - '"startDate":\d{10,13}'
-  - url: https://www.lollipop-lane.org/
-    item: 630
-    purpose: Lollipop Lane (Wheeling Historical Society) - 2026 date, time and place?
-    patterns:
-      - '(?i)(?:December|Dec\.?)\s+\d{1,2}(?:st|nd|rd|th)?,?\s*(?:2026)?[^<]{0,100}'
-      - '(?i)santa[^<]{0,100}'

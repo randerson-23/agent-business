@@ -24,8 +24,10 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from html import unescape
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlparse, urlsplit
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -580,6 +582,9 @@ def _is_connection_failure(info: dict | None) -> bool:
     return bool(info) and info.get("status_code") is None and bool(info.get("exception_class"))
 
 
+TRIBE_CONNECT_RETRY_WAIT = 20
+
+
 def fetch_tribe_events(
     url: str, limit: int = MAX_ITEMS_PER_SOURCE, *, failure_info: dict | None = None, today: date | None = None, **_ignored
 ) -> list[dict] | None:
@@ -611,7 +616,19 @@ def fetch_tribe_events(
             logger.info("Events Calendar REST route unavailable for %s: %s", base, exc)
     if failure_info is not None:
         failure_info["route"] = "list_ics"
-    return fetch_ics(url, limit, failure_info=failure_info)
+    got = fetch_ics(url, limit, failure_info=failure_info)
+    last = failure_info if failure_info is not None else (err or {})
+    if got is None and _is_connection_failure(last) and "Timeout" in str(last.get("exception_class") or ""):
+        # ROADMAP.md item 622: the five Events-Calendar park districts time out
+        # (ConnectTimeout) on the same builds, together; a short wait and one more
+        # try rides out a passing network blip without hammering the hosts.
+        logger.info("Events Calendar %s: connection timed out; one more try in %ds", base, TRIBE_CONNECT_RETRY_WAIT)
+        time.sleep(TRIBE_CONNECT_RETRY_WAIT)
+        if failure_info is not None:
+            failure_info.clear()
+            failure_info["route"] = "list_ics_retry"
+        got = fetch_ics(url, limit, failure_info=failure_info)
+    return got
 
 class _EventLinkExtractor(HTMLParser):
     """Very small best-effort scraper: pulls <a> text/href pairs that look
@@ -1368,7 +1385,39 @@ def fetch_rainoutline(dnis: str, want: "re.Pattern[str]") -> list[dict] | None:
     return out
 
 
+def fetch_squarespace_events(url: str, limit: int = MAX_ITEMS_PER_SOURCE, *, failure_info: dict | None = None, **_ignored) -> list[dict] | None:
+    """ROADMAP.md item 630: a Squarespace events collection's JSON
+    (`<collection>?format=json`): its "upcoming" list, each with a title, a
+    `startDate` in epoch milliseconds, a `fullUrl` path and an HTML excerpt.
+    Past items are never read. None on a transport or parse failure."""
+    try:
+        resp = _get(url)
+        data = resp.json()
+        items = data.get("upcoming")
+        if items is None:  # some collections only give "items"; keep the future ones
+            items = [i for i in data.get("items") or [] if (i.get("startDate") or 0) / 1000 >= time.time() - 86400]
+        base = f"{urlparse(resp.url).scheme}://{urlparse(resp.url).netloc}"
+        out = []
+        for it in items or []:
+            start = it.get("startDate")
+            title = (it.get("title") or "").strip()
+            if not (title and isinstance(start, (int, float))):
+                continue
+            when = datetime.fromtimestamp(start / 1000, tz=timezone.utc).astimezone(ZoneInfo("America/Chicago"))
+            excerpt = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", it.get("excerpt") or ""))).strip()
+            link = it.get("fullUrl") or ""
+            out.append({"title": title, "date": when.replace(tzinfo=None).isoformat(timespec="seconds"),
+                        "url": _resolve_url(base + "/", link) if link else url, "detail": excerpt})
+        out.sort(key=lambda e: e["date"])
+        return out[:limit]
+    except Exception as exc:  # noqa: BLE001 - fail soft by design
+        logger.warning("Squarespace events fetch failed for %s: %s", url, exc)
+        _record_failure(exc, failure_info)
+        return None
+
+
 FETCHERS = {
+    "squarespace_events": fetch_squarespace_events,  # item 630
     "rss": fetch_rss,
     "ics": fetch_ics,
     "tribe_events": fetch_tribe_events,  # item 465

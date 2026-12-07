@@ -1315,3 +1315,38 @@ def test_tribe_venues_reads_venue_and_coordinates(monkeypatch):
     items = fetchers.fetch_tribe_venues("https://fpdcc.com/wp-json/tribe/events/v1/events?categories=north")
     assert items[0]["venue_name"] == "Crabtree Nature Center" and items[0]["lat"] == 42.1117 and items[0]["date"] == "20261121T100000"
     assert items[0]["detail"] == "Free. Ages 2-6."
+
+
+def test_tribe_events_retries_once_after_a_connect_timeout(monkeypatch):
+    # ROADMAP.md item 622: the park districts' shared ConnectTimeout.
+    import fetchers
+    calls, slept = [], []
+    monkeypatch.setattr(fetchers, "_tribe_months", lambda base, today, limit: (None, {"exception_class": "ConnectTimeout", "status_code": None}))
+
+    def ics(url, limit, failure_info=None):
+        calls.append(url)
+        if len(calls) == 1:
+            failure_info.update(exception_class="ConnectTimeout", status_code=None)
+            return None
+        return [{"title": "Skate", "date": "20261212", "url": "https://x/s", "detail": ""}]
+    monkeypatch.setattr(fetchers, "fetch_ics", ics)
+    monkeypatch.setattr(fetchers.time, "sleep", lambda s: slept.append(s))
+    info: dict = {}
+    got = fetchers.fetch_tribe_events("https://www.mppd.org/?post_type=tribe_events&ical=1", failure_info=info)
+    assert got and len(calls) == 2 and slept == [fetchers.TRIBE_CONNECT_RETRY_WAIT] and info["route"] == "list_ics_retry"
+
+
+def test_squarespace_events_reads_upcoming_items(monkeypatch):
+    # ROADMAP.md item 630: the Des Plaines History Center's calendar JSON.
+    import fetchers
+
+    class R:
+        url = "https://desplaineshistory.org/programs/calendar?format=json"
+
+        def json(self):
+            return {"upcoming": [{"title": "Winter Fair", "startDate": 1765645200000, "fullUrl": "/programs/calendar/2026-winter-fair", "excerpt": "<p>Crafts &amp; cocoa.</p>"},
+                                 {"title": "", "startDate": 1765645200000}], "past": [{"title": "Old talk", "startDate": 1400000000000}]}
+    monkeypatch.setattr(fetchers, "_get", lambda url: R())
+    [e] = fetchers.fetch_squarespace_events(R.url)
+    assert e["title"] == "Winter Fair" and e["url"] == "https://desplaineshistory.org/programs/calendar/2026-winter-fair"
+    assert e["detail"] == "Crafts & cocoa." and e["date"].startswith("2025-12-13")
