@@ -165,7 +165,8 @@ def test_render_sponsor_page_uses_mailto_cta_when_contact_email_configured():
 
 
 def test_render_sponsor_page_marks_annual_partner_recommended():
-    html = build_digest.render_sponsor_page([], datetime.now(timezone.utc))
+    # From 50 subscribers (item 631); below that the small products lead, unbadged.
+    html = build_digest.render_sponsor_page([], datetime.now(timezone.utc), list_size=60)
     assert 'class="tier recommended"' in html
     assert "Recommended" in html
 
@@ -9079,3 +9080,19 @@ def test_failure_details_keep_the_real_error_not_the_route(monkeypatch):
     monkeypatch.setitem(build_digest.FETCHERS, "stub", ok)
     build_digest.fetch_region_sections(cfg, transport_failure_details=details)
     assert "r:S" not in details  # a success clears it, and never records {"route": ...} as an error
+
+
+def test_sponsor_page_leads_with_what_a_first_sponsor_buys(tmp_path):
+    # ROADMAP.md item 631.
+    import re
+    html = build_digest.render_sponsor_page([], datetime(2026, 12, 7, 12, tzinfo=timezone.utc), list_size=1)
+    names = re.findall(r"<h3>([^<]+)</h3>", html)
+    assert names[:3] == ["Event Promo", "Starter: 3 weeks", "Welcome sponsor"]
+    assert "For a year-round presence" in html and html.index("For a year-round presence") < html.index("Neighborhood Authority")
+    assert "flagship" not in html and 'class="tier recommended"' not in html
+    late = build_digest.render_sponsor_page([], datetime(2026, 12, 16, 12, tzinfo=timezone.utc), list_size=1)
+    assert "Holiday listing" not in re.findall(r"<h3>([^<]+)</h3>", late)
+    hist = tmp_path / "h.json"
+    hist.write_text(json.dumps([{"timestamp": "2026-11-19T01:00:00+00:00", "subject": "A"}, {"timestamp": "2026-11-25T01:00:00+00:00", "subject": "Thanksgiving"},
+                                {"timestamp": "2026-11-26T13:00:00+00:00", "subject": "Thanksgiving"}, {"timestamp": "2026-12-03T01:00:00+00:00", "subject": "B"}]))
+    assert build_digest.sponsor_issue_stats(datetime(2026, 12, 7, tzinfo=timezone.utc), hist)["issues_sent"] == 3
