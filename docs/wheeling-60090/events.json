@@ -2,320 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Wheeling — Within Ten",
-  "dateModified": "2026-12-07T22:02:47+00:00",
-  "numberOfItems": 61,
+  "dateModified": "2026-12-08T06:09:14+00:00",
+  "numberOfItems": 55,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "High School Volunteer Kits",
-        "startDate": "2026-12-07T09:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-high-school-volunteer-kits-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/16988573",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 07 2026 9:00am - 9:00pm \n Bag pickup: 9 am-9 pm \nComplete and return a volunteer craft kit by the end of the month to count towards one hour…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Stitch Together Meet-Up",
-        "startDate": "2026-12-07T13:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-stitch-together-meet-up-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17045752",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 07 2026 1:00pm - 3:00pm \n If your craft of choice uses needles or hooks, this group is for you. Bring your knit, crochet, embroidery or cross…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Tech Assistance / Assistencia de Tech",
-        "startDate": "2026-12-07T15:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-tech-assistance-assistencia-de-tech-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17115985",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 07 2026 3:00pm - 3:45pm \n Have a basic question about your mobile device or computer? We can help. \n¿Tiene alguna pregunta básica sobre su…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "K9 Reading Buddies",
-        "startDate": "2026-12-07T16:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-k9-reading-buddies-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17139127",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 07 2026 4:00pm - 5:00pm \n Read a story to a licensed therapy dog in the library. Siblings and caregivers are asked to wait outside the…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "Holiday Napkins",
-        "startDate": "2026-12-07T17:30:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-holiday-napkins-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17138246",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 07 2026 5:30pm - 6:45pm \n Use our sublimation printer and heat press to customize a holiday dinner napkin."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Santa on Your Street - Day 1",
-        "startDate": "2026-12-07T18:00:00-06:00",
-        "url": "https://withintenmiles.com/e/2026-12-07-santa-on-your-street-day-1/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.wheelingil.gov/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Wheeling",
-          "url": "https://www.wheelingil.gov"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-07-santa-on-your-street-day-1.png",
-        "description": "https://www.wheelingil.gov/calendar.aspx?EID=2238"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "Village Board Regular Meeting",
-        "startDate": "2026-12-07T18:30:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-village-board-regular-meeting-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.wheelingil.gov/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Wheeling",
-          "url": "https://www.wheelingil.gov"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "https://www.wheelingil.gov/calendar.aspx?EID=2006"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "item": {
-        "@type": "Event",
-        "name": "Dungeons And Dragons",
-        "startDate": "2026-12-07T19:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-dungeons-and-dragons-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/16988054",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 07 2026 7:00pm - 8:00pm \n If youre an expert or just starting out, join us for some D&D. Bring your own character sheet or pick up a…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 9,
-      "item": {
-        "@type": "Event",
-        "name": "Genealogy Interest Group Meeting",
-        "startDate": "2026-12-07T19:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-genealogy-interest-group-meeting-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/18006782",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 07 2026 7:00pm - 8:30pm \n Join this informal group in a collaborative setting to explore library databases, research your family tree and…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 10,
-      "item": {
-        "@type": "Event",
-        "name": "Tenant Rights",
-        "startDate": "2026-12-07T19:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-tenant-rights-2026-12-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17211777",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 07 2026 7:00pm - 8:00pm \n Allison Keller, Housing Outreach Coordinator from North Suburban Legal Aid Clinic, presents on tenant rights, the…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Small Serendipity",
@@ -345,7 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Noisy Time",
@@ -376,7 +68,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Wildlife Connections",
@@ -406,7 +98,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Rise & Read Morning Book Discussion",
@@ -437,7 +129,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Eastern European Dessert",
@@ -468,7 +160,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Paper Craft Happy Hour",
@@ -499,7 +191,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Cooking 101: Mug Pizza",
@@ -530,7 +222,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Spanish Conversation Practice | At the Branch",
@@ -561,7 +253,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 2",
@@ -591,7 +283,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "'Tis the Season",
@@ -622,38 +314,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
-      "item": {
-        "@type": "Event",
-        "name": "Resume Review & Career Coaching Appointments",
-        "startDate": "2026-12-08T18:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-resume-review-career-coaching-appointments-2026-12-08",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17102018",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 08 2026 6:00pm - 7:00pm \n Kickstart your career with a one-hour resume review with a career specialist. Resume Review and Career Coaching…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 22,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "12/9/26 Agenda-Special BOFPC",
@@ -683,7 +344,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Knitting for Beginners",
@@ -714,7 +375,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Office Hours w/ Cook County Clerk's Office",
@@ -745,7 +406,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Watercolor Secret Techniques",
@@ -776,7 +437,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Chess Club",
@@ -807,7 +468,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 3",
@@ -837,7 +498,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Google Docs",
@@ -869,7 +530,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Chat & Play Cafe",
@@ -900,7 +561,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "12/10/26 REVISED Agenda-Special BOFPC",
@@ -930,7 +591,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "An Offer You Can't Refuse",
@@ -961,7 +622,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 4",
@@ -991,7 +652,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Coloring Club",
@@ -1022,7 +683,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Rage Room - Kind of",
@@ -1053,7 +714,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -1084,7 +745,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -1115,7 +776,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Movie Matinee: Michael (2026)",
@@ -1146,7 +807,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Family Craft Fridays | At The Branch",
@@ -1177,7 +838,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -1207,7 +868,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Santa on Your Street - Day 5",
@@ -1237,7 +898,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Chats & Food",
@@ -1268,7 +929,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Dungeons & Dragons Adults",
@@ -1299,7 +960,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Evening Owl Prowl",
@@ -1329,7 +990,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -1359,7 +1020,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "What’s On The Menu?",
@@ -1389,7 +1050,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "After Hours Finals Night Study Session",
@@ -1420,7 +1081,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Guided Wildlife Sketching: Coyote",
@@ -1450,7 +1111,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance",
@@ -1481,7 +1142,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Lollipop Lane",
@@ -1511,7 +1172,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "After Hours Finals Night Study Session",
@@ -1542,7 +1203,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "New Year's Celebration Kit",
@@ -1573,7 +1234,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Holiday Napkins",
@@ -1604,7 +1265,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Paint and Steep Tea",
@@ -1635,7 +1296,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Office Hours with IL State Representative Mary Beth Canty",
@@ -1666,7 +1327,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -1697,7 +1358,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Plan Commission Meeting",
@@ -1727,7 +1388,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Office Hours with Congressman Brad Schneider's Office",
@@ -1758,7 +1419,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Office Hours IL State Treasurer Michael Frerich's Office",
@@ -1789,7 +1450,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Holiday Cookie Decorating | At the Branch",
@@ -1820,7 +1481,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Super Saturday: Magician Bill Cook",
@@ -1851,7 +1512,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Winter Wildlife Walk",
@@ -1877,6 +1538,160 @@
         },
         "image": "https://withintenmiles.com/og/wheeling-60090.png",
         "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join a guided walk to learn about wildlife while looking for tracks and evidence of animals."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 51,
+      "item": {
+        "@type": "Event",
+        "name": "My Grown Up And Me: Little Chefs",
+        "startDate": "2026-12-21T10:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-my-grown-up-and-me-little-chefs-2026-12-21",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17045831",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Monday, December 21 2026 10:00am - 10:45am \n Stir up some fun with storytime followed by hands-on cooking of a related recipe."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 52,
+      "item": {
+        "@type": "Event",
+        "name": "Village Board Regular Meeting",
+        "startDate": "2026-12-21T18:30:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-village-board-regular-meeting-2026-12-21",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Wheeling, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.wheelingil.gov/calendar.aspx?CID=14",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Village of Wheeling",
+          "url": "https://www.wheelingil.gov"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "https://www.wheelingil.gov/calendar.aspx?EID=2161"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 53,
+      "item": {
+        "@type": "Event",
+        "name": "Scrooge Through the Years",
+        "startDate": "2026-12-21T19:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-scrooge-through-the-years-2026-12-21",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/16724013",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Monday, December 21 2026 7:00pm - 8:00pm \n Join Film Historian Dr. Annette Bochenek as she presents various classic adaptations of A Christmas Carol,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 54,
+      "item": {
+        "@type": "Event",
+        "name": "Genealogy Interest Group Meeting",
+        "startDate": "2026-12-21T19:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-genealogy-interest-group-meeting-2026-12-21",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17101503",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Monday, December 21 2026 7:00pm - 8:30pm \n Join this informal group in a collaborative setting to explore library databases, research your family tree and…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 55,
+      "item": {
+        "@type": "Event",
+        "name": "Let It Snow Wood Painting",
+        "startDate": "2026-12-21T19:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-let-it-snow-wood-painting-2026-12-21",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17101534",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Monday, December 21 2026 7:00pm - 8:30pm \n Join Erin Theiss, owner of Create with Erin, in painting a winter folk art scene on a rustic piece of wood to…"
       }
     }
   ]

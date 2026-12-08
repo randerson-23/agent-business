@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-07T22:02:47+00:00",
+ "fetched_at": "2026-12-08T06:09:14+00:00",
  "items": [
   {
    "date": "20261208T100000",
@@ -165,17 +165,6 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-20/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261221T070000",
-   "detail": "Join us to explore the grounds before or after hours to capture nature. Meet at exhibit building.",
-   "end_date": "20261221T070000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Crabtree Photography",
-   "url": "https://fpdcc.com/event/crabtree-photography/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
   },
   {
    "date": "20261221T100000",
@@ -645,6 +634,17 @@
    "url": "https://fpdcc.com/event/new-year-nature-journaling/",
    "venue_city": "Lemont",
    "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270103T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270103T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-03/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
   },
   {
    "date": "20270103T150000",

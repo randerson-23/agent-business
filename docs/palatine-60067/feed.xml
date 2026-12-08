@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 34 of 39 configured sources. 1 source is shown from its last update, up to 2 hours ago.</description>
-  <lastBuildDate>Mon, 07 Dec 2026 22:02:47 +0000</lastBuildDate>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 35 of 39 configured sources.</description>
+  <lastBuildDate>Tue, 08 Dec 2026 06:09:14 +0000</lastBuildDate>
   <item>
     <title>Palatine: Kindergarten Spotlight at Immanuel Palatine</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-kindergarten-spotlight-at-immanuel-palatine-2026-12-09</link>
@@ -166,14 +166,6 @@
     <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
   </item>
   <item>
-    <title>Palatine: Crabtree Photography</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-crabtree-photography-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-crabtree-photography-2026-12-21</guid>
-    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Join us to explore the grounds before or after hours to capture nature. Meet at exhibit… Official listing: https://fpdcc.com/event/crabtree-photography/</description>
-    <pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/crabtree-photography/">Forest Preserves of Cook County — north</source>
-  </item>
-  <item>
     <title>Palatine: Winter Play Date</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-winter-play-date-2026-12-28</link>
     <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winter-play-date-2026-12-28</guid>
@@ -284,6 +276,14 @@
     <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. An afternoon book club for adults at beautiful Crabtree Nature Center. Join Barrington Area… Official listing: https://fpdcc.com/event/prairie-pages-book-club/</description>
     <pubDate>Tue, 19 Jan 2027 13:00:00 +0000</pubDate>
     <source url="https://fpdcc.com/event/prairie-pages-book-club/">Forest Preserves of Cook County — north</source>
+  </item>
+  <item>
+    <title>Palatine: Crabtree Photography</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-crabtree-photography-2027-01-20</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-crabtree-photography-2027-01-20</guid>
+    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Join us to explore the grounds before or after hours to capture nature. Meet at exhibit… Official listing: https://fpdcc.com/event/crabtree-photography-2/</description>
+    <pubDate>Wed, 20 Jan 2027 15:00:00 +0000</pubDate>
+    <source url="https://fpdcc.com/event/crabtree-photography-2/">Forest Preserves of Cook County — north</source>
   </item>
   <item>
     <title>Palatine: Baby Buds</title>
