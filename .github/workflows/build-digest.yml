@@ -42,6 +42,12 @@ on:
 permissions:
   contents: write
 
+# Dec 7 21:55: the daily build and a merge's build ran together and the second
+# one's rebase conflicted on generated pages. Builds now queue instead.
+concurrency:
+  group: build-digest
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -78,7 +84,8 @@ jobs:
         run: |
           git config user.name "local-planner-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/ data/event_pages.json data/bing_hashes.json data/indexnow_key.json data/link_candidates.json data/source_health.json data/weekend_signal.json data/source_transport_failures.json data/weekend_signal_history.json data/source_transport_failure_details.json data/source_completeness.json data/indexnow_log.json data/source_last_good/ data/source_failure_window.json data/indexnow_hashes.json data/weekly_feed_history.json data/warm_hosts.json data/promo_appearances.json data/candidate_regions.json data/source_horizon.json data/date_checks.json OUTREACH_PROSPECTS.md OUTREACH_BATCH.md SHARE_NOTE.md
+          GEN_PATHS="docs/ data/event_pages.json data/bing_hashes.json data/indexnow_key.json data/link_candidates.json data/source_health.json data/weekend_signal.json data/source_transport_failures.json data/weekend_signal_history.json data/source_transport_failure_details.json data/source_completeness.json data/indexnow_log.json data/source_last_good/ data/source_failure_window.json data/indexnow_hashes.json data/weekly_feed_history.json data/warm_hosts.json data/promo_appearances.json data/candidate_regions.json data/source_horizon.json data/date_checks.json OUTREACH_PROSPECTS.md OUTREACH_BATCH.md SHARE_NOTE.md"
+          git add $GEN_PATHS
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
@@ -101,7 +108,15 @@ jobs:
               fi
               echo "Push rejected (attempt $attempt) - another workflow pushed to main first. Rebasing and retrying."
               git fetch origin main
-              git rebase origin/main
+              if ! git rebase -X theirs origin/main; then
+                # A generated file both runs rewrote and one deleted can't be
+                # rebased: take main as it is and re-commit only this build's
+                # generated paths (the working tree's source files are not added).
+                git rebase --abort
+                git reset -q --mixed origin/main
+                git add -A $GEN_PATHS
+                git diff --cached --quiet || git commit -q -m "Auto-build region digests [skip ci]"
+              fi
               attempt=$((attempt + 1))
             done
           fi
