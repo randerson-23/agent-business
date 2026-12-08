@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Wheeling — Within Ten",
-  "dateModified": "2026-12-08T14:02:51+00:00",
-  "numberOfItems": 55,
+  "dateModified": "2026-12-08T18:46:15+00:00",
+  "numberOfItems": 54,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -1268,37 +1268,6 @@
       "position": 42,
       "item": {
         "@type": "Event",
-        "name": "Paint and Steep Tea",
-        "startDate": "2026-12-15T14:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-paint-and-steep-tea-2026-12-15",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17997017",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 15 2026 2:00pm - 4:00pm \n Reserved for Adult Indian Trails Library cardholders only. Join us for a monthly painting program with teaching…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 43,
-      "item": {
-        "@type": "Event",
         "name": "Office Hours with IL State Representative Mary Beth Canty",
         "startDate": "2026-12-15T15:30:00-06:00",
         "url": "https://withintenmiles.com/wheeling-60090/#ev-office-hours-with-il-state-representative-mary-beth-canty-2026-12-15",
@@ -1327,7 +1296,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -1358,7 +1327,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Plan Commission Meeting",
@@ -1388,7 +1357,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Office Hours with Congressman Brad Schneider's Office",
@@ -1419,7 +1388,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Office Hours IL State Treasurer Michael Frerich's Office",
@@ -1450,7 +1419,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Holiday Cookie Decorating | At the Branch",
@@ -1481,7 +1450,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Super Saturday: Magician Bill Cook",
@@ -1512,7 +1481,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Winter Wildlife Walk",
@@ -1542,7 +1511,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "My Grown Up And Me: Little Chefs",
@@ -1573,7 +1542,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Village Board Regular Meeting",
@@ -1603,7 +1572,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Scrooge Through the Years",
@@ -1634,7 +1603,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Genealogy Interest Group Meeting",
@@ -1665,7 +1634,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Let It Snow Wood Painting",

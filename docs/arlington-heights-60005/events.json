@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-08T14:02:51+00:00",
+  "dateModified": "2026-12-08T18:46:15+00:00",
   "numberOfItems": 27,
   "itemListElement": [
     {
@@ -593,9 +593,9 @@
       "position": 20,
       "item": {
         "@type": "Event",
-        "name": "Winter Double Feature",
-        "startDate": "2026-12-16T10:00:00-06:00",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-winter-double-feature-2026-12-16",
+        "name": "Memory Café",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -609,14 +609,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/229440",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/195055",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Get out of the cold and join us for a day of 2026's biggest movies. Popcorn and refreshments will be served. Come for one or stay for both. 10 a.m. -…"
+        "description": "The Arlington Heights Memory Café is a free monthly social gathering for individuals living with dementia and a family member, friend or care partner. Each…"
       }
     },
     {

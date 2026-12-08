@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Wheeling</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 39 of 45 configured sources. 2 sources are shown from their last update, up to 8 hours ago.</description>
-  <lastBuildDate>Tue, 08 Dec 2026 14:02:51 +0000</lastBuildDate>
+  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 35 of 45 configured sources. 5 sources are shown from their last update, up to 12 hours ago.</description>
+  <lastBuildDate>Tue, 08 Dec 2026 18:46:15 +0000</lastBuildDate>
   <item>
     <title>Wheeling: Small Serendipity</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-small-serendipity-2026-12-08</link>
@@ -364,15 +364,6 @@ Hoopla or another library app? Talk… Official listing: https://indiantrails.li
     <source url="https://indiantrails.libnet.info/event/17138242">Indian Trails Public Library — Events</source>
   </item>
   <item>
-    <title>Wheeling: Paint and Steep Tea</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-paint-and-steep-tea-2026-12-15</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-paint-and-steep-tea-2026-12-15</guid>
-    <description>Tuesday, December 15 2026 2:00pm - 4:00pm 
- Reserved for Adult Indian Trails Library cardholders only. Join us for a monthly painting program with teaching… Official listing: https://indiantrails.libnet.info/event/17997017</description>
-    <pubDate>Tue, 15 Dec 2026 14:00:00 +0000</pubDate>
-    <source url="https://indiantrails.libnet.info/event/17997017">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
     <title>Wheeling: Office Hours with IL State Representative Mary Beth Canty</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-office-hours-with-il-state-representative-mary-beth-canty-2026-12-15</link>
     <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-office-hours-with-il-state-representative-mary-beth-canty-2026-12-15</guid>
@@ -441,6 +432,15 @@ Hoopla or another library app? Talk… Official listing: https://indiantrails.li
     <description>River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join a guided walk to learn about wildlife while looking for tracks and evidence of animals. Official listing: https://fpdcc.com/event/winter-wildlife-walk/</description>
     <pubDate>Sun, 20 Dec 2026 13:30:00 +0000</pubDate>
     <source url="https://fpdcc.com/event/winter-wildlife-walk/">Forest Preserves of Cook County — north</source>
+  </item>
+  <item>
+    <title>Wheeling: My Grown Up And Me: Little Chefs</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-my-grown-up-and-me-little-chefs-2026-12-21</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-my-grown-up-and-me-little-chefs-2026-12-21</guid>
+    <description>Monday, December 21 2026 10:00am - 10:45am 
+ Stir up some fun with storytime followed by hands-on cooking of a related recipe. Official listing: https://indiantrails.libnet.info/event/17045831</description>
+    <pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://indiantrails.libnet.info/event/17045831">Indian Trails Public Library — Events</source>
   </item>
 </channel>
 </rss>
