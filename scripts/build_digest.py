@@ -39,7 +39,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).parent))
 from fetchers import FETCHERS, MAX_ITEMS_PER_SOURCE, fetch_night_forecast, fetch_rainoutline, fetch_weather, safe_http_url, submit_bing_urls, submit_indexnow  # noqa: E402
 import warm_prospects  # noqa: E402
-from tagging import SENSORY_FRIENDLY, infer_tags, is_informational, is_online_event, is_registration_notice, merge_default_tags, parse_registration_opens, tag_display  # noqa: E402
+from tagging import SENSORY_FRIENDLY, infer_tags, is_family_dance, is_informational, is_online_event, is_registration_notice, merge_default_tags, parse_registration_deadline, parse_registration_opens, tag_display  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("build_digest")
@@ -1478,6 +1478,10 @@ def fetch_region_sections(
             event["google_calendar_url"] = build_google_calendar_url(event, event_location_text(event), SITE_BASE_URL + region_cfg["region"]["id"] + "/this-weekend/")
             # ROADMAP.md item 327: only from an explicit phrase in the source's own text.
             reg = parse_registration_opens(f"{item.get('title', '')}. {item.get('detail', '')}", _event_day(event))
+            if reg is None and is_family_dance(event["title"]):  # item 636: a dance's "register by" date
+                reg = parse_registration_deadline(f"{item.get('title', '')}. {item.get('detail', '')}", _event_day(event))
+                if reg:
+                    event["registration_kind"] = "deadline"
             event["registration_opens"] = reg.isoformat() if reg else None
             if is_registration_notice(event["title"]):  # item 541: a sign-up line, not a weekend event
                 event["registration_notice"] = True
@@ -2552,11 +2556,41 @@ def build_share_note(issues: list[dict], towns: list[str], picks: dict[str, list
     return "\n".join(lines)
 
 
+_SUBJECT_TAIL = re.compile(r"^(.*?)(\s+(?:\+|and)\s+\d+\s+more\b.*|\s+·\s+.*)$")
+_ISSUE_COUNT = re.compile(r"(\d+) things to do in")
+
+
+def archive_subject(subject: str) -> str:
+    """ROADMAP.md item 637: an archived subject as a visitor reads it - a
+    shouted lead ("ITALIAN BRED: A CELEBRATION OF FAMILY, CULTURE &… + 51
+    more") goes through display_title; the "+ 51 more" / "· 45 things" tail
+    is kept as sent."""
+    m = _SUBJECT_TAIL.match(subject or "")
+    head, tail = (m.group(1), m.group(2)) if m else (subject or "", "")
+    return display_title(head) + tail
+
+
+def archive_issue_line(issue: dict) -> str:
+    """Item 637: the weekend an issue covered and its count, from the issue's
+    own "N things to do in" line: "Dec 4–6, 2026 · 45 things"."""
+    friday, _saturday, sunday = weekend_dates(date.fromisoformat(issue["date"]))
+    line = f"{format_date_range(friday, sunday)}, {sunday.year}"
+    count = _ISSUE_COUNT.search(issue.get("html") or "")
+    return line + (f" · {count.group(1)} things" if count else "")
+
+
+_COUNT_TAIL = re.compile(r"\s+·\s+\d+ things\b[^·]*$")
+
+
 def render_issues_index(issues: list[dict], now: datetime, analytics: dict | None = None) -> str:
-    items = "\n".join(
-        f'<li><a href="{SITE_BASE_URL}issues/{i["date"]}/">{escape(i["subject"])}</a> <span>{datetime.strptime(i["date"], "%Y-%m-%d").strftime("%B %-d, %Y")}</span></li>'
-        for i in issues
-    )
+    def entry(i: dict) -> str:
+        line = archive_issue_line(i)
+        subject = archive_subject(i["subject"])
+        if "things" in line:  # the count is in the line under it; don't say it twice
+            subject = _COUNT_TAIL.sub("", subject)
+        return f'<li><a href="{SITE_BASE_URL}issues/{i["date"]}/">{escape(subject)}</a> <span>{escape(line)}</span></li>'
+
+    items = "\n".join(entry(i) for i in issues)
     gc = (
         f'<script data-goatcounter="https://{analytics["goatcounter_code"]}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
         if analytics and analytics.get("configured")
@@ -6241,6 +6275,12 @@ def annotate_registration(blocks: list[dict], today: date) -> None:
                     event["reg_badge"] = "Registration required"
                 continue
             opens_date = date.fromisoformat(opens)
+            if event.get("registration_kind") == "deadline":  # item 636: "Register by", gone once it passes
+                if opens_date >= today:
+                    event["reg_badge"] = f"Register by {opens_date.strftime('%a, %b %-d')}"
+                else:
+                    event.pop("reg_badge", None)
+                continue
             event["reg_badge"] = f"Sign-up opens {opens_date.strftime('%a, %b %-d')}" if opens_date > today else "Sign-up open"
 
 
@@ -6385,6 +6425,8 @@ def signup_title(event: dict) -> str:
     the event's own text): "Arlington Heights Park District winter & spring
     programs · non-residents"."""
     title = display_title(event.get("title") or "")
+    if is_family_dance(title):  # item 636: the line already gives the date
+        return re.sub(r"\s*[—–:-]\s*(?:registration|register|sign[- ]?ups?)\b.*$", "", title, flags=re.IGNORECASE) or title
     m = _GENERIC_SIGNUP.match(event.get("title") or "")
     if not m:
         return title
@@ -6409,12 +6451,14 @@ def build_signups_opening(blocks: list[dict], today: date, days: int = 7, per_to
             opens = day.isoformat() if notice and day else event.get("registration_opens")
             if not opens or day is None or not event.get("attendable", True) or event.get("sponsored_by"):
                 continue
+            if _SOLD_OUT.search(f"{event.get('title') or ''} {event.get('detail') or ''}"):  # item 636: nothing left to sign up for
+                continue
             opens_date = date.fromisoformat(opens)
             if not (today <= opens_date <= today + timedelta(days=days) and (notice or day > opens_date)):
                 continue
             key = ((event["title"] or "").strip().lower(), event.get("venue") or event.get("source") or "", opens_date)
             title_shown = signup_title(event)  # item 605
-            kind = signup_kind(f"{event.get('title') or ''} {event.get('detail') or ''}" if notice else event.get("title") or "")  # item 597
+            kind = event.get("registration_kind") or signup_kind(f"{event.get('title') or ''} {event.get('detail') or ''}" if notice else event.get("title") or "")  # items 597, 636
             group = groups.setdefault(key, {"title": title_shown, "url": event.get("url"), "opens": opens_date, "opens_label": opens_date.strftime("%a, %b %-d"), "days": [], "kind": kind,
                                             "remind_url": reminder_calendar_url(f"{display_title(event['title'])} {'registration deadline' if kind == 'deadline' else 'sign-up opens'}", opens_date, event.get("url"))})  # item 476
             if not notice:
@@ -7215,7 +7259,7 @@ def event_jsonld(event: dict, url: str) -> dict:
         entry["isAccessibleForFree"] = True
     if event.get("sponsored_by"):
         entry["sponsor"] = {"@type": "Organization", "name": event["sponsored_by"]}
-    if event.get("registration_opens"):
+    if event.get("registration_opens") and event.get("registration_kind") != "deadline":  # a deadline is not an opening (item 636)
         entry["registrationOpens"] = event["registration_opens"]  # extension key (item 327)
     return entry
 

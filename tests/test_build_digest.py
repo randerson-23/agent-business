@@ -9135,3 +9135,70 @@ def test_sponsor_page_new_year_note_in_season():
     # ROADMAP.md item 623.
     assert "New year, new class" in build_digest.render_sponsor_page([], datetime(2027, 1, 10, 18, tzinfo=timezone.utc), list_size=1)
     assert "New year, new class" not in build_digest.render_sponsor_page([], datetime(2026, 11, 10, 18, tzinfo=timezone.utc), list_size=1)
+
+
+def test_archive_entries_are_readable_and_show_their_weekend():
+    # ROADMAP.md item 637: no shouted subject; each entry names its weekend and count.
+    assert build_digest.archive_subject("ITALIAN BRED: A CELEBRATION OF FAMILY, CULTURE &… + 51 more") == "Italian Bred: A Celebration of Family, Culture &… + 51 more"
+    assert build_digest.archive_subject("Des Plaines tree lighting with Santa · 45 things") == "Des Plaines tree lighting with Santa · 45 things"
+    issue = _issue("2026-12-03", body="<p>45 things to do in 5 towns 👇</p>")
+    assert build_digest.archive_issue_line(issue) == "Dec 4–6, 2026 · 45 things"
+    assert build_digest.archive_issue_line(_issue("2026-10-29")) == "Oct 30–Nov 1, 2026"
+    shouted = dict(_issue("2026-10-22"), subject="ITALIAN BRED: A CELEBRATION OF FAMILY, CULTURE &… + 51 more")
+    index = build_digest.render_issues_index([shouted], datetime(2026, 12, 8, tzinfo=timezone.utc))
+    assert "CELEBRATION" not in index and "Oct 23–25, 2026" in index
+    counted = dict(_issue("2026-12-03", body="<p>45 things to do in 5 towns</p>"), subject="Des Plaines tree lighting with Santa · 45 things")
+    index = build_digest.render_issues_index([counted], datetime(2026, 12, 8, tzinfo=timezone.utc))
+    assert "Santa</a> <span>Dec 4–6, 2026 · 45 things</span>" in index
+
+
+def test_archive_lists_every_sent_issue_once_backfilled():
+    # Item 637: twelve sent weekends (Sep 17 - Dec 3) once the four early ones
+    # are backfilled; the Nov 26 repeat folds into Nov 25 (item 613).
+    import json
+
+    import backfill_issues
+    history = json.loads((build_digest.ROOT / "data" / "send_history.json").read_text())
+    stored = backfill_issues.stored_days(build_digest.ISSUES_DIR)
+    todo = backfill_issues.missing_entries(history, stored)
+    issues = build_digest.load_issues() + [
+        {"date": d.isoformat(), "subject": e["subject"], "html": ""} for d, e in todo
+    ]
+    kept, _repeats = build_digest.split_repeat_issues(issues)
+    assert len(kept) >= 12 and kept[-1]["date"] == "2026-09-17"  # 12 as of Dec 3
+    assert not [i for i in kept if build_digest.archive_subject(i["subject"]).isupper()]
+
+
+def test_family_dance_registration_reaches_the_signups_block():
+    # ROADMAP.md item 636.
+    from tagging import is_family_dance, is_registration_notice, parse_registration_deadline
+    title = "Daddy Daughter Dance — registration opens Jan 5"
+    assert is_family_dance(title) and not is_registration_notice(title)
+    for t in ("Father-Daughter Dance", "Mother Son Dance", "Mom & Son Night", "Sweetheart Dance", "Valentine's Dance", "Family Dance"):
+        assert is_family_dance(t), t
+    assert not is_family_dance("Dance Class for Ages 3-5")
+    assert parse_registration_deadline("Register by Jan 30.", date(2027, 2, 6)) == date(2027, 1, 30)
+    assert parse_registration_deadline("Registration deadline: Feb 10", date(2027, 2, 6)) is None  # after the dance
+
+    dance = {"title": title, "url": "https://x/dance", "date_iso": "2027-02-06T18:00:00", "attendable": True,
+             "registration_opens": build_digest.parse_registration_opens(title, date(2027, 2, 6)).isoformat()}
+    blocks = [{"events": [dance]}]
+    lines = build_digest.build_signups_opening(blocks, date(2027, 1, 1))
+    assert [(l["title"], l["opens"], l["kind"]) for l in lines] == [("Daddy Daughter Dance", date(2027, 1, 5), "opens")]
+
+    deadline = {"title": "Mother-Son Dance", "url": "https://x/ms", "date_iso": "2027-03-13T18:00:00", "attendable": True,
+                "registration_opens": "2027-03-05", "registration_kind": "deadline"}
+    blocks = [{"events": [deadline]}]
+    build_digest.annotate_registration(blocks, date(2027, 3, 1))
+    assert deadline["reg_badge"] == "Register by Fri, Mar 5"
+    assert build_digest.build_signups_opening(blocks, date(2027, 3, 1))[0]["kind"] == "deadline"
+    assert "registrationOpens" not in build_digest.event_jsonld(deadline, "https://x/ms")
+    build_digest.annotate_registration(blocks, date(2027, 3, 6))
+    assert "reg_badge" not in deadline
+
+
+def test_sold_out_family_dance_is_no_signup_and_no_pick():
+    dance = {"title": "Daddy Daughter Dance", "detail": "SOLD OUT", "url": "https://x/d", "date_iso": "2027-02-06T18:00:00",
+             "attendable": True, "registration_opens": "2027-01-05"}
+    assert build_digest.build_signups_opening([{"events": [dance]}], date(2027, 1, 1)) == []
+    assert not build_digest.is_pick_worthy(dance)

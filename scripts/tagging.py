@@ -199,7 +199,22 @@ REGISTRATION_NOTICE = _re.compile(
 )
 
 
+# ROADMAP.md item 636: park-district family dances (daddy-daughter around
+# Valentine's weekend, mother-son in spring) register weeks ahead and sell out.
+FAMILY_DANCE = _re.compile(
+    r"\b(?:daddy|father|dad)(?:[- ]|\s*(?:&|and)\s*)daughter\b|\b(?:mother|mom|mommy)(?:[- ]|\s*(?:&|and)\s*)son\b"
+    r"|\bfamily\s+dance\b|\bvalentine'?s?\s+dance\b|\bsweetheart(?:s)?\s+(?:dance|ball)\b",
+    _re.IGNORECASE,
+)
+
+
+def is_family_dance(title: str | None) -> bool:
+    return bool(title) and bool(FAMILY_DANCE.search(title))
+
+
 def is_registration_notice(title: str | None) -> bool:
+    if is_family_dance(title):  # item 636: "Daddy Daughter Dance - registration opens Jan 5" is the dance itself
+        return False
     return bool(title) and bool(REGISTRATION_NOTICE.search(title)) and not _re.search(r"registration[- ]free|no registration", title, _re.IGNORECASE)
 
 
@@ -272,16 +287,35 @@ _REGISTRATION_PHRASES = (
 _REGISTRATION_RE = _re.compile("(?:" + "|".join(_REGISTRATION_PHRASES) + ")" + _DATE_RE, _re.IGNORECASE)
 
 
+_DEADLINE_PHRASES = (
+    r"register\s+by\s+",
+    r"registration\s+(?:deadline\s*(?:is\s*)?[:,-]?\s*|closes\s+(?:on\s+)?|ends\s+(?:on\s+)?)",
+    r"last\s+day\s+to\s+(?:register|sign\s+up)\s*(?:is\s*)?[:,-]?\s*",
+)
+_DEADLINE_RE = _re.compile("(?:" + "|".join(_DEADLINE_PHRASES) + ")" + _DATE_RE, _re.IGNORECASE)
+
+
+def parse_registration_deadline(text: str | None, event_date: _date | None) -> _date | None:
+    """ROADMAP.md item 636: the registration deadline, from "register by Jan
+    30", "registration deadline: Jan 30" or "last day to register is Jan 30".
+    Same rules as parse_registration_opens: one date, before the event."""
+    return _single_date_before(_DEADLINE_RE, text, event_date)
+
+
 def parse_registration_opens(text: str | None, event_date: _date | None) -> _date | None:
     """The date registration opens, from phrases like "registration begins
     October 21", "registration required, beginning Oct. 21st" or "sign up
     starting Oct 21". The year is the event's (or the year written). Only a
     date strictly earlier than the event is accepted; anything ambiguous or
     later is dropped, never guessed."""
+    return _single_date_before(_REGISTRATION_RE, text, event_date)
+
+
+def _single_date_before(pattern: "_re.Pattern[str]", text: str | None, event_date: _date | None) -> _date | None:
     if not text or event_date is None:
         return None
     found = set()
-    for m in _REGISTRATION_RE.finditer(text):
+    for m in pattern.finditer(text):
         month = _MONTHS.get(m.group(1).lower()) or next((n for name, n in _MONTHS.items() if name.startswith(m.group(1).lower()[:3])), None)
         try:
             found.add(_date(int(m.group(3)) if m.group(3) else event_date.year, month, int(m.group(2))))
