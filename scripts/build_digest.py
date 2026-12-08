@@ -2792,6 +2792,7 @@ def render_holidays_page(
     lights: list[dict] | None = None,
     menorahs: list[dict] | None = None,
     shop_small: dict | None = None,
+    skate: dict | None = None,
 ) -> str:
     """The cross-town /holidays/ page (ROADMAP.md item 274): tree lightings
     town by town (a confirmed date with its source, or an honest "not posted
@@ -2816,6 +2817,7 @@ def render_holidays_page(
         lights=lights or [],  # item 527
         menorahs=menorahs or [],  # item 533
         shop_small=shop_small,  # item 543
+        skate=skate,  # item 547
         chanukah=(lambda w: f"{w[0].strftime('%b')} {w[0].day}–{w[1].day}" if w and w[0].month == w[1].month else None)(chanukah_dates(now.year)),
         town_names=_join_names([e["region_name"] for e in entries]),
         any_events=any(e.get("events") or e.get("shows") for e in entries),
@@ -8741,6 +8743,67 @@ def rainout_status_lines(entries: list[dict] | None, today: date, checked: datet
     return lines
 
 
+# ROADMAP.md item 547: one "Skate this weekend" line, Dec through Feb.
+SKATE_TITLE = re.compile(r"\b(?:public|open|family|holiday|winter)\s+(?:ice\s+)?skat(?:e|ing)\b|\bskate\s+with\s+santa\b", re.IGNORECASE)
+_RINK_LINE = re.compile(r"\bice\b|\brinks?\b|\bskat", re.IGNORECASE)
+_CHECKED = re.compile(r"checked\s+(.+)$")
+
+
+def skate_season(today: date) -> bool:
+    return today.month in (12, 1, 2)
+
+
+def indoor_skate_links(regions: list[dict]) -> list[dict]:
+    """Item 545's indoor public-skate cards (a town's evergreen entry whose
+    title is a public skate), linked to the rink's own page; no times copied."""
+    out = []
+    for rc in regions:
+        for e in rc.get("evergreen") or []:
+            url = safe_http_url(e.get("url"))
+            if url and SKATE_TITLE.search(str(e.get("title") or "")):
+                out.append({"text": f"{e['title']}, times on its page", "url": url, "town": rc["region"]["name"]})
+    return out
+
+
+def rink_status_parts(live_status: list[dict] | None) -> list[dict]:
+    """Item 547: the Rainout Line's rink lines (not sled hills), each carrying
+    its "checked <time>" stamp."""
+    parts = []
+    for line in live_status or []:
+        if not _RINK_LINE.search(line.get("text") or ""):
+            continue
+        checked = _CHECKED.search(line.get("source") or "")
+        parts.append({"text": line["text"] + (f" (checked {checked.group(1)})" if checked else ""), "url": line.get("url")})
+    return parts
+
+
+def build_skate_line(sections: list[dict], today: date, outdoor: list[dict] | None = None, regions: list[dict] | None = None, limit: int = 4) -> dict | None:
+    """ROADMAP.md item 547: "⛸ Skate this weekend": public-skate sessions in
+    the towns' own feeds this weekend, the indoor arena's page (item 545), then
+    outdoor rink status with its check time (items 514/546). None out of
+    season or when nothing is known."""
+    if not skate_season(today):
+        return None
+    sessions, seen = [], set()
+    for s in sections:
+        for e in s.get("weekend_events") or []:
+            title = display_title(e.get("title") or "")
+            day = _event_day(e)
+            if not SKATE_TITLE.search(title) or not e.get("attendable", True) or e.get("online") or day is None:
+                continue
+            key = (title.lower(), s.get("region_name"))
+            if key in seen:
+                continue
+            seen.add(key)
+            sessions.append({"text": f"{title}, {s.get('region_name')} {day.strftime('%a')}", "url": e.get("url"), "_day": day})
+    sessions.sort(key=lambda p: p["_day"])
+    parts = [{"text": p["text"], "url": p["url"]} for p in sessions[:2]]
+    parts += [{"text": p["text"], "url": p["url"]} for p in indoor_skate_links(regions if regions is not None else load_regions())]
+    parts += outdoor or []
+    parts = parts[:limit]
+    return {"text": "⛸ Skate this weekend", "parts": parts} if parts else None
+
+
 def apply_rainout_event_status(entries: list[dict] | None, blocks: list[dict], today: date) -> int:
     """Item 514: a "Canceled" status on the district's events line marks the
     events it names (today or tomorrow) cancelled under item 504's rules. An
@@ -9083,7 +9146,7 @@ def add_reading_time(html: str) -> str:
     return html.replace(READ_MIN_TOKEN, str(max(2, round(words / WORDS_PER_MINUTE))))
 
 
-def render_combined_email_digest(sections: list[dict], weekend_date_range: str, now: datetime, newsletter: dict | None = None, *, preview: bool = False, halloween: dict | None = None, holiday: dict | None = None, weather: list[dict] | None = None, halloween_extras: dict | None = None, give: list[dict] | None = None, on_sale: list[dict] | None = None, new_towns: list[dict] | None = None, reader_town: str | None = None, per_week: int | None = None) -> str:
+def render_combined_email_digest(sections: list[dict], weekend_date_range: str, now: datetime, newsletter: dict | None = None, *, preview: bool = False, halloween: dict | None = None, holiday: dict | None = None, weather: list[dict] | None = None, halloween_extras: dict | None = None, give: list[dict] | None = None, on_sale: list[dict] | None = None, new_towns: list[dict] | None = None, reader_town: str | None = None, per_week: int | None = None, skate_outdoor: list[dict] | None = None) -> str:
     """The combined, all-regions email (ROADMAP.md Phase 11 #105) - the
     signup form is on every region page, but the automated send (item
     24/31) only ever mailed Mount Prospect's digest, since Buttondown's
@@ -9115,7 +9178,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     if per_week is None and winter_break_edition(now):
         # Item 539: a two-week issue must stay under Gmail's clip; cut events
         # per week (never the standing lines) until it fits.
-        kwargs = dict(newsletter=newsletter, preview=preview, halloween=halloween, holiday=holiday, weather=weather, halloween_extras=halloween_extras, give=give, on_sale=on_sale, new_towns=new_towns, reader_town=reader_town)
+        kwargs = dict(newsletter=newsletter, preview=preview, halloween=halloween, holiday=holiday, weather=weather, halloween_extras=halloween_extras, give=give, on_sale=on_sale, new_towns=new_towns, reader_town=reader_town, skate_outdoor=skate_outdoor)
         for n in range(WINTER_BREAK_PER_WEEK, 0, -1):
             html = render_combined_email_digest(sections, weekend_date_range, now, per_week=n, **kwargs)
             if len(html.encode("utf-8")) <= EMAIL_CLIP_BYTES:
@@ -9197,6 +9260,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         winter_break = dict(winter_break, camps=winter_break_camp_line(sections), span=span)
     special_edition = bool(winter_break) or is_moved_delivery(now)  # item 633: never without picks
     winter_outdoors_links = winter_outdoors_email_links(now) if special_edition else []  # item 634
+    skate_line = build_skate_line(sections, email_delivery_time(now).date(), skate_outdoor)  # item 547
     top_picks = pick_email_top_picks(region_blocks, min_towns=1 if special_edition else 2)
     tonight = select_tonight(sections, now)  # item 497
     new_years_eve = select_new_years_eve(sections, now)  # item 538
@@ -9267,8 +9331,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
             "closures": closures_line, "give": build_give_email_line(give or [], now), "shop_small": shop_small_email_block(build_shop_small(sections, now.astimezone(LOCAL_TZ).date()), now),
             "giving_tuesday": giving_tuesday_email_line(now), "chanukah": chanukah_email_line(now), "election": election_day_line(now, email=True), "days_off": days_off_line,
             "snow": weather_line.get("snow") if weather_line else None, "winter_reading": build_winter_reading_email_line(load_winter_reading(email_delivery_time(now).date())),
-            "lights": lights_line, "new_towns": new_towns, "winter_outdoors": winter_outdoors_links,
+            "lights": lights_line, "new_towns": new_towns, "winter_outdoors": winter_outdoors_links, "skate": skate_line,
         }),
+        skate_line=skate_line,  # item 547
         winter_outdoors_links=winter_outdoors_links,  # item 634
         new_programs=select_new_programs(sections, now),  # item 623
         more_url=SITE_BASE_URL + "this-weekend/?utm_source=email&utm_campaign=more",
@@ -9886,7 +9951,7 @@ def build_closures_email_line(sections: list[dict], now: datetime) -> dict | Non
 
 # ROADMAP.md item 561: the information box, most time-critical first; four lines
 # show (weather rides on top as a prefix), the rest fold into "More this week".
-INFO_BOX_PRIORITY = ("closures", "give", "shop_small", "giving_tuesday", "chanukah", "election", "days_off", "snow", "winter_outdoors", "winter_reading", "lights", "new_towns")
+INFO_BOX_PRIORITY = ("closures", "give", "shop_small", "giving_tuesday", "chanukah", "election", "days_off", "snow", "winter_outdoors", "skate", "winter_reading", "lights", "new_towns")
 INFO_BOX_MAX = 4
 
 
@@ -10716,6 +10781,7 @@ def main() -> None:
     # to mail a thin one - populated in the loop below, written once via
     # write_weekend_signal() after every region's weekend_events is known.
     weekend_event_counts: dict[str, int] = {}
+    skate_outdoor: list[dict] = []  # item 547: rink status from each town's Rainout Line
     for region_cfg in regions:
         region = region_cfg["region"]
         region_id = region["id"]
@@ -10783,6 +10849,7 @@ def main() -> None:
             if n:
                 logger.info("Rainout Line marked %d %s event(s) cancelled", n, region_id)
         live_status = rainout_status_lines(rainout_entries, local_today, now.astimezone(LOCAL_TZ), rainout_cfg.get("organiser") or "park district")
+        skate_outdoor += rink_status_parts(live_status)  # item 547
         if tree_lighting and not tree_lighting.get("label"):  # item 496: the town's own feed fills an empty config
             from_feed = tree_lighting_from_feed(region_cfg, blocks, now.year)
             if from_feed:
@@ -11260,6 +11327,8 @@ def main() -> None:
         # ROADMAP.md item 311: Winter outdoors, Dec 1 - Feb 28, for a town with configured data.
         winter_outdoors = prepare_winter_outdoors(region_cfg, blocks, local_today, live_status) if winter_outdoors_season(now) else None
         if winter_outdoors:
+            winter_outdoors["indoor_skate"] = indoor_skate_links(regions)  # item 547
+        if winter_outdoors:
             wo_sections = [sec for sec in ({"section": "Sled hills", "events": winter_outdoors["sled_hills"]}, {"section": "Outdoor ice rinks", "events": winter_outdoors["rinks"]}) if sec["events"]]
             wo_html = render_region_page(
                 region_cfg, wo_sections, sponsor, [], now,
@@ -11451,6 +11520,7 @@ def main() -> None:
         "give": give_entries,  # item 441: "Drives closing this week"
         "on_sale": load_on_sale(now),  # item 474
         "new_towns": new_towns,  # item 480
+        "skate_outdoor": skate_outdoor,  # item 547
         "weather": email_weather_by_region.get("mount-prospect-60056")
         or next((w for w in email_weather_by_region.values() if w), None),
     }
@@ -11611,7 +11681,7 @@ def main() -> None:
     outside_entries = load_just_outside(now.astimezone(LOCAL_TZ).date(), [{"name": c["region"]["name"], "lat": c["region"].get("lat"), "lon": c["region"].get("lon")} for c in regions])  # items 458/479
     menorah_lightings = select_menorah_lightings(holidays_entries, holiday_blocks_by_town, now.year)  # item 533
     light_displays = load_light_displays(now.astimezone(LOCAL_TZ).date(), TOWN_CENTRES)  # item 527
-    (holidays_dir / "index.html").write_text(add_compilation_note(apply_thin_page(render_holidays_page(holidays_entries, now, analytics, newsletter, contact_email, outside=outside_entries, launch=launch_rate_on(sponsors_cfg.get("launch_rate"), current_list_size()), lights=light_displays, menorahs=menorah_lightings, shop_small=build_shop_small(combined_email_sections, now.astimezone(LOCAL_TZ).date())), "holidays/", hub_entry_count(holidays_entries) + len(light_displays) + len(menorah_lightings), thin_paths), [c["region"]["id"] for c in regions], SITE_BASE_URL + "holidays/", now), encoding="utf-8")
+    (holidays_dir / "index.html").write_text(add_compilation_note(apply_thin_page(render_holidays_page(holidays_entries, now, analytics, newsletter, contact_email, outside=outside_entries, launch=launch_rate_on(sponsors_cfg.get("launch_rate"), current_list_size()), lights=light_displays, menorahs=menorah_lightings, shop_small=build_shop_small(combined_email_sections, now.astimezone(LOCAL_TZ).date()), skate=build_skate_line(combined_email_sections, now.astimezone(LOCAL_TZ).date(), skate_outdoor, regions)), "holidays/", hub_entry_count(holidays_entries) + len(light_displays) + len(menorah_lightings), thin_paths), [c["region"]["id"] for c in regions], SITE_BASE_URL + "holidays/", now), encoding="utf-8")
     logger.info("Wrote %s", holidays_dir / "index.html")
     for tot in trick_or_treat_entries:  # item 398: "Also at" dealers are hosts of the same event
         warm_found += warm_prospects.collect_hosts([e for e in tot.get("events") or [] if e.get("also_at")], tot["region_name"])

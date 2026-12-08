@@ -827,12 +827,13 @@
   {% if winter_panel %}
   {# ROADMAP.md items 311/606: what's open, from the park district's own word. #}
   <p class="live-status-link">Live status: <a href="{{ winter_panel.status_url }}" rel="noopener">{{ winter_panel.status_name }}'s page</a>{% if winter_panel.status_tel %} or the Ice-Line, <a href="{{ winter_panel.status_tel }}">{{ winter_panel.status_phone }}</a>{% endif %}</p>
-  {% if winter_panel.updates or winter_panel.live_status or winter_panel.season_note %}
+  {% if winter_panel.updates or winter_panel.live_status or winter_panel.season_note or winter_panel.indoor_skate %}
   <section class="holiday-answer winter-panel" aria-label="Status">
     <ul>
       {% for u in winter_panel.updates %}<li>{% if u.url %}<a href="{{ u.url }}" rel="noopener">{{ u.text }} &rarr;</a>{% else %}{{ u.text }}{% endif %}</li>{% endfor %}
       {% for l in winter_panel.live_status %}<li><a href="{{ l.url }}" rel="noopener">{{ l.text }}</a> <small>{{ l.source }}</small></li>{% endfor %}
       {% if winter_panel.season_note %}<li>{{ winter_panel.season_note }}</li>{% endif %}
+      {% for k in winter_panel.indoor_skate or [] %}<li>⛸ Indoors: <a href="{{ k.url }}" rel="noopener">{{ k.text }}</a>{% if k.town %} ({{ k.town }}){% endif %}</li>{% endfor %}
     </ul>
   </section>
   {% endif %}
