@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **637** (a complete archive: 4 issues missing; subjects readable), **636** (family dances: registration matcher now, page from Jan 1, probes from Dec 15), then **627**, **547**, **632**, **638** (by Jan 28), **614**, **589**, **591**, **602**.
+0. ~~**637**~~ **DONE** (2026-12-08; the four early issues arrive with the backfill workflow's first run), **636** (registration matcher **DONE** 2026-12-08; page from Jan 1, probes from Dec 15), then **627**, **547**, **632**, **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**633**~~, ~~**634**~~ **DONE** (2026-12-07), ~~**635**~~, ~~**623**~~ **DONE** (2026-12-07). Then **627**, **547**, **632**, **614**, **589**, **591**, **602**.
 0. ~~**631**~~, ~~**630**~~ (Des Plaines), ~~**622**~~ **DONE** (2026-12-07), then **627**, **547**, **623** (by Jan 6), **632**, **614**, **589**, **591**, **602**.
 0. ~~**629**~~ **DONE**, **627** (Buddy Foundation listed; C.I.T.Y. of Support a source), **630** (round-2 probes out) (2026-12-06), then **622** (details now recorded), **547**, ~~**607**~~ **DONE** (2026-12-06), **623** (by Jan 6), **614**, **589**, **591**, **602**.
@@ -24409,7 +24409,17 @@ fill, and at the public archive.
      reaches the sign-ups block that week; a sold-out dance reads *"Sold
      out"* and isn't a pick.
 
-637. **A complete, readable archive.** Build loop:
+     **Matcher done (build loop, 2026-12-08).** `FAMILY_DANCE` (tagging.py)
+     covers daddy/father-daughter, mother/mom-son, family, Valentine's and
+     sweetheart dances. A dance whose title carries *"registration opens
+     Jan 5"* stays the dance (not a sign-up notice) and its sign-up line
+     reads *"Daddy Daughter Dance"*. A dance with only *"register by
+     …"* / *"registration deadline …"* gets that date as a deadline (badge
+     *"Register by Fri, Mar 5"*, kind `deadline`, no `registrationOpens`
+     in JSON-LD). A sold-out event is never a sign-up line. Page (Jan 1)
+     and probes (Dec 15) still to do.
+
+637. **A complete, readable archive.** ✅ **DONE** (2026-12-08). Build loop:
 
      - Backfill the four missing issues (Sep 17, Sep 24, Oct 1, Oct 8)
        from Buttondown's API (`/v1/emails/{id}`, body and subject) into
@@ -24421,6 +24431,16 @@ fill, and at the public archive.
 
      Tests: the archive lists 12 issues (the Nov 26 repeat excluded, per
      613); no entry is in all capitals.
+
+     **Build loop, 2026-12-08:** `scripts/backfill_issues.py`
+     runs in *Backfill send metrics* (on merge, then daily): each sent entry
+     in `send_history.json` with no stored issue within three days (so the
+     moved Thanksgiving issue counts) is fetched by its Buttondown id and
+     written unchanged, never overwriting a file and never storing a body
+     with template tags. The index shows each entry's weekend and count
+     (*"Dec 4–6, 2026 · 45 things"*, from the issue's own *"N things to do
+     in"* line), subjects through `display_title` with a repeated count
+     tail dropped. The four early issues appear after the next site build.
 
 #### P3 (new)
 

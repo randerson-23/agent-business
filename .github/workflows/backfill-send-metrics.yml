@@ -12,6 +12,10 @@ on:
     # workflows already found clustered at ":00".
     - cron: "23 9 * * *"
   workflow_dispatch: {}
+  # Item 637: runs once when the issue backfill lands.
+  push:
+    branches: [main]
+    paths: [scripts/backfill_issues.py]
 
 permissions:
   contents: write
@@ -38,6 +42,15 @@ jobs:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
         run: python scripts/backfill_send_metrics.py
 
+      # Item 637: sent issues the archive never stored (Sep 17 - Oct 8),
+      # fetched from Buttondown once and kept as sent. A failure here is
+      # logged and skipped, never a reason to lose the metrics above.
+      - name: Backfill archived issues
+        if: always()
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python scripts/backfill_issues.py
+
       # Same reasoning as send-newsletter.yml's own commit step: the
       # script writes to this runner's local checkout, which is
       # discarded the moment the job ends, so the record only survives
@@ -49,10 +62,12 @@ jobs:
           git config user.name "local-planner-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/send_history.json
+          if [ -d data/issues ]; then git add data/issues/; fi  # item 637
           if [ -f data/buttondown_tracking.json ]; then git add data/buttondown_tracking.json; fi  # item 536
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
+            # The next scheduled site build publishes any new archived issue.
             git commit -m "Backfill send metrics [skip ci]"
             # ROADMAP.md item 206: build-digest.yml hit a real
             # `git push` rejection when a build-loop merge landed on
