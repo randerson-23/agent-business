@@ -3689,12 +3689,13 @@ def build_summer_camps(regions: list[dict], today: date, path: Path | None = Non
                 if day and confirmed and day.year == season:
                     dates.append({"label": label, "date": day, "date_label": f"{day.strftime('%a %b')} {day.day}, {day.year}",
                                   "remind_url": reminder_calendar_url(f"{agency or name} summer camp registration opens ({label.lower()})", day, url) if day >= today else None})
-            last_year = str(t.get("last_year") or "").strip() if safe_http_url(t.get("last_year_source")) else ""
+            last_year_source = safe_http_url(t.get("last_year_source"))
+            last_year = str(t.get("last_year") or "").strip() if last_year_source else ""
             if agency or url:
-                agencies.append({"agency": agency, "url": url, "dates": dates, "last_year": last_year})
+                agencies.append({"agency": agency, "url": url, "dates": dates, "last_year": last_year, "last_year_source": last_year_source if last_year else None})
         if any(a["dates"] or a["url"] for a in agencies):
             count += 1
-        first = agencies[0] if agencies else {"agency": "", "url": None, "dates": [], "last_year": ""}
+        first = agencies[0] if agencies else {"agency": "", "url": None, "dates": [], "last_year": "", "last_year_source": None}
         towns.append({"town": name, "region_url": SITE_BASE_URL + rid + "/", "agencies": agencies, **first})
     return {"season": season, "towns": towns, "count": count}
 

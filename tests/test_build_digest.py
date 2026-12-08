@@ -9202,3 +9202,25 @@ def test_sold_out_family_dance_is_no_signup_and_no_pick():
              "attendable": True, "registration_opens": "2027-01-05"}
     assert build_digest.build_signups_opening([{"events": [dance]}], date(2027, 1, 1)) == []
     assert not build_digest.is_pick_worthy(dance)
+
+
+def test_summer_camps_shows_last_years_camp_dates_with_their_source(tmp_path):
+    # ROADMAP.md item 639.
+    regions = [{"region": {"id": "wheeling-60090", "name": "Wheeling"}}, {"region": {"id": "palatine-60067", "name": "Palatine"}},
+               {"region": {"id": "des-plaines-60016", "name": "Des Plaines"}}]
+    cfg = tmp_path / "camps.yaml"
+    cfg.write_text(
+        "season: 2027\ntowns:\n"
+        "  wheeling-60090: {agency: Wheeling Park District, camp_url: 'https://w.example/camp/', last_year: 'Wed Feb 11 (residents), 2026', last_year_source: 'https://w.example/reg/'}\n"
+        "  palatine-60067: {agency: Palatine Park District, camp_url: 'https://p.example/camp/', last_year: 'Tue Mar 3, 2026'}\n"
+        "  des-plaines-60016: {agency: Des Plaines Park District, camp_url: 'https://d.example/camp/'}\n", encoding="utf-8")
+    html = build_digest.render_summer_camps_page(build_digest.build_summer_camps(regions, date(2026, 12, 8), cfg), datetime(2026, 12, 8, tzinfo=timezone.utc))
+    assert '2027 dates not posted yet; last year camp registration opened Wed Feb 11 (residents), 2026 (<a href="https://w.example/reg/" rel="noopener">source</a>).' in html
+    assert "Tue Mar 3" not in html  # no source, not shown
+    assert html.count("2027 dates not posted yet.") == 2
+
+
+def test_summer_camps_config_last_year_lines_are_camp_specific_and_sourced():
+    camps = build_digest.build_summer_camps(build_digest.load_regions(), date(2026, 12, 8))
+    rows = [a for t in camps["towns"] for a in t["agencies"] if a["last_year"]]
+    assert len(rows) >= 4 and all(a["last_year_source"].startswith("https://") and "2026" in a["last_year"] for a in rows)

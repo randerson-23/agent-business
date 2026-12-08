@@ -10,28 +10,51 @@
 #     resident_opens: 2027-02-01         # optional, needs confirmed_via
 #     nonresident_opens: 2027-02-15      # optional, needs confirmed_via
 #     confirmed_via: "probe, 2027-01-05 (ahpd.org winter/spring guide)"
-#     last_year: "March"                 # optional, needs last_year_source
-#     last_year_source: "https://..."
+#     last_year: "Tue Feb 3 (residents) and Tue Feb 17 (non-residents), 2026"
+#     last_year_source: "https://..."    # the agency's own page or guide
 season: 2027
 # Item 578: a town may list several agencies (a list). Camp pages below were
 # read from each agency's own domain through search (item 554), 2026-11-27;
-# no last-year dates recorded: the search summaries disagreed with each other
-# and with the pass-169 note, so none is sourced well enough to show.
+# no last-year dates recorded then.
+# Item 639 (2026-12-08): last year's CAMP registration dates, from each agency's
+# own indexed page (the district sites refuse this sandbox, so read through
+# search, item 554: confirmed_via search). General program registration is
+# not used: Mt. Prospect's May 4 / May 11 is its "Summer 2026 Registration"
+# FAQ line, not camp-specific, and Des Plaines posted none, so both stay empty.
 towns:
   mount-prospect-60056:
     - agency: "Mt. Prospect Park District"
       camp_url: "https://www.mppd.org/summer-camp/"
     - agency: "River Trails Park District"
       camp_url: "https://www.rtpd.org/programs/camp/summer-camps/"
+      # "Summer Camp 2026 ... Resident Registration Tuesday, February 3 / Open
+      # Registration Tuesday, February 17" (camp page and seasonal brochure page).
+      # The Apr 21 / May 5 dates seen earlier are Parkour camp's own schedule.
+      last_year: "Tue Feb 3 (residents) and Tue Feb 17 (open), 2026"
+      last_year_source: "https://www.rtpd.org/programs/camp/summer-camps/"
   wheeling-60090:
     - agency: "Wheeling Park District"
       camp_url: "https://www.wheelingparkdistrict.com/summer-camp/"
+      # Registration Information page (summer camp): residents February 11, 2026,
+      # 8:00 am; non-residents February 18, 2026, 8:00 am. An older camp page's
+      # Jan 17 / Jan 24 is a previous season.
+      last_year: "Wed Feb 11 (residents) and Wed Feb 18 (non-residents), 2026"
+      last_year_source: "https://www.wheelingparkdistrict.com/registration-information/"
   elk-grove-village-60007:
     - agency: "Elk Grove Park District"
       camp_url: "https://www.elkgroveparks.org/camps/youth-camps/"
+      # Camp, not the guide: the Summer 2026 Parks & Recreation Guide opened May 4
+      # / May 7, but the district's WebTrac camp listing (Summer Scene Week 7)
+      # opened residents 03/09/26 and non-residents 03/12/26.
+      last_year: "Mon Mar 9 (residents) and Thu Mar 12 (non-residents), 2026"
+      last_year_source: "https://webtrac.elkgroveparks.org/webtrac/web/iteminfo.html?Module=AR&FMID=110219507"
   des-plaines-60016:
     - agency: "Des Plaines Park District"
       camp_url: "https://www.dpparks.org/summer-camps/"
   palatine-60067:   # its camp_catalogues link is the winter-break page; this is summer's
     - agency: "Palatine Park District"
       camp_url: "https://www.palatineparks.org/summer-camps/"
+      # Summer Camp 2026 Program Guide: in-district Tuesday, March 3, 8:30 AM;
+      # out-of-district Tuesday, March 10, 8:30 AM.
+      last_year: "Tue Mar 3 (in-district) and Tue Mar 10 (out-of-district), 2026"
+      last_year_source: "https://www.palatineparks.org/summer-camp-2026-program-guide/"
