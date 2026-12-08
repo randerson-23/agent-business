@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Des Plaines</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 12 of 16 configured sources. 3 sources are shown from their last update, up to 12 hours ago.</description>
-  <lastBuildDate>Tue, 08 Dec 2026 18:46:15 +0000</lastBuildDate>
+  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 12 of 16 configured sources. 3 sources are shown from their last update, up to 16 hours ago.</description>
+  <lastBuildDate>Tue, 08 Dec 2026 22:12:10 +0000</lastBuildDate>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-08</link>
@@ -187,14 +187,6 @@ For ages 9-12. Official listing: https://desplaines.libnet.info/event/17585451</
  Come in and get to know your teen librarians! Official listing: https://desplaines.libnet.info/event/16339453</description>
     <pubDate>Thu, 10 Dec 2026 17:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/16339453">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Super Preshow Vip Upgrade Packages (2 Available): David Archuleta</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-super-preshow-vip-upgrade-packages-2-available-david-archule-2026-12-10</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-super-preshow-vip-upgrade-packages-2-available-david-archule-2026-12-10</guid>
-    <description>VIP PACKAGES DO NOT INCLUDE A TICKET. A CONCERT TICKET NEEDS TO BE PURCHASED SEPARATELY TO ACCESS THE UPGRADE PACKAGE. VIP 1 — WARM ME UP ULTIMATE VIP UPGRADE… Official listing: https://desplainestheatre.com/event/super-preshow-vip-upgrade-packages-2-available-david-archuleta/</description>
-    <pubDate>Thu, 10 Dec 2026 17:30:00 +0000</pubDate>
-    <source url="https://desplainestheatre.com/event/super-preshow-vip-upgrade-packages-2-available-david-archuleta/">Des Plaines Theatre — Events</source>
   </item>
   <item>
     <title>Des Plaines: Des Plaines Lions Club Meeting</title>
@@ -452,6 +444,15 @@ Email:… Official listing: https://desplaines.libnet.info/event/17218380</descr
  City Blood Drive - Please call Vitalant at 877-258-4825 or visit the website at www.vitalant.org to make an… Official listing: https://desplaines.libnet.info/event/14138492</description>
     <pubDate>Tue, 15 Dec 2026 13:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/14138492">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Des Plaines: Book a Teen Librarian</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-12-15</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-12-15</guid>
+    <description>Tuesday, December 15 2026 5:00pm - 6:00pm 
+ Come in and get to know your teen librarians! Official listing: https://desplaines.libnet.info/event/17867460</description>
+    <pubDate>Tue, 15 Dec 2026 17:00:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/17867460">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>
