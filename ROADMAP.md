@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **639** (last year's camp registration dates, quoted from each 2026 guide), then **627**, **547**, **632**, **640** (camp fairs, probe from Jan 5), **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**637**~~ **DONE** (2026-12-08; the four early issues arrive with the backfill workflow's first run), **636** (registration matcher **DONE** 2026-12-08; page from Jan 1, probes from Dec 15), then **627**, **547**, **632**, **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**633**~~, ~~**634**~~ **DONE** (2026-12-07), ~~**635**~~, ~~**623**~~ **DONE** (2026-12-07). Then **627**, **547**, **632**, **614**, **589**, **591**, **602**.
 0. ~~**631**~~, ~~**630**~~ (Des Plaines), ~~**622**~~ **DONE** (2026-12-07), then **627**, **547**, **623** (by Jan 6), **632**, **614**, **589**, **591**, **602**.
@@ -24453,6 +24454,54 @@ fill, and at the public archive.
 
      Test: a fixture library *"Lunar New Year Celebration"* on Feb 6 leads
      the Feb 4 preview's subject.
+
+
+#### Research pass 2026-12-08 (hundred-and-ninety-first pass)
+
+Overnight the build loop shipped 637 (the archive's four early issues
+arrive with the backfill workflow's first run) and 636's registration
+matcher. The owner issue (#529) still reads *"5 left"*. This pass turns to
+the **summer-camp season**, the next paid product (575, Featured camp, on
+sale Feb 1): what fills `/summer-camps/` before the 2027 dates post, and
+where camp providers gather.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **`/summer-camps/`, eight weeks before it matters (design/UX)** (`docs/summer-camps/index.html`, Dec 8; `config/summer_camps.yaml`; item 578's note) | Every agency now names its camp page, which is good. But all **seven rows read *"2027 dates not posted yet"***, with no *"last year"* timing, so the page tells a parent nothing about *when* to look. 578 left `last_year` empty on purpose: search summaries disagreed (River Trails Feb 3/17 vs Apr 21/May 5; MPPD May 4/11 vs CCSD 59's Mar 4). The likely reason is that **camp registration** and **general program registration** are different dates in the same guides. The note asks a later pass to quote each agency's own 2026 guide. | The page earns its place (and the three entries item 516 needs to be indexed) only if it says when to look. Last year's camp-specific date, quoted from the district's own guide, does that honestly. |
+| **Camp fairs: where providers gather** (American Camp Association's fair listings: *North Shore Camp Fair at Northwestern University*, Mar 14 2026, 12–3 PM, and *Naperville Camp Fair at NIU*, Mar 15 2026; Patch on the *Windy City Camp Fair*, Lakeview HS, Mar 8 2025; Northbrook PD's *"Spring into Summer"* guide, early February) | Family camp fairs run in **early-to-mid March**. The nearest is the North Shore fair in Evanston, about ten miles from Des Plaines. Each fair publishes an **exhibitor list** of exactly the private camps item 575 sells to. No 2027 dates are posted yet. Park districts' summer guides land in **early February**. | Two dated hooks for the camps page (*"Camp fairs near you"*) and a ready list of camp providers for the Featured camp outreach, without scraping anyone's contacts. |
+
+#### P2 (new)
+
+639. **Last year's camp registration dates, quoted from each district's own
+     guide.** Build loop:
+
+     - For each agency in `config/summer_camps.yaml`, find its **2026
+       summer guide** (issuu, flippingbook or PDF on its own domain) and
+       quote the line that gives **camp** registration (not general
+       program registration). Store `last_year` (e.g. *"camp registration
+       opened Tue Feb 3 (residents) and Tue Feb 17 (non-residents),
+       2026"*) and `last_year_source` (the guide's URL and page).
+     - Where a guide gives two dates, keep the camp one and say so in a
+       YAML comment. With no camp-specific line, leave it empty.
+     - The page then reads *"2027 dates not posted yet; last year camp
+       registration opened <date>"*.
+
+     Tests: a row with `last_year` renders it with its source; a row
+     without stays as now.
+
+640. **Camp fairs near the six towns.** Build loop:
+
+     - Add ACA-listed and park-district camp fairs within 15 miles to
+       `/summer-camps/` as *"Camp fairs near you"*, dated only from the
+       organiser's own 2027 page. Show each one's distance from the
+       nearest covered town (item 479).
+     - When a fair publishes its exhibitor list, add **business names
+       only** to the warm list with reason `"camp_provider"` (feeding 576
+       and 575's February outreach).
+     - Probe from Jan 5.
+
+     Tests: a fair without a 2027 page isn't listed; exhibitors enter the
+     warm list by name only.
 
 
 ## Working agreements for autonomous iteration
