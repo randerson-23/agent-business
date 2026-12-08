@@ -481,15 +481,6 @@ probes:
     patterns:
       - '(?i)winter reading[^<]{0,160}'
     follow: '(?i)winter'
-  # Item 545: Mt. Prospect Ice Arena (Nicholas Sportsplex, 1501 Feehanville Dr) - is there a
-  # readable public-skate schedule (iCal, DaySmart, Sportngin) or only a page?
-  - url: https://www.nicholassportsplex.com/
-    item: 545
-    purpose: Mt. Prospect Ice Arena - public skate schedule page or feed
-    patterns:
-      - '(?i)public skat[^<]{0,160}'
-      - '(?i)(?:daysmart|dash\.platform|sportngin|ical|\.ics|google\.com/calendar)[^"<]{0,120}'
-    follow: '(?i)public|skate|schedule'
 
   # Round 51 (items 535/559): The Wildbird Shack's own site, for 2026 Santa dates.
   - url: https://wildbirdshack.com/

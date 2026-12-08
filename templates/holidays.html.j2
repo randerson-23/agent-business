@@ -189,6 +189,10 @@
     </div>
     {% endfor %}
   </div>
+  {% if skate %}
+  {# ROADMAP.md item 547: public skates this weekend, the indoor arena, outdoor rink status with its check time. #}
+  <p class="note" id="skate"><strong>{{ skate.text }}:</strong> {% for p in skate.parts %}{% if p.url %}<a href="{{ p.url }}" rel="noopener">{{ p.text }}</a>{% else %}{{ p.text }}{% endif %}{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+  {% endif %}
   {% if shop_small %}
   {# ROADMAP.md items 377/543: Small Business Saturday, from each town's own feed or its downtown organisation's page. #}
   <h2 class="events-heading" id="small-business-saturday">{{ shop_small.heading }}</h2>

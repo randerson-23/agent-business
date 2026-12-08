@@ -9224,3 +9224,27 @@ def test_summer_camps_config_last_year_lines_are_camp_specific_and_sourced():
     camps = build_digest.build_summer_camps(build_digest.load_regions(), date(2026, 12, 8))
     rows = [a for t in camps["towns"] for a in t["agencies"] if a["last_year"]]
     assert len(rows) >= 4 and all(a["last_year_source"].startswith("https://") and "2026" in a["last_year"] for a in rows)
+
+
+def test_skate_line_combines_sessions_indoor_and_rink_status():
+    # ROADMAP.md item 547.
+    sections = [{"region_name": "Arlington Heights", "weekend_events": [
+        {"title": "OPEN SKATE AT LAKE ARLINGTON", "url": "https://x/skate", "date_iso": "2026-12-19T13:00:00", "attendable": True},
+        {"title": "Holiday Craft", "url": "https://x/craft", "date_iso": "2026-12-19T10:00:00", "attendable": True}]}]
+    regions = [{"region": {"name": "Mount Prospect"}, "evergreen": [{"title": "Public skate at the Mt. Prospect Ice Arena", "url": "https://rink.example/public-skate"}]}]
+    live = [{"text": "Skate on Eastman Ice Rink: open ✓", "url": "https://r/1", "source": "From the Arlington Heights Park District's weather line, checked 4:10 pm"},
+            {"text": "Sled Hill at Recreation Park: open ✓", "url": "https://r/2", "source": "From the Arlington Heights Park District's weather line, checked 4:10 pm"}]
+    outdoor = build_digest.rink_status_parts(live)
+    assert outdoor == [{"text": "Skate on Eastman Ice Rink: open ✓ (checked 4:10 pm)", "url": "https://r/1"}]  # no sled hill
+    line = build_digest.build_skate_line(sections, date(2026, 12, 17), outdoor, regions)
+    assert [p["text"] for p in line["parts"]] == [
+        "Open Skate at Lake Arlington, Arlington Heights Sat",
+        "Public skate at the Mt. Prospect Ice Arena, times on its page",
+        "Skate on Eastman Ice Rink: open ✓ (checked 4:10 pm)"]
+    assert build_digest.build_skate_line([], date(2026, 12, 17), [], []) is None  # nothing known
+    assert build_digest.build_skate_line(sections, date(2026, 11, 19), outdoor, regions) is None  # out of season
+
+
+def test_skate_line_reaches_the_email_info_box():
+    keys = build_digest.info_box_keys({"skate": {"text": "⛸ Skate this weekend", "parts": [{"text": "x", "url": None}]}})
+    assert keys["show"] == ["skate"]
