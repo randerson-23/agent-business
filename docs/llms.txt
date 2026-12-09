@@ -2,7 +2,7 @@
 
 > A hyperlocal weekend/trip planner for Chicago-area ZIP codes. Aggregates village news, public library events, and park district programs per town, rebuilt automatically (usually multiple times a week), so it stays current without a human keeping it that way.
 
-As of this build, 36 of 45 configured sources reported successfully; the rest is a source that didn't answer this time, not missing coverage. 4 sources are shown from their last update, up to 24 hours ago.
+As of this build, 40 of 45 configured sources reported successfully; the rest is a source that didn't answer this time, not missing coverage. 1 source is shown from its last update, up to 32 hours ago.
 
 ## Regions
 - [Arlington Heights (60005)](https://withintenmiles.com/arlington-heights-60005/): Pulled automatically from the Village, Memorial Library, and Park District — plus Harmony Park and Lake Arlington — several times a week, a short drive from Mount Prospect.
@@ -116,6 +116,7 @@ As of this build, 36 of 45 configured sources reported successfully; the rest is
 
 ## Past weekly issues
 - [All issues, newest first](https://withintenmiles.com/issues/)
+- [Winter Wonderland in Mount Prospect · 53 things](https://withintenmiles.com/issues/2026-12-10/)
 - [Des Plaines tree lighting with Santa · 45 things](https://withintenmiles.com/issues/2026-12-03/)
 - [Thanksgiving weekend: lights, shops & more](https://withintenmiles.com/issues/2026-11-25/)
 - [Palatine tree lighting with Santa · 32 things](https://withintenmiles.com/issues/2026-11-19/)
@@ -125,4 +126,3 @@ As of this build, 36 of 45 configured sources reported successfully; the rest is
 - [ITALIAN BRED: A CELEBRATION OF FAMILY, CULTURE &… + 51 more](https://withintenmiles.com/issues/2026-10-22/)
 - [Palatine Plaza Fall Fun Fest and 33 more this weekend](https://withintenmiles.com/issues/2026-10-15/)
 - [Autumn Harvest, Tech Fair and 23 more this weekend](https://withintenmiles.com/issues/2026-10-08/)
-- [This weekend across Arlington Heights, Mount Prospect, and Wheeling](https://withintenmiles.com/issues/2026-10-01/)
