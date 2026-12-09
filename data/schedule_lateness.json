@@ -1,0 +1,151 @@
+{
+  "flagged": [
+    "audience-snapshot.yml",
+    "build-digest.yml",
+    "link-health.yml",
+    "osm-prospects.yml",
+    "owner-issue.yml",
+    "send-newsletter.yml",
+    "send-watchdog.yml",
+    "tot-watch.yml"
+  ],
+  "measured_at": "2026-12-09T22:34:39Z",
+  "window_days": 7,
+  "workflows": {
+    "audience-snapshot.yml": {
+      "expected": 1,
+      "flag_hours": 12.0,
+      "flagged": true,
+      "max_hours_late": 13.5,
+      "median_hours_late": 13.5,
+      "missing": 0,
+      "ran": 1
+    },
+    "backfill-send-metrics.yml": {
+      "expected": 7,
+      "flag_hours": 12.0,
+      "flagged": false,
+      "max_hours_late": 13.6,
+      "median_hours_late": 8.7,
+      "missing": 0,
+      "ran": 6
+    },
+    "build-digest.yml": {
+      "expected": 8,
+      "flag_hours": 0.9,
+      "flagged": true,
+      "max_hours_late": 15.0,
+      "median_hours_late": 9.4,
+      "missing": 1,
+      "ran": 7
+    },
+    "build-watchdog.yml": {
+      "expected": 7,
+      "flag_hours": 12.0,
+      "flagged": false,
+      "max_hours_late": 10.9,
+      "median_hours_late": 6.1,
+      "missing": 0,
+      "ran": 6
+    },
+    "event-form-ingest.yml": {
+      "expected": 7,
+      "flag_hours": 12.0,
+      "flagged": false,
+      "max_hours_late": 13.6,
+      "median_hours_late": 8.3,
+      "missing": 0,
+      "ran": 6
+    },
+    "link-health.yml": {
+      "expected": 1,
+      "flag_hours": 12.0,
+      "flagged": true,
+      "max_hours_late": 13.3,
+      "median_hours_late": 13.3,
+      "missing": 0,
+      "ran": 1
+    },
+    "osm-prospects.yml": {
+      "expected": 1,
+      "flag_hours": 12.0,
+      "flagged": true,
+      "max_hours_late": 13.6,
+      "median_hours_late": 13.6,
+      "missing": 0,
+      "ran": 1
+    },
+    "owner-issue.yml": {
+      "expected": 1,
+      "flag_hours": 12.0,
+      "flagged": true,
+      "max_hours_late": null,
+      "median_hours_late": null,
+      "missing": 1,
+      "ran": 0
+    },
+    "preview-issue.yml": {
+      "expected": 7,
+      "flag_hours": 12.0,
+      "flagged": false,
+      "max_hours_late": 13.1,
+      "median_hours_late": 7.1,
+      "missing": 0,
+      "ran": 6
+    },
+    "probe-urls.yml": {
+      "expected": 7,
+      "flag_hours": 12.0,
+      "flagged": false,
+      "max_hours_late": 13.3,
+      "median_hours_late": 7.7,
+      "missing": 0,
+      "ran": 6
+    },
+    "send-newsletter.yml": {
+      "expected": 3,
+      "flag_hours": 12.0,
+      "flagged": true,
+      "max_hours_late": 23.2,
+      "median_hours_late": 15.8,
+      "missing": 1,
+      "ran": 2
+    },
+    "send-watchdog.yml": {
+      "expected": 10,
+      "flag_hours": 2.8,
+      "flagged": true,
+      "max_hours_late": 13.6,
+      "median_hours_late": 8.7,
+      "missing": 2,
+      "ran": 6
+    },
+    "test-send.yml": {
+      "expected": 1,
+      "flag_hours": 12.0,
+      "flagged": false,
+      "max_hours_late": 9.6,
+      "median_hours_late": 9.6,
+      "missing": 0,
+      "ran": 1
+    },
+    "tot-watch.yml": {
+      "expected": 14,
+      "flag_hours": 5.0,
+      "flagged": true,
+      "max_hours_late": 12.0,
+      "median_hours_late": 5.0,
+      "missing": 3,
+      "ran": 10
+    },
+    "workflow-watchdog.yml": {
+      "expected": 7,
+      "flag_hours": 12.0,
+      "flagged": false,
+      "max_hours_late": 15.2,
+      "median_hours_late": 9.1,
+      "missing": 0,
+      "ran": 7
+    }
+  }
+}
