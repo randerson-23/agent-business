@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **646** (multi-location sources keep only nearby venues; a 20-mile-away playgroup leads Jan 7's Don't miss), **647** ("Start something new" leads with families), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**643**~~ **DONE** (2026-12-09; the next preview run builds Jan 7) (preview Jan 7 now; first issue with "Start something new"), then **627**, **632**, **644** (before Dec 22), **645**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**641**~~ **DONE** (2026-12-09, before the Dec 10 issue). Was: **641 first** (**before Wed Dec 9**: the Dec 2 Wednesday send cron fired 23 h late, after delivery; the issue went out only because the Tuesday backup happened to be 19 h late. Schedule early, refresh until close), then ~~**642**~~ **DONE** (2026-12-09), **627**, **632**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**639**~~ **DONE** (2026-12-08: four of six agencies; Mt. Prospect and Des Plaines have no camp-specific line), then **627** (no 2026 sensory Santa posted as of Dec 8; the C.I.T.Y. of Support feed will carry it), ~~**547**~~ **DONE** (2026-12-08), **632**, **640** (camp fairs, probe from Jan 5), **638** (by Jan 28), **614**, **589**, **591**, **602**.
@@ -24655,6 +24656,62 @@ see after *"Did you go?"*.
 
      Test: the four pages exist and the snapshot reads their counts from
      a fixture.
+
+
+#### Research pass 2026-12-09, evening (hundred-and-ninety-fourth pass)
+
+The build loop shipped 643, so **the Jan 7 preview exists**
+(`docs/previews/2027-01-07/`, *"Friday Night Films and 18 more this
+weekend"*). It is the first look at January's shape and at item 623's
+*"Start something new"* block. The scheduler measurements from 642 are
+in, flagging eight workflows, the send among them. The Dec 10 issue went
+out on its early schedule. This pass reads the Jan 7 preview.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Jan 7 preview (design/UX)** (`docs/previews/2027-01-07/`, built Dec 9) | The skeleton works: a skate line (*"Public skate at the Mt. Prospect Ice Arena… · Skate on Eastman Ice Rink: closed"*), Don't miss, the new block, sign-ups, Night out. Three faults. (1) **Don't miss and Arlington Heights' only card** is *"Developmental Playgroup at **Gail Borden Library**"*, from the **C.I.T.Y. of Support** source, but Gail Borden is in **Elgin, about 20 miles away**. (2) *"Start something new"* lists six programmes, and **half are adult**: *"Senior Nature Club"*, *"ESL (English as a Second Language) Class - Oakton College"*, *"Reading/Literacy Class"*. In a family newsletter's lead January block, that buries the *"My First Book Club"* and *"Paperback Pals Book Club, Grades 2–3"* families want. (3) A Des Plaines Theatre title keeps a shouted tail after its colon (*"Bourbon 'N Brass Speakeasy: LIVE JAZZ, RAT PACK, 70s, 80s, MOTOWN & DANCE with…"*), which item 586's prefix rule doesn't cover. | January is the thinnest month (19 things). A pick 20 miles away, and a lead block that reads like an adult-ed catalogue, matter more when there's less around them. |
+| **C.I.T.Y. of Support's calendar is regional** (UIC Division of Specialized Care for Children's resource listing; C.I.T.Y.'s issuu newsletters and 2025 calendar; its smore newsletters; DSCC's *"Developmental playgroup at Elmhurst Library"*) | C.I.T.Y. of Support is an Arlington Heights nonprofit for families whose children are in therapy. Its *Developmental Playgroup* rotates through **several libraries**: Arlington Heights Memorial (2nd Tuesdays), Elmhurst, and Gail Borden in Elgin. One source feeds events from towns 3 to 25 miles away. | Item 627 added it as a source for its sensory-friendly Santa. Without a venue check, every out-of-area session lands under Arlington Heights. |
+
+#### P1 (new)
+
+646. **Multi-location sources keep only nearby venues.** Build loop:
+
+     - Mark a source `multi_location: true` in its region YAML (C.I.T.Y.
+       of Support first). For each event, read the venue from its title,
+       location or text, and look it up in a small `config/venues.yaml`
+       (name → town, lat/lon), seeded with the six towns' libraries and
+       the neighbours seen so far (Gail Borden: Elgin; Elmhurst Public
+       Library: Elmhurst).
+     - Keep events whose venue is in a covered town, or within ten miles
+       under item 458's *"just outside"* rule, with its distance. Drop and
+       log the rest. An unrecognised venue is logged and kept out of the
+       email until added.
+
+     Tests: the Gail Borden playgroup is dropped from the Jan 7 preview
+     and Arlington Heights' page; an AHML session of the same playgroup is
+     kept; an unknown venue is logged.
+
+#### P2 (new)
+
+647. **"Start something new" leads with families.** In 623's block: rank
+     kid- and family-tagged programmes first (*story*, *club*, *grades*,
+     *kids*, *teen*, *family*, *ages*), show at most two adult ones, and
+     label those *"for adults"*. Leave out ESL and literacy classes here
+     (they stay on town pages). The block keeps its six-line cap.
+
+     Test: in the Jan 7 preview the first lines are *"My First Book Club"*
+     and *"Paperback Pals Book Club | Grades 2–3"*; no more than two
+     adult lines, each labelled.
+
+#### P3 (new)
+
+648. **Title-case a shouted tail too.** Extend `display_title` (586):
+     when the text **after** a colon or dash is mostly capitals (three or
+     more all-caps words), title-case it, keeping known acronyms and
+     decades (*"70s, 80s"*) as written.
+
+     Test: *"Bourbon 'N Brass Speakeasy: Live Jazz, Rat Pack, 70s, 80s,
+     Motown & Dance with Casey Myles & the Bootleggers"*.
 
 
 ## Working agreements for autonomous iteration
