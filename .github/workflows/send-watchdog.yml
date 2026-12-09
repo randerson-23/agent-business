@@ -28,6 +28,10 @@ on:
     # ROADMAP.md item 573: daily too, so a duplicate delivery fails a run (and
     # emails the owner) within a day, not by Sunday.
     - cron: "41 9 * * *"
+    # ROADMAP.md item 641: Wednesday 12:17 CST, to fail (and email the owner)
+    # if nothing is scheduled for Thursday by then, plus a later backup.
+    - cron: "17 18 * * 3"
+    - cron: "17 23 * * 3"
   workflow_dispatch: {}
 
 permissions:

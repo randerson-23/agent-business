@@ -28,7 +28,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from send_newsletter import DELIVERY_MODES, load_send_history  # noqa: E402
+from send_newsletter import DELIVERY_MODES, REPEAT_WINDOW, load_delivery_overrides, load_send_history, next_delivery  # noqa: E402
 
 MAX_SEND_GAP_DAYS = 9
 
@@ -68,9 +68,46 @@ def find_duplicate_deliveries(history: list[dict], window: timedelta = DUPLICATE
     return [(a, b) for (ta, a), (tb, b) in zip(live, live[1:]) if tb - ta <= window and now - tb <= alarm_for]
 
 
+# ROADMAP.md item 641: by Wednesday noon Central (19 hours before a Thursday
+# 07:00 delivery) this week's issue must already be scheduled.
+SCHEDULED_BY = timedelta(hours=19)
+
+
+def unscheduled_delivery(history: list[dict], now: datetime, overrides: dict | None = None) -> datetime | None:
+    """The coming delivery when it is within SCHEDULED_BY and nothing in the
+    history is scheduled or sent for it, else None. A record names its
+    delivery by `publish_date`; an older record without one counts when it
+    was made in the four days before the delivery."""
+    delivery = next_delivery(now, overrides or {})
+    if delivery - now > SCHEDULED_BY:
+        return None
+    for entry in history or []:
+        if entry.get("mode") not in DELIVERY_MODES or entry.get("cancelled"):
+            continue
+        raw = entry.get("publish_date")
+        if raw:
+            when = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+            if abs(when - delivery) <= timedelta(minutes=1):
+                return None
+            continue
+        made = datetime.fromisoformat(entry["timestamp"])
+        made = made if made.tzinfo else made.replace(tzinfo=timezone.utc)
+        if timedelta(0) <= delivery - made <= REPEAT_WINDOW:
+            return None
+    return delivery
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     history = load_send_history()
+    missing = unscheduled_delivery(history, datetime.now(timezone.utc), load_delivery_overrides())
+    if missing:
+        logger.error(
+            "Nothing is scheduled for the %s delivery, and it is less than %d hours away. "
+            "Run the send now: gh workflow run send-newsletter.yml (or Actions > Send weekly "
+            "newsletter > Run workflow).", missing.isoformat(), SCHEDULED_BY.seconds // 3600,
+        )
+        return 1
     for a, b in find_duplicate_deliveries(history):
         logger.error(
             "Two deliveries within %d days: %s (%r, %s) and %s (%r, %s). If the second is still "

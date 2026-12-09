@@ -534,9 +534,12 @@ def test_thanksgiving_override_moves_delivery_and_gates_the_tuesday_run(tmp_path
     assert sn.issue_is_due(tue, ov)
     assert not sn.issue_is_due(wed, ov)  # already went out; next is Dec 3
     assert sn.next_delivery(wed, ov).date() == _date(2026, 12, 3)
-    # A normal week: Tuesday's run is not due, Wednesday's is.
-    assert not sn.issue_is_due(datetime(2026, 11, 17, 22, 37, tzinfo=timezone.utc), ov)
+    # A normal week (item 641): Monday's, Tuesday's and Wednesday's runs are all
+    # due; the Saturday before is not.
+    assert sn.issue_is_due(datetime(2026, 11, 16, 22, 37, tzinfo=timezone.utc), ov)
+    assert sn.issue_is_due(datetime(2026, 11, 17, 22, 37, tzinfo=timezone.utc), ov)
     assert sn.issue_is_due(datetime(2026, 11, 18, 22, 37, tzinfo=timezone.utc), ov)
+    assert not sn.issue_is_due(datetime(2026, 11, 14, 22, 37, tzinfo=timezone.utc), ov)
     # Late cron on a normal Wednesday (7h late) is still due.
     assert sn.issue_is_due(datetime(2026, 11, 19, 5, 37, tzinfo=timezone.utc), ov)
 

@@ -204,6 +204,7 @@ def record_send(
     region: str,
     mode: str,
     pre_send_subscriber_count: int | None = None,
+    publish_date: str | None = None,
 ) -> list[dict]:
     """Append one entry and return the updated list - a pure function
     so the record shape is testable without touching a real file.
@@ -226,7 +227,20 @@ def record_send(
     }
     if pre_send_subscriber_count is not None:
         entry["pre_send_subscriber_count"] = pre_send_subscriber_count
+    if publish_date:  # item 641: which delivery a scheduled email is for
+        entry["publish_date"] = publish_date
     return history + [entry]
+
+
+def mark_refreshed(history: list[dict], buttondown_id: str, subject: str, timestamp: str) -> list[dict]:
+    """Item 641: a refreshed email keeps its one record, with the newest
+    subject and when it was last refreshed."""
+    out = []
+    for entry in history:
+        if str(entry.get("buttondown_id")) == str(buttondown_id):
+            entry = dict(entry, subject=subject, refreshed_at=timestamp)
+        out.append(entry)
+    return out
 
 
 def save_send_history(history: list[dict], path: Path = SEND_HISTORY_PATH) -> None:
@@ -376,8 +390,13 @@ def next_delivery(now: datetime, overrides: dict[date, datetime] | None = None) 
     return candidate
 
 
-# Item 491: the Tuesday cron run proceeds only when a delivery is this close.
-DUE_WITHIN = timedelta(hours=24)
+# Item 491, widened by item 641: a scheduled run proceeds when a delivery is
+# this close. On Dec 2 the Wednesday cron fired 23 hours late, after the
+# delivery; 3.5 days lets a Monday run schedule the issue with days to spare,
+# and every later run before delivery refreshes it in place.
+DUE_WITHIN = timedelta(hours=84)
+# Item 641: no refresh within this long of the delivery; the email stays as scheduled.
+REFRESH_FREEZE = timedelta(minutes=60)
 
 
 # A second delivery within this window is refused (2026-11-26: removing the
@@ -430,6 +449,47 @@ def buttondown_conflict(api_key: str, delivery: datetime, window: timedelta = RE
 
 def issue_is_due(now: datetime, overrides: dict[date, datetime] | None = None) -> bool:
     return next_delivery(now, overrides) - now <= DUE_WITHIN
+
+
+def _parse_when(raw) -> datetime | None:
+    try:
+        when = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def refreshable(entry: dict | None, delivery: datetime, now: datetime) -> str:
+    """ROADMAP.md item 641: what a later run does about an email already
+    scheduled. "refresh" when it is a scheduled email for exactly this
+    delivery (its recorded `publish_date`) and more than REFRESH_FREEZE away;
+    "frozen" for the same email inside that hour; "clash" for anything else
+    (a sent email, another delivery, or an old record without a publish
+    date), which stays a refusal as before."""
+    if not entry or entry.get("status", entry.get("mode")) not in ("scheduled", "schedule"):
+        return "clash"
+    when = _parse_when(entry.get("publish_date"))
+    if when is None or abs(when - delivery) > timedelta(minutes=1) or when <= now:
+        return "clash"
+    return "frozen" if when - now <= REFRESH_FREEZE else "refresh"
+
+
+def patch_buttondown_email(email_id: str, subject: str, html: str, api_key: str, patch=None) -> dict:
+    """Item 641: replace a scheduled email's subject and body in place
+    (`PATCH /v1/emails/{id}`); its status and publish date are untouched."""
+    patch = patch or requests.patch
+    response = patch(
+        f"{BUTTONDOWN_API_URL}/{email_id}",
+        headers={"Authorization": f"{BUTTONDOWN_AUTH_SCHEME} {api_key}", "Content-Type": "application/json"},
+        json={"subject": subject, "body": html},
+        timeout=30,
+    )
+    if not response.ok:
+        raise SendError(f"Buttondown returned {response.status_code} refreshing {email_id}: {response.text[:600]}")
+    try:
+        return response.json()
+    except ValueError:
+        return {"raw": response.text[:600]}
 
 
 def read_build_timestamp(docs_dir: Path = DOCS_DIR) -> datetime:
@@ -717,30 +777,52 @@ def main(argv: list[str] | None = None) -> int:
                 logger.error("%s", exc)
                 return 1
 
-    # A repeat guard: never send or schedule twice for one weekend.
+    # A repeat guard: never send or schedule twice for one weekend. Item 641:
+    # an email already scheduled for exactly this delivery is refreshed in
+    # place instead (until an hour before it goes), never duplicated.
+    refresh_id = None
+    delivery_at = now if cfg["mode"] == "send" else next_delivery(now, overrides)
     if cfg["mode"] in DELIVERY_MODES and not args.dry_run and not args.force_repeat:
         key = os.environ.get(API_KEY_ENV, "").strip()
         if key:  # item 572: ask Buttondown first; the local log is the fallback
-            delivery_at = now if cfg["mode"] == "send" else next_delivery(now, overrides)
             try:
                 clash = buttondown_conflict(key, delivery_at)
             except requests.RequestException as exc:
                 logger.warning("Could not list Buttondown's emails (%s); checking the local send history instead.", exc)
                 clash = None
             if clash:
-                logger.error("Not sending: Buttondown already has %s email %s (%r, %s) within %d days of this delivery. Use --force-repeat only for a deliberate second issue.",
-                             clash["status"], clash["id"], clash.get("subject"), clash["publish_date"], REPEAT_WINDOW.days)
-                return 1
+                verdict = refreshable(clash, delivery_at, now) if cfg["mode"] == "schedule" else "clash"
+                if verdict == "frozen":
+                    logger.info("Email %s is scheduled for %s, within %d minutes: left as it is.", clash["id"], clash["publish_date"], REFRESH_FREEZE.seconds // 60)
+                    return 0
+                if verdict == "refresh":
+                    refresh_id = str(clash["id"])
+                else:
+                    logger.error("Not sending: Buttondown already has %s email %s (%r, %s) within %d days of this delivery. Use --force-repeat only for a deliberate second issue.",
+                                 clash["status"], clash["id"], clash.get("subject"), clash["publish_date"], REPEAT_WINDOW.days)
+                    return 1
     if cfg["mode"] in DELIVERY_MODES:
         previous = recent_delivery(load_send_history(), now)
+        recorded = _parse_when((previous or {}).get("publish_date"))
+        if previous and recorded and abs(recorded - delivery_at) > REPEAT_WINDOW:
+            previous = None  # item 641: a properly spaced earlier delivery, not a repeat
         if previous and not args.force_repeat:
-            logger.error(
-                "Not sending: %r was already %s at %s (within %d days). Use --force-repeat "
-                "only for a deliberate second issue.",
-                previous.get("subject"), "scheduled" if previous.get("mode") == "schedule" else "sent",
-                previous.get("timestamp"), REPEAT_WINDOW.days,
-            )
-            return 1
+            verdict = refreshable(previous, delivery_at, now) if cfg["mode"] == "schedule" else "clash"
+            if verdict == "frozen":
+                logger.info("%r is scheduled for %s, within %d minutes: left as it is.", previous.get("subject"), previous.get("publish_date"), REFRESH_FREEZE.seconds // 60)
+                return 0
+            if verdict == "refresh" and previous.get("buttondown_id"):
+                refresh_id = refresh_id or str(previous["buttondown_id"])
+            else:
+                logger.error(
+                    "Not sending: %r was already %s at %s (within %d days). Use --force-repeat "
+                    "only for a deliberate second issue.",
+                    previous.get("subject"), "scheduled" if previous.get("mode") == "schedule" else "sent",
+                    previous.get("timestamp"), REPEAT_WINDOW.days,
+                )
+                return 1
+    if refresh_id:
+        logger.info("Email %s is already scheduled for %s: refreshing its subject and body (item 641).", refresh_id, delivery_at.isoformat())
 
     # The banner comes first and names the outcome, not the setting. An
     # earlier version printed "Mode: send" directly above "Dry run - no
@@ -824,7 +906,10 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
 
     try:
-        result = post_to_buttondown(subject, html, api_key, cfg["mode"], now=now, overrides=overrides)
+        if refresh_id:  # item 641
+            result = dict(patch_buttondown_email(refresh_id, subject, html, api_key) or {}, id=refresh_id)
+        else:
+            result = post_to_buttondown(subject, html, api_key, cfg["mode"], now=now, overrides=overrides)
     except SendError as exc:
         logger.error("%s", exc)
         return 1
@@ -839,30 +924,37 @@ def main(argv: list[str] | None = None) -> int:
     # own next run, not swallowed here - the send already succeeded and
     # this script shouldn't report success as anything but success.
     history = load_send_history()
-    history = record_send(
-        history,
-        timestamp=now.isoformat(),
-        subject=subject,
-        buttondown_id=str(result.get("id", "")),
-        region=cfg["region"],
-        mode=cfg["mode"],
-        pre_send_subscriber_count=regular_subscriber_count,
-    )
+    if refresh_id:  # item 641: the same delivery, refreshed; no second record
+        history = mark_refreshed(history, refresh_id, subject, now.isoformat())
+    else:
+        history = record_send(
+            history,
+            timestamp=now.isoformat(),
+            subject=subject,
+            buttondown_id=str(result.get("id", "")),
+            region=cfg["region"],
+            mode=cfg["mode"],
+            pre_send_subscriber_count=regular_subscriber_count,
+            publish_date=delivery_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if cfg["mode"] == "schedule" else None,
+        )
     save_send_history(history)
     check_free_plan_cap(regular_subscriber_count)  # ROADMAP.md item 349
 
     # ROADMAP.md item 280: a frozen copy of what was sent, for the site's own
     # /issues/ archive. Drafts are never archived; only mail that went out or
-    # is scheduled to. Written once and never overwritten.
+    # is scheduled to. Written once and never overwritten, except by a refresh
+    # of the same scheduled email before it goes (item 641).
     if cfg["mode"] in ("send", "schedule"):
         issue_day = now.astimezone(SEND_TIMEZONE).date() if cfg["mode"] == "send" else next_delivery(now, overrides).date()
         issue_path = ISSUES_DIR / f"{issue_day.isoformat()}.html"
-        if not issue_path.exists():
+        if refresh_id or not issue_path.exists():
             ISSUES_DIR.mkdir(parents=True, exist_ok=True)
             issue_path.write_text(clip_html, encoding="utf-8")  # the shared layout, never the template tags (item 507)
 
     if cfg["mode"] == "send":
         logger.info("Sent. Buttondown id: %s", result.get("id", "?"))
+    elif refresh_id:
+        logger.info("Refreshed %s, still scheduled for %s.", refresh_id, delivery_at.isoformat())
     elif cfg["mode"] == "schedule":
         logger.info(
             "Scheduled for %s. Buttondown id: %s",
