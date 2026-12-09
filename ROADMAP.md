@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **643** (preview Jan 7 now; first issue with "Start something new"), then **627**, **632**, **644** (before Dec 22), **645**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**641**~~ **DONE** (2026-12-09, before the Dec 10 issue). Was: **641 first** (**before Wed Dec 9**: the Dec 2 Wednesday send cron fired 23 h late, after delivery; the issue went out only because the Tuesday backup happened to be 19 h late. Schedule early, refresh until close), then ~~**642**~~ **DONE** (2026-12-09), **627**, **632**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**639**~~ **DONE** (2026-12-08: four of six agencies; Mt. Prospect and Des Plaines have no camp-specific line), then **627** (no 2026 sensory Santa posted as of Dec 8; the C.I.T.Y. of Support feed will carry it), ~~**547**~~ **DONE** (2026-12-08), **632**, **640** (camp fairs, probe from Jan 5), **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**637**~~ **DONE** (2026-12-08; the four early issues arrive with the backfill workflow's first run), **636** (registration matcher **DONE** 2026-12-08; page from Jan 1, probes from Dec 15), then **627**, **547**, **632**, **638** (by Jan 28), **614**, **589**, **591**, **602**.
@@ -24603,6 +24604,57 @@ day late, and the Dec 3 issue went out only by luck.**
      flagged. Medians run 5–13.6 h late; most daily jobs lost one run this
      week; the send's one run was 23.2 h late. A cron added mid-week counts
      its earlier times as missing until a week passes.
+
+
+#### Research pass 2026-12-09 (hundred-and-ninety-third pass)
+
+The build loop shipped 641 and 642 overnight, and it worked: the Dec 10
+issue (*"Winter Wonderland in Mount Prospect · 53 things"*) was
+**scheduled at 06:37 UTC Wednesday**, about 30 hours before delivery,
+instead of depending on a late cron. With the send safe, this pass looks
+at the end of the holiday run: the winter-break days the feeds may
+under-serve, the first January issue, and the one feedback page readers
+see after *"Did you go?"*.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **New Year's Day outdoors: First Day Hikes** (Illinois DNR's *First Day Hikes at Illinois State Parks*, Fri **Jan 1, 2027**; its Volo Bog State Natural Area PDF; New York and Pennsylvania state parks' programmes for comparison) | The DNR lists **Jan 1, 2027** First Day Hikes at state parks, *"go anytime"*. Volo Bog (Lake County) is the nearest named site, about 25 miles out, so outside the ten-mile rule. No Forest Preserves of Cook County First Day hike is indexed yet. The FPCC feed (item 519) would carry one if posted, at River Trail or Crabtree. | A recognised Jan 1 hook for the Dec 30 issue's long weekend. It costs nothing if it's in the feeds and is never invented if not. |
+| **Kwanzaa, Dec 26 – Jan 1** (library listings: Gail Borden 2025, Deerfield, Schaumburg; Chicago Public Library's pre-Kwanzaa events; AHML's December 2025 newsletter on issuu; Daily Herald library coverage) | Libraries around the region run Kwanzaa programmes in late December. For 2026, nothing is indexed yet in the six towns. An unattributed mention of a *"Winter Wonderland Kwanzaa and Noon Year's Eve"* in Arlington Heights was **not confirmed** and isn't used. | The winter-break issue already names Christmas, Chanukah and New Year's. Kwanzaa belongs in the same occasion list when a town's library posts one. |
+| **The first January issue has no preview yet (design/UX)** (`docs/previews/`: Dec 10, Dec 23, Dec 30; item 590's *"next regular Thursday plus every future override"*; item 623's *"Start something new"* for Jan 7 – Jan 28) | The **Jan 7** issue, the first regular one after the specials and the first with 623's new block, won't get a preview until Dec 31, one week out, after the holiday previews stop. The block has never been seen rendered. | Every special issue's preview has caught real faults (items 556–558, 565–570, 593–596, 610–612, 617–619, 629, 633–634). The first January issue changes format and deserves the same lead time. |
+| **The *"Not this time"* page** (`docs/thanks/not-yet/`, item 331) | It thanks the reader, says *"There is another list every Thursday"* and lists the towns. It asks nothing, so the one reader who says they didn't go leaves no reason. | Knowing *why* (too far, wrong ages, a busy week) is the cheapest audience research available, and it needs no form or personal data. |
+
+#### P2 (new)
+
+643. **Preview the first issue after the specials, now.** In
+     `build_preview.py --upcoming`: also build the **first regular
+     Thursday after the last override** (Jan 7, 2027) as soon as it is
+     within 30 days, so 623's *"Start something new"* block and January's
+     shape can be read before Christmas.
+
+     Test: on Dec 9, `docs/previews/2027-01-07/` exists, alongside Dec 10,
+     Dec 23 and Dec 30.
+
+#### P3 (new)
+
+644. **Winter-break occasions: Kwanzaa and New Year's Day outdoors.** Add
+     *Kwanzaa* (Dec 26 – Jan 1) and *First Day Hike* / *New Year's Day
+     hike* (Jan 1) to the occasion matchers used by the subject, Don't miss
+     and the winter-break edition's *"Both weeks"* lines (items 222, 539).
+     They match only events in the feeds, nothing invented. Jan 1 hikes
+     beyond ten miles follow item 458's *"just outside"* rule.
+
+     Test: a fixture library *"Kwanzaa Celebration"* on Dec 29 appears in
+     the Dec 23 preview's *"Both weeks"* lines; with none, nothing
+     changes.
+
+645. **One tap to say why not.** On `/thanks/not-yet/`, add four plain
+     links: *"Too far"*, *"Not for my kids' ages"*, *"Busy week"*, *"Didn't
+     see anything I liked"*. Each goes to `/thanks/not-yet/<reason>/`, a
+     one-line thank-you, so GoatCounter counts the paths with no personal
+     data. Show the four counts in the audience snapshot.
+
+     Test: the four pages exist and the snapshot reads their counts from
+     a fixture.
 
 
 ## Working agreements for autonomous iteration
