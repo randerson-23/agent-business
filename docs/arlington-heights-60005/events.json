@@ -2,18 +2,18 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-08T22:12:10+00:00",
-  "numberOfItems": 27,
+  "dateModified": "2026-12-09T06:05:14+00:00",
+  "numberOfItems": 24,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "item": {
         "@type": "Event",
-        "name": "Canceled: Social Worker in the Library",
-        "startDate": "2026-12-08",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-canceled-social-worker-in-the-library-2026-12-08",
-        "eventStatus": "https://schema.org/EventCancelled",
+        "name": "Senior Center: iPhone & iPad Beyond Basics",
+        "startDate": "2026-12-09T10:00:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-beyond-basics-2026-12-09",
+        "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
@@ -26,140 +26,19 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/218154",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/234298",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "The Village of Arlington Heights Social Services team has regular office hours to assist individuals who have questions about services in Arlington Heights.…"
+        "description": "By registering for this session you will automatically be registered for part 2 on December 16. Prerequisite: iPhone & iPad Basics or experienced iPhone /…"
       }
     },
     {
       "@type": "ListItem",
       "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Developmental Playgroup at Arlington Heights Library",
-        "startDate": "2026-12-08T10:00:00-06:00",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-arlington-heights-library-2026-12-08",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2026-12-08/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "C.I.T.Y. of Support",
-          "url": "https://cityofsupport.org"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Non-Resident Registration",
-        "startDate": "2026-12-08T10:00:00-06:00",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-non-resident-registration-2026-12-08",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.ahpd.org/event/non-resident-registration/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Park District",
-          "url": "https://www.ahpd.org"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Non-resident registration for Winter and Spring programs opens Tuesday, December 8 at 10AM. Check your household’s online profile in advance to ensure you can…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Developmental Playgroup at Elmhurst Library",
-        "startDate": "2026-12-08T16:00:00-06:00",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-developmental-playgroup-at-elmhurst-library-2026-12-08",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://cityofsupport.org/event/developmental-playgroup-at-elmhurst-library/2026-12-08/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "C.I.T.Y. of Support",
-          "url": "https://cityofsupport.org"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "An inclusive drop-in playgroup for children who receive or are considering therapy services, ages 0-5. Children play while families meet and find support.…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "How to Use Your Android Device",
-        "startDate": "2026-12-09",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-android-device-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237781",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Learn how to install apps, manage your device settings, and more. Bring your Android device if you have one. We strive to host inclusive, accessible events…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Skate on Eastman Grand Opening",
@@ -190,7 +69,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Improv Comedy Winter Showcase 2026",
@@ -221,7 +100,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "How to Use Your iPad/iPhone",
@@ -252,7 +131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Baby Play Time",
@@ -283,7 +162,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -313,7 +192,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Games & Gab",
@@ -344,7 +223,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Developmental Playgroup at Gail Borden Library",
@@ -374,7 +253,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Frostival",
@@ -404,7 +283,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "A Christmas Carol - Main Stage",
@@ -435,7 +314,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Finals Study Lounge",
@@ -466,7 +345,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Stay & Play",
@@ -497,7 +376,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Rescheduled: Social Worker in the Library",
@@ -528,7 +407,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Developmental Playgroup at the Skokie Public Library",
@@ -559,7 +438,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Great Moments in Vinyl Gives You The Hits of the Holidays",
@@ -590,7 +469,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Backing Up Your Data with Google Drive and iCloud",
@@ -621,7 +500,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Senior Center: Current Events",
@@ -652,7 +531,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Improv Workshop for Brain Health",
@@ -683,7 +562,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Family Gingerbread House Decorating - SOLD OUT",
@@ -713,7 +592,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Beginning ESL",
@@ -744,7 +623,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Winter Express Storytime Train - SOLD OUT",
@@ -774,7 +653,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Сторітайм українською | Ukrainian Language Storytime",
@@ -805,7 +684,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Senior Center: iPhone & iPad Settings 2",
@@ -832,6 +711,37 @@
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
         "description": "Explore the privacy and security settings offered in the latest iOS version, add emergency contacts, and customize settings for Safari and other apps.…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+        "@type": "Event",
+        "name": "Social Worker in the Library",
+        "startDate": "2026-12-22",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-social-worker-in-the-library-2026-12-22",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights Memorial Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL",
+            "streetAddress": "500 N. Dunton Ave."
+          }
+        },
+        "sameAs": "https://www.ahml.info/scheduling/reservation/218156",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arlington Heights Memorial Library",
+          "url": "https://www.ahml.info"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "The Village of Arlington Heights Social Services team has regular office hours to assist individuals who have questions about services in Arlington Heights.…"
       }
     }
   ]
