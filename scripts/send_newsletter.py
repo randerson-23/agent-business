@@ -232,14 +232,21 @@ def record_send(
     return history + [entry]
 
 
-def mark_refreshed(history: list[dict], buttondown_id: str, subject: str, timestamp: str) -> list[dict]:
+def mark_refreshed(history: list[dict], buttondown_id: str, subject: str, timestamp: str,
+                   region: str = "combined", publish_date: str | None = None) -> list[dict]:
     """Item 641: a refreshed email keeps its one record, with the newest
-    subject and when it was last refreshed."""
-    out = []
+    subject and when it was last refreshed. An email Buttondown holds but the
+    history lacks (its record was lost, Dec 9) gets its record here."""
+    out, found = [], False
     for entry in history:
         if str(entry.get("buttondown_id")) == str(buttondown_id):
-            entry = dict(entry, subject=subject, refreshed_at=timestamp)
+            entry, found = dict(entry, subject=subject, refreshed_at=timestamp), True
+            if publish_date and not entry.get("publish_date"):
+                entry["publish_date"] = publish_date
         out.append(entry)
+    if not found:
+        out = record_send(out, timestamp=timestamp, subject=subject, buttondown_id=str(buttondown_id), region=region, mode="schedule", publish_date=publish_date)
+        out[-1]["refreshed_at"] = timestamp
     return out
 
 
@@ -925,7 +932,7 @@ def main(argv: list[str] | None = None) -> int:
     # this script shouldn't report success as anything but success.
     history = load_send_history()
     if refresh_id:  # item 641: the same delivery, refreshed; no second record
-        history = mark_refreshed(history, refresh_id, subject, now.isoformat())
+        history = mark_refreshed(history, refresh_id, subject, now.isoformat(), cfg["region"], delivery_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     else:
         history = record_send(
             history,

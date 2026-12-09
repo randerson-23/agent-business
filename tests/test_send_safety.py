@@ -167,3 +167,15 @@ def test_watchdog_fails_when_nothing_is_scheduled_by_wednesday_noon():
     assert check_send_history.unscheduled_delivery(last_week, wed_noon) is not None
     old_record = [{"mode": "schedule", "timestamp": "2026-12-16T03:00:00+00:00"}]  # no publish_date, made this week
     assert check_send_history.unscheduled_delivery(old_record, wed_noon) is None
+
+
+def test_a_refresh_restores_a_lost_record(monkeypatch, tmp_path):
+    # Item 641, Dec 9: Buttondown held the scheduled issue but its record never reached the history.
+    buttondown = {"emails": [{"id": "em_lost", "subject": "Issue", "status": "scheduled", "publish_date": "2026-12-10T13:00:00Z"}]}
+    now = datetime(2026, 12, 9, 22, 37, tzinfo=timezone.utc)
+    calls = _fake_send_env(monkeypatch, tmp_path, now, buttondown)
+    assert send_newsletter.main([]) == 0
+    assert calls["post"] == [] and calls["patch"] == [("em_lost", "Issue")]
+    history = send_newsletter.json.loads((tmp_path / "history.json").read_text())
+    assert [(h["buttondown_id"], h["mode"], h["publish_date"]) for h in history] == [("em_lost", "schedule", "2026-12-10T13:00:00Z")]
+    assert check_send_history.unscheduled_delivery(history, datetime(2026, 12, 9, 18, 30, tzinfo=timezone.utc)) is None

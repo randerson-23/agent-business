@@ -131,6 +131,11 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Record newsletter send [skip ci]"
+            # Item 641: this job's own build leaves generated pages changed in
+            # the tree, and a rebase refuses to run over them (Dec 9: the Dec 10
+            # schedule went out but its record was never pushed). The site
+            # build publishes those pages; here they are set aside.
+            git stash push --include-untracked -q || true
             # ROADMAP.md item 206: build-digest.yml hit a real
             # `git push` rejection when a build-loop merge landed on
             # main mid-run. Same generated-content-only commit

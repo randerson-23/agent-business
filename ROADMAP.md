@@ -24571,7 +24571,13 @@ day late, and the Dec 3 issue went out only by luck.**
      watchdog runs Wed 18:17 and 23:17 UTC and fails (naming `gh workflow
      run send-newsletter.yml`) when nothing is recorded for a delivery under
      19 hours away. This week: the merge's own site build triggers the run
-     that schedules the Dec 10 issue.
+     that schedules the Dec 10 issue. **It did (06:17 UTC, `em_45kq9r4zmg9679ynv4zckkh9q1`,
+     *"Winter Wonderland in Mount Prospect · 53 things"*)**, but the commit
+     step failed: the job's own build left generated pages in the tree and
+     the push retry's rebase refused to run, so no record was pushed. Fixed
+     the same day: the step stashes them before retrying, and a refresh of
+     an email the history lacks writes its record (so the next run restores
+     Dec 10's and the Wednesday alarm sees it).
 
 #### P2 (new)
 
