@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. ~~**641**~~ **DONE** (2026-12-09, before the Dec 10 issue). Was: **641 first** (**before Wed Dec 9**: the Dec 2 Wednesday send cron fired 23 h late, after delivery; the issue went out only because the Tuesday backup happened to be 19 h late. Schedule early, refresh until close), then **642**, **627**, **632**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**641**~~ **DONE** (2026-12-09, before the Dec 10 issue). Was: **641 first** (**before Wed Dec 9**: the Dec 2 Wednesday send cron fired 23 h late, after delivery; the issue went out only because the Tuesday backup happened to be 19 h late. Schedule early, refresh until close), then ~~**642**~~ **DONE** (2026-12-09), **627**, **632**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**639**~~ **DONE** (2026-12-08: four of six agencies; Mt. Prospect and Des Plaines have no camp-specific line), then **627** (no 2026 sensory Santa posted as of Dec 8; the C.I.T.Y. of Support feed will carry it), ~~**547**~~ **DONE** (2026-12-08), **632**, **640** (camp fairs, probe from Jan 5), **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**637**~~ **DONE** (2026-12-08; the four early issues arrive with the backfill workflow's first run), **636** (registration matcher **DONE** 2026-12-08; page from Jan 1, probes from Dec 15), then **627**, **547**, **632**, **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**633**~~, ~~**634**~~ **DONE** (2026-12-07), ~~**635**~~, ~~**623**~~ **DONE** (2026-12-07). Then **627**, **547**, **632**, **614**, **589**, **591**, **602**.
@@ -24571,11 +24571,17 @@ day late, and the Dec 3 issue went out only by luck.**
      watchdog runs Wed 18:17 and 23:17 UTC and fails (naming `gh workflow
      run send-newsletter.yml`) when nothing is recorded for a delivery under
      19 hours away. This week: the merge's own site build triggers the run
-     that schedules the Dec 10 issue.
+     that schedules the Dec 10 issue. **It did (06:17 UTC, `em_45kq9r4zmg9679ynv4zckkh9q1`,
+     *"Winter Wonderland in Mount Prospect · 53 things"*)**, but the commit
+     step failed: the job's own build left generated pages in the tree and
+     the push retry's rebase refused to run, so no record was pushed. Fixed
+     the same day: the step stashes them before retrying, and a refresh of
+     an email the history lacks writes its record (so the next run restores
+     Dec 10's and the Wednesday alarm sees it).
 
 #### P2 (new)
 
-642. **Measure the scheduler, so the next drift is seen.** Build loop:
+642. **Measure the scheduler, so the next drift is seen.** ✅ **DONE** (2026-12-09). Build loop:
      add to the workflow watchdog (406) a weekly table of each scheduled
      workflow's lateness (actual start minus cron time) and of runs that
      never appeared in the last 7 days. Write it to
@@ -24584,6 +24590,19 @@ day late, and the Dec 3 issue went out only by luck.**
      half its tolerance (send: 12 h before delivery).
 
      Test: a fixture of runs 23 h late on a once-a-week cron is flagged.
+
+     **Build loop, 2026-12-09:** `scripts/schedule_lateness.py`, run by the
+     workflow watchdog, which now commits `data/schedule_lateness.json`.
+     Each expected cron time in the last 7 days is paired with the next
+     `schedule` run that starts before the following cron time. A time more
+     than 24 h old with no such run is *missing*. A workflow is flagged when
+     its median lateness passes half its tolerance (12 h for the send; half
+     the shortest gap between its crons, at most 12 h, for the rest) or any
+     run is missing. One line goes in the owner issue's collapsed section.
+     **First reading (Dec 9, by hand):** 14 of 15 scheduled workflows
+     flagged. Medians run 5–13.6 h late; most daily jobs lost one run this
+     week; the send's one run was 23.2 h late. A cron added mid-week counts
+     its earlier times as missing until a week passes.
 
 
 ## Working agreements for autonomous iteration

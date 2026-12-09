@@ -26,6 +26,9 @@ from pathlib import Path
 import requests
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import schedule_lateness  # noqa: E402  (item 642)
+
 ROOT = Path(__file__).resolve().parents[1]
 ROADMAP = ROOT / "ROADMAP.md"
 NEWSLETTER = ROOT / "config" / "newsletter.yaml"
@@ -147,6 +150,9 @@ def build_issue(steps: list[dict], done: set[int], subscribers: int | None, town
     for s in steps:
         box = "x" if s["n"] in done else " "
         lines.append(f"- [{box}] Step {s['n']}: {s['title']} (about {s['minutes']} min)")
+    lateness = schedule_lateness.summary_line(schedule_lateness.load_report())  # item 642
+    if lateness:
+        lines += ["", lateness]
     lines += ["", "</details>", ""]
     return title, "\n".join(lines)
 

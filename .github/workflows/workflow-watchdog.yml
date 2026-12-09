@@ -9,7 +9,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write  # item 642: data/schedule_lateness.json
   issues: write
 
 jobs:
@@ -28,3 +28,27 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/workflow_watchdog.py
+
+      # ROADMAP.md item 642: the week's scheduler lateness, kept in the repo
+      # so the owner issue and later passes can read it.
+      - name: Commit scheduler lateness
+        if: always()
+        run: |
+          git config user.name "local-planner-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -f data/schedule_lateness.json ]; then git add data/schedule_lateness.json; fi
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Record scheduler lateness [skip ci]"
+            attempt=1
+            until git push; do
+              if [ "$attempt" -ge 5 ]; then
+                echo "::error::Failed to push after $attempt attempts."
+                exit 1
+              fi
+              git fetch origin main
+              git rebase -X theirs origin/main || { git rebase --abort; git reset -q --mixed origin/main; git add data/schedule_lateness.json; git commit -q -m "Record scheduler lateness [skip ci]"; }
+              attempt=$((attempt + 1))
+            done
+          fi
