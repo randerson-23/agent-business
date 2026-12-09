@@ -12,8 +12,13 @@ from __future__ import annotations
 import logging
 import os
 import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import schedule_lateness  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -104,6 +109,21 @@ def main() -> int:
         print("Workflow watchdog:", plan)
     except Exception as exc:  # noqa: BLE001 - a watchdog must not fail loudly itself
         print("Workflow watchdog could not finish:", exc)
+    try:  # item 642: how late the scheduler ran each workflow this week
+        now = datetime.now(timezone.utc)
+        since = (now - schedule_lateness.WINDOW - timedelta(days=1)).strftime("%Y-%m-%d")
+        crons = schedule_lateness.workflow_crons()
+        runs = {}
+        for wf in _get(f"{API}/repos/{repo}/actions/workflows", headers, {"per_page": 100}).get("workflows") or []:
+            name = str(wf.get("path") or "").rsplit("/", 1)[-1]
+            if name in crons:
+                runs[name] = _get(f"{API}/repos/{repo}/actions/workflows/{wf['id']}/runs", headers,
+                                  {"per_page": 100, "event": "schedule", "created": f">={since}"}).get("workflow_runs") or []
+        report = schedule_lateness.build_report(crons, runs, now)
+        schedule_lateness.write_report(report)
+        print("Scheduler lateness:", schedule_lateness.summary_line(report))
+    except Exception as exc:  # noqa: BLE001
+        print("Scheduler lateness could not be measured:", exc)
     return 0
 
 
