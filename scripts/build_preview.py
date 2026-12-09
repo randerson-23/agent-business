@@ -12,7 +12,8 @@ submits anything to IndexNow or Bing.
 `delivery_overrides` within the next 10 days (the Thanksgiving, winter-break and
 New Year's issues); with none due it does nothing. `--upcoming` (item 590,
 what preview-issue.yml runs) builds the next regular Thursday too, plus every
-future special, and drops previews whose delivery has passed.
+future special and (item 643) the first regular Thursday after them when it is
+within 30 days, and drops previews whose delivery has passed.
 """
 from __future__ import annotations
 
@@ -76,9 +77,28 @@ def next_regular_delivery(today: date, overrides: dict) -> date:
     return day
 
 
+def first_regular_after_specials(today: date, overrides: dict, within: int = 30) -> date | None:
+    """ROADMAP.md item 643: the first regular Thursday after the last future
+    moved delivery (Jan 7 after the winter-break specials), when it is within
+    `within` days, so a format change there is seen well ahead. None when no
+    special is still to come or that Thursday is further out."""
+    specials = future_specials(today, overrides)
+    if not specials:
+        return None
+    day = next_regular_delivery(specials[-1], overrides)
+    if day <= specials[-1]:
+        day = next_regular_delivery(specials[-1] + timedelta(days=1), overrides)
+    return day if day <= today + timedelta(days=within) else None
+
+
 def upcoming_deliveries(today: date, overrides: dict) -> list[date]:
-    """Item 590: the next regular issue plus every future special, soonest first."""
-    return sorted(set(future_specials(today, overrides)) | {next_regular_delivery(today, overrides)})
+    """Item 590: the next regular issue plus every future special, soonest
+    first; item 643 adds the first regular issue after the specials."""
+    days = set(future_specials(today, overrides)) | {next_regular_delivery(today, overrides)}
+    after = first_regular_after_specials(today, overrides)
+    if after:
+        days.add(after)
+    return sorted(days)
 
 
 def prune_past(today: date, previews_dir: Path = PREVIEWS_DIR) -> list[str]:

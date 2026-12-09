@@ -105,3 +105,14 @@ def test_email_artifacts_are_noindex_and_disallowed():
     for path in ("/*email-preview", "/*email-send", "/*email-conditional", "/previews/"):
         assert f"Disallow: {path}" in robots
     assert build_preview.add_noindex('<head><meta name="robots" content="noindex, nofollow">').count('name="robots"') == 1
+
+
+def test_the_first_issue_after_the_specials_is_previewed_a_month_out():
+    """Item 643: on Dec 9 the Jan 7 issue is previewed with Dec 10, 23 and 30."""
+    overrides = {"2026-12-24": "2026-12-23T07:00", "2026-12-31": "2026-12-30T07:00"}
+    assert build_preview.upcoming_deliveries(date(2026, 12, 9), overrides) == [
+        date(2026, 12, 10), date(2026, 12, 23), date(2026, 12, 30), date(2027, 1, 7)]
+    # More than 30 days out, it waits.
+    assert build_preview.first_regular_after_specials(date(2026, 12, 7), overrides) is None
+    # With no special to come, nothing extra.
+    assert build_preview.first_regular_after_specials(date(2027, 1, 2), overrides) is None
