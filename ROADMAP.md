@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **641 first** (**before Wed Dec 9**: the Dec 2 Wednesday send cron fired 23 h late, after delivery; the issue went out only because the Tuesday backup happened to be 19 h late. Schedule early, refresh until close), then **642**, **627**, **632**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**641**~~ **DONE** (2026-12-09, before the Dec 10 issue). Was: **641 first** (**before Wed Dec 9**: the Dec 2 Wednesday send cron fired 23 h late, after delivery; the issue went out only because the Tuesday backup happened to be 19 h late. Schedule early, refresh until close), then **642**, **627**, **632**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**639**~~ **DONE** (2026-12-08: four of six agencies; Mt. Prospect and Des Plaines have no camp-specific line), then **627** (no 2026 sensory Santa posted as of Dec 8; the C.I.T.Y. of Support feed will carry it), ~~**547**~~ **DONE** (2026-12-08), **632**, **640** (camp fairs, probe from Jan 5), **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**637**~~ **DONE** (2026-12-08; the four early issues arrive with the backfill workflow's first run), **636** (registration matcher **DONE** 2026-12-08; page from Jan 1, probes from Dec 15), then **627**, **547**, **632**, **638** (by Jan 28), **614**, **589**, **591**, **602**.
 0. ~~**633**~~, ~~**634**~~ **DONE** (2026-12-07), ~~**635**~~, ~~**623**~~ **DONE** (2026-12-07). Then **627**, **547**, **632**, **614**, **589**, **591**, **602**.
@@ -24531,8 +24531,8 @@ day late, and the Dec 3 issue went out only by luck.**
 
 #### P1 (new)
 
-641. **Schedule the issue days ahead, then refresh it; never depend on a
-     one-day cron window.** Build loop, in `send-newsletter.yml` and
+641. **Schedule the issue days ahead, then refresh it.** ✅ **DONE** (2026-12-09).
+     Never depend on a one-day cron window. Build loop, in `send-newsletter.yml` and
      `send_newsletter.py`:
 
      - **Schedule early:** a **Monday** run (and Tuesday, Wednesday as
@@ -24556,6 +24556,22 @@ day late, and the Dec 3 issue went out only by luck.**
      it, not creating another; a run 30 minutes before delivery changes
      nothing; the watchdog fixture with nothing scheduled by Wed noon
      fails.
+
+     **Build loop, 2026-12-09:** `DUE_WITHIN` is 84 hours; `send-newsletter.yml`
+     adds a Monday 22:37 cron and a `workflow_run` on each successful *Build
+     region digests* run (main), with a `send-newsletter` concurrency group
+     so two runs can't both create an email. A new schedule records its
+     `publish_date` in `send_history.json`. A later run finding a
+     **scheduled** email for exactly that delivery (Buttondown first, the
+     history as fallback) PATCHes its subject and body
+     (`patch_buttondown_email`), updates the one history record
+     (`refreshed_at`) and rewrites the archived copy. Within 60 minutes of
+     delivery it changes nothing and exits 0. A sent email, another delivery,
+     or an old record without a publish date is still a refusal. The send
+     watchdog runs Wed 18:17 and 23:17 UTC and fails (naming `gh workflow
+     run send-newsletter.yml`) when nothing is recorded for a delivery under
+     19 hours away. This week: the merge's own site build triggers the run
+     that schedules the Dec 10 issue.
 
 #### P2 (new)
 

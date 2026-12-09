@@ -26,6 +26,20 @@ on:
     # and send steps are skipped unless an issue is due within 24 hours,
     # so on a normal week the Tuesday run does nothing.
     - cron: "37 22 * * 2"
+    # ROADMAP.md item 641: on Dec 2 the Wednesday cron fired 23 hours late,
+    # after the delivery it existed for. So the issue is now scheduled from
+    # Monday (due = delivery within 84 hours), every later run refreshes the
+    # same scheduled email in place (never a second one), and nothing changes
+    # in the last hour. Monday, Tuesday and Wednesday are each a backup for
+    # the others.
+    - cron: "37 22 * * 1"
+  # Item 641: each finished site build (4x a day, plus every merge) also
+  # refreshes the scheduled issue while one is due; a late cron no longer
+  # decides whether the week's email exists.
+  workflow_run:
+    workflows: ["Build region digests"]
+    types: [completed]
+    branches: [main]
   # Manual runs matter more than usual here: this is how the first send
   # gets tested without waiting a week.
   #
@@ -45,9 +59,16 @@ permissions:
   contents: write
   issues: write
 
+# Item 641: two runs at once could both find nothing scheduled and both create
+# an email; they queue instead.
+concurrency:
+  group: send-newsletter
+  cancel-in-progress: false
+
 jobs:
   send:
     runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v7
 
@@ -61,7 +82,7 @@ jobs:
       - name: Is an issue due?
         id: due
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
             python scripts/send_newsletter.py --check-due
           else
             echo "due=true" >> "$GITHUB_OUTPUT"
