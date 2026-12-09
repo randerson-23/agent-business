@@ -5,6 +5,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from check_send_history import latest_delivery, main  # noqa: E402
 
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _no_unscheduled_alarm(monkeypatch):
+    """These tests cover the send-gap checks. Item 641's "nothing scheduled
+    yet" alarm depends on the real clock (it trips within 19 hours of a
+    Thursday delivery), so it is switched off here and tested on its own in
+    test_send_safety.py."""
+    import check_send_history
+
+    monkeypatch.setattr(check_send_history, "unscheduled_delivery", lambda *a, **k: None)
+
 
 def _record(*, days_ago: float, mode: str, subject: str = "Subj") -> dict:
     timestamp = (datetime.now(timezone.utc) - timedelta(days=days_ago)).isoformat()
