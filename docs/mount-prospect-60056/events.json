@@ -2,12 +2,41 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Mount Prospect — Within Ten",
-  "dateModified": "2026-12-10T14:03:02+00:00",
+  "dateModified": "2026-12-10T22:01:38+00:00",
   "numberOfItems": 27,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "Village Phones Down at 4:15 pm Today",
+        "startDate": "2026-12-10",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-village-phones-down-at-4-15-pm-today-2026-12-10",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.mountprospect.org/articles/Village-Phones-Down-at-415-pm-Today-233.php",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Village of Mount Prospect",
+          "url": "https://www.mountprospect.org"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Creation Station: Winter Luminaries",
@@ -38,7 +67,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Cooking Korean Food Made Easy With Robin Ha",
@@ -69,7 +98,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Movies @ MPPL: The Devil Wears Prada 2",
@@ -100,7 +129,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Drop-In Tech Help",
@@ -127,37 +156,6 @@
         },
         "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
         "description": "Thursday, December 10 2026 2:00pm - 3:00pm \n Stop in and bring your questions about technology-related subjects such as smartphones, computers, email,…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "SCORE Business Mentoring",
-        "startDate": "2026-12-10T15:00:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-score-business-mentoring-2026-12-10",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/16031259",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Thursday, December 10 2026 3:00pm - 4:00pm \n Local entrepreneurs and small businesses can get one-on-one support by meeting with an experienced mentor from…"
       }
     },
     {

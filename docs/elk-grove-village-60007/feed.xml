@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Elk Grove Village</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 17 of 19 configured sources. 1 source is shown from its last update, up to 56 hours ago.</description>
-  <lastBuildDate>Thu, 10 Dec 2026 14:03:02 +0000</lastBuildDate>
+  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 17 of 19 configured sources. 1 source is shown from its last update, up to 64 hours ago.</description>
+  <lastBuildDate>Thu, 10 Dec 2026 22:01:38 +0000</lastBuildDate>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-10</link>
@@ -95,6 +95,15 @@ Limited to 30 Official listing: https://egvpl.libnet.info/event/17821270</descri
  Calling all Santas Helpers! Need a secret spot to wrap a special gift? Visit our Wrapping Station in Adult… Official listing: https://egvpl.libnet.info/event/17731400</description>
     <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17731400">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Outreach - Ridge</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-outreach-ridge-2026-12-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-outreach-ridge-2026-12-11</guid>
+    <description>Friday, December 11 2026 9:15am - 10:00am 
+ History, tour and scavenger hunt Official listing: https://egvpl.libnet.info/event/18153087</description>
+    <pubDate>Fri, 11 Dec 2026 09:15:00 +0000</pubDate>
+    <source url="https://egvpl.libnet.info/event/18153087">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
     <title>Elk Grove Village: Gaming Group</title>
@@ -446,15 +455,6 @@ Limited to 30 Official listing: https://egvpl.libnet.info/event/17821270</descri
  Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it… Official listing: https://egvpl.libnet.info/event/17354460</description>
     <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17354460">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Winter Wonderland Seek and Find</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-19</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-19</guid>
-    <description>Saturday, December 19 2026 12:00am - 11:59pm 
- Search for hidden items in our wintry display case. Official listing: https://egvpl.libnet.info/event/17575390</description>
-    <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17575390">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
