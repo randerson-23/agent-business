@@ -4892,7 +4892,8 @@ def test_render_issue_page_wraps_the_frozen_email_with_a_banner_title_h1_and_one
     assert "<h1>Weekend of Oct 16–18, 2026</h1>" in page and "This is the Oct 15, 2026 issue." in page
     assert 'name="description" content="The Within Ten issue of Oct 15, 2026: Harmony Fest and Pumpkin Run.' in page
     assert "&lt;p&gt;Fall Fest&lt;/p&gt;" in page and "&lt;base target=&#34;_top&#34;&gt;" in page  # the email, frozen, inside the iframe
-    assert page.count("embed-subscribe") == 1 and page.count('id="newsletter-signup"') == 1
+    # Item 649: a compact form at the top as well as the one at the bottom.
+    assert page.count("embed-subscribe") == 2 and page.count('id="newsletter-signup"') == 1 and page.count('id="newsletter-signup-top"') == 1
     assert f"{base}issues/2026-10-22/" in page and f"{base}issues/2026-10-08/" in page
     alone = build_digest.render_issue_page(_issue())
     assert "Previous issue" not in alone and "Next issue" not in alone and "embed-subscribe" not in alone
@@ -9248,3 +9249,23 @@ def test_skate_line_combines_sessions_indoor_and_rink_status():
 def test_skate_line_reaches_the_email_info_box():
     keys = build_digest.info_box_keys({"skate": {"text": "⛸ Skate this weekend", "parts": [{"text": "x", "url": None}]}})
     assert keys["show"] == ["skate"]
+
+
+def test_archived_issues_and_the_index_offer_signup_near_the_top():
+    """ROADMAP.md item 649."""
+    newsletter = {"configured": True, "buttondown_username": "withinten", "headline": "Get it", "detail": "Free."}
+    body = "".join(f"<p>Event {n}</p>\n" for n in range(400))
+    latest = {"date": "2026-12-10"}
+    older = build_digest.render_issue_page(_issue("2026-12-03", body=body), newsletter=newsletter, latest=latest)
+    lines = older.splitlines()
+    first_email = next(i for i, line in enumerate(lines) if 'type="email"' in line)
+    assert first_email < len(lines) * 0.15
+    assert 'value="archive-top"' in older and "every Thursday: one email" in older
+    assert "See the latest issue" in older and "issues/2026-12-10/" in older
+    newest = build_digest.render_issue_page(_issue("2026-12-10", body=body), newsletter=newsletter, latest=latest)
+    assert "See the latest issue" not in newest
+    index = build_digest.render_issues_index([_issue("2026-12-10"), _issue("2026-12-03")], datetime(2026, 12, 10, tzinfo=timezone.utc), None, newsletter)
+    assert index.index("Past weekly issues") < index.index('type="email"') < index.index("issues/2026-12-03/")
+    assert 'value="archive-top"' in index and index.count("bd-hidden-frame") >= 1
+    bare = build_digest.render_issues_index([_issue("2026-12-10")], datetime(2026, 12, 10, tzinfo=timezone.utc))
+    assert "embed-subscribe" not in bare and "Get the next one by email" in bare
