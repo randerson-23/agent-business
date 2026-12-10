@@ -9126,7 +9126,8 @@ def test_january_issues_list_programs_starting_soon():
                                ev("Chess Club", 30), ev("Story Time", 9)]}
     jan7 = datetime(2027, 1, 7, 2, tzinfo=timezone.utc)
     rows = build_digest.select_new_programs([sec], jan7)
-    assert [(r["title"], r["date_label"]) for r in rows] == [("Beginner Pottery Class", "Tue Jan 12"), ("Youth Basketball League", "Sat Jan 16")]
+    # Item 647: the family programme leads.
+    assert [(r["title"], r["date_label"]) for r in rows] == [("Youth Basketball League", "Sat Jan 16"), ("Beginner Pottery Class", "Tue Jan 12")]
     assert build_digest.select_new_programs([sec], datetime(2026, 12, 10, 2, tzinfo=timezone.utc)) == []  # a December issue doesn't
     html = build_digest.render_combined_email_digest([sec], "Jan 8–10", jan7)
     assert "START SOMETHING NEW" in html and "starts Tue Jan 12" in html
@@ -9269,3 +9270,23 @@ def test_archived_issues_and_the_index_offer_signup_near_the_top():
     assert 'value="archive-top"' in index and index.count("bd-hidden-frame") >= 1
     bare = build_digest.render_issues_index([_issue("2026-12-10")], datetime(2026, 12, 10, tzinfo=timezone.utc))
     assert "embed-subscribe" not in bare and "Get the next one by email" in bare
+
+
+def test_start_something_new_leads_with_families():
+    """ROADMAP.md item 647, from the Jan 7 preview's block."""
+    ev = lambda t, d: {"title": t, "url": f"https://x/{t[:9]}{d}", "date_iso": f"2027-01-{d:02d}T18:00:00", "attendable": True}  # noqa: E731
+    sec = lambda town, evs: {"region_name": town, "region_url": "https://x/", "weekend_events": [], "evergreen": [], "sponsor": None, "upcoming_events": evs}  # noqa: E731
+    secs = [
+        sec("Wheeling", [ev("Paperback Pals Book Club | Grades 2-3", 13)]),
+        sec("Mount Prospect", [ev("My First Book Club", 11)]),
+        sec("Palatine", [ev("Senior Nature Club", 14), ev("Adult Watercolor Class", 8)]),
+        sec("Des Plaines", [ev("ESL (English as a Second Language) Class - Oakton College", 19), ev("Reading/Literacy Class", 19), ev("Seniors Yoga Class", 9)]),
+    ]
+    jan7 = datetime(2027, 1, 7, 2, tzinfo=timezone.utc)
+    rows = build_digest.select_new_programs(secs, jan7)
+    assert [r["title"] for r in rows[:2]] == ["My First Book Club", "Paperback Pals Book Club | Grades 2-3"]
+    adult = [r for r in rows if r["for_adults"]]
+    assert len(adult) == 2 and all(r["title"] not in ("My First Book Club",) for r in adult)
+    assert not any("ESL" in r["title"] or "Literacy" in r["title"] for r in rows)
+    html = build_digest.render_combined_email_digest(secs, "Jan 8–10", jan7)
+    assert html.count("· for adults") == 2

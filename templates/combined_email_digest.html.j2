@@ -286,7 +286,7 @@ DON'T MISS {% if winter_break %}OVER THE BREAK{% else %}THIS WEEKEND{% endif %}
 <tr>
 <td bgcolor="#ffffff" class="wt-paper" style="background-color:#ffffff; border-radius:12px; padding:16px 22px; font-family:{{ sans }}; font-size:15px; line-height:1.5; color:{{ ink }};">
 <div class="wt-accent" style="font-size:12px; font-weight:600; letter-spacing:1.5px; color:{{ accent }}; padding-bottom:6px;">🆕 START SOMETHING NEW: STARTING IN THE NEXT TWO WEEKS</div>
-{% for p in new_programs %}<div style="padding-top:4px;"><span class="wt-ink" style="font-weight:600; color:{{ ink }};">{{ p.town }}</span> &nbsp;·&nbsp; <a href="{{ p.url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">{{ p.title }}</a> &nbsp;·&nbsp; <span class="wt-muted" style="color:{{ muted }};">starts {{ p.date_label }}</span></div>{% endfor %}
+{% for p in new_programs %}<div style="padding-top:4px;"><span class="wt-ink" style="font-weight:600; color:{{ ink }};">{{ p.town }}</span> &nbsp;·&nbsp; <a href="{{ p.url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">{{ p.title }}</a> &nbsp;·&nbsp; <span class="wt-muted" style="color:{{ muted }};">starts {{ p.date_label }}{% if p.for_adults %} · for adults{% endif %}</span></div>{% endfor %}
 </td>
 </tr>
 <tr><td style="padding:0 0 14px 0;"></td></tr>
