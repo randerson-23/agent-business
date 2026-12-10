@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-10T22:01:38+00:00",
+  "dateModified": "2026-12-10T23:06:23+00:00",
   "numberOfItems": 19,
   "itemListElement": [
     {
@@ -318,9 +318,9 @@
       "position": 11,
       "item": {
         "@type": "Event",
-        "name": "Memory Café",
+        "name": "Backing Up Your Data with Google Drive and iCloud",
         "startDate": "2026-12-16",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -334,14 +334,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/195055",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237791",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "The Arlington Heights Memory Café is a free monthly social gathering for individuals living with dementia and a family member, friend or care partner. Each…"
+        "description": "Learn about the different ways you can back up photos, videos, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…"
       }
     },
     {
@@ -349,9 +349,9 @@
       "position": 12,
       "item": {
         "@type": "Event",
-        "name": "How to Use Your iPad/iPhone's Apps",
+        "name": "Senior Center: Current Events",
         "startDate": "2026-12-17",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -365,14 +365,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237793",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/233862",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Explore in-depth many of the default apps available on your iPad or iPhone. Bring your device if you have one. Requirement: Comfortable with the basic…"
+        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
       }
     },
     {
@@ -533,9 +533,9 @@
       "position": 18,
       "item": {
         "@type": "Event",
-        "name": "LEGO Club",
+        "name": "Senior Center: iPhone & iPad Settings 2",
         "startDate": "2026-12-21",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-lego-club-2026-12-21",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-settings-2-2026-12-21",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -549,14 +549,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/196159",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/234304",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Calling all Master Builders! Toss those instructions aside and let your imagination soar. Make incredible models using LEGO bricks. Ages 4 and up. Caregiver…"
+        "description": "Explore the privacy and security settings offered in the latest iOS version, add emergency contacts, and customize settings for Safari and other apps.…"
       }
     },
     {
