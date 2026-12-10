@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **649** (signup form at the top of every archived issue; today it's a dozen phone screens down), then **647**, **627**, **632**, **644** (before Dec 22), **645**, **648**, **650**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**646**~~ **DONE** (2026-12-10; C.I.T.Y. of Support keeps 4 of 12: Elgin, Elmhurst and Skokie playgroups dropped) (multi-location sources keep only nearby venues; a 20-mile-away playgroup leads Jan 7's Don't miss), **647** ("Start something new" leads with families), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**643**~~ **DONE** (2026-12-09; the next preview run builds Jan 7) (preview Jan 7 now; first issue with "Start something new"), then **627**, **632**, **644** (before Dec 22), **645**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**641**~~ **DONE** (2026-12-09, before the Dec 10 issue). Was: **641 first** (**before Wed Dec 9**: the Dec 2 Wednesday send cron fired 23 h late, after delivery; the issue went out only because the Tuesday backup happened to be 19 h late. Schedule early, refresh until close), then ~~**642**~~ **DONE** (2026-12-09), **627**, **632**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -24712,6 +24713,50 @@ out on its early schedule. This pass reads the Jan 7 preview.
 
      Test: *"Bourbon 'N Brass Speakeasy: Live Jazz, Rat Pack, 70s, 80s,
      Motown & Dance with Casey Myles & the Bootleggers"*.
+
+
+#### Research pass 2026-12-10 (hundred-and-ninety-fifth pass)
+
+The Dec 10 issue went out on its early schedule (*"Winter Wonderland in
+Mount Prospect · 52 things"*), and the build loop shipped 646: C.I.T.Y.
+of Support now keeps 4 of its 12 events, dropping Elgin, Elmhurst and
+Skokie. This pass looks at the page every share now lands on, the
+archived issue, on a phone, and re-checks a town search.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **An archived issue on a phone (design/UX)** (`docs/issues/2026-12-10/`, rendered at 390 px; 104 KB, 917 lines) | It reads well: a *"This is the Dec 10, 2026 issue. See this weekend's events →"* banner, then the issue exactly as sent. But **the only signup form is at the very bottom** (line 889 of 917), after the whole issue, roughly a dozen phone screens down. This is the page item 626's *"See this week's email →"* sends doubting visitors to, and where the email's *"Forwarded this?"* and *"Text this week's picks"* links land. A visitor who liked what they saw has to scroll the entire email to subscribe. | These pages are the site's best-qualified traffic: people who just saw the real product. Losing them to a buried form wastes the one funnel the site controls without the owner. |
+| **Where newsletters put signup on archive and web-version pages** (EmailOctopus's signup examples; MailPoet's and Moosend's landing-page guides; Ghost's signup-page tips; Swapstack's conversion tips; Marketing Examples on email subscribers; Inbox Collective) | The guides agree. Put a **signup form on every issue and on the archive**. Make it **visible without scrolling, on mobile too** (*"the more scrolling you have to do, the lower the conversion"*). **Say what it is and how often** next to it. Most subscribers read in their inbox, so the web version mainly serves **new visitors from search and shares**. | Confirms the fix and its placement: a compact form at the top of each archived issue, with one line of what and when. |
+| **Who ranks for *"things to do in Palatine IL this weekend"*, re-check** (search, Dec 10) | Patch's Palatine calendar pages (2022–2025 events), Eventbrite's foreign copies and Fever. **No Within Ten page**, and no indexed 2026 Palatine weekend list from anyone. Palatine Park District's indexed calendar starts in March. | Same as Mount Prospect (pass 165) and Arlington Heights (pass 177). The query is open and the site isn't indexed yet. That's still the owner's Bing / Search Console step (owner issue #529). No new item. |
+
+#### P1 (new)
+
+649. **A signup form at the top of every archived issue.** Build loop, in
+     the archive issue template:
+
+     - Directly under the *"This is the <date> issue"* banner, add the
+       compact signup (`signup_form`), headed *"Get this in your inbox
+       every Thursday: one email, what's on this weekend in your town and
+       nearby. Free."* Tag it `utm_content=archive-top`.
+     - Keep the bottom form. On the archive index (`/issues/`), put the
+       same form under the heading.
+     - On an archived issue older than the latest, the banner's link
+       already points to this weekend's events; also offer *"See the
+       latest issue →"*.
+
+     Tests: every `docs/issues/<date>/index.html` has an email input in its
+     first 15% of lines; the index page has one under its heading.
+
+#### P3 (new)
+
+650. **Report which signup placements convert.** Add to the audience
+     snapshot a weekly count of new subscribers by `utm_content` (hero,
+     town page, archive-top, signup-preview, new-to-town, share, friend),
+     read from Buttondown's subscriber metadata. Show the top three in the
+     owner issue's collapsed section.
+
+     Test: a fixture of subscribers with mixed `utm_content` yields the
+     right counts, top three first.
 
 
 ## Working agreements for autonomous iteration
