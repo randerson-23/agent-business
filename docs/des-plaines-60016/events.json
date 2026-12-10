@@ -2,108 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Des Plaines — Within Ten",
-  "dateModified": "2026-12-09T14:00:36+00:00",
+  "dateModified": "2026-12-10T06:02:15+00:00",
   "numberOfItems": 80,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "D62 Winter Card Contest Exhibition",
-        "startDate": "2026-12-09",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/18036384",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Wednesday, December 09 2026 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Diabetes: Managing Stress, Sleep, and Mental Health",
-        "startDate": "2026-12-09T11:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-diabetes-managing-stress-sleep-and-mental-health-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/16537587",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Wednesday, December 09 2026 11:00am - 12:00pm \n Learn how stress and sleep affect blood sugar, some coping strategies, and how to recognize diabetes distress.…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "The Queer Canvas: LGBTQIA+ Art Club",
-        "startDate": "2026-12-09T17:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-the-queer-canvas-lgbtqia-art-club-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/15980661",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Wednesday, December 09 2026 5:00pm - 7:00pm \n Looking for a place for LGBTQ+ adults to hang out, create art, and connect? Bring your sketchbook or any art…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -135,7 +39,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "All-Staff Training",
@@ -167,7 +71,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Foodies Unite!",
@@ -199,7 +103,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Hand Sewing",
@@ -231,7 +135,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -263,7 +167,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Lions Club Meeting",
@@ -295,7 +199,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Google: Drive y Gmail Principiantes (Spanish)",
@@ -327,7 +231,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "David Archuleta - The Warm Me Up Holiday Tour",
@@ -358,7 +262,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -390,7 +294,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Ain't Wii Got Fun!",
@@ -422,7 +326,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Center of Concern Chore Training",
@@ -454,7 +358,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Sparkle & Shine",
@@ -486,7 +390,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Holiday Bell Concert",
@@ -518,7 +422,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Zepparella - All Female Tribute to Led Zeppelin",
@@ -549,7 +453,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -579,7 +483,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Service Hour Drop In",
@@ -611,7 +515,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -643,7 +547,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Life Drawing at the Library 2026",
@@ -675,7 +579,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Sparkle & Shine",
@@ -707,7 +611,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Youth Commission Holiday Hoopla",
@@ -739,7 +643,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "The Evil Crow or BIRDORABLE?",
@@ -771,7 +675,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass: Live Jazz with the Bourbon 'N Brass Brian Patti Prohibition Dance Band - 20S & 30S Dance Hits",
@@ -802,7 +706,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -834,7 +738,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "iPhone Basics",
@@ -866,7 +770,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Top of the World…a Carpenters Tribute - Holiday Show",
@@ -897,7 +801,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -929,7 +833,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Community Partners Meeting",
@@ -961,7 +865,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -993,7 +897,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Planner & Journaling End of Year Party",
@@ -1025,7 +929,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -1057,7 +961,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1089,7 +993,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Reading/Literacy Class",
@@ -1121,7 +1025,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "ICash - Do You Have Unclaimed Property?",
@@ -1153,7 +1057,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "City of Des Plaines Blood Drive",
@@ -1185,7 +1089,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1217,7 +1121,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Stitches on Miner",
@@ -1249,7 +1153,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Tech en el Forum (Spanish)",
@@ -1281,7 +1185,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "FilmTalkTuesdays: The Thin Man (1934)",
@@ -1313,7 +1217,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Carlyle Condo Assoc.",
@@ -1345,7 +1249,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Stone Gate IV Condo Assoc.",
@@ -1377,7 +1281,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Terry Fator: A Very Terry Christmas",
@@ -1408,7 +1312,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1440,7 +1344,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Rising Up from Indian Country Coffee Talk",
@@ -1470,7 +1374,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Liberation Bookmarks",
@@ -1502,7 +1406,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Makerspace Orientations: In-Person",
@@ -1534,7 +1438,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Niles Metropolitan Chorus & Musica Lumina Orchestra Presents Handel's Messiah",
@@ -1565,7 +1469,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass: LIVE LATIN JAZZ with the BOURBON 'N BRASS TRIO featuring JOSE LUIS CONTRERAS",
@@ -1596,7 +1500,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1628,7 +1532,39 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 49,
+      "item": {
+        "@type": "Event",
+        "name": "New Year's Eve Kit",
+        "startDate": "2026-12-17",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-new-year-s-eve-kit-2026-12-17",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18140431",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Thursday, December 17 2026 12:00am - 11:59pm \n For kids of all ages. Come by the Youth Services desk to pick up a kit with a fun New Year's craft and supplies!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Cook County Clerk's Office - Resource Table",
@@ -1660,7 +1596,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Teen Crafternoons",
@@ -1692,7 +1628,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1724,7 +1660,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Clase de iPhone Basica (Spanish)",
@@ -1756,7 +1692,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Library Board of Trustees Open Meeting",
@@ -1788,7 +1724,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Cherry Poppin' Daddies Tiki Xmas: WWII CANTEEN with SPECIAL GUEST THE FLAT CATS - DANCE FLOOR OPEN!",
@@ -1819,7 +1755,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass: Live Blues Show with Miles Minor \"Rockin the Blues\"",
@@ -1850,7 +1786,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Book Discussion: Holiday Party",
@@ -1882,7 +1818,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1914,7 +1850,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "Friday Night Films",
@@ -1947,7 +1883,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Pandora's Box - Ultimate Aerosmith Tribute",
@@ -1978,7 +1914,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with THE BOOTLEGGERS playing 20s & 30s DANCE FAVORITES",
@@ -2009,7 +1945,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2041,7 +1977,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Family Movie",
@@ -2073,12 +2009,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 64,
       "item": {
         "@type": "Event",
-        "name": "Lou Gramm (the Original Voice & Founding Member of Foreigner): The Released Tour",
+        "name": "Lou Gramm (the Original Voice & Founding Member of Foreigner) with Special Guest Voyage Rocks",
         "startDate": "2026-12-19T20:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-lou-gramm-the-original-voice-founding-member-of-foreigner-th-2026-12-19",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-lou-gramm-the-original-voice-founding-member-of-foreigner-wi-2026-12-19",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -2104,7 +2040,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 65,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with THE BOOTLEGGERS featuring LAURA LOPARDO on VOCALS",
@@ -2135,7 +2071,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 66,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2167,7 +2103,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 67,
       "item": {
         "@type": "Event",
         "name": "The Ides of March Christmas Show with Special Guest Megon Mcdonough and Your Host: Dean Richards",
@@ -2198,7 +2134,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 68,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2230,7 +2166,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 69,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -2262,7 +2198,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 70,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Toastmasters",
@@ -2294,7 +2230,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 71,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -2326,7 +2262,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 72,
       "item": {
         "@type": "Event",
         "name": "$10 CLASSIC FILM - \"It's A Wonderful Life\"",
@@ -2357,7 +2293,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 73,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2389,7 +2325,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 74,
       "item": {
         "@type": "Event",
         "name": "Laugh-O-Lympics",
@@ -2421,7 +2357,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 75,
       "item": {
         "@type": "Event",
         "name": "Holiday Wrap & Write Workshop",
@@ -2453,7 +2389,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 76,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -2485,7 +2421,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 79,
+      "position": 77,
       "item": {
         "@type": "Event",
         "name": "Tech in the Forum",
@@ -2517,7 +2453,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 80,
+      "position": 78,
       "item": {
         "@type": "Event",
         "name": "Bridges of Meaning",
@@ -2545,6 +2481,70 @@
         },
         "image": "https://withintenmiles.com/og/des-plaines-60016.png",
         "description": "Tuesday, December 22 2026 7:00pm - 8:30pm \n Jeffrey 872-206-0333"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 79,
+      "item": {
+        "@type": "Event",
+        "name": "D62 Winter Card Contest Exhibition",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18036400",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Wednesday, December 23 2026 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 80,
+      "item": {
+        "@type": "Event",
+        "name": "Build Your Own Holiday Cookie Box",
+        "startDate": "2026-12-23T14:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-build-your-own-holiday-cookie-box-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/17838157",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Wednesday, December 23 2026 2:00pm - 3:00pm \n Create your own cookie box to share with family or gift to someone special!\nFor teens 7th-12th grade."
       }
     }
   ]

@@ -2,167 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Mount Prospect — Within Ten",
-  "dateModified": "2026-12-09T14:00:36+00:00",
-  "numberOfItems": 32,
+  "dateModified": "2026-12-10T06:02:15+00:00",
+  "numberOfItems": 27,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Family Fun: Magic With Miss Make-Believe",
-        "startDate": "2026-12-09T10:00:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-family-fun-magic-with-miss-make-believe-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/17092053",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Wednesday, December 09 2026 10:00am - 10:30am \n Enjoy a special morning full of bubbles, puppets, magic, and more!"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Inglés para Hispanohablantes",
-        "startDate": "2026-12-09T11:00:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-ingl-s-para-hispanohablantes-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/17476797",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Wednesday, December 09 2026 11:00am - 12:00pm \n Una clase virtual vía Zoom, de conversación, para hispanohablantes que buscan mejorar su inglés."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Medley of Crafts",
-        "startDate": "2026-12-09T17:00:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-medley-of-crafts-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/17196730",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Wednesday, December 09 2026 5:00pm - 6:30pm \n Join us for a program that offers a variety of simple crafts for teens and adults."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Creation Station: Winter Luminaries",
-        "startDate": "2026-12-09T17:30:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-creation-station-winter-luminaries-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/16995074",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Wednesday, December 09 2026 5:30pm - 6:45pm \n Craft and create with us! We'll provide an idea and supplies; you create your own masterpiece."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "Intro to Adobe InDesign",
-        "startDate": "2026-12-09T18:30:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-intro-to-adobe-indesign-2026-12-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/16903310",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Wednesday, December 09 2026 6:30pm - 8:00pm \n Learn the basics of InDesign, a publishing tool used to create professional projects including invitations,…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Creation Station: Winter Luminaries",
@@ -193,7 +38,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Cooking Korean Food Made Easy With Robin Ha",
@@ -224,7 +69,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Movies @ MPPL: The Devil Wears Prada 2",
@@ -255,7 +100,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Drop-In Tech Help",
@@ -286,7 +131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "SCORE Business Mentoring",
@@ -317,7 +162,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "CodeBuilders",
@@ -348,7 +193,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Teen Book Café",
@@ -379,7 +224,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland",
@@ -410,7 +255,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Build and Watch: The Grinch",
@@ -441,7 +286,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -471,7 +316,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Ornament Workshop",
@@ -501,7 +346,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Drop-In Tech Help",
@@ -532,7 +377,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Creation Station: Tote-ally Terrific",
@@ -563,7 +408,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Teen Volunteering",
@@ -594,7 +439,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Monday Night Book Group",
@@ -625,7 +470,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Creation Station: Tote-ally Terrific",
@@ -656,7 +501,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Teen Craft: Incredible Giftables",
@@ -687,7 +532,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Holiday Concert: The Saddle Shoe Sisters",
@@ -718,7 +563,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "$1 Bingo Bonanza",
@@ -748,7 +593,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Minecraft Engineers",
@@ -779,7 +624,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Happy Holidays Storytime",
@@ -810,7 +655,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Career Coaching Appointment",
@@ -841,7 +686,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Teen Volunteering",
@@ -872,7 +717,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Holiday Hunt",
@@ -902,7 +747,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Sugar Cookie Decorating",
@@ -933,7 +778,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "MPPL Writers Group",
@@ -964,7 +809,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Movies @ MPPL: The Devil Wears Prada",

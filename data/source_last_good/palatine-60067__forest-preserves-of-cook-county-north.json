@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-09T14:00:36+00:00",
+ "fetched_at": "2026-12-10T06:02:15+00:00",
  "items": [
-  {
-   "date": "20261209T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20261209T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-09/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
   {
    "date": "20261210T100000",
    "detail": "Experience the benefits of nature with forest meditation. Presented by Gayle Byck of InTune with Nature. Ages 18 & up.",
@@ -165,28 +154,6 @@
    "url": "https://fpdcc.com/event/wildlife-connections/2026-12-22/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261222T130000",
-   "detail": "Feed our feathered friends with a cute, simple birdseed wreath. Materials provided. Ages 10 & up.",
-   "end_date": "20261222T130000",
-   "lat": 41.89324535,
-   "lon": -87.82630546,
-   "title": "DIY Holiday Birdseed Wreath",
-   "url": "https://fpdcc.com/event/diy-holiday-birdseed-wreath/",
-   "venue_city": "River Forest",
-   "venue_name": "Trailside Museum of Natural History"
-  },
-  {
-   "date": "20261223T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20261223T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-23/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
   },
   {
    "date": "20261223T093000",
@@ -656,6 +623,39 @@
    "url": "https://fpdcc.com/event/fitness-hike-4/",
    "venue_city": "",
    "venue_name": "Thatcher Woods"
+  },
+  {
+   "date": "20270106T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20270106T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves-3/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270106T093000",
+   "detail": "Listen to a nature-themed children’s book read aloud, followed by an activity.",
+   "end_date": "20270106T093000",
+   "lat": 41.89585788,
+   "lon": -87.83089023,
+   "title": "Children’s Storytime",
+   "url": "https://fpdcc.com/event/childrens-storytime-3/",
+   "venue_city": "River Forest",
+   "venue_name": "Thatcher Woods Pavilion"
+  },
+  {
+   "date": "20270106T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20270106T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves-3/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"
