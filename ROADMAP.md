@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **651** (the Dec 17 preview is missing on delivery day; previews key on the delivery moment), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**649**~~ **DONE** (2026-12-10) (signup form at the top of every archived issue; today it's a dozen phone screens down), then ~~**647**~~ **DONE** (2026-12-10), **627**, **632**, **644** (before Dec 22), **645**, **648**, **650**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**646**~~ **DONE** (2026-12-10; C.I.T.Y. of Support keeps 4 of 12: Elgin, Elmhurst and Skokie playgroups dropped) (multi-location sources keep only nearby venues; a 20-mile-away playgroup leads Jan 7's Don't miss), **647** ("Start something new" leads with families), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**643**~~ **DONE** (2026-12-09; the next preview run builds Jan 7) (preview Jan 7 now; first issue with "Start something new"), then **627**, **632**, **644** (before Dec 22), **645**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -24757,6 +24758,59 @@ archived issue, on a phone, and re-checks a town search.
 
      Test: a fixture of subscribers with mixed `utm_content` yields the
      right counts, top three first.
+
+
+#### Research pass 2026-12-10, evening (hundred-and-ninety-sixth pass)
+
+Today the build loop shipped 649 (a signup form at the top of every
+archived issue) and 647 (*"Start something new"* leads with families).
+The Dec 10 issue is out. This pass checks the preview pipeline the day
+after a send, and looks at two regional publishers this roadmap has never
+named.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **No preview of next week's issue on delivery day (design/UX of the pipeline)** (`docs/previews/` at 23:33 UTC Thu Dec 10: 2026-12-10, 12-23, 12-30, 2027-01-07; `scripts/build_preview.py` `next_regular_delivery`) | Hours after the Dec 10 issue went out, the previews still show **Dec 10** and there is **no Dec 17**. `next_regular_delivery(today)` computes *"the next Thursday from today"* by date, so on a Thursday it returns that same Thursday, even after the 07:00 CT delivery. The Dec 17 preview appears only on Friday. That's a lost day for the **last regular issue before the winter-break edition**. | Every preview has caught faults. This one loses a day each week, and leaves a stale preview of an issue already sent at the top of the index. |
+| **Meet Chicago Northwest's events calendar** (chicagonorthwest.com *Events* and *Calendar*; its *Community Partnership Benefits* page; its 2023–24 visitor-guide media kit; items 112 and 589 cite it only for Restaurant Week) | The regional tourism bureau runs a public **events calendar** for its member towns (Schaumburg, Arlington Heights, Elk Grove Village, Rolling Meadows and neighbours), built on Simpleview, which typically offers an events feed. Its visitor-guide media kit lists a **full page at $2,995**. The roadmap has used the bureau only for Restaurant Week dates; its calendar was never probed as a source. | A free first-party source that carries the area's larger ticketed and civic events. And a published regional ad price makes a useful anchor in sales copy. |
+| **Northwest Quarterly** (northwestchicagoland.northwestquarterly.com; its issuu editions; MapQuest's listing) | A Rockford-based regional magazine with a northwest-Chicagoland edition, published **five times a year**, covering *"a 16-county swath"*. No current rate card or events calendar is indexed. It doesn't appear anywhere in the roadmap. | A print competitor for the same advertisers, at a pace that can't do *this weekend*. Recorded so it isn't researched again. No item. |
+
+#### P2 (new)
+
+651. **On delivery day, the preview moves to next week.** In
+     `build_preview.py`: compute the next regular delivery from the
+     **delivery moment** (Thursday 07:00 America/Chicago, or an override's
+     time), not the date, so after 07:00 CT on a Thursday the next preview
+     is the following week's. Also drop a preview's folder and index line
+     once its delivery has passed (item 562 says *"past ones skipped"*;
+     make sure the folder goes too).
+
+     Tests: on Thu Dec 10 at 23:00 UTC, previews exist for Dec 17, Dec 23,
+     Dec 30 and Jan 7, and not for Dec 10; at 12:00 UTC the same day, Dec
+     10 is still previewed.
+
+652. **Meet Chicago Northwest's calendar as a source.** Build loop:
+
+     - Probe `chicagonorthwest.com/events/` for a feed (Simpleview sites
+       often expose RSS or iCal per listing, or a JSON events endpoint).
+       If one answers, add it as a shared regional source, keeping only
+       events whose city is a covered town, or within ten miles under
+       item 458's *"just outside"* rule. Use item 646's venue check and
+       item 521's 15% cap so it adds and doesn't bury.
+     - If none answers, record that in the source list and stop.
+
+     Tests: a fixture feed's Schaumburg event appears only under the
+     ten-mile rule; an Arlington Heights event lands in Arlington Heights.
+
+#### P3 (new)
+
+653. **Anchor the sponsor prices against the regional guide.** In
+     `SPONSOR_KIT.md` and the item 632 pitches, one sentence: the region's
+     visitor-guide full page is listed at $2,995 (Meet Chicago Northwest's
+     2023–24 media kit), while an Event Promo here is $20 and a Weekly Spot
+     $25. Cite it with its date and say rates may have changed. No change to
+     the prices themselves.
+
+     Test: the kit's line names its source and year.
 
 
 ## Working agreements for autonomous iteration
