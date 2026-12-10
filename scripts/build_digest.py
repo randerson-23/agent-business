@@ -9039,17 +9039,39 @@ NEW_PROGRAMS_WINDOW = ((1, 7), (1, 28))  # item 623: issues delivered Jan 7 - Ja
 NEW_PROGRAMS_DAYS = 14
 
 
+# Item 647: who a January programme is for. Family first; adult ones capped and
+# labelled; adult-education classes stay on town pages, out of this block.
+_PROGRAM_FAMILY = re.compile(r"\b(?:story|stories|club|grades?|kids?|children|child|teens?|tweens?|family|families|ages?|youth|toddlers?|preschool(?:ers)?|babies|baby|junior|jr\.?|k-\d|\d+-\d+\s*(?:yrs|years))\b", re.IGNORECASE)
+_PROGRAM_ADULT = re.compile(r"\b(?:seniors?|adults?|55\+|grown[- ]ups?|older adults|retirees?|21\+)\b|\b55\s*(?:and|&)\s*(?:up|over|older)\b", re.IGNORECASE)
+_PROGRAM_ADULT_ED = re.compile(r"\b(?:ESL|English as a Second Language|literacy|GED|citizenship|ELL)\b", re.IGNORECASE)
+NEW_PROGRAMS_MAX_ADULT = 2
+
+
+def program_audience(event: dict) -> str:
+    """Item 647: "family", "adult" or "any" for a "Start something new" row,
+    from its title (an adult word wins over "club")."""
+    title = event.get("title") or ""
+    if _PROGRAM_ADULT.search(title):
+        return "adult"
+    if _PROGRAM_FAMILY.search(title) or "kid_friendly" in (event.get("tags") or []):
+        return "family"
+    return "any"
+
+
 def select_new_programs(sections: list[dict], now: datetime, limit: int = 6, per_town: int = 2) -> list[dict]:
     """ROADMAP.md item 623: "Start something new" in the January issues: winter
     programs (class, lessons, session, series, league, club...) whose first
     listed date falls in the two weeks after delivery, one row per program
     (its earliest date), up to `per_town` per town and `limit` in all. Empty
-    outside Jan 7 - Jan 28 deliveries."""
+    outside Jan 7 - Jan 28 deliveries. Item 647: family programmes lead, then
+    the rest; at most two adult ones, each marked `for_adults`; ESL and
+    literacy classes are left to the town pages."""
     delivery = email_delivery_time(now).date()
     (m1, d1), (m2, d2) = NEW_PROGRAMS_WINDOW
     if not (date(delivery.year, m1, d1) <= delivery <= date(delivery.year, m2, d2)):
         return []
     end = delivery + timedelta(days=NEW_PROGRAMS_DAYS)
+    rank = {"family": 0, "any": 1, "adult": 2}
     out = []
     for sec in sections:
         firsts: dict[str, tuple] = {}
@@ -9057,16 +9079,27 @@ def select_new_programs(sections: list[dict], now: datetime, limit: int = 6, per
             title = e.get("title") or ""
             if not _NEW_PROGRAM.search(title) or e.get("online") or e.get("date_conflict") or not e.get("url") or is_service_listing(title):
                 continue
+            if _PROGRAM_ADULT_ED.search(title):
+                continue
             day = _event_day(e)
             if day is None or day < delivery:
                 continue
             key = " ".join(_title_words(title, keep_order=True))
             if key not in firsts or day < firsts[key][0]:
                 firsts[key] = (day, e)
-        picked = sorted((v for v in firsts.values() if v[0] <= end), key=lambda v: (v[0], v[1].get("title") or ""))[:per_town]
-        out += [{"town": sec["region_name"], "title": display_title(e["title"]), "url": e["url"], "date_label": f"{d.strftime('%a %b')} {d.day}", "_day": d} for d, e in picked]
-    out.sort(key=lambda r: (r["_day"], r["town"]))
-    return out[:limit]
+        found = [(rank[program_audience(e)], d, e) for d, e in firsts.values() if d <= end]
+        picked = sorted(found, key=lambda v: (v[0], v[1], v[2].get("title") or ""))[:per_town]
+        out += [{"town": sec["region_name"], "title": display_title(e["title"]), "url": e["url"], "date_label": f"{d.strftime('%a %b')} {d.day}",
+                 "for_adults": r == rank["adult"], "_rank": r, "_day": d} for r, d, e in picked]
+    out.sort(key=lambda r: (r["_rank"], r["_day"], r["town"]))
+    rows, adults = [], 0
+    for r in out:
+        if r["for_adults"]:
+            if adults >= NEW_PROGRAMS_MAX_ADULT:
+                continue
+            adults += 1
+        rows.append(r)
+    return rows[:limit]
 
 
 def winter_outdoors_email_links(now: datetime) -> list[dict]:
