@@ -2477,7 +2477,7 @@ def issue_picks(html: str, limit: int = 3) -> list[str]:
 
 def render_issue_page(
     issue: dict, newer: dict | None = None, older: dict | None = None, newsletter: dict | None = None,
-    analytics: dict | None = None, town_names: list[str] | None = None,
+    analytics: dict | None = None, town_names: list[str] | None = None, latest: dict | None = None,
 ) -> str:
     """One archived issue as a page on this site (ROADMAP.md items 280, 357):
     the current site wrapper - header, a banner pointing at this weekend's
@@ -2510,6 +2510,8 @@ def render_issue_page(
         hub_url=SITE_BASE_URL,
         newer=newer,
         older=older,
+        latest=latest,  # item 649: "See the latest issue" on older ones
+        current_date=issue["date"],
         newsletter=newsletter or {"configured": False},
         analytics=analytics,
         og_image_url=SITE_BASE_URL + f"og/issues/{issue['date']}.png",
@@ -2584,7 +2586,19 @@ def archive_issue_line(issue: dict) -> str:
 _COUNT_TAIL = re.compile(r"\s+·\s+\d+ things\b[^·]*$")
 
 
-def render_issues_index(issues: list[dict], now: datetime, analytics: dict | None = None) -> str:
+ARCHIVE_INDEX_SIGNUP = (
+    '{% from "_signup.html.j2" import signup_css, signup_form, signup_runtime -%}'
+    '{{ signup_css() }}'
+    '{{ signup_form(newsletter, "newsletter-signup", "bd-email", "town:all", "archive", '
+    '"Get this in your inbox every Thursday: one email, what\'s on this weekend in your town and nearby. Free.", content="archive-top") }}'
+    '{{ signup_runtime(newsletter) }}'
+)
+
+
+def render_issues_index(issues: list[dict], now: datetime, analytics: dict | None = None, newsletter: dict | None = None) -> str:
+    """The /issues/ list; item 649 puts the signup under its heading."""
+    signup = get_template_env().from_string(ARCHIVE_INDEX_SIGNUP).render(newsletter=newsletter) if newsletter and newsletter.get("configured") else ""
+
     def entry(i: dict) -> str:
         line = archive_issue_line(i)
         subject = archive_subject(i["subject"])
@@ -2608,6 +2622,10 @@ def render_issues_index(issues: list[dict], now: datetime, analytics: dict | Non
 <meta name="description" content="Every weekly Within Ten email, newest first: what was on in Arlington Heights, Des Plaines, Mount Prospect, Palatine and Wheeling.">
 <link rel="canonical" href="{SITE_BASE_URL}issues/">
 <style>
+:root {{ --bg:#f3f2f2; --ink:#201e1d; --muted:#605d5d; --card:#eae9e9; --accent-soft:#c4280e; --accent-2-text:#ae1800; }}
+@media (prefers-color-scheme: dark) {{ :root {{ --bg:#171615; --ink:#f3f2f2; --muted:#a9a5a5; --card:#242120; --accent-2-text:#ff8a73; }} }}
+.sr-only {{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }}
+.newsletter {{ margin: 16px 0 24px !important; }} .signup-preview {{ display: none; }}
 body {{ font-family: Arial, Helvetica, sans-serif; max-width: 680px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #201e1d; background: #f3f2f2; }}
 h1 {{ font-family: Georgia, serif; }}
 li {{ margin: 10px 0; }} li span {{ color: #605d5d; font-size: 14px; display: block; }}
@@ -2618,7 +2636,8 @@ a {{ color: #ae1800; font-weight: 700; }}
 <body>
 <p><a href="{SITE_BASE_URL}">&larr; Within Ten</a></p>
 <h1>Past weekly issues</h1>
-<p>Every weekly email, exactly as it was sent. <a href="{SITE_BASE_URL}join/">Get the next one by email.</a></p>
+<p>Every weekly email, exactly as it was sent.{"" if signup.strip() else f' <a href="{SITE_BASE_URL}join/">Get the next one by email.</a>'}</p>
+{signup}
 <ul>
 {items}
 </ul>
@@ -11743,11 +11762,12 @@ def main() -> None:
             render_issue_page(
                 issue, newer=issues[i - 1] if i > 0 else None, older=issues[i + 1] if i + 1 < len(issues) else None,
                 newsletter=newsletter, analytics=analytics, town_names=email_town_names,  # item 613: the towns the email covers
+                latest=issues[0],
             ),
             encoding="utf-8",
         )
     if issues:
-        (OUTPUT_DIR / "issues" / "index.html").write_text(render_issues_index(issues, now, analytics), encoding="utf-8")
+        (OUTPUT_DIR / "issues" / "index.html").write_text(render_issues_index(issues, now, analytics, newsletter), encoding="utf-8")
         logger.info("Wrote %d archived issue(s) and the issues index", len(issues))
     join_dir = OUTPUT_DIR / "join"
     join_dir.mkdir(parents=True, exist_ok=True)
