@@ -97,6 +97,9 @@ sources:
     type: tribe_events
     url: "https://cityofsupport.org/all-events/?ical=1"
     section: "Community Events"
+    # Item 646: its Developmental Playgroup rotates between libraries (AHML,
+    # Elmhurst, Gail Borden in Elgin); only covered-town venues are kept.
+    multi_location: true
     enabled: true
   - name: "Village of Arlington Heights — News"
     type: html_events

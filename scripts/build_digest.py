@@ -1418,6 +1418,8 @@ def fetch_region_sections(
 
         if source.get("nearest_town_only"):  # item 520: a regional source, placed by venue
             raw_items = keep_nearest_town(raw_items, region_cfg["region"]["name"], TOWN_CENTRES)
+        if source.get("multi_location"):  # item 646: one organiser, events at venues across the region
+            raw_items = keep_nearby_venues(raw_items, source["name"], [t["name"] for t in TOWN_CENTRES] or [region_name], TOWN_CENTRES)
         events = []
         for item in raw_items:
             if is_placeholder_title(item.get("title")):  # item 565: "test", "TBD"... never an event
@@ -3194,6 +3196,82 @@ def keep_nearest_town(items: list[dict], region_name: str, towns: list[dict], ma
         where = f"{place} · ≈ {round(near[1])} mi from {region_name}" if place else f"≈ {round(near[1])} mi from {region_name}"
         kept.append(dict(item, detail=f"{where}. {item.get('detail') or ''}".strip(), distance_note=where))
     return _collapse_regional_repeats(kept)
+
+
+# Item 646: the rotating venues are libraries; "at Some Library" that the table
+# lacks is held back. Other wording (its own shop, "at home") isn't a venue claim.
+_UNKNOWN_VENUE = re.compile(r"\b(?:at|@)\s+(?:the\s+)?((?:[A-Z][\w.'&-]*\s+){1,5}Library)\b")
+
+
+def load_multi_location_venues(path: Path | None = None) -> list[dict]:
+    """ROADMAP.md item 646: config/venues.yaml's rows, each with its names
+    (name plus aliases), longest first so "Gail Borden Public Library" wins
+    over "Gail Borden"."""
+    path = path or CONFIG_DIR / "venues.yaml"
+    rows = []
+    for raw in ((load_yaml(path) if path.exists() else {}) or {}).get("venues") or []:
+        name, town = str(raw.get("name") or "").strip(), str(raw.get("town") or "").strip()
+        if not (name and town):
+            continue
+        names = sorted({name, *[str(a).strip() for a in raw.get("aliases") or [] if str(a).strip()]}, key=len, reverse=True)
+        row = {"name": name, "town": town, "names": names}
+        if raw.get("lat") is not None and raw.get("lon") is not None:
+            row["lat"], row["lon"] = float(raw["lat"]), float(raw["lon"])
+        rows.append(row)
+    return rows
+
+
+def find_multi_location_venue(item: dict, venues: list[dict]) -> tuple[dict | None, str | None]:
+    """The venue-table row named in an event's title or description, or
+    (None, text) when a venue is named ("at Something Library") that the
+    table lacks, or (None, None) when none is named at all."""
+    text = f"{item.get('title') or ''} {item.get('venue_name') or ''} {item.get('detail') or ''}"
+    best = None
+    for row in venues:
+        for n in row["names"]:
+            m = re.search(r"(?<![\w])" + re.escape(n) + r"(?![\w])", text, re.IGNORECASE)
+            if m and (best is None or m.start() < best[0]):
+                best = (m.start(), row)
+            if m:
+                break
+    if best:
+        return best[1], None
+    m = _UNKNOWN_VENUE.search(text)
+    return None, (m.group(1).strip() if m else None)
+
+
+def keep_nearby_venues(items: list[dict], source_name: str, covered_towns: list[str], towns: list[dict],
+                       venues: list[dict] | None = None, max_miles: float | None = None) -> list[dict]:
+    """ROADMAP.md item 646: a multi-location source (one organiser, events at
+    libraries across the region) keeps an event only when its named venue is
+    in a covered town, or within `max_miles` of one by the venue's own
+    coordinates (item 458), with the distance noted. A venue in no covered
+    town and without coordinates, or one the table doesn't know, is logged
+    and dropped. An event naming no venue stays: it is at the organiser's own
+    place."""
+    venues = load_multi_location_venues() if venues is None else venues
+    max_miles = NEARBY_MAX_MILES if max_miles is None else max_miles
+    covered = {t.lower() for t in covered_towns}
+    kept = []
+    for item in items:
+        row, unknown = find_multi_location_venue(item, venues)
+        if row is None:
+            if unknown:
+                logger.info("Multi-location source %s: unknown venue %r for %r; left out until added to config/venues.yaml",
+                            source_name, unknown, item.get("title"))
+                continue
+            kept.append(item)
+            continue
+        if row["town"].lower() in covered:
+            kept.append(item)
+            continue
+        near = nearest_town(row["lat"], row["lon"], towns) if "lat" in row and towns else None
+        if near and near[1] <= max_miles:
+            where = f"{row['name']} ({row['town']}) \u00b7 \u2248 {round(near[1])} mi from {near[0]}"
+            kept.append(dict(item, detail=f"{where}. {item.get('detail') or ''}".strip(), distance_note=where))
+            continue
+        logger.info("Multi-location source %s: dropped %r at %s (%s), outside the area", source_name, item.get("title"), row["name"], row["town"])
+    return kept
 
 
 SHARE_PICKS = 5  # ROADMAP.md item 582

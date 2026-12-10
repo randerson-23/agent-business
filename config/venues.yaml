@@ -1,0 +1,39 @@
+# ROADMAP.md item 646: where a multi-location source's events happen.
+# A source marked `multi_location: true` in its region file (C.I.T.Y. of
+# Support first: its Developmental Playgroup rotates between libraries from
+# Arlington Heights to Elgin) keeps an event only when the venue named in its
+# title or description is in a covered town, or has lat/lon within ten miles
+# of one (item 458's "just outside" rule). A venue not listed here is logged
+# and the event left out until it is added.
+#
+# Each row: name (as the organiser writes it), optional aliases, town, and
+# lat/lon only from the venue's own page (none needed for a venue in a
+# covered town; a far-off venue without them is simply left out).
+venues:
+  - name: "Arlington Heights Memorial Library"
+    aliases: ["AHML", "Arlington Heights Library"]
+    town: "Arlington Heights"
+  - name: "Des Plaines Public Library"
+    aliases: ["Des Plaines Library"]
+    town: "Des Plaines"
+  - name: "Elk Grove Village Public Library"
+    aliases: ["Elk Grove Library"]
+    town: "Elk Grove Village"
+  - name: "Indian Trails Public Library"
+    aliases: ["Indian Trails Library"]
+    town: "Wheeling"
+  - name: "Mount Prospect Public Library"
+    aliases: ["Mount Prospect Library", "Mt. Prospect Library", "Mt Prospect Library"]
+    town: "Mount Prospect"
+  - name: "Palatine Public Library"
+    aliases: ["Palatine Public Library District", "Palatine Library"]
+    town: "Palatine"
+  # Seen in C.I.T.Y. of Support's calendar (research pass 194), outside the area.
+  - name: "Gail Borden Public Library"
+    aliases: ["Gail Borden Library", "Gail Borden"]
+    town: "Elgin"
+  - name: "Elmhurst Public Library"
+    aliases: ["Elmhurst Library"]
+    town: "Elmhurst"
+  - name: "Skokie Public Library"
+    town: "Skokie"
