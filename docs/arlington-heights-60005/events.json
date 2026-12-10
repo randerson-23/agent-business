@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-10T06:02:15+00:00",
+  "dateModified": "2026-12-10T14:03:02+00:00",
   "numberOfItems": 19,
   "itemListElement": [
     {
@@ -10,9 +10,9 @@
       "position": 1,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Current Events",
+        "name": "How to Use Your iPad/iPhone",
         "startDate": "2026-12-10",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-10",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-2026-12-10",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -26,14 +26,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233861",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237783",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
+        "description": "Learn to use your device’s settings, apps, web browser and much more. Bring your iPad or iPhone if you have one. We strive to host inclusive, accessible…"
       }
     },
     {
@@ -318,9 +318,9 @@
       "position": 11,
       "item": {
         "@type": "Event",
-        "name": "Backing Up Your Data with Google Drive and iCloud",
-        "startDate": "2026-12-16",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16",
+        "name": "Winter Double Feature",
+        "startDate": "2026-12-16T10:00:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-winter-double-feature-2026-12-16",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -334,14 +334,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237791",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/229440",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Learn about the different ways you can back up photos, videos, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…"
+        "description": "Get out of the cold and join us for a day of 2026's biggest movies. Popcorn and refreshments will be served. Come for one or stay for both. 10 a.m. -…"
       }
     },
     {
@@ -349,9 +349,9 @@
       "position": 12,
       "item": {
         "@type": "Event",
-        "name": "How to Use Your iPad/iPhone's Apps",
+        "name": "Senior Center: Current Events",
         "startDate": "2026-12-17",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -365,14 +365,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237793",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/233862",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Explore in-depth many of the default apps available on your iPad or iPhone. Bring your device if you have one. Requirement: Comfortable with the basic…"
+        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
       }
     },
     {

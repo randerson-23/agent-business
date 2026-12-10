@@ -32,6 +32,8 @@
   iframe.issue { width:100%; height:2400px; border:1px solid var(--border); background:#fff; display:block; }
   .pager { display:flex; justify-content:space-between; gap:12px; margin:16px 0; }
   .pager a { color:var(--accent-2-text); font-weight:700; }
+  .wrap > .newsletter:first-of-type { margin-top: 0; }
+  .signup-preview { display: none; } /* item 649: already on an issue */
   .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 </style>
 <style>
@@ -93,7 +95,28 @@
 <body>
 <header class="site"><a href="https://withintenmiles.com/">Within Ten</a> &middot; <a href="https://withintenmiles.com/issues/" style="font-weight:400;">All issues</a></header>
 <div class="wrap">
-  <div class="banner">This is the Sep 17, 2026 issue. <a href="https://withintenmiles.com/this-weekend/">See this weekend's events &rarr;</a></div>
+  <div class="banner">This is the Sep 17, 2026 issue. <a href="https://withintenmiles.com/this-weekend/">See this weekend's events &rarr;</a> <a href="https://withintenmiles.com/issues/2026-12-10/">See the latest issue &rarr;</a></div>  <div class="newsletter" id="newsletter-signup-top">
+  <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/withinten" method="post" target="bd-hidden-frame">
+<input type="hidden" name="tag" value="town:all">    <input type="hidden" name="utm_source" value="site">
+    <input type="hidden" name="utm_campaign" value="archive">
+    <input type="hidden" name="utm_content" value="archive-top">
+    <div class="newsletter-copy">
+      <strong>Get this in your inbox every Thursday: one email, what&#39;s on this weekend in your town and nearby. Free.</strong>
+      <p>One email, Thursday mornings, covering Arlington Heights, Des Plaines, Mount Prospect, Palatine, and Wheeling. No spam, unsubscribe anytime.</p>
+      <p class="newsletter-note">We'll send one email to confirm.</p>
+    </div>
+    <div class="newsletter-form-row">
+      <label class="sr-only" for="bd-email-top">Email address</label>
+      <input type="email" name="email" id="bd-email-top" placeholder="you@example.com" required>
+      <button type="submit">Subscribe</button>
+    </div>
+  </form>
+<p class="newsletter-note signup-preview"><a href="https://withintenmiles.com/issues/2026-12-10/?utm_source=site&amp;utm_content=signup-preview">See this week's email &rarr;</a></p>  <div class="newsletter-done" hidden>
+    <p class="newsletter-pending">Almost there — check your email and click the confirmation link.</p>
+    <p class="newsletter-open-row"><a class="newsletter-open" href="#" target="_blank" rel="noopener" hidden></a></p>
+    <p class="newsletter-note">Not there in two minutes? Check Spam or Promotions for a message from Within Ten via Buttondown.</p>
+  </div>
+</div>
   <h1>Weekend of Sep 18–20, 2026</h1>
   <p class="sent">Sent Sep 17, 2026. Shown exactly as it went out.</p>
   <iframe class="issue" title="Weekend of Sep 18–20, 2026: the email as sent" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" srcdoc="&lt;!-- buttondown-editor-mode: fancy --&gt;&lt;!--
