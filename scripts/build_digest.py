@@ -3535,7 +3535,9 @@ def load_just_outside(today: date, towns: list[dict] | None = None) -> list[dict
     for e in cfg.get("events") or []:
         day = _parse_promo_day(e.get("date"))
         url = safe_http_url(e.get("source_url"))
-        if not (str(e.get("town") or "").strip() and str(e.get("title") or "").strip() and url and day and day >= today):
+        until = _parse_promo_day(e.get("until"))  # item 654: a run of days, one entry
+        until = until if until and day and until > day else None
+        if not (str(e.get("town") or "").strip() and str(e.get("title") or "").strip() and url and day and (until or day) >= today):
             continue
         if is_roundup_url(url):  # item 478
             logger.warning("Just-outside entry %r refused: %s is a roundup site, not a first-party source", e.get("title"), url)
@@ -3548,15 +3550,54 @@ def load_just_outside(today: date, towns: list[dict] | None = None) -> list[dict
             if near:
                 distance = f"\u2248 {max(1, round(near[1]))} mi from {near[0]}"
         out.append({
-            "town": str(e["town"]).strip(), "title": str(e["title"]).strip(), "date": day, "date_label": day.strftime("%a %b ") + str(day.day),
+            "town": str(e["town"]).strip(), "title": str(e["title"]).strip(), "date": day,
+            "date_label": day.strftime("%a %b ") + str(day.day) + (f" \u2013 {until.strftime('%a %b')} {until.day}" if until else ""),
+            "until": until, "short_name": str(e.get("short_name") or e["town"]).strip(),
             "time": str(e.get("time") or "").strip(), "venue": str(e.get("venue") or "").strip(), "source_url": url,
-            "google_calendar_url": configured_event_calendar_url(str(e["title"]).strip(), day, e.get("time"), ", ".join(p for p in (str(e.get("venue") or "").strip(), str(e["town"]).strip()) if p), url, SITE_BASE_URL + "santa/"),
+            "google_calendar_url": None if until else configured_event_calendar_url(str(e["title"]).strip(), day, e.get("time"), ", ".join(p for p in (str(e.get("venue") or "").strip(), str(e["town"]).strip()) if p), url, SITE_BASE_URL + "santa/"),
             "distance": distance,
             "source_label": str(e.get("source_label") or "").strip(),
             "give_note": str(e.get("give_note") or "").strip(),
         })
     out.sort(key=lambda e: e["date"])
     return out
+
+
+SANTA_EMAIL_WINDOW = ((11, 26), (12, 24))  # item 654: issues delivered Nov 26 - Dec 24
+
+
+def build_santa_email_line(sections: list[dict], now: datetime, outside: list[dict] | None = None) -> dict | None:
+    """ROADMAP.md item 654: the information box's Santa line in issues
+    delivered Nov 26 - Dec 24. "🎅 Santa this weekend: 3 visits" counts the
+    weekend's local Santa events (sold-out and cancelled ones aside); when
+    none are left but a just-outside run is (Woodfield through Christmas Eve),
+    "🎅 Last chance for Santa: Woodfield, through Thu Dec 24". Links /santa/."""
+    delivery = email_delivery_time(now).date()
+    (m1, d1), (m2, d2) = SANTA_EMAIL_WINDOW
+    if not (date(delivery.year, m1, d1) <= delivery <= date(delivery.year, m2, d2)):
+        return None
+    _friday, _saturday, sunday = weekend_dates(delivery)
+    visits = 0
+    for sec in sections:
+        for e in sec.get("weekend_events") or []:
+            if e.get("attendable", True) and not e.get("event_status") and not e.get("online") and santa_reason(e):
+                visits += 1
+    outside = load_just_outside(delivery, TOWN_CENTRES) if outside is None else outside
+    # A run counts from delivery day: the Wed Dec 23 issue still has Woodfield on Dec 23 - 24.
+    runs = [o for o in outside if SANTA_TITLE.search(o.get("title") or "") and o["date"] <= sunday and (o.get("until") or o["date"]) >= delivery]
+    url = SITE_BASE_URL + "santa/?utm_source=email&utm_campaign=santa"
+    if visits:
+        text = f"\U0001F385 Santa this weekend: {visits} visit{'s' if visits != 1 else ''}"
+        if runs:
+            last = runs[-1]
+            end = last.get("until") or last["date"]
+            text += f", plus {last['short_name']} through {end.strftime('%a %b')} {end.day}"
+        return {"text": text, "url": url}
+    if runs:
+        last = max(runs, key=lambda o: o.get("until") or o["date"])
+        end = last.get("until") or last["date"]
+        return {"text": f"\U0001F385 Last chance for Santa: {last['short_name']}, through {end.strftime('%a %b')} {end.day}", "url": url}
+    return None
 
 
 # ROADMAP.md item 446: Noon Year's Eve and family New Year's Eve events, Dec 30 - Jan 1.
@@ -9391,6 +9432,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     special_edition = bool(winter_break) or is_moved_delivery(now)  # item 633: never without picks
     winter_outdoors_links = winter_outdoors_email_links(now) if special_edition else []  # item 634
     skate_line = build_skate_line(sections, email_delivery_time(now).date(), skate_outdoor)  # item 547
+    santa_line = build_santa_email_line(sections, now)  # item 654
     top_picks = pick_email_top_picks(region_blocks, min_towns=1 if special_edition else 2)
     tonight = select_tonight(sections, now)  # item 497
     new_years_eve = select_new_years_eve(sections, now)  # item 538
@@ -9461,9 +9503,10 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
             "closures": closures_line, "give": build_give_email_line(give or [], now), "shop_small": shop_small_email_block(build_shop_small(sections, now.astimezone(LOCAL_TZ).date()), now),
             "giving_tuesday": giving_tuesday_email_line(now), "chanukah": chanukah_email_line(now), "election": election_day_line(now, email=True), "days_off": days_off_line,
             "snow": weather_line.get("snow") if weather_line else None, "winter_reading": build_winter_reading_email_line(load_winter_reading(email_delivery_time(now).date())),
-            "lights": lights_line, "new_towns": new_towns, "winter_outdoors": winter_outdoors_links, "skate": skate_line,
+            "lights": lights_line, "new_towns": new_towns, "winter_outdoors": winter_outdoors_links, "skate": skate_line, "santa": santa_line,
         }),
         skate_line=skate_line,  # item 547
+        santa_line=santa_line,  # item 654
         winter_outdoors_links=winter_outdoors_links,  # item 634
         new_programs=select_new_programs(sections, now),  # item 623
         more_url=SITE_BASE_URL + "this-weekend/?utm_source=email&utm_campaign=more",
@@ -10081,7 +10124,7 @@ def build_closures_email_line(sections: list[dict], now: datetime) -> dict | Non
 
 # ROADMAP.md item 561: the information box, most time-critical first; four lines
 # show (weather rides on top as a prefix), the rest fold into "More this week".
-INFO_BOX_PRIORITY = ("closures", "give", "shop_small", "giving_tuesday", "chanukah", "election", "days_off", "snow", "winter_outdoors", "skate", "winter_reading", "lights", "new_towns")
+INFO_BOX_PRIORITY = ("closures", "santa", "give", "shop_small", "giving_tuesday", "chanukah", "election", "days_off", "snow", "winter_outdoors", "skate", "winter_reading", "lights", "new_towns")
 INFO_BOX_MAX = 4
 
 

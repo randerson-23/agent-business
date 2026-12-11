@@ -9290,3 +9290,36 @@ def test_start_something_new_leads_with_families():
     assert not any("ESL" in r["title"] or "Literacy" in r["title"] for r in rows)
     html = build_digest.render_combined_email_digest(secs, "Jan 8–10", jan7)
     assert html.count("· for adults") == 2
+
+
+def test_santa_line_through_christmas_eve(monkeypatch):
+    """ROADMAP.md item 654."""
+    woodfield = {"town": "Schaumburg", "title": "Santa Photo Experience", "short_name": "Woodfield",
+                 "date": date(2026, 12, 20), "until": date(2026, 12, 24)}
+    dec17 = datetime(2026, 12, 17, 2, tzinfo=timezone.utc)
+    empty = [{"region_name": "Palatine", "weekend_events": []}]
+    line = build_digest.build_santa_email_line(empty, dec17, [woodfield])
+    assert line["text"] == "\U0001F385 Last chance for Santa: Woodfield, through Thu Dec 24" and "/santa/" in line["url"]
+    visit = {"title": "Breakfast with Santa", "date_iso": "2026-12-19T09:00:00", "attendable": True}
+    sold = {"title": "Cookies with Santa", "date_iso": "2026-12-19T09:00:00", "attendable": True, "event_status": "sold_out"}
+    line = build_digest.build_santa_email_line([{"region_name": "Palatine", "weekend_events": [visit, sold]}], dec17, [woodfield])
+    assert line["text"] == "\U0001F385 Santa this weekend: 1 visit, plus Woodfield through Thu Dec 24"
+    # The Wed Dec 23 issue still points at Woodfield; nothing after Christmas Eve, nothing in November's first issues.
+    assert "Woodfield" in build_digest.build_santa_email_line(empty, datetime(2026, 12, 23, 2, tzinfo=timezone.utc), [woodfield])["text"]
+    assert build_digest.build_santa_email_line(empty, datetime(2026, 12, 10, 2, tzinfo=timezone.utc), [woodfield]) is None
+    assert build_digest.build_santa_email_line(empty, datetime(2026, 11, 19, 2, tzinfo=timezone.utc), [woodfield]) is None
+    html = build_digest.render_combined_email_digest(
+        [{"region_name": "Palatine", "region_url": "https://x/palatine-60067/", "weekend_events": [visit], "upcoming_events": [], "evergreen": [], "sponsor": None}],
+        "Dec 18–20", dec17)
+    assert "Santa this weekend: 1 visit" in html
+
+
+def test_just_outside_run_of_days_and_the_woodfield_entry():
+    """Item 654: an `until` keeps one entry through its last day; Woodfield is
+    listed from Simon's own page and Randhurst only with a first-party page."""
+    rows = build_digest.load_just_outside(date(2026, 12, 22))
+    wood = [r for r in rows if r["title"] == "Santa Photo Experience"]
+    assert wood and wood[0]["date_label"] == "Sun Dec 20 – Thu Dec 24" and wood[0]["source_url"].startswith("https://www.simon.com/mall/woodfield-mall/")
+    assert "9 AM - 5 PM" in wood[0]["time"] and wood[0]["google_calendar_url"] is None
+    assert not [r for r in build_digest.load_just_outside(date(2026, 12, 25)) if r["title"] == "Santa Photo Experience"]
+    assert not [r for r in rows if "Randhurst" in (r["venue"] + r["title"])]
