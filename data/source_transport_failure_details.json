@@ -34,10 +34,6 @@
     "route": "list_ics_retry",
     "status_code": null
   },
-  "palatine-60067:Village of Palatine \u2014 News": {
-    "exception_class": "HTTPError",
-    "status_code": 500
-  },
   "wheeling-60090:Wheeling CCSD 21 \u2014 Calendar": {
     "exception_class": "HTTPError",
     "status_code": 403

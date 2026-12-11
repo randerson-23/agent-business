@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-11T06:00:30+00:00",
+ "fetched_at": "2026-12-11T14:02:30+00:00",
  "items": [
   {
    "date": "20261216",
@@ -103,6 +103,22 @@
    "end_date": "20270327",
    "title": "All D211 Buildings Closed",
    "uid": "46e9839f-5586-5f3c-a902-ce0e45e149d7",
+   "url": ""
+  },
+  {
+   "date": "20270407T081500",
+   "detail": "Non-Attendance Day for Freshmen, Sophomores, &amp; Seniors",
+   "end_date": "20270407T123000",
+   "title": "ACT Testing - Junior",
+   "uid": "a56bd235-0309-508e-9c3b-58c480bc5ba7",
+   "url": ""
+  },
+  {
+   "date": "20270408T081500",
+   "detail": "Non-Attendance Day for Juniors &amp; Seniors",
+   "end_date": "20270408T113500",
+   "title": "PreACT Secure 9&10 - Freshmen & Sophomores",
+   "uid": "a7fa7b61-3447-5f37-9830-5bb955b3ab83",
    "url": ""
   },
   {
