@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Elk Grove Village — Within Ten",
-  "dateModified": "2026-12-11T22:02:32+00:00",
+  "dateModified": "2026-12-11T23:44:04+00:00",
   "numberOfItems": 62,
   "itemListElement": [
     {
@@ -1691,36 +1691,6 @@
       "position": 57,
       "item": {
         "@type": "Event",
-        "name": "Tuesday Tech Help",
-        "startDate": "2026-12-22T11:00:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17955204",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Tuesday, December 22 2026 11:00am - 1:00pm \n Got a technology question? Were here to help! Bring your device and question."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 58,
-      "item": {
-        "@type": "Event",
         "name": "Movie: Emmet Otter's Jug Band Christmas (rated G)",
         "startDate": "2026-12-22T11:00:00-06:00",
         "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-movie-emmet-otter-s-jug-band-christmas-rated-g-2026-12-22",
@@ -1744,6 +1714,36 @@
         },
         "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
         "description": "Tuesday, December 22 2026 11:00am - 12:00pm \n Join us for this heartwarming movie featuring Jim Hensons Muppets based on the book by Russell Hoban. Drinks…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 58,
+      "item": {
+        "@type": "Event",
+        "name": "Tuesday Tech Help",
+        "startDate": "2026-12-22T11:00:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-22",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17955204",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Tuesday, December 22 2026 11:00am - 1:00pm \n Got a technology question? Were here to help! Bring your device and question."
       }
     },
     {
