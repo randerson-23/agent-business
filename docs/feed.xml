@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 35 of 45 configured sources. 4 sources are shown from their last update, up to 16 hours ago.</description>
-  <lastBuildDate>Fri, 11 Dec 2026 14:02:30 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 41 of 45 configured sources.</description>
+  <lastBuildDate>Fri, 11 Dec 2026 22:02:32 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Baby Play Time</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-baby-play-time-2026-12-11</link>
@@ -84,6 +84,14 @@
  Start your day with books, rhymes and songs. Official listing: https://indiantrails.libnet.info/event/16927103</description>
     <pubDate>Fri, 11 Dec 2026 10:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/16927103">Indian Trails Public Library — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Notice: Temporary Service Interruption</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-notice-temporary-service-interruption-2026-12-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-notice-temporary-service-interruption-2026-12-11</guid>
+    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=519</description>
+    <pubDate>Fri, 11 Dec 2026 10:15:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=519">Village of Palatine — News</source>
   </item>
   <item>
     <title>Wheeling: Preschool Storytime</title>
@@ -424,15 +432,6 @@
  Visit with Santa Claus and enjoy crafts, games, cookies, juice and holiday cheer! Official listing: https://desplaines.libnet.info/event/14848386</description>
     <pubDate>Sat, 12 Dec 2026 13:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/14848386">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: The Evil Crow or BIRDORABLE?</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-the-evil-crow-or-birdorable-2026-12-12</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-the-evil-crow-or-birdorable-2026-12-12</guid>
-    <description>Saturday, December 12 2026 2:00pm - 3:00pm 
- Crows are some of the most intelligent and fascinating birds in the world. In certain scientific studies, their… Official listing: https://desplaines.libnet.info/event/17679841</description>
-    <pubDate>Sat, 12 Dec 2026 14:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17679841">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>
