@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-10T22:01:38+00:00",
+ "fetched_at": "2026-12-11T06:00:30+00:00",
  "items": [
-  {
-   "date": "20261210T100000",
-   "detail": "Experience the benefits of nature with forest meditation. Presented by Gayle Byck of InTune with Nature. Ages 18 & up.",
-   "end_date": "20261210T120000",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Forest Bathing: Celebrate the Season",
-   "url": "https://fpdcc.com/event/forest-bathing-celebrate-the-season/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
   {
    "date": "20261211T190000",
    "detail": "Join a naturalist as we look for local birds. A limited supply of binoculars available for loan at select events. Ages 8 & up.",
@@ -165,28 +154,6 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-23/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20261223T110000",
-   "detail": "Families, enjoy snowshoeing (weather permitting), nature hikes, art making, campfires and more!",
-   "end_date": "20261223T140000",
-   "lat": 41.73766183,
-   "lon": -87.68113707,
-   "title": "Winter Exploration Day",
-   "url": "https://fpdcc.com/event/winter-exploration-day/",
-   "venue_city": "",
-   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
-  },
-  {
-   "date": "20261226T080000",
-   "detail": "Join us for an early morning walk to see our brave winter residents, followed by hot chocolate.",
-   "end_date": "20261226T100000",
-   "lat": 41.60593301,
-   "lon": -87.56574946,
-   "title": "Winter Brr-ding",
-   "url": "https://fpdcc.com/event/winter-brr-ding/",
-   "venue_city": "South Holland",
-   "venue_name": "Sand Ridge Nature Center"
   },
   {
    "date": "20261226T093000",
@@ -654,6 +621,39 @@
    "lon": -87.785286183849,
    "title": "Yoga in the Preserves",
    "url": "https://fpdcc.com/event/yoga-in-the-preserves-3/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270106T100000",
+   "detail": "A special program for little naturalists. Ages 2-6 w/ caregiver. Tickets on a first-come, first-serve basis starting at 9:30 am.",
+   "end_date": "20270106T100000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Wee Wanderer Wednesday",
+   "url": "https://fpdcc.com/event/wee-wanderer-wednesday-2/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270106T180000",
+   "detail": "Fitness Hikes are for those looking to get some exercise outdoors. Fitness hikes will be faster paced with little to no stopping or interpretation. 3.4 miles.",
+   "end_date": "20270106T200000",
+   "lat": 41.48722079,
+   "lon": -87.65304546,
+   "title": "Fitness Hike",
+   "url": "https://fpdcc.com/event/fitness-hike-9/",
+   "venue_city": "",
+   "venue_name": "Sauk Trail Woods-Central"
+  },
+  {
+   "date": "20270107T110000",
+   "detail": "Enjoy a guided walk and learn how to identify trees in the winter.",
+   "end_date": "20270107T110000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Winter Tree ID",
+   "url": "https://fpdcc.com/event/winter-tree-id/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
   }

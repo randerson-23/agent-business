@@ -1,22 +1,6 @@
 {
- "fetched_at": "2026-12-10T22:01:38+00:00",
+ "fetched_at": "2026-12-11T06:00:30+00:00",
  "items": [
-  {
-   "date": "20261210T130000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2256",
-   "end_date": "20261210T235959",
-   "title": "12/10/26 REVISED Agenda-Special BOFPC",
-   "uid": "2256",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
-  {
-   "date": "20261210T180000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2247",
-   "end_date": "20261210T203000",
-   "title": "Santa on Your Street - Day 4",
-   "uid": "2247",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
   {
    "date": "20261211T180000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2242",
@@ -479,6 +463,22 @@
    "end_date": "20270920T235900",
    "title": "Village Board Regular Meeting",
    "uid": "2170",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20270920T183000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2222",
+   "end_date": "20270920T235959",
+   "title": "Village Board Meeting",
+   "uid": "2222",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20271004T183000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2016",
+   "end_date": "20271004T235900",
+   "title": "Village Board Regular Meeting",
+   "uid": "2016",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

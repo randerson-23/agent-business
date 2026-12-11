@@ -2,43 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-10T23:06:23+00:00",
-  "numberOfItems": 19,
+  "dateModified": "2026-12-11T06:00:30+00:00",
+  "numberOfItems": 18,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "How to Use Your iPad/iPhone",
-        "startDate": "2026-12-10",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-2026-12-10",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237783",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Learn to use your device’s settings, apps, web browser and much more. Bring your iPad or iPhone if you have one. We strive to host inclusive, accessible…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Baby Play Time",
@@ -69,7 +38,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "🚂 Metra Holiday Train (UP Northwest)",
@@ -99,7 +68,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Games & Gab",
@@ -130,7 +99,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Frostival",
@@ -160,7 +129,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "A Christmas Carol - Main Stage",
@@ -191,7 +160,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Finals Study Lounge",
@@ -222,7 +191,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Stay & Play",
@@ -253,7 +222,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Rescheduled: Social Worker in the Library",
@@ -284,7 +253,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Great Moments in Vinyl Gives You The Hits of the Holidays",
@@ -315,12 +284,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 10,
       "item": {
         "@type": "Event",
-        "name": "Backing Up Your Data with Google Drive and iCloud",
+        "name": "Memory Café",
         "startDate": "2026-12-16",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -334,50 +303,50 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237791",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/195055",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Learn about the different ways you can back up photos, videos, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…"
+        "description": "The Arlington Heights Memory Café is a free monthly social gathering for individuals living with dementia and a family member, friend or care partner. Each…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "Event",
+        "name": "How to Use Your iPad/iPhone's Apps",
+        "startDate": "2026-12-17",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights Memorial Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL",
+            "streetAddress": "500 N. Dunton Ave."
+          }
+        },
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237793",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arlington Heights Memorial Library",
+          "url": "https://www.ahml.info"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Explore in-depth many of the default apps available on your iPad or iPhone. Bring your device if you have one. Requirement: Comfortable with the basic…"
       }
     },
     {
       "@type": "ListItem",
       "position": 12,
-      "item": {
-        "@type": "Event",
-        "name": "Senior Center: Current Events",
-        "startDate": "2026-12-17",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233862",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Improv Workshop for Brain Health",
@@ -408,7 +377,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Family Gingerbread House Decorating - SOLD OUT",
@@ -438,7 +407,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Beginning ESL",
@@ -469,7 +438,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Winter Express Storytime Train - SOLD OUT",
@@ -499,7 +468,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Сторітайм українською | Ukrainian Language Storytime",
@@ -530,12 +499,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 17,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: iPhone & iPad Settings 2",
+        "name": "LEGO Club",
         "startDate": "2026-12-21",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-iphone-ipad-settings-2-2026-12-21",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-lego-club-2026-12-21",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -549,19 +518,19 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/234304",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/196159",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Explore the privacy and security settings offered in the latest iOS version, add emergency contacts, and customize settings for Safari and other apps.…"
+        "description": "Calling all Master Builders! Toss those instructions aside and let your imagination soar. Make incredible models using LEGO bricks. Ages 4 and up. Caregiver…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Social Worker in the Library",
