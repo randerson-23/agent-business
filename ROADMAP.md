@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **657** (January buyers in the prospect list: fitness, swim, dance, music, tutoring; **before Christmas**), **658** (warm hosts are businesses, not "Christmas" or a parking lot), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**654**~~ **DONE** (2026-12-11; Randhurst Village's own site has no 2026 Santa dates, so no entry) (Santa through Christmas Eve: Woodfield just outside, a Santa line in the issue; **before Wed Dec 16**), ~~**655**~~ **DONE** (2026-12-11) (sold-out events leave the email), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**651**~~ **DONE** (2026-12-11; also behind the Dec 11 02:53 UTC send-watchdog failure "2026-12-17: no preview") (the Dec 17 preview is missing on delivery day; previews key on the delivery moment), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**649**~~ **DONE** (2026-12-10) (signup form at the top of every archived issue; today it's a dozen phone screens down), then ~~**647**~~ **DONE** (2026-12-10), **627**, **632**, **644** (before Dec 22), **645**, **648**, **650**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -24874,6 +24875,59 @@ and checks where Santa can still be found.
 
      Test: the candidate exists with its 2026 source and is not listed
      until a 2027 page answers.
+
+
+#### Research pass 2026-12-11, evening (hundred-and-ninety-eighth pass)
+
+Today the build loop shipped 654 (Woodfield's Santa through Christmas Eve,
+and *"🎅 Last chance for Santa"* in the issue) and 655 (sold-out events
+leave the email). The Dec 23 winter-break preview now reads well: *"Don't
+miss over the break"* has the Palatine Noon Year's Eve party, the Des
+Plaines cookie box and Wheeling's Craftapalooza, plus the sledding line
+and the Santa line. With the holiday issues in hand, this pass turns to
+**January's buyers**, and to the outreach file the owner would use to
+reach them.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **January is when fitness and class businesses buy** (Vagaro's *"January fitness industry survival guide"*; Zenoti's January and December gym-marketing guides; Wodify's Q1 plan; Fortune and Athletic Business on January sign-ups; Planet Fitness's CFO on January; ABC Fitness referral data; Host Merchant Services' *"Q4 game plan for the January rush"*) | January brings about **12% of a year's gym sign-ups**, against an 8.3% monthly average. Planet Fitness adds about a quarter of its yearly members then. The vendor guides tell studios to **start promoting before January**, because December is crowded with competitors' offers. Spend data is thin, and the often-quoted *"80% quit by May"* has no primary source. | Item 623's *"New year, new class"* sponsor line points at exactly this buyer: fitness studios, swim schools, martial arts, music and tutoring. They decide in December, so the outreach list has to exist *now*. |
+| **The outreach file can't reach them, and its warm list has junk (design/UX of the owner's side)** (`OUTREACH_PROSPECTS.md`, generated Dec 7; `scripts/osm_prospects.py`) | The OSM prospect query covers only **holiday-buying categories**: gift, toys, books, florist, jewelry, boutique, clothes, chocolate, bakery, ice cream, café, restaurant. There is **no fitness, dance, martial arts, swim, music or tutoring** category, so none of January's buyers appear. The *"Warm: already hosting public events"* table lists ***"Holiday Tree Lighting"*** (Palatine) and ***"Christmas"*** (Wheeling) as hosts, along with ***"Palatine Train Station parking lot"*** and ***"Metropolitan Square"***, which are event names and venues. The `"at <Name>"` extraction (item 387) takes whatever follows *"at"*. | The owner reads this file to send pitches. Junk rows cost their scarce minutes and their trust in the list, and the January buyers aren't on it at all. |
+
+#### P1 (new)
+
+657. **January's buyers in the prospect list, before Christmas.** Build
+     loop, in `scripts/osm_prospects.py`:
+
+     - Add a **January** category set, ranked first from Dec 1 to Jan 31:
+       `leisure=fitness_centre`, `leisure=sports_centre` (with
+       `sport=swimming`, `martial_arts`, `gymnastics`, `climbing` where
+       tagged), `leisure=dance`, `amenity=music_school`,
+       `amenity=dancing_school`, `amenity=language_school`, and
+       `office=educational_institution` / `amenity=prep_school` for
+       tutoring. Label them (*"Fitness studio"*, *"Swim school"*, *"Martial
+       arts"*, *"Dance"*, *"Music lessons"*, *"Tutoring"*).
+     - Head the section *"New year, new class: pitch a Weekly Spot or the
+       Starter 3 weeks for January"*, using item 632's matching pitch.
+     - Same rules as now: names and websites only, ODbL credit, never
+       republished.
+
+     Tests: a fixture Overpass response with a `leisure=fitness_centre`
+     yields a *"Fitness studio"* row in the January section; in March the
+     holiday ordering returns.
+
+#### P2 (new)
+
+658. **Warm hosts are businesses, not event names or venues.** In
+     `scripts/warm_prospects.py` (item 387): reject an extracted host that
+     is a holiday or event word (*Christmas, Holiday, Tree Lighting, Santa,
+     Halloween, Festival*), a public place (*parking lot, train station,
+     square, park, plaza, village green, library*), or a feed's own
+     agency. Keep schools and churches only under a separate *"Community
+     hosts (not for sales)"* heading. Log each rejection.
+
+     Tests: *"Holiday Tree Lighting"*, *"Christmas"*, *"Palatine Train
+     Station parking lot"* and *"Metropolitan Square"* are rejected;
+     *"Napleton's Palatine Mazda"* is kept.
 
 
 ## Working agreements for autonomous iteration
