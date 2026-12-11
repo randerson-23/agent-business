@@ -9323,3 +9323,22 @@ def test_just_outside_run_of_days_and_the_woodfield_entry():
     assert "9 AM - 5 PM" in wood[0]["time"] and wood[0]["google_calendar_url"] is None
     assert not [r for r in build_digest.load_just_outside(date(2026, 12, 25)) if r["title"] == "Santa Photo Experience"]
     assert not [r for r in rows if "Randhurst" in (r["venue"] + r["title"])]
+
+
+def test_sold_out_events_leave_the_email_and_say_so_on_the_site():
+    """ROADMAP.md item 655, from the Dec 17 preview's Arlington Heights cards."""
+    assert build_digest.strip_sold_out("Family Gingerbread House Decorating - SOLD OUT") == ("Family Gingerbread House Decorating", True)
+    assert build_digest.strip_sold_out("Winter Express Storytime Train (Sold Out)") == ("Winter Express Storytime Train", True)
+    assert build_digest.strip_sold_out("SOLD OUT: Cookie Walk") == ("Cookie Walk", True)
+    assert build_digest.strip_sold_out("Why Concerts Sold Out in 1964") == ("Why Concerts Sold Out in 1964", False)
+    gb = {"title": "Family Gingerbread House Decorating", "sold_out": True, "date_iso": "2026-12-19T10:00:00", "url": "https://x/gb", "attendable": True, "tags": ["kid_friendly"]}
+    open_ = {"title": "Holiday Puzzle Palooza", "date_iso": "2026-12-19T13:00:00", "url": "https://x/p", "attendable": True, "tags": ["kid_friendly"]}
+    other = {"title": "Cocoa Crafts", "date_iso": "2026-12-20T13:00:00", "url": "https://x/c", "attendable": True, "tags": ["kid_friendly"]}
+    assert [e["title"] for e in build_digest.sold_out_last_in_day([gb, open_, other])] == ["Holiday Puzzle Palooza", "Family Gingerbread House Decorating", "Cocoa Crafts"]
+    sec = {"region_name": "Arlington Heights", "region_url": "https://x/arlington-heights-60005/", "weekend_events": [gb, open_, other],
+           "upcoming_events": [], "evergreen": [], "sponsor": None}
+    html = build_digest.render_combined_email_digest([sec], "Dec 18–20", datetime(2026, 12, 17, 2, tzinfo=timezone.utc))
+    assert "Gingerbread" not in html and "Holiday Puzzle Palooza" in html and "2 things to do" in html
+    page = build_digest.render_region_page({"region": REGION}, [{"section": "Library", "events": [dict(gb), dict(open_)]}],
+                                           {"title": "Sponsor", "detail": "", "url": ""}, [], datetime(2026, 12, 15, tzinfo=timezone.utc))
+    assert '<span class="status-chip">Sold out</span>' in page and "SOLD OUT" not in page

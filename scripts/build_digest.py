@@ -1467,6 +1467,9 @@ def fetch_region_sections(
                 "town": region_name,
                 "state": region_cfg["region"].get("state"),
             }
+            clean_title, sold = strip_sold_out(event["title"])  # item 655: "- SOLD OUT" is a status, not the name
+            if sold:
+                event.update(title=clean_title, sold_out=True)
             host = (urlparse(event["url"] or "").hostname or "").lower()
             if event["date_iso"] and (len(event["date_iso"]) <= 10 or event["date_iso"].endswith("T00:00:00")) and any(host == d or host.endswith("." + d) for d in TICKETED_VENUE_DOMAINS):
                 # Item 610: a date-only show at a ticketed venue takes its first listed time that day.
@@ -1507,6 +1510,7 @@ def fetch_region_sections(
             if item.get("series_count"):  # item 521: a regional series shown once
                 event["recurrence_note"] = f"{item['series_count']} dates coming up; this card shows the next"
             events.append(event)
+        events = sold_out_last_in_day(events)  # item 655
         # ROADMAP.md item 473: the horizon from the parsed events, so sources whose
         # raw dates are display text (html_events) get one too.
         if horizons is not None and horizons.get(source_key) and horizons[source_key][-1].get("horizon_days") is None:
@@ -3306,7 +3310,7 @@ def select_share_picks(own: list[dict], nearby: list[dict], limit: int = SHARE_P
     for e in nearby:
         if len(picks) >= limit:
             break
-        if (e.get("title") or "").lower() not in titles and not _SOLD_OUT.search(f"{e.get('title') or ''} {e.get('detail') or ''}"):  # item 618
+        if (e.get("title") or "").lower() not in titles and not (e.get("sold_out") or _SOLD_OUT.search(f"{e.get('title') or ''} {e.get('detail') or ''}")):  # item 618
             picks.append(e)
     picks.sort(key=lambda e: e.get("date_iso") or "")
     return picks
@@ -3914,7 +3918,7 @@ def render_santa_page(entries: list[dict], now: datetime, analytics: dict | None
             rows.append({
                 "title": display_title(ev["title"]), "town": entry["region_name"], "color": color, "date_iso": ev["date_iso"],
                 "time_label": event_time_label(ev["date_iso"]), "page_url": page_url, "reg_badge": ev.get("reg_badge"),
-                "sold_out": (sold := bool(_SOLD_OUT.search(f"{ev['title']} {ev.get('detail') or ''}"))),
+                "sold_out": (sold := bool(ev.get("sold_out") or _SOLD_OUT.search(f"{ev['title']} {ev.get('detail') or ''}"))),
                 "ticketed": (not sold and bool(_TICKETED.search(f"{ev['title']} {ev.get('detail_long') or ev.get('detail') or ''}"))
                              and 0 <= (date.fromisoformat(ev["date_iso"][:10]) - today).days <= TICKETED_CHIP_DAYS),
                 # Item 500: nothing to attend, so no calendar link for a sold-out event.
@@ -6592,7 +6596,7 @@ def build_signups_opening(blocks: list[dict], today: date, days: int = 7, per_to
             opens = day.isoformat() if notice and day else event.get("registration_opens")
             if not opens or day is None or not event.get("attendable", True) or event.get("sponsored_by"):
                 continue
-            if _SOLD_OUT.search(f"{event.get('title') or ''} {event.get('detail') or ''}"):  # item 636: nothing left to sign up for
+            if (event.get("sold_out") or _SOLD_OUT.search(f"{event.get('title') or ''} {event.get('detail') or ''}")):  # item 636: nothing left to sign up for
                 continue
             opens_date = date.fromisoformat(opens)
             if not (today <= opens_date <= today + timedelta(days=days) and (notice or day > opens_date)):
@@ -7349,6 +7353,33 @@ _STATUS_WORD = r"(cancel+ed|postponed|rescheduled)"
 _STATUS_TITLE = re.compile(r"^\s*[\[(]?\s*" + _STATUS_WORD + r"\s*[\])]?\s*[:!\-–—]?\s+|\s+[\-–—(\[]?\s*" + _STATUS_WORD + r"\s*[\])]?\s*$", re.IGNORECASE)
 _STATUS_DETAIL = re.compile(r"^\s*\**\s*" + _STATUS_WORD + r"\b(?!\s+(?:policy|polic(?:ies)|fee|fees|refund))", re.IGNORECASE)
 EVENT_STATUS_SCHEMA = {"cancelled": "EventCancelled", "postponed": "EventPostponed", "rescheduled": "EventRescheduled"}
+
+
+_SOLD_OUT_TITLE = re.compile(
+    r"^\s*[\[(]?\s*sold[- ]out\s*!?\s*[\])]?\s*[:!\-\u2013\u2014|]\s*|\s*(?:[\-\u2013\u2014:|]\s*|[(\[]\s*)sold[- ]out\s*!?\s*[\])]?\s*$",
+    re.IGNORECASE)
+
+
+def strip_sold_out(title: str) -> tuple[str, bool]:
+    """ROADMAP.md item 655: "Family Gingerbread House Decorating - SOLD OUT",
+    "(Sold Out)" or "SOLD OUT: ..." -> the plain title and True. A title that
+    merely mentions selling out mid-sentence is left alone."""
+    cleaned = _SOLD_OUT_TITLE.sub("", title or "").strip()
+    return (cleaned, True) if cleaned and cleaned != (title or "").strip() else (title, False)
+
+
+def is_sold_out(event: dict) -> bool:
+    """Item 655: marked sold out (title tail, item 618's status) or saying so."""
+    return bool(event.get("sold_out") or _SOLD_OUT.search(event.get("title") or ""))
+
+
+def sold_out_last_in_day(events: list[dict]) -> list[dict]:
+    """Item 655: within each day, sold-out events after the ones still open;
+    otherwise the source's order is kept."""
+    first: dict[str, int] = {}
+    for i, e in enumerate(events):
+        first.setdefault((e.get("date_iso") or "")[:10], i)
+    return sorted(events, key=lambda e: (first[(e.get("date_iso") or "")[:10]], is_sold_out(e)))
 
 
 def detect_event_status(item: dict) -> str | None:
@@ -8551,7 +8582,7 @@ def is_pick_worthy(event: dict) -> bool:
     """ROADMAP.md item 380: only an event that reaches the minimum family
     score and is not a class, service or pick-up kit may be a "pick". Weak
     events stay on every list; they just never lead one."""
-    if _SOLD_OUT.search(f"{event.get('title') or ''} {event.get('detail') or ''}"):  # item 500
+    if (event.get("sold_out") or _SOLD_OUT.search(f"{event.get('title') or ''} {event.get('detail') or ''}")):  # item 500
         return False
     if event.get("event_status"):  # item 504: never pick what isn't happening as listed
         return False
@@ -9051,7 +9082,7 @@ def is_headliner(event: dict, today: date | None = None) -> bool:
     title = event.get("title") or ""
     if today is not None and not (date(today.year, 11, 15) <= today <= date(today.year, 12, 24)):
         return False
-    if event.get("event_status") or _SOLD_OUT.search(f"{title} {event.get('detail') or ''}") or RECURRING_TITLE.search(title):
+    if event.get("event_status") or event.get("sold_out") or _SOLD_OUT.search(f"{title} {event.get('detail') or ''}") or RECURRING_TITLE.search(title):
         return False
     return bool(TREE_LIGHTING_TITLE.search(title) or MENORAH_TITLE.search(title) or SEASONAL_HEADLINER.search(title) or HOLIDAY_MARKET.search(title)
                 or any(n.lower() in title.lower() for n in HEADLINER_NAMES) or santa_reason(event))
@@ -9357,6 +9388,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         return html
     per_week = per_week or WINTER_BREAK_PER_WEEK
     sections = dedupe_multi_town_events(sections)  # item 617
+    # Item 655: a sold-out event is nothing a reader can go to: out of the town
+    # lists, the picks and the "N things" count alike.
+    sections = [dict(s, weekend_events=[e for e in s.get("weekend_events") or [] if not is_sold_out(e)]) for s in sections]
     env = get_template_env()
     template = env.get_template("combined_email_digest.html.j2")
     all_blocks = []
@@ -10250,7 +10284,7 @@ def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None) -> dic
                 continue
             if set(e.get("tags") or []) & NIGHT_OUT_KID_TAGS or _NIGHT_OUT_KIDS.search(f"{e.get('title') or ''} {e.get('detail') or ''}"):
                 continue  # item 619: Night out is for grown-ups
-            if _SOLD_OUT.search(f"{e.get('title') or ''} {e.get('detail') or ''}"):
+            if (e.get("sold_out") or _SOLD_OUT.search(f"{e.get('title') or ''} {e.get('detail') or ''}")):
                 continue
             try:
                 start = datetime.fromisoformat(e["date_iso"])
