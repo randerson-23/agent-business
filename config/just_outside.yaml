@@ -2,7 +2,9 @@
 # labelled "Just outside our towns" section on /santa/. Never mixed into the five towns' lists or the email.
 #
 # Add an entry ONLY from the neighbouring town's or park district's own 2026 page, with that page in `source_url`.
-# Needs: town, title, date (YYYY-MM-DD), source_url. Optional: time (text as the page states it), venue.
+# Needs: town, title, date (YYYY-MM-DD), source_url. Optional: time (text as the page states it), venue,
+# until (YYYY-MM-DD, item 654: a run of days shown as one entry until its last day), short_name (the
+# email's Santa line: "Woodfield").
 # Past events disappear the day after their date. Never carry a past year's event forward.
 #
 # events:
@@ -33,3 +35,16 @@ events:
     give_note: "Free; the tour collects for local food banks - check CPKC's page for what to bring."
     lat: 41.935
     lon: -87.866
+  # ROADMAP.md item 654: Santa through Christmas Eve at Woodfield Mall (Schaumburg). Item 554's search
+  # fallback, 2026-12-11: Simon's own Santa Photo Experience page (indexed text) gives Santa at the mall
+  # Nov 5 - Dec 24, 2026, Dec 24 9 AM - 5 PM; research pass 197 read the same listing's Dec 20 - 23 hours.
+  # Only the dates with stated hours are listed. No lat/lon: none from a first-party page.
+  - town: "Schaumburg"
+    title: "Santa Photo Experience"
+    short_name: "Woodfield"
+    date: 2026-12-20
+    until: 2026-12-24
+    time: "Dec 20, 9 AM - 7 PM; Dec 21 - 23, 9 AM - 9 PM; Dec 24, 9 AM - 5 PM. Reservations encouraged"
+    venue: "Woodfield Mall"
+    source_url: "https://www.simon.com/mall/woodfield-mall/stores/santa-photo-experience"
+    source_label: "Woodfield Mall (Simon), found by search Dec 11, 2026"
