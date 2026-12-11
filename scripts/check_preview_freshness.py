@@ -15,10 +15,13 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEWS_DIR = ROOT / "docs" / "previews"
 MAX_AGE = timedelta(hours=36)
+# Item 651: after a Thursday delivery, the preview job needs a build or its
+# cron to move on to next week's issue; give it this long before alarming.
+NEXT_PREVIEW_GRACE = timedelta(hours=12)
 
 
 def stale_previews(today: date, overrides: dict, previews_dir: Path = PREVIEWS_DIR, max_age: timedelta = MAX_AGE,
-                   include_regular: bool = False) -> list[str]:
+                   include_regular: bool = False, now: datetime | None = None) -> list[str]:
     """include_regular (item 590): the next regular Thursday needs a fresh
     preview too."""
     problems = []
@@ -32,7 +35,8 @@ def stale_previews(today: date, overrides: dict, previews_dir: Path = PREVIEWS_D
     if include_regular:
         sys.path.insert(0, str(ROOT / "scripts"))
         from build_preview import next_regular_delivery
-        deliveries.add(next_regular_delivery(today, overrides))
+        # Item 651: judged by the delivery moment, a grace period ago.
+        deliveries.add(next_regular_delivery(today, overrides, now - NEXT_PREVIEW_GRACE if now else None))
     for delivery in sorted(deliveries):
         if delivery < today:
             continue
@@ -49,7 +53,10 @@ def stale_previews(today: date, overrides: dict, previews_dir: Path = PREVIEWS_D
 
 def main() -> int:
     cfg = yaml.safe_load((ROOT / "config" / "newsletter.yaml").read_text(encoding="utf-8")) or {}
-    problems = stale_previews(datetime.now(timezone.utc).date(), cfg.get("delivery_overrides") or {}, include_regular=True)
+    now = datetime.now(timezone.utc)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_preview import LOCAL_TZ
+    problems = stale_previews(now.astimezone(LOCAL_TZ).date(), cfg.get("delivery_overrides") or {}, include_regular=True, now=now)
     for p in problems:
         print(f"::error::Issue preview stale: {p}. Check preview-issue.yml's recent runs.")
     if not problems:

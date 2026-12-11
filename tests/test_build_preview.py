@@ -116,3 +116,35 @@ def test_the_first_issue_after_the_specials_is_previewed_a_month_out():
     assert build_preview.first_regular_after_specials(date(2026, 12, 7), overrides) is None
     # With no special to come, nothing extra.
     assert build_preview.first_regular_after_specials(date(2027, 1, 2), overrides) is None
+
+
+def test_on_delivery_day_the_preview_moves_to_next_week(tmp_path):
+    """ROADMAP.md item 651."""
+    from datetime import datetime, timezone
+    overrides = {"2026-12-24": "2026-12-23T07:00", "2026-12-31": "2026-12-30T07:00"}
+    thu = date(2026, 12, 10)
+    evening = datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc)
+    noon = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)  # 06:00 Chicago, before the send
+    assert build_preview.upcoming_deliveries(thu, overrides, evening) == [date(2026, 12, 17), date(2026, 12, 23), date(2026, 12, 30), date(2027, 1, 7)]
+    assert build_preview.upcoming_deliveries(thu, overrides, noon)[0] == date(2026, 12, 10)
+    # A special drops on its own day once it has gone out.
+    wed = datetime(2026, 12, 23, 14, 0, tzinfo=timezone.utc)
+    assert date(2026, 12, 23) not in build_preview.upcoming_deliveries(date(2026, 12, 23), overrides, wed)
+    for day in ("2026-12-10", "2026-12-17"):
+        (tmp_path / day).mkdir()
+    assert build_preview.prune_past(thu, tmp_path, now=noon, overrides=overrides) == []
+    assert build_preview.prune_past(thu, tmp_path, now=evening, overrides=overrides) == ["2026-12-10"]
+
+
+def test_the_watchdog_waits_a_little_after_delivery_for_next_weeks_preview(tmp_path):
+    """Item 651: the Dec 11 02:53 UTC alarm ("2026-12-17: no preview") came
+    before any preview run could build it; within twelve hours of the send the
+    watchdog still expects only what the builder had to make."""
+    from datetime import datetime, timezone
+    import check_preview_freshness as c
+    (tmp_path / "2026-12-10").mkdir()
+    (tmp_path / "2026-12-10" / "combined-email-preview.html").write_text('<meta name="preview-built" content="2026-12-10">')
+    soon = datetime(2026, 12, 10, 18, 0, tzinfo=timezone.utc)
+    assert c.stale_previews(date(2026, 12, 10), {}, tmp_path, include_regular=True, now=soon) == []
+    later = datetime(2026, 12, 11, 2, 53, tzinfo=timezone.utc)
+    assert c.stale_previews(date(2026, 12, 10), {}, tmp_path, include_regular=True, now=later) == ["2026-12-17: no preview"]
