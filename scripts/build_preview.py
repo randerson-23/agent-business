@@ -27,11 +27,33 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEWS_DIR = ROOT / "docs" / "previews"
 COPY_IGNORE = shutil.ignore_patterns(".git", "docs", "__pycache__", ".pytest_cache", "node_modules")
 NOINDEX = '<meta name="robots" content="noindex">'
+LOCAL_TZ = ZoneInfo("America/Chicago")
+DELIVERY_HOUR = 7  # Thursday 07:00 America/Chicago, the regular send
+
+
+def delivery_moment(day: date, overrides: dict | None = None) -> datetime:
+    """ROADMAP.md item 651: when an issue dated `day` lands: a moved
+    delivery's own time from `delivery_overrides`, else 07:00 Chicago."""
+    for moved in (overrides or {}).values():
+        try:
+            when = datetime.fromisoformat(str(moved))
+        except ValueError:
+            continue
+        if when.date() == day:
+            return when.replace(tzinfo=LOCAL_TZ) if when.tzinfo is None else when
+    return datetime(day.year, day.month, day.day, DELIVERY_HOUR, tzinfo=LOCAL_TZ)
+
+
+def delivered(day: date, overrides: dict | None, now: datetime | None) -> bool:
+    """Item 651: the issue dated `day` has gone out by `now` (None: judge by
+    date alone, as before)."""
+    return now is not None and now >= delivery_moment(day, overrides)
 
 
 def next_special_delivery(today: date, overrides: dict, days: int = 10) -> date | None:
@@ -48,23 +70,26 @@ def next_special_delivery(today: date, overrides: dict, days: int = 10) -> date 
     return min(found) if found else None
 
 
-def future_specials(today: date, overrides: dict) -> list[date]:
+def future_specials(today: date, overrides: dict, now: datetime | None = None) -> list[date]:
     """ROADMAP.md item 562: every moved delivery from today on, soonest first,
-    whatever the distance; past ones are skipped."""
+    whatever the distance; past ones are skipped (item 651: by `now`, once
+    delivered, when given)."""
     days = set()
     for moved in (overrides or {}).values():
         try:
             day = datetime.fromisoformat(str(moved)).date()
         except ValueError:
             continue
-        if day >= today:
+        if day >= today and not delivered(day, overrides, now):
             days.add(day)
     return sorted(days)
 
 
-def next_regular_delivery(today: date, overrides: dict) -> date:
+def next_regular_delivery(today: date, overrides: dict, now: datetime | None = None) -> date:
     """ROADMAP.md item 590: the next Thursday from today that isn't moved by a
-    delivery override (a moved one is previewed as a special)."""
+    delivery override (a moved one is previewed as a special). Item 651: with
+    `now`, a Thursday whose 07:00 Chicago delivery has passed counts as sent,
+    so on delivery day the next issue is the following week's."""
     moved = set()
     for orig in (overrides or {}):
         try:
@@ -72,17 +97,17 @@ def next_regular_delivery(today: date, overrides: dict) -> date:
         except ValueError:
             continue
     day = today + timedelta(days=(3 - today.weekday()) % 7)
-    while day in moved:
+    while day in moved or delivered(day, overrides, now):
         day += timedelta(days=7)
     return day
 
 
-def first_regular_after_specials(today: date, overrides: dict, within: int = 30) -> date | None:
+def first_regular_after_specials(today: date, overrides: dict, within: int = 30, now: datetime | None = None) -> date | None:
     """ROADMAP.md item 643: the first regular Thursday after the last future
     moved delivery (Jan 7 after the winter-break specials), when it is within
     `within` days, so a format change there is seen well ahead. None when no
     special is still to come or that Thursday is further out."""
-    specials = future_specials(today, overrides)
+    specials = future_specials(today, overrides, now)
     if not specials:
         return None
     day = next_regular_delivery(specials[-1], overrides)
@@ -91,25 +116,26 @@ def first_regular_after_specials(today: date, overrides: dict, within: int = 30)
     return day if day <= today + timedelta(days=within) else None
 
 
-def upcoming_deliveries(today: date, overrides: dict) -> list[date]:
+def upcoming_deliveries(today: date, overrides: dict, now: datetime | None = None) -> list[date]:
     """Item 590: the next regular issue plus every future special, soonest
     first; item 643 adds the first regular issue after the specials."""
-    days = set(future_specials(today, overrides)) | {next_regular_delivery(today, overrides)}
-    after = first_regular_after_specials(today, overrides)
+    days = set(future_specials(today, overrides, now)) | {next_regular_delivery(today, overrides, now)}
+    after = first_regular_after_specials(today, overrides, now=now)
     if after:
         days.add(after)
     return sorted(days)
 
 
-def prune_past(today: date, previews_dir: Path = PREVIEWS_DIR) -> list[str]:
-    """Item 590: drop preview folders whose delivery has passed."""
+def prune_past(today: date, previews_dir: Path = PREVIEWS_DIR, now: datetime | None = None, overrides: dict | None = None) -> list[str]:
+    """Item 590: drop preview folders whose delivery has passed (item 651: by
+    the delivery moment when `now` is given, so a Thursday's goes that day)."""
     gone = []
     for d in previews_dir.glob("*"):
         try:
             day = date.fromisoformat(d.name)
         except ValueError:
             continue
-        if d.is_dir() and day < today:
+        if d.is_dir() and (day < today or delivered(day, overrides, now)):
             shutil.rmtree(d)
             gone.append(d.name)
     return sorted(gone)
@@ -209,11 +235,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.upcoming:
         cfg = yaml.safe_load((ROOT / "config" / "newsletter.yaml").read_text(encoding="utf-8")) or {}
-        today = datetime.now(timezone.utc).date()
-        gone = prune_past(today)
+        now = datetime.now(timezone.utc)
+        today = now.astimezone(LOCAL_TZ).date()
+        overrides = cfg.get("delivery_overrides") or {}
+        gone = prune_past(today, now=now, overrides=overrides)
         if gone:
             print("Dropped past previews: " + ", ".join(gone))
-        for day in upcoming_deliveries(today, cfg.get("delivery_overrides") or {}):
+        for day in upcoming_deliveries(today, overrides, now):
             build_preview(day)
         write_index()
         return 0
