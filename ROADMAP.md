@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **654** (Santa through Christmas Eve: Woodfield just outside, a Santa line in the issue; **before Wed Dec 16**), **655** (sold-out events leave the email), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**651**~~ **DONE** (2026-12-11; also behind the Dec 11 02:53 UTC send-watchdog failure "2026-12-17: no preview") (the Dec 17 preview is missing on delivery day; previews key on the delivery moment), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**649**~~ **DONE** (2026-12-10) (signup form at the top of every archived issue; today it's a dozen phone screens down), then ~~**647**~~ **DONE** (2026-12-10), **627**, **632**, **644** (before Dec 22), **645**, **648**, **650**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**646**~~ **DONE** (2026-12-10; C.I.T.Y. of Support keeps 4 of 12: Elgin, Elmhurst and Skokie playgroups dropped) (multi-location sources keep only nearby venues; a 20-mile-away playgroup leads Jan 7's Don't miss), **647** ("Start something new" leads with families), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -24811,6 +24812,68 @@ named.
      the prices themselves.
 
      Test: the kit's line names its source and year.
+
+
+#### Research pass 2026-12-11 (hundred-and-ninety-seventh pass)
+
+The build loop shipped 651 overnight, so **the Dec 17 preview exists**.
+The send watchdog had already caught the gap (*"2026-12-17: no preview"*,
+02:53 UTC). The Dec 17 issue is the **last regular one before
+Christmas**, so this pass reads it for what a family wants that weekend,
+and checks where Santa can still be found.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 17 preview (design/UX)** (`docs/previews/2026-12-17/`, built Dec 11) | Subject *"Holiday Puzzle Palooza and 20 more this weekend"*, 21 things, and the skate line shows Eastman rink **open ✓**. Two faults. (1) **Two sold-out events are listed as ordinary cards** in Arlington Heights: *"Family Gingerbread House Decorating - SOLD OUT"* and *"Winter Express Storytime Train - SOLD OUT"*, with *"SOLD OUT"* left in the titles. Item 618 keeps sold-out events out of the picks, but not out of the town lists. (2) For the **last weekend before Christmas**, the issue says nothing about Santa. `/santa/` lists **nothing after Sat Dec 12**: the local hosts are done. | A family reading two sold-out cards in a 21-item issue loses trust in the rest. And *"where can we still see Santa this weekend?"* is the question of that week, with no answer in the issue. |
+| **Where Santa is through Christmas Eve** (Simon's Woodfield Mall *Santa Photo Experience* listings for 2026; Simon's *"A special visit with Caring Santa"* listing; Meet Chicago Northwest's *"Santa returns to Woodfield"*; no indexed Randhurst Village listing) | **Woodfield Mall** (Schaumburg, roughly 5–7 miles from Palatine, Arlington Heights and Elk Grove Village) has Santa **through Thu Dec 24**. Simon's own listing gives **Sat Dec 20, 9 AM–7 PM; Dec 21–23, 9 AM–9 PM; Dec 24, 9 AM–5 PM**, with reservations encouraged. Its sensory-friendly ***"Caring Santa"*** ran **Nov 29 and Dec 6, 8:30–10:30 AM** (reservations required), both now past. Nothing indexed for **Randhurst Village** (Mount Prospect). | The one Santa left after the towns' own visits end, inside ten miles, from a first-party page. The Caring Santa dates are exactly what `/sensory-friendly/` is for, and they're worth recording now for 2027. |
+
+#### P1 (new)
+
+654. **Santa through Christmas Eve, and in the issue.** Build loop:
+
+     - Add **Woodfield Mall's Santa Photo Experience** to `/santa/` under
+       *"Just outside"* (item 458), from Simon's own listing, with its
+       remaining 2026 dates and hours (above) and *"Reservations
+       encouraged"*, distance from the nearest covered town, through Dec
+       24. Probe Randhurst Village's own site once; list it only from a
+       first-party page.
+     - In issues delivered Nov 26 – Dec 24, add an information-box line:
+       *"🎅 Santa this weekend: <N> visits →"* linking `/santa/`. When
+       only *just outside* visits remain, it reads *"🎅 Last chance for
+       Santa: Woodfield, through Thu Dec 24 →"*.
+
+     Tests: the Dec 17 preview has the Santa line naming Woodfield;
+     `/santa/` shows Woodfield's Dec 20–24 hours with a source link; no
+     Randhurst entry without a first-party page.
+
+#### P2 (new)
+
+655. **Sold-out events leave the email and say so on the site.** Build
+     loop:
+
+     - Strip a trailing *"- SOLD OUT"*, *"(Sold Out)"* or *"SOLD OUT:"*
+       from titles, and set the event's status to sold out (item 618's
+       field).
+     - In the email, leave sold-out events out of the town lists as well
+       as the picks, and don't count them in *"N things to do"*.
+     - On town pages, keep them with a *"Sold out"* chip, sorted after
+       events that are still open on the same day.
+
+     Tests: the Dec 17 preview has neither sold-out Arlington Heights card
+     and counts 19; Arlington Heights' page shows both with the chip and
+     no *"SOLD OUT"* in the title.
+
+#### P3 (new)
+
+656. **Record the Caring Santa for next year.** Add Woodfield's *"Caring
+     Santa"* (sensory-friendly, reservations required; 2026 dates Nov 29
+     and Dec 6, 8:30–10:30 AM) to `config/seasonal_candidates.yaml`
+     (category *santa*, *sensory*), so item 535's discovery list probes it
+     from October 2027 and `/sensory-friendly/` lists it when the 2027
+     page posts.
+
+     Test: the candidate exists with its 2026 source and is not listed
+     until a 2027 page answers.
 
 
 ## Working agreements for autonomous iteration
