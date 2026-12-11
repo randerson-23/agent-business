@@ -4,12 +4,12 @@
     "build-digest.yml",
     "link-health.yml",
     "osm-prospects.yml",
-    "owner-issue.yml",
     "send-newsletter.yml",
     "send-watchdog.yml",
-    "tot-watch.yml"
+    "tot-watch.yml",
+    "workflow-watchdog.yml"
   ],
-  "measured_at": "2026-12-09T22:34:39Z",
+  "measured_at": "2026-12-11T00:22:23Z",
   "window_days": 7,
   "workflows": {
     "audience-snapshot.yml": {
@@ -25,8 +25,8 @@
       "expected": 7,
       "flag_hours": 12.0,
       "flagged": false,
-      "max_hours_late": 13.6,
-      "median_hours_late": 8.7,
+      "max_hours_late": 14.8,
+      "median_hours_late": 10.4,
       "missing": 0,
       "ran": 6
     },
@@ -34,8 +34,8 @@
       "expected": 8,
       "flag_hours": 0.9,
       "flagged": true,
-      "max_hours_late": 15.0,
-      "median_hours_late": 9.4,
+      "max_hours_late": 16.7,
+      "median_hours_late": 11.6,
       "missing": 1,
       "ran": 7
     },
@@ -43,8 +43,8 @@
       "expected": 7,
       "flag_hours": 12.0,
       "flagged": false,
-      "max_hours_late": 10.9,
-      "median_hours_late": 6.1,
+      "max_hours_late": 12.9,
+      "median_hours_late": 7.5,
       "missing": 0,
       "ran": 6
     },
@@ -52,8 +52,8 @@
       "expected": 7,
       "flag_hours": 12.0,
       "flagged": false,
-      "max_hours_late": 13.6,
-      "median_hours_late": 8.3,
+      "max_hours_late": 14.7,
+      "median_hours_late": 9.8,
       "missing": 0,
       "ran": 6
     },
@@ -78,18 +78,18 @@
     "owner-issue.yml": {
       "expected": 1,
       "flag_hours": 12.0,
-      "flagged": true,
+      "flagged": false,
       "max_hours_late": null,
       "median_hours_late": null,
-      "missing": 1,
+      "missing": 0,
       "ran": 0
     },
     "preview-issue.yml": {
       "expected": 7,
       "flag_hours": 12.0,
       "flagged": false,
-      "max_hours_late": 13.1,
-      "median_hours_late": 7.1,
+      "max_hours_late": 14.4,
+      "median_hours_late": 8.6,
       "missing": 0,
       "ran": 6
     },
@@ -97,8 +97,8 @@
       "expected": 7,
       "flag_hours": 12.0,
       "flagged": false,
-      "max_hours_late": 13.3,
-      "median_hours_late": 7.7,
+      "max_hours_late": 14.8,
+      "median_hours_late": 9.1,
       "missing": 0,
       "ran": 6
     },
@@ -106,19 +106,19 @@
       "expected": 3,
       "flag_hours": 12.0,
       "flagged": true,
-      "max_hours_late": 23.2,
-      "median_hours_late": 15.8,
+      "max_hours_late": 12.2,
+      "median_hours_late": 10.3,
       "missing": 1,
       "ran": 2
     },
     "send-watchdog.yml": {
       "expected": 10,
-      "flag_hours": 2.8,
+      "flag_hours": 2.5,
       "flagged": true,
       "max_hours_late": 13.6,
       "median_hours_late": 8.7,
-      "missing": 2,
-      "ran": 6
+      "missing": 3,
+      "ran": 7
     },
     "test-send.yml": {
       "expected": 1,
@@ -133,17 +133,17 @@
       "expected": 14,
       "flag_hours": 5.0,
       "flagged": true,
-      "max_hours_late": 12.0,
-      "median_hours_late": 5.0,
+      "max_hours_late": 7.9,
+      "median_hours_late": 4.9,
       "missing": 3,
-      "ran": 10
+      "ran": 9
     },
     "workflow-watchdog.yml": {
       "expected": 7,
       "flag_hours": 12.0,
-      "flagged": false,
-      "max_hours_late": 15.2,
-      "median_hours_late": 9.1,
+      "flagged": true,
+      "max_hours_late": 17.0,
+      "median_hours_late": 12.2,
       "missing": 0,
       "ran": 7
     }
