@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **659** (January prospect rows actionable: franchises first with a required local budget, real websites, no "visit in person"), **660** (ten-row shortlist for the owner), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**657**~~ **DONE** (2026-12-12; the next prospects run fills it) (January buyers in the prospect list: fitness, swim, dance, music, tutoring; **before Christmas**), ~~**658**~~ **DONE** (2026-12-12) (warm hosts are businesses, not "Christmas" or a parking lot), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**654**~~ **DONE** (2026-12-11; Randhurst Village's own site has no 2026 Santa dates, so no entry) (Santa through Christmas Eve: Woodfield just outside, a Santa line in the issue; **before Wed Dec 16**), ~~**655**~~ **DONE** (2026-12-11) (sold-out events leave the email), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**651**~~ **DONE** (2026-12-11; also behind the Dec 11 02:53 UTC send-watchdog failure "2026-12-17: no preview") (the Dec 17 preview is missing on delivery day; previews key on the delivery moment), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -24928,6 +24929,65 @@ reach them.
      Tests: *"Holiday Tree Lighting"*, *"Christmas"*, *"Palatine Train
      Station parking lot"* and *"Metropolitan Square"* are rejected;
      *"Napleton's Palatine Mazda"* is kept.
+
+
+#### Research pass 2026-12-12 (hundred-and-ninety-ninth pass)
+
+The build loop shipped 657 and 658 overnight. `OUTREACH_PROSPECTS.md`
+now opens each town with *"New year, new class: pitch a Weekly Spot or the
+Starter 3 weeks for January"*, and the junk warm hosts are gone. This pass
+reads the new January section as the owner would, and finds that the
+businesses it looks least promising for are the ones contractually
+required to spend locally.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Gym franchisees must spend on local marketing** (franchise directories summarising Anytime Fitness's disclosure: local marketing of **$600, $800 or $1,000 a month** by market tier; summaries of Planet Fitness's **local advertising at 7% of monthly dues** alongside its national fund; Gymdesk's 2026 roundup of gym franchise costs, including a brand requiring *"the higher of 8% of gross revenue or $4,500 every three months"* on local advertising; NerdWallet and FitSmallBusiness franchise guides) | Franchise gyms aren't corporate-only buyers: **each location's owner is required to spend a set local-marketing budget**, typically hundreds of dollars a month. These are third-party summaries; the authoritative figure is each brand's current FDD, Item 11. | A $25 Weekly Spot or $65 Starter is a rounding error in a mandated local budget, and it's an easy *"local, measurable"* line item for a franchisee who must spend anyway. That's the opposite of the instinct to skip chains. |
+| **The January prospect rows, read as the owner (design/UX)** (`OUTREACH_PROSPECTS.md`, Dec 12) | Arlington Heights lists Precision Training, Barre3, Commuter Fitness, CorePower Yoga, First Ascent, Fitness 19, Flexx Personal Training, LA Fitness, Planet Fitness and more. **Most rows say *"visit in person"*** where a website should be, because OSM lacks the tag, so the owner has no way to send the email this file exists for. Nothing distinguishes a franchise location from an independent studio. *"Move The Beat"* in Des Plaines is labelled **Tutoring**, apparently a dance or music business, from an ambiguous OSM tag. The file runs to 365 table rows. | A list the owner can't act on in a few minutes doesn't get acted on. The owner issue (#529) still reads *"5 left"*, so every owner minute has to count. |
+
+#### P2 (new)
+
+659. **Make January's prospect rows actionable.** Build loop, in
+     `scripts/osm_prospects.py`:
+
+     - Use OSM's `brand`, `brand:wikidata` and `operator` tags to mark
+       **franchise locations** (*"Franchise: required local marketing
+       budget"*) and rank them first in the January section. Independent
+       studios come next.
+     - Fill the website from `contact:website`, `url` or `brand:website`.
+       For a franchise with none, link the brand's own location finder
+       (e.g. the brand's site with the town in its search), never a
+       guessed URL. Drop rows with no website and no brand, or move them to
+       a collapsed *"No web contact found"* list instead of *"visit in
+       person"*.
+     - Fix ambiguous categories by name: *dance, beat, ballet* → Dance;
+       *karate, taekwondo, jiu* → Martial arts; *swim, aquatic* → Swim
+       school; *music, piano, guitar* → Music lessons.
+
+     Tests: a fixture with `brand=Anytime Fitness` ranks first and is
+     marked as a franchise; *"Move The Beat"* is labelled Dance; no row
+     reads *"visit in person"*.
+
+660. **A ten-row "this month" shortlist at the top of the outreach file.**
+     Build loop: open `OUTREACH_PROSPECTS.md` with *"Send these ten this
+     month"*. Pick from the warm hosts, January franchises and studios, and
+     seasonal candidates, at most two per town, each row with its pitch
+     from item 632 and its reason. The full lists stay below. The owner
+     issue's outreach step links this shortlist, not the whole file.
+
+     Tests: the shortlist has ten rows or fewer, at most two per town, each
+     with a pitch; the owner issue links its anchor.
+
+#### P3 (new)
+
+661. **Note franchise ad budgets in the sponsor kit.** One line in
+     `SPONSOR_KIT.md`'s pitch notes: franchise gyms and studios carry a
+     required local marketing budget (*"e.g. $600–$1,000 a month per
+     location in published franchise summaries; check the brand's FDD"*),
+     so pitch the Starter as a local, measurable use of it. Cite the
+     source type and say figures vary by brand and year.
+
+     Test: the line names its source type and the caveat.
 
 
 ## Working agreements for autonomous iteration
