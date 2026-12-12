@@ -9,12 +9,14 @@
   {
    "name": "Hallmark",
    "category": "gift",
-   "website": ""
+   "website": "",
+   "brand": "Hallmark"
   },
   {
    "name": "Kinokuniya",
    "category": "books",
-   "website": "https://mitsuwa.com/restaurants-shops/books/books-kinokuniya/"
+   "website": "https://mitsuwa.com/restaurants-shops/books/books-kinokuniya/",
+   "brand": "Kinokuniya"
   },
   {
    "name": "Ali Dream Flowers",
@@ -29,7 +31,8 @@
   {
    "name": "Kay Jewelers",
    "category": "jewelry",
-   "website": ""
+   "website": "",
+   "brand": "Kay Jewelers"
   },
   {
    "name": "Persin & Robbin Jewelers",
@@ -44,7 +47,8 @@
   {
    "name": "Men's Wearhouse",
    "category": "clothes",
-   "website": ""
+   "website": "",
+   "brand": "Men's Wearhouse"
   },
   {
    "name": "Robyn's Nest",
@@ -59,12 +63,14 @@
   {
    "name": "Fannie May",
    "category": "chocolate",
-   "website": ""
+   "website": "",
+   "brand": "Fannie May"
   },
   {
    "name": "Kilwins",
    "category": "confectionery",
-   "website": ""
+   "website": "",
+   "brand": "Kilwins"
   },
   {
    "name": "Oak Mill Bakery",
@@ -79,12 +85,14 @@
   {
    "name": "Tous les Jours",
    "category": "bakery",
-   "website": ""
+   "website": "",
+   "brand": "Tous les Jours"
   },
   {
    "name": "Baskin-Robbins",
    "category": "ice_cream",
-   "website": "https://locations.baskinrobbins.com/il/arlington-heights/1010-e-rand-rd"
+   "website": "https://locations.baskinrobbins.com/il/arlington-heights/1010-e-rand-rd",
+   "brand": "Baskin-Robbins"
   },
   {
    "name": "Berry Yo",
@@ -99,7 +107,8 @@
   {
    "name": "Starbucks",
    "category": "cafe",
-   "website": "https://starbucks.com"
+   "website": "https://starbucks.com",
+   "brand": "Starbucks"
   },
   {
    "name": "Around Cafe",
@@ -139,7 +148,8 @@
   {
    "name": "Cooper's Hawk",
    "category": "restaurant",
-   "website": "https://chwinery.com/locations/illinois/arlington-heights"
+   "website": "https://chwinery.com/locations/illinois/arlington-heights",
+   "brand": "Cooper's Hawk"
   },
   {
    "name": "Golden Brunch",
@@ -169,7 +179,8 @@
   {
    "name": "Noodles & Company",
    "category": "restaurant",
-   "website": "https://locations.noodles.com/il/arlington-heights/66-s-arlington-heights-road"
+   "website": "https://locations.noodles.com/il/arlington-heights/66-s-arlington-heights-road",
+   "brand": "Noodles & Company"
   },
   {
    "name": "Osteria Trulli Cucina Pugliese",
@@ -264,7 +275,8 @@
   {
    "name": "Chili's",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Chili's"
   },
   {
    "name": "China Buffet",
@@ -279,7 +291,8 @@
   {
    "name": "Chuck E. Cheese",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Chuck E. Cheese"
   },
   {
    "name": "Cilantro",
@@ -294,7 +307,8 @@
   {
    "name": "Denny's",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Denny's"
   },
   {
    "name": "Dondi's Pizza",
@@ -324,7 +338,8 @@
   {
    "name": "Golden Corral",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Golden Corral"
   },
   {
    "name": "Gumrai Thai",
@@ -344,7 +359,8 @@
   {
    "name": "Olive Garden",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Olive Garden"
   },
   {
    "name": "Once Upon a Bagel",
@@ -404,7 +420,8 @@
   {
    "name": "Barre3",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "Barre3"
   },
   {
    "name": "Commuter Fitness",
@@ -414,17 +431,14 @@
   {
    "name": "CorePower Yoga",
    "category": "fitness_centre",
-   "website": ""
-  },
-  {
-   "name": "First Ascent Arlington Heights",
-   "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "CorePower Yoga"
   },
   {
    "name": "Fitness 19",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "Fitness 19"
   },
   {
    "name": "Flexx Personal Training",
@@ -434,12 +448,14 @@
   {
    "name": "LA Fitness",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "LA Fitness"
   },
   {
    "name": "Planet Fitness",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "Planet Fitness"
   },
   {
    "name": "Willow Yoga",
@@ -447,13 +463,13 @@
    "website": ""
   },
   {
-   "name": "Arlington Ridge Center (ARC)",
-   "category": "swimming",
-   "website": "https://www.ahpd.org/facilities/arc/"
-  },
-  {
    "name": "Camelot Pool",
    "category": "swimming",
+   "website": ""
+  },
+  {
+   "name": "First Ascent Arlington Heights",
+   "category": "climbing",
    "website": ""
   },
   {
@@ -464,7 +480,8 @@
   {
    "name": "Kumon",
    "category": "tutoring",
-   "website": ""
+   "website": "",
+   "brand": "Kumon"
   }
  ]
 }

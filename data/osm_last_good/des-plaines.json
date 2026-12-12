@@ -19,7 +19,8 @@
   {
    "name": "Discovery Clothing Company",
    "category": "clothes",
-   "website": ""
+   "website": "",
+   "brand": "Discovery Clothing Company"
   },
   {
    "name": "B's Sweet Bites",
@@ -34,7 +35,8 @@
   {
    "name": "Baskin-Robbins",
    "category": "ice_cream",
-   "website": "https://locations.baskinrobbins.com/il/des-plaines/1552-rand-rd-341778-br"
+   "website": "https://locations.baskinrobbins.com/il/des-plaines/1552-rand-rd-341778-br",
+   "brand": "Baskin-Robbins"
   },
   {
    "name": "Marciano Ice Cream",
@@ -49,12 +51,14 @@
   {
    "name": "Scooter's Coffee",
    "category": "cafe",
-   "website": "https://www.scooterscoffee.com/"
+   "website": "https://www.scooterscoffee.com/",
+   "brand": "Scooter's Coffee"
   },
   {
    "name": "Starbucks",
    "category": "cafe",
-   "website": "https://www.starbucks.com/store-locator/store/17797/des-plaines-2655-mannheim-rd-2655-mannheim-rd-des-plaines-il-600183601-us"
+   "website": "https://www.starbucks.com/store-locator/store/17797/des-plaines-2655-mannheim-rd-2655-mannheim-rd-des-plaines-il-600183601-us",
+   "brand": "Starbucks"
   },
   {
    "name": "Brew Coffee Lab",
@@ -84,7 +88,8 @@
   {
    "name": "CAVA",
    "category": "restaurant",
-   "website": "https://cava.com/locations/mannheim-il"
+   "website": "https://cava.com/locations/mannheim-il",
+   "brand": "CAVA"
   },
   {
    "name": "Des Plaines Family Restaurant & Pancake House",
@@ -129,7 +134,8 @@
   {
    "name": "Outback Steakhouse",
    "category": "restaurant",
-   "website": "https://locations.outback.com/illinois/des-plaines/2805-mannheim-road"
+   "website": "https://locations.outback.com/illinois/des-plaines/2805-mannheim-road",
+   "brand": "Outback Steakhouse"
   },
   {
    "name": "Sugar Bowl",
@@ -194,7 +200,8 @@
   {
    "name": "First Watch",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "First Watch"
   },
   {
    "name": "Galaxy Hot Pot & Grill",
@@ -209,7 +216,8 @@
   {
    "name": "Giordano's Pizzeria",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Giordano's Pizzeria"
   },
   {
    "name": "KOW",
@@ -229,7 +237,8 @@
   {
    "name": "LongHorn Steakhouse",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "LongHorn Steakhouse"
   },
   {
    "name": "Los Chapines Tortilleria",
@@ -329,16 +338,18 @@
   {
    "name": "Anytime Fitness",
    "category": "fitness_centre",
-   "website": "https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/"
+   "website": "https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/",
+   "brand": "Anytime Fitness"
   },
   {
    "name": "Planet Fitness",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "Planet Fitness"
   },
   {
    "name": "Move The Beat",
-   "category": "tutoring",
+   "category": "dance",
    "website": ""
   }
  ]

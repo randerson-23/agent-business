@@ -9,7 +9,8 @@
   {
    "name": "Fannie May",
    "category": "chocolate",
-   "website": ""
+   "website": "",
+   "brand": "Fannie May"
   },
   {
    "name": "Jarosch Bakery",
@@ -24,12 +25,14 @@
   {
    "name": "Baskin-Robbins",
    "category": "ice_cream",
-   "website": "https://locations.baskinrobbins.com/il/elk-grove-village/50-biesterfield-rd-353202-br"
+   "website": "https://locations.baskinrobbins.com/il/elk-grove-village/50-biesterfield-rd-353202-br",
+   "brand": "Baskin-Robbins"
   },
   {
    "name": "Starbucks",
    "category": "cafe",
-   "website": "https://starbucks.com"
+   "website": "https://starbucks.com",
+   "brand": "Starbucks"
   },
   {
    "name": "Betty's Bistro",
@@ -74,7 +77,8 @@
   {
    "name": "Buffalo Wild Wings",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Buffalo Wild Wings"
   },
   {
    "name": "Cefalu",
@@ -114,7 +118,8 @@
   {
    "name": "Lou Malnati's Pizzeria",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Lou Malnati's Pizzeria"
   },
   {
    "name": "Ma's",

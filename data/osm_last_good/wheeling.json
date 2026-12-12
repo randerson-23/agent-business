@@ -114,12 +114,14 @@
   {
    "name": "Scooter's Coffee",
    "category": "cafe",
-   "website": "https://scooterscoffee.com/"
+   "website": "https://scooterscoffee.com/",
+   "brand": "Scooter's Coffee"
   },
   {
    "name": "Starbucks",
    "category": "cafe",
-   "website": "https://www.starbucks.com/store-locator/store/1011075/lake-cook-lexington-1085-lake-cook-road-wheeling-il-600902502-us"
+   "website": "https://www.starbucks.com/store-locator/store/1011075/lake-cook-lexington-1085-lake-cook-road-wheeling-il-600902502-us",
+   "brand": "Starbucks"
   },
   {
    "name": "Sweet Cafe (Frozen Yogurt & Boba)",
@@ -169,7 +171,8 @@
   {
    "name": "Tim Hortons",
    "category": "cafe",
-   "website": ""
+   "website": "",
+   "brand": "Tim Hortons"
   },
   {
    "name": "Wheeling Coffee Shoppe",
@@ -184,7 +187,8 @@
   {
    "name": "Benihana",
    "category": "restaurant",
-   "website": "https://www.benihana.com/locations/wheeling/"
+   "website": "https://www.benihana.com/locations/wheeling/",
+   "brand": "Benihana"
   },
   {
    "name": "Bob Chinn's Crab House",
@@ -239,7 +243,8 @@
   {
    "name": "Pizza Hut",
    "category": "restaurant",
-   "website": "https://locations.pizzahut.com/wv/wheeling/2345-national-rd"
+   "website": "https://locations.pizzahut.com/wv/wheeling/2345-national-rd",
+   "brand": "Pizza Hut"
   },
   {
    "name": "Spears Bourbon & Burgers",
@@ -269,7 +274,8 @@
   {
    "name": "Bob Evans",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Bob Evans"
   },
   {
    "name": "Boston Fish Market",
@@ -284,7 +290,8 @@
   {
    "name": "Cooper's Hawk",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Cooper's Hawk"
   },
   {
    "name": "Elle & Jack's",
@@ -319,7 +326,8 @@
   {
    "name": "Perkins",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Perkins"
   },
   {
    "name": "Rise n Dine Pancake Cafe",
@@ -382,11 +390,6 @@
    "website": ""
   },
   {
-   "name": "Ohio Valley MMA",
-   "category": "fitness_centre",
-   "website": ""
-  },
-  {
    "name": "St Michael Gym",
    "category": "fitness_centre",
    "website": ""
@@ -397,13 +400,8 @@
    "website": ""
   },
   {
-   "name": "Family Aquatic Center",
-   "category": "swimming",
-   "website": "https://www.wheelingparkdistrict.com/family-aquatic-center/"
-  },
-  {
-   "name": "Bridge Park Pool",
-   "category": "swimming",
+   "name": "Ohio Valley MMA",
+   "category": "martial_arts",
    "website": ""
   },
   {
@@ -419,7 +417,8 @@
   {
    "name": "Russian School of Mathematics",
    "category": "tutoring",
-   "website": "https://www.mathschool.com/locations/wheeling"
+   "website": "https://www.mathschool.com/locations/wheeling",
+   "brand": "Russian School of Mathematics"
   },
   {
    "name": "SMART-Center",

@@ -29,7 +29,8 @@
   {
    "name": "Starbucks",
    "category": "cafe",
-   "website": "https://www.starbucks.com/store-locator/store/1011850/rand-and-dundee-791-e-dundee-rd-palatine-il-600742819-us"
+   "website": "https://www.starbucks.com/store-locator/store/1011850/rand-and-dundee-791-e-dundee-rd-palatine-il-600742819-us",
+   "brand": "Starbucks"
   },
   {
    "name": "Spunky Dunkers Donuts",
@@ -94,7 +95,8 @@
   {
    "name": "Denny's",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Denny's"
   },
   {
    "name": "Emmett's",
@@ -129,12 +131,14 @@
   {
    "name": "Club Pilates",
    "category": "fitness_centre",
-   "website": "https://www.clubpilates.com/location/palatine"
+   "website": "https://www.clubpilates.com/location/palatine",
+   "brand": "Club Pilates"
   },
   {
    "name": "Crunch Fitness",
    "category": "fitness_centre",
-   "website": "http://www.dominicks.com"
+   "website": "http://www.dominicks.com",
+   "brand": "Crunch Fitness"
   },
   {
    "name": "MocaFIT",
@@ -149,20 +153,17 @@
   {
    "name": "Planet Fitness",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "Planet Fitness"
   },
   {
    "name": "The Exercise Coach",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "The Exercise Coach"
   },
   {
    "name": "Building M",
-   "category": "swimming",
-   "website": ""
-  },
-  {
-   "name": "Family Aquatic Center",
    "category": "swimming",
    "website": ""
   }

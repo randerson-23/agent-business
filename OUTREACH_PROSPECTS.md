@@ -90,51 +90,37 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
+Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
+
 | Name | Category | Website |
 |---|---|---|
+| Barre3 | Fitness studio · Franchise: required local marketing budget | [search: Barre3 Arlington Heights](https://duckduckgo.com/?q=Barre3+Arlington+Heights+IL) |
+| CorePower Yoga | Fitness studio · Franchise: required local marketing budget | [search: CorePower Yoga Arlington Heights](https://duckduckgo.com/?q=CorePower+Yoga+Arlington+Heights+IL) |
+| Fitness 19 | Fitness studio · Franchise: required local marketing budget | [search: Fitness 19 Arlington Heights](https://duckduckgo.com/?q=Fitness+19+Arlington+Heights+IL) |
+| LA Fitness | Fitness studio · Franchise: required local marketing budget | [search: LA Fitness Arlington Heights](https://duckduckgo.com/?q=LA+Fitness+Arlington+Heights+IL) |
+| Planet Fitness | Fitness studio · Franchise: required local marketing budget | [search: Planet Fitness Arlington Heights](https://duckduckgo.com/?q=Planet+Fitness+Arlington+Heights+IL) |
+| Kumon | Tutoring · Franchise: required local marketing budget | [search: Kumon Arlington Heights](https://duckduckgo.com/?q=Kumon+Arlington+Heights+IL) |
 | Precision Training | Fitness studio | <https://www.precisiontrainingpt.com> |
-| Barre3 | Fitness studio | visit in person |
-| Commuter Fitness | Fitness studio | visit in person |
-| CorePower Yoga | Fitness studio | visit in person |
-| First Ascent Arlington Heights | Fitness studio | visit in person |
-| Fitness 19 | Fitness studio | visit in person |
-| Flexx Personal Training | Fitness studio | visit in person |
-| LA Fitness | Fitness studio | visit in person |
-| Planet Fitness | Fitness studio | visit in person |
-| Willow Yoga | Fitness studio | visit in person |
-| Arlington Ridge Center (ARC) | Swim school | <https://www.ahpd.org/facilities/arc/> |
-| Camelot Pool | Swim school | visit in person |
 | The Think Tank | Tutoring | <https://thinktankprep.com/> |
-| Kumon | Tutoring | visit in person |
 
 ### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
 | Express Gifts | Gift shop | <http://expressgiftsil.com> |
-| Hallmark | Gift shop | visit in person |
+| Hallmark | Gift shop | [search: Hallmark Arlington Heights](https://duckduckgo.com/?q=Hallmark+Arlington+Heights+IL) |
 | Kinokuniya | Bookshop | <https://mitsuwa.com/restaurants-shops/books/books-kinokuniya/> |
 | Ali Dream Flowers | Florist | <https://alidreamflowers.com> |
-| Flaherty Jewelers | Jeweller | visit in person |
-| Kay Jewelers | Jeweller | visit in person |
-| Persin & Robbin Jewelers | Jeweller | visit in person |
+| Kay Jewelers | Jeweller | [search: Kay Jewelers Arlington Heights](https://duckduckgo.com/?q=Kay+Jewelers+Arlington+Heights+IL) |
 | Obsession | Clothes | <https://www.leobsession.com/> |
-| Men's Wearhouse | Clothes | visit in person |
-| Robyn's Nest | Clothes | visit in person |
-| Transformations | Clothes | visit in person |
-| Fannie May | Chocolate | visit in person |
-| Kilwins | Sweets | visit in person |
+| Men's Wearhouse | Clothes | [search: Men's Wearhouse Arlington Heights](https://duckduckgo.com/?q=Men%27s+Wearhouse+Arlington+Heights+IL) |
+| Fannie May | Chocolate | [search: Fannie May Arlington Heights](https://duckduckgo.com/?q=Fannie+May+Arlington+Heights+IL) |
+| Kilwins | Sweets | [search: Kilwins Arlington Heights](https://duckduckgo.com/?q=Kilwins+Arlington+Heights+IL) |
 | Oak Mill Bakery | Bakery | <https://www.oakmillbakery.com/> |
-| The Bakester | Bakery | visit in person |
-| Tous les Jours | Bakery | visit in person |
+| Tous les Jours | Bakery | [search: Tous les Jours Arlington Heights](https://duckduckgo.com/?q=Tous+les+Jours+Arlington+Heights+IL) |
 | Baskin-Robbins | Ice cream | <https://locations.baskinrobbins.com/il/arlington-heights/1010-e-rand-rd> |
-| Berry Yo | Ice cream | visit in person |
 | CoCo & Blu | Cafe | <https://www.cocoandblucafe.com/> |
 | Starbucks | Cafe | <https://starbucks.com> |
-| Around Cafe | Cafe | visit in person |
-| Egg House | Cafe | visit in person |
-| Mango House Cafe | Cafe | visit in person |
-| Releaf | Cafe | visit in person |
 | Alt Thai | Restaurant | <https://www.altthai.com/> |
 | Armand's Pizzeria | Restaurant | <https://www.armandspizzeriamenu.com/> |
 | Bistro Chen | Restaurant | <https://bistrochen.com/> |
@@ -154,70 +140,39 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 | Salsa 17 | Restaurant | <https://www.salsa17grill.com/> |
 | Scratchboard Kitchen | Restaurant | <https://scratchboardkitchenah.com/> |
 | Ttowa Korean Bistro | Restaurant | <https://www.ttowakoreanbistro.com/> |
-| 5th Ave Sushi | Restaurant | visit in person |
-| Asian Bistro | Restaurant | visit in person |
-| Barnaby's | Restaurant | visit in person |
-| Bibibop | Restaurant | visit in person |
-| Big Ange's | Restaurant | visit in person |
-| Bird's Nest | Restaurant | visit in person |
-| Carlos and Carlos | Restaurant | visit in person |
-| Chennai Central South Indian Kitchen | Restaurant | visit in person |
-| Chick 'n Fizz | Restaurant | visit in person |
-| Chili's | Restaurant | visit in person |
-| China Buffet | Restaurant | visit in person |
-| Chinese Munch In | Restaurant | visit in person |
-| Chuck E. Cheese | Restaurant | visit in person |
-| Cilantro | Restaurant | visit in person |
-| Courtland's Garage | Restaurant | visit in person |
-| Denny's | Restaurant | visit in person |
-| Dondi's Pizza | Restaurant | visit in person |
-| Egg Harbor Cafe | Restaurant | visit in person |
-| Francesca's | Restaurant | visit in person |
-| Gail's Carriage Place | Restaurant | visit in person |
-| Garibaldi's Italian Eatery | Restaurant | visit in person |
-| Golden Corral | Restaurant | visit in person |
-| Gumrai Thai | Restaurant | visit in person |
-| JD's Q and Brew | Restaurant | visit in person |
-| Mago | Restaurant | visit in person |
-| Olive Garden | Restaurant | visit in person |
-| Once Upon a Bagel | Restaurant | visit in person |
-| Pinoy Grill | Restaurant | visit in person |
-| Shakou | Restaurant | visit in person |
-| Sozai Banzai | Restaurant | visit in person |
-| Teriyaki Chopper | Restaurant | visit in person |
-| Thlaco Taco Tijuanense #2 | Restaurant | visit in person |
-| Village Grill of Arlington | Restaurant | visit in person |
-| Walker Bros. Original Pancake House | Restaurant | visit in person |
-| Wayne's Pizza | Restaurant | visit in person |
-| Yen Yen | Restaurant | visit in person |
+| Chili's | Restaurant | [search: Chili's Arlington Heights](https://duckduckgo.com/?q=Chili%27s+Arlington+Heights+IL) |
+| Chuck E. Cheese | Restaurant | [search: Chuck E. Cheese Arlington Heights](https://duckduckgo.com/?q=Chuck+E.+Cheese+Arlington+Heights+IL) |
+| Denny's | Restaurant | [search: Denny's Arlington Heights](https://duckduckgo.com/?q=Denny%27s+Arlington+Heights+IL) |
+| Golden Corral | Restaurant | [search: Golden Corral Arlington Heights](https://duckduckgo.com/?q=Golden+Corral+Arlington+Heights+IL) |
+| Olive Garden | Restaurant | [search: Olive Garden Arlington Heights](https://duckduckgo.com/?q=Olive+Garden+Arlington+Heights+IL) |
+
+<details><summary>No web contact found (46)</summary>
+
+Commuter Fitness (Fitness studio), Flexx Personal Training (Fitness studio), Willow Yoga (Fitness studio), Camelot Pool (Swim school), First Ascent Arlington Heights (Climbing gym), Flaherty Jewelers (Jeweller), Persin & Robbin Jewelers (Jeweller), Robyn's Nest (Clothes), Transformations (Clothes), The Bakester (Bakery), Berry Yo (Ice cream), Around Cafe (Cafe), Egg House (Cafe), Mango House Cafe (Cafe), Releaf (Cafe), 5th Ave Sushi (Restaurant), Asian Bistro (Restaurant), Barnaby's (Restaurant), Bibibop (Restaurant), Big Ange's (Restaurant), Bird's Nest (Restaurant), Carlos and Carlos (Restaurant), Chennai Central South Indian Kitchen (Restaurant), Chick 'n Fizz (Restaurant), China Buffet (Restaurant), Chinese Munch In (Restaurant), Cilantro (Restaurant), Courtland's Garage (Restaurant), Dondi's Pizza (Restaurant), Egg Harbor Cafe (Restaurant), Francesca's (Restaurant), Gail's Carriage Place (Restaurant), Garibaldi's Italian Eatery (Restaurant), Gumrai Thai (Restaurant), JD's Q and Brew (Restaurant), Mago (Restaurant), Once Upon a Bagel (Restaurant), Pinoy Grill (Restaurant), Shakou (Restaurant), Sozai Banzai (Restaurant), Teriyaki Chopper (Restaurant), Thlaco Taco Tijuanense #2 (Restaurant), Village Grill of Arlington (Restaurant), Walker Bros. Original Pancake House (Restaurant), Wayne's Pizza (Restaurant), Yen Yen (Restaurant)
+
+</details>
 
 ## Des Plaines
 
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
+Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
+
 | Name | Category | Website |
 |---|---|---|
-| Anytime Fitness | Fitness studio | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
-| Planet Fitness | Fitness studio | visit in person |
-| Move The Beat | Tutoring | visit in person |
+| Anytime Fitness | Fitness studio · Franchise: required local marketing budget | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
+| Planet Fitness | Fitness studio · Franchise: required local marketing budget | [search: Planet Fitness Des Plaines](https://duckduckgo.com/?q=Planet+Fitness+Des+Plaines+IL) |
 
 ### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
 | 7 Red Roses | Florist | <https://www.sevenredroses.com/> |
-| R.C. Wahl Jewelers | Jeweller | visit in person |
-| Ania's Style Boutique | Clothes | visit in person |
-| Discovery Clothing Company | Clothes | visit in person |
-| B's Sweet Bites | Bakery | visit in person |
-| Mi Tierrita Colombia | Bakery | visit in person |
+| Discovery Clothing Company | Clothes | [search: Discovery Clothing Company Des Plaines](https://duckduckgo.com/?q=Discovery+Clothing+Company+Des+Plaines+IL) |
 | Baskin-Robbins | Ice cream | <https://locations.baskinrobbins.com/il/des-plaines/1552-rand-rd-341778-br> |
-| Marciano Ice Cream | Ice cream | visit in person |
 | Amazing Breads & Cakes | Cafe | <https://amazingbreadsandcakes.com> |
 | Scooter's Coffee | Cafe | <https://www.scooterscoffee.com/> |
 | Starbucks | Cafe | <https://www.starbucks.com/store-locator/store/17797/des-plaines-2655-mannheim-rd-2655-mannheim-rd-des-plaines-il-600183601-us> |
-| Brew Coffee Lab | Cafe | visit in person |
-| Illusion Cafe | Cafe | visit in person |
 | BIBIBOP Asian Grill | Restaurant | <https://www.bibibop.com/locations/bibibop-des-plaines-il-w-higgins-road/> |
 | Boston Fish Market | Restaurant | <https://www.bostonfishmkt.com/> |
 | Buffalo Wild Wings GO. | Restaurant | <https://www.buffalowildwings.com/bww-go/> |
@@ -236,124 +191,74 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 | Taqueria El Gallo de Oro | Restaurant | <https://taqueriaelgallodeoro.shop/> |
 | The Choo Choo | Restaurant | <http://www.thechoochoo.com/> |
 | Tiffany's Restaurant & Cafe | Restaurant | <https://tiffanystogo.com/> |
-| American Wild Burger | Restaurant | visit in person |
-| Big House | Restaurant | visit in person |
-| Bosna Grill | Restaurant | visit in person |
-| Chef of Siam | Restaurant | visit in person |
-| Don's Dock | Restaurant | visit in person |
-| Dotombori | Restaurant | visit in person |
-| Euro Grill | Restaurant | visit in person |
-| First Watch | Restaurant | visit in person |
-| Galaxy Hot Pot & Grill | Restaurant | visit in person |
-| Giacomo's Ristorante Italiano | Restaurant | visit in person |
-| Giordano's Pizzeria | Restaurant | visit in person |
-| KOW | Restaurant | visit in person |
-| Krasa | Restaurant | visit in person |
-| Laredo Taco Company® | Restaurant | visit in person |
-| LongHorn Steakhouse | Restaurant | visit in person |
-| Los Chapines Tortilleria | Restaurant | visit in person |
-| Los Tamales Oaxaqueños | Restaurant | visit in person |
-| Mariachi's Tacos | Restaurant | visit in person |
-| Mexico 2000 #3 | Restaurant | visit in person |
-| Mexico Restaurant | Restaurant | visit in person |
-| New Seoul Korean BBQ | Restaurant | visit in person |
-| Orange & Chicken Des Plaines | Restaurant | visit in person |
-| Papa Ray's Pizza and Wings | Restaurant | visit in person |
-| Pho Dung Gia | Restaurant | visit in person |
-| Silver Stallion | Restaurant | visit in person |
-| Sofia Grill | Restaurant | visit in person |
-| Sunrise Grill | Restaurant | visit in person |
-| Tasty Cuisine | Restaurant | visit in person |
-| The Dime (opening soon) | Restaurant | visit in person |
-| The Stadium Sports Bar & Pizza | Restaurant | visit in person |
-| Tiki Terrace | Restaurant | visit in person |
-| Via Roma | Restaurant | visit in person |
-| Wonton Gourmet | Restaurant | visit in person |
-| Zaika Indian cuisine | Restaurant | visit in person |
+| First Watch | Restaurant | [search: First Watch Des Plaines](https://duckduckgo.com/?q=First+Watch+Des+Plaines+IL) |
+| Giordano's Pizzeria | Restaurant | [search: Giordano's Pizzeria Des Plaines](https://duckduckgo.com/?q=Giordano%27s+Pizzeria+Des+Plaines+IL) |
+| LongHorn Steakhouse | Restaurant | [search: LongHorn Steakhouse Des Plaines](https://duckduckgo.com/?q=LongHorn+Steakhouse+Des+Plaines+IL) |
+
+<details><summary>No web contact found (39)</summary>
+
+Move The Beat (Dance), R.C. Wahl Jewelers (Jeweller), Ania's Style Boutique (Clothes), B's Sweet Bites (Bakery), Mi Tierrita Colombia (Bakery), Marciano Ice Cream (Ice cream), Brew Coffee Lab (Cafe), Illusion Cafe (Cafe), American Wild Burger (Restaurant), Big House (Restaurant), Bosna Grill (Restaurant), Chef of Siam (Restaurant), Don's Dock (Restaurant), Dotombori (Restaurant), Euro Grill (Restaurant), Galaxy Hot Pot & Grill (Restaurant), Giacomo's Ristorante Italiano (Restaurant), KOW (Restaurant), Krasa (Restaurant), Laredo Taco Company® (Restaurant), Los Chapines Tortilleria (Restaurant), Los Tamales Oaxaqueños (Restaurant), Mariachi's Tacos (Restaurant), Mexico 2000 #3 (Restaurant), Mexico Restaurant (Restaurant), New Seoul Korean BBQ (Restaurant), Orange & Chicken Des Plaines (Restaurant), Papa Ray's Pizza and Wings (Restaurant), Pho Dung Gia (Restaurant), Silver Stallion (Restaurant), Sofia Grill (Restaurant), Sunrise Grill (Restaurant), Tasty Cuisine (Restaurant), The Dime (opening soon) (Restaurant), The Stadium Sports Bar & Pizza (Restaurant), Tiki Terrace (Restaurant), Via Roma (Restaurant), Wonton Gourmet (Restaurant), Zaika Indian cuisine (Restaurant)
+
+</details>
 
 ## Elk Grove Village
 
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
+Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
+
 | Name | Category | Website |
 |---|---|---|
 | Royal Academy of Dance | Dance | <https://royaldance.net> |
-| Pavilion Dance Centre | Dance | visit in person |
-| CCSD59 Administration Building | Tutoring | visit in person |
-| District 59 Education Foundation | Tutoring | visit in person |
 
 ### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
-| Blooming Flowers | Florist | visit in person |
-| Fannie May | Chocolate | visit in person |
-| Jarosch Bakery | Bakery | visit in person |
-| Mimosa Pastry Boutique | Bakery | visit in person |
+| Fannie May | Chocolate | [search: Fannie May Elk Grove Village](https://duckduckgo.com/?q=Fannie+May+Elk+Grove+Village+IL) |
 | Baskin-Robbins | Ice cream | <https://locations.baskinrobbins.com/il/elk-grove-village/50-biesterfield-rd-353202-br> |
 | Starbucks | Cafe | <https://starbucks.com> |
-| Betty's Bistro | Cafe | visit in person |
-| Bobar | Cafe | visit in person |
-| Brittany's Bistro | Cafe | visit in person |
-| Hide-Away Cafe | Cafe | visit in person |
-| Lulu's Gaming Cafe | Cafe | visit in person |
-| Penny's | Cafe | visit in person |
 | Coach's Corner Pizzeria & Sports Grill | Restaurant | <https://dacoachs.com/> |
 | Rose Garden Cafe | Restaurant | <https://www.elkgrovecafe.com/> |
-| Buffalo Wild Wings | Restaurant | visit in person |
-| Cefalu | Restaurant | visit in person |
-| Cubano Bros | Restaurant | visit in person |
-| El Rey del Marisco Mexican Grill | Restaurant | visit in person |
-| Elly's Pncake House | Restaurant | visit in person |
-| Good Tequila | Restaurant | visit in person |
-| Happy Elephant Thai Cuisine | Restaurant | visit in person |
-| Hibachi Grill Buffet | Restaurant | visit in person |
-| Lou Malnati's Pizzeria | Restaurant | visit in person |
-| Ma's | Restaurant | visit in person |
-| Marino's | Restaurant | visit in person |
-| Maz Mez Middle Eastern Grill | Restaurant | visit in person |
-| Pies of London | Restaurant | visit in person |
-| Real Time Sports | Restaurant | visit in person |
-| RoccoVino's | Restaurant | visit in person |
-| Sāttvic | Restaurant | visit in person |
-| Tapalpa | Restaurant | visit in person |
-| Teddy's Diner | Restaurant | visit in person |
-| Tekka Sushi | Restaurant | visit in person |
-| Vini's Pizza | Restaurant | visit in person |
+| Buffalo Wild Wings | Restaurant | [search: Buffalo Wild Wings Elk Grove Village](https://duckduckgo.com/?q=Buffalo+Wild+Wings+Elk+Grove+Village+IL) |
+| Lou Malnati's Pizzeria | Restaurant | [search: Lou Malnati's Pizzeria Elk Grove Village](https://duckduckgo.com/?q=Lou+Malnati%27s+Pizzeria+Elk+Grove+Village+IL) |
+
+<details><summary>No web contact found (30)</summary>
+
+Pavilion Dance Centre (Dance), CCSD59 Administration Building (Tutoring), District 59 Education Foundation (Tutoring), Blooming Flowers (Florist), Jarosch Bakery (Bakery), Mimosa Pastry Boutique (Bakery), Betty's Bistro (Cafe), Bobar (Cafe), Brittany's Bistro (Cafe), Hide-Away Cafe (Cafe), Lulu's Gaming Cafe (Cafe), Penny's (Cafe), Cefalu (Restaurant), Cubano Bros (Restaurant), El Rey del Marisco Mexican Grill (Restaurant), Elly's Pncake House (Restaurant), Good Tequila (Restaurant), Happy Elephant Thai Cuisine (Restaurant), Hibachi Grill Buffet (Restaurant), Ma's (Restaurant), Marino's (Restaurant), Maz Mez Middle Eastern Grill (Restaurant), Pies of London (Restaurant), Real Time Sports (Restaurant), RoccoVino's (Restaurant), Sāttvic (Restaurant), Tapalpa (Restaurant), Teddy's Diner (Restaurant), Tekka Sushi (Restaurant), Vini's Pizza (Restaurant)
+
+</details>
 
 ## Mount Prospect
 
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
+Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
+
 | Name | Category | Website |
 |---|---|---|
-| Anytime Fitness | Fitness studio | <https://www.anytimefitness.com/gyms/3334/mt-prospect-il-60056/> |
-| Club Pilates | Fitness studio | visit in person |
-| Crunch Fitness | Fitness studio | visit in person |
-| LA Fitness | Fitness studio | visit in person |
-| Orangetheory Fitness | Fitness studio | visit in person |
-| Big Surf Wave Pool | Swim school | <https://www.mppd.org/big-surf/> |
+| Anytime Fitness | Fitness studio · Franchise: required local marketing budget | <https://www.anytimefitness.com/gyms/3334/mt-prospect-il-60056/> |
+| Club Pilates | Fitness studio · Franchise: required local marketing budget | [search: Club Pilates Mount Prospect](https://duckduckgo.com/?q=Club+Pilates+Mount+Prospect+IL) |
+| Crunch Fitness | Fitness studio · Franchise: required local marketing budget | [search: Crunch Fitness Mount Prospect](https://duckduckgo.com/?q=Crunch+Fitness+Mount+Prospect+IL) |
+| LA Fitness | Fitness studio · Franchise: required local marketing budget | [search: LA Fitness Mount Prospect](https://duckduckgo.com/?q=LA+Fitness+Mount+Prospect+IL) |
+| Orangetheory Fitness | Fitness studio · Franchise: required local marketing budget | [search: Orangetheory Fitness Mount Prospect](https://duckduckgo.com/?q=Orangetheory+Fitness+Mount+Prospect+IL) |
 
 ### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
-| Edible Arrangements | Gift shop | visit in person |
-| Gathered Boutique & Workshop | Gift shop | visit in person |
-| Hallmark | Gift shop | visit in person |
+| Edible Arrangements | Gift shop | [search: Edible Arrangements Mount Prospect](https://duckduckgo.com/?q=Edible+Arrangements+Mount+Prospect+IL) |
+| Hallmark | Gift shop | [search: Hallmark Mount Prospect](https://duckduckgo.com/?q=Hallmark+Mount+Prospect+IL) |
 | Games Plus | Toy shop | <https://games-plus.com/GPWP30/> |
-| European Jewelry | Jeweller | visit in person |
 | Old Navy | Clothes | <https://oldnavy.gap.com/stores/il/mtprospect/oldnavy-3120.html> |
-| Torrid | Clothes | visit in person |
-| Central Continental Bakery | Bakery | visit in person |
+| Torrid | Clothes | [search: Torrid Mount Prospect](https://duckduckgo.com/?q=Torrid+Mount+Prospect+IL) |
 | Baskin-Robbins | Ice cream | <https://locations.baskinrobbins.com/il/mount-prospect/1001-s-busse-rd-336528-br> |
 | Cap's Ice Cream | Ice cream | <https://www.capsicecream.com> |
-| Andy's Frozen Custard | Ice cream | visit in person |
-| Oberweis | Ice cream | visit in person |
+| Andy's Frozen Custard | Ice cream | [search: Andy's Frozen Custard Mount Prospect](https://duckduckgo.com/?q=Andy%27s+Frozen+Custard+Mount+Prospect+IL) |
+| Oberweis | Ice cream | [search: Oberweis Mount Prospect](https://duckduckgo.com/?q=Oberweis+Mount+Prospect+IL) |
 | Avanti Caffe | Cafe | <https://www.avanticaffe.com/> |
 | Coco & Maple | Cafe | <https://www.cocoandmaple.com> |
 | Starbucks | Cafe | <https://www.starbucks.com/store-locator/store/1010146/northwest-hwy-elmhurst-rd-90-east-northwest-highway-mt-prospect-il-600563223> |
-| Le Peep Cafe | Cafe | visit in person |
 | Canta Napoli | Restaurant | <https://www.cantanapolipizza.com/> |
 | Lou Malnati's Pizzeria | Restaurant | <https://www.loumalnatis.com/mount-prospect> |
 | Moretti's Ristorante & Pizza | Restaurant | <https://www.morettisrestaurants.com/mount-prospect> |
@@ -361,47 +266,43 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 | Mr. Kimchi Korean BBQ Randhurst | Restaurant | <https://www.kimchibbq.com/> |
 | Mrs. P & Me | Restaurant | <https://mrs-pandme.com> |
 | Nutphree's Cupcakes | Restaurant | <https://www.nutphrees.com/> |
+| Pad Thai | Restaurant | <http://www.padthaifood.com/> |
 | Sankalp | Restaurant | <https://www.sankalprestaurant.com/> |
 | Station 34 | Restaurant | <https://stationthirtyfour.com/> |
 | The Prospect | Restaurant | <https://www.theprospectmp.com/> |
 | The Red Barn Restaurant and Brewery | Restaurant | <https://www.theredbarn-mp.com/> |
 | Trezeros Italian Kitchen + Tap | Restaurant | <http://www.trezeros.com> |
-| Buffalo Wild Wings | Restaurant | visit in person |
-| El Sombrero | Restaurant | visit in person |
-| Jameson's Charhouse | Restaurant | visit in person |
-| Jelly Cafe | Restaurant | visit in person |
-| McAlister's Deli | Restaurant | visit in person |
-| Mia's Cantina | Restaurant | visit in person |
-| Mount Olympus Gyro's | Restaurant | visit in person |
-| Pad Thai | Restaurant | visit in person |
-| Texas Roadhouse | Restaurant | visit in person |
+| Buffalo Wild Wings | Restaurant | [search: Buffalo Wild Wings Mount Prospect](https://duckduckgo.com/?q=Buffalo+Wild+Wings+Mount+Prospect+IL) |
+| McAlister's Deli | Restaurant | [search: McAlister's Deli Mount Prospect](https://duckduckgo.com/?q=McAlister%27s+Deli+Mount+Prospect+IL) |
+| Texas Roadhouse | Restaurant | [search: Texas Roadhouse Mount Prospect](https://duckduckgo.com/?q=Texas+Roadhouse+Mount+Prospect+IL) |
+
+<details><summary>No web contact found (9)</summary>
+
+Gathered Boutique & Workshop (Gift shop), European Jewelry (Jeweller), Central Continental Bakery (Bakery), Le Peep Cafe (Cafe), El Sombrero (Restaurant), Jameson's Charhouse (Restaurant), Jelly Cafe (Restaurant), Mia's Cantina (Restaurant), Mount Olympus Gyro's (Restaurant)
+
+</details>
 
 ## Palatine
 
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
+Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
+
 | Name | Category | Website |
 |---|---|---|
-| Club Pilates | Fitness studio | <https://www.clubpilates.com/location/palatine> |
-| Crunch Fitness | Fitness studio | <http://www.dominicks.com> |
+| Club Pilates | Fitness studio · Franchise: required local marketing budget | <https://www.clubpilates.com/location/palatine> |
+| Crunch Fitness | Fitness studio · Franchise: required local marketing budget | <http://www.dominicks.com> |
+| Planet Fitness | Fitness studio · Franchise: required local marketing budget | [search: Planet Fitness Palatine](https://duckduckgo.com/?q=Planet+Fitness+Palatine+IL) |
+| The Exercise Coach | Fitness studio · Franchise: required local marketing budget | [search: The Exercise Coach Palatine](https://duckduckgo.com/?q=The+Exercise+Coach+Palatine+IL) |
 | MocaFIT | Fitness studio | <https://www.mocafit.com/> |
-| Move | Fitness studio | visit in person |
-| Planet Fitness | Fitness studio | visit in person |
-| The Exercise Coach | Fitness studio | visit in person |
-| Building M | Swim school | visit in person |
-| Family Aquatic Center | Swim school | visit in person |
 
 ### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
-| Lakeshore Learning Store | Toy shop | visit in person |
 | Kolatek Baking Company | Bakery | <https://bakerypalatine.com/> |
-| El Chicanito Bakery | Bakery | visit in person |
-| Daisy's Ice Cream | Ice cream | visit in person |
 | Conscious Cup Coffee | Cafe | <https://consciouscup.com/pages/stores/palatine> |
 | Starbucks | Cafe | <https://www.starbucks.com/store-locator/store/1011850/rand-and-dundee-791-e-dundee-rd-palatine-il-600742819-us> |
-| Spunky Dunkers Donuts | Cafe | visit in person |
 | Annie's Restaurant & Pancake House | Restaurant | <https://www.anniespancake.com> |
 | Aragvi Restaurant | Restaurant | <https://www.aragvirestaurant.com/> |
 | Bendita Cocina | Restaurant | <https://benditacocina1.com/> |
@@ -411,74 +312,36 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 | Indian Bistro | Restaurant | <https://www.indianbistropalatine.com/> |
 | Taco Shop | Restaurant | <https://www.taco-shop.net/> |
 | Thai House | Restaurant | <https://thaihousepalatine.com/> |
-| Bakers Square | Restaurant | visit in person |
-| Brandt's | Restaurant | visit in person |
-| Denny's | Restaurant | visit in person |
-| Emmett's | Restaurant | visit in person |
-| Enzo's | Restaurant | visit in person |
-| La Presa Restaurant | Restaurant | visit in person |
-| Napoli Pizza | Restaurant | visit in person |
-| Siri Thai | Restaurant | visit in person |
-| Tap House | Restaurant | visit in person |
+| Denny's | Restaurant | [search: Denny's Palatine](https://duckduckgo.com/?q=Denny%27s+Palatine+IL) |
+
+<details><summary>No web contact found (14)</summary>
+
+Move (Fitness studio), Building M (Swim school), Lakeshore Learning Store (Toy shop), El Chicanito Bakery (Bakery), Daisy's Ice Cream (Ice cream), Spunky Dunkers Donuts (Cafe), Bakers Square (Restaurant), Brandt's (Restaurant), Emmett's (Restaurant), Enzo's (Restaurant), La Presa Restaurant (Restaurant), Napoli Pizza (Restaurant), Siri Thai (Restaurant), Tap House (Restaurant)
+
+</details>
 
 ## Wheeling
 
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
+Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
+
 | Name | Category | Website |
 |---|---|---|
-| CentreTown Fitness | Fitness studio | visit in person |
-| Happy Goat Yoga Studio | Fitness studio | visit in person |
-| Howard Long Wellness Center | Fitness studio | visit in person |
-| Ohio Valley MMA | Fitness studio | visit in person |
-| St Michael Gym | Fitness studio | visit in person |
-| Wheeling Park Tennis Bubble | Fitness studio | visit in person |
-| Family Aquatic Center | Swim school | <https://www.wheelingparkdistrict.com/family-aquatic-center/> |
-| Bridge Park Pool | Swim school | visit in person |
-| Studio MC Performing Arts Centre | Dance | visit in person |
-| Wheeling Jamboree | Music lessons | visit in person |
-| Russian School of Mathematics | Tutoring | <https://www.mathschool.com/locations/wheeling> |
-| SMART-Center | Tutoring | visit in person |
+| Russian School of Mathematics | Tutoring · Franchise: required local marketing budget | <https://www.mathschool.com/locations/wheeling> |
 
 ### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
-| Buffalo Creek Country & Primitive Decor | Gift shop | visit in person |
-| East Wheeling Clay Works | Gift shop | visit in person |
-| Puddleducks | Gift shop | visit in person |
-| Under the Elder Tree Apothecary | Gift shop | visit in person |
-| Ziklag | Gift shop | visit in person |
 | CreateOn | Toy shop | <https://www.createon.com/> |
-| Paradox Book Store | Bookshop | visit in person |
-| Vigilant Books | Bookshop | visit in person |
-| Angel Vines | Florist | visit in person |
-| Wheeling Flower Shop | Florist | visit in person |
-| Jewelry & Watch Company | Jeweller | visit in person |
-| Ash & Tin Boutique | Clothes | visit in person |
-| Clothes Collections | Clothes | visit in person |
-| Moonlight Intimate Apparel | Clothes | visit in person |
-| REStyle Wheeling | Clothes | visit in person |
-| VC Wares | Clothes | visit in person |
-| Lucky Candies 2 | Sweets | visit in person |
-| Mmm Popcorn | Sweets | visit in person |
 | Oliver's Pies | Bakery | <http://olivers-pies.com/> |
-| Bite Me Bakery | Bakery | visit in person |
 | Hershey's Ice Cream | Ice cream | <https://www.hersheyicecream.com/> |
 | Mini Donut Factory | Cafe | <https://www.minidonutfactories.com> |
 | Scooter's Coffee | Cafe | <https://scooterscoffee.com/> |
 | Starbucks | Cafe | <https://www.starbucks.com/store-locator/store/1011075/lake-cook-lexington-1085-lake-cook-road-wheeling-il-600902502-us> |
 | Sweet Cafe (Frozen Yogurt & Boba) | Cafe | <https://www.doordash.com/store/sweet-cafe-wheeling-890735/> |
-| Arctic Spoon | Cafe | visit in person |
-| Centre Cup Coffee | Cafe | visit in person |
-| Eckhart House | Cafe | visit in person |
-| Empress Emporium | Cafe | visit in person |
-| Mugshots | Cafe | visit in person |
-| Paramount Coffee | Cafe | visit in person |
-| Stella's Place | Cafe | visit in person |
-| The Belgian Waffle Shop | Cafe | visit in person |
-| Tim Hortons | Cafe | visit in person |
-| Wheeling Coffee Shoppe | Cafe | visit in person |
+| Tim Hortons | Cafe | [search: Tim Hortons Wheeling](https://duckduckgo.com/?q=Tim+Hortons+Wheeling+IL) |
 | Armo Grill | Restaurant | <https://armogrill.com/> |
 | Benihana | Restaurant | <https://www.benihana.com/locations/wheeling/> |
 | Bob Chinn's Crab House | Restaurant | <https://www.bobchinns.com> |
@@ -496,27 +359,15 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 | Stumara | Restaurant | <https://stumara.com> |
 | The Market Vines - Wine Bar and Grille | Restaurant | <https://themarketvines.com> |
 | Yu's Mandarin | Restaurant | <https://www.yusrestaurant.com/> |
-| Avenue Eats | Restaurant | visit in person |
-| Bob Evans | Restaurant | visit in person |
-| Boston Fish Market | Restaurant | visit in person |
-| Carlito's Soul Kitchen | Restaurant | visit in person |
-| Cooper's Hawk | Restaurant | visit in person |
-| Elle & Jack's | Restaurant | visit in person |
-| Grecos | Restaurant | visit in person |
-| Hall of Fame Cafe | Restaurant | visit in person |
-| HD Cuisine | Restaurant | visit in person |
-| Kitchen House Cafe | Restaurant | visit in person |
-| Panda Chinese Kitchen | Restaurant | visit in person |
-| Perkins | Restaurant | visit in person |
-| Rise n Dine Pancake Cafe | Restaurant | visit in person |
-| Sarah's On Main | Restaurant | visit in person |
-| Soup Shack | Restaurant | visit in person |
-| Taqueria 304 | Restaurant | visit in person |
-| The Windmill | Restaurant | visit in person |
-| The Wood Fired Pizza Co. | Restaurant | visit in person |
-| TJ's Sports Garden | Restaurant | visit in person |
-| Vagabond Kitchen | Restaurant | visit in person |
-| Ye Olde Alpha | Restaurant | visit in person |
+| Bob Evans | Restaurant | [search: Bob Evans Wheeling](https://duckduckgo.com/?q=Bob+Evans+Wheeling+IL) |
+| Cooper's Hawk | Restaurant | [search: Cooper's Hawk Wheeling](https://duckduckgo.com/?q=Cooper%27s+Hawk+Wheeling+IL) |
+| Perkins | Restaurant | [search: Perkins Wheeling](https://duckduckgo.com/?q=Perkins+Wheeling+IL) |
+
+<details><summary>No web contact found (54)</summary>
+
+CentreTown Fitness (Fitness studio), Happy Goat Yoga Studio (Fitness studio), Howard Long Wellness Center (Fitness studio), St Michael Gym (Fitness studio), Wheeling Park Tennis Bubble (Fitness studio), Ohio Valley MMA (Martial arts), Studio MC Performing Arts Centre (Dance), Wheeling Jamboree (Music lessons), SMART-Center (Tutoring), Buffalo Creek Country & Primitive Decor (Gift shop), East Wheeling Clay Works (Gift shop), Puddleducks (Gift shop), Under the Elder Tree Apothecary (Gift shop), Ziklag (Gift shop), Paradox Book Store (Bookshop), Vigilant Books (Bookshop), Angel Vines (Florist), Wheeling Flower Shop (Florist), Jewelry & Watch Company (Jeweller), Ash & Tin Boutique (Clothes), Clothes Collections (Clothes), Moonlight Intimate Apparel (Clothes), REStyle Wheeling (Clothes), VC Wares (Clothes), Lucky Candies 2 (Sweets), Mmm Popcorn (Sweets), Bite Me Bakery (Bakery), Arctic Spoon (Cafe), Centre Cup Coffee (Cafe), Eckhart House (Cafe), Empress Emporium (Cafe), Mugshots (Cafe), Paramount Coffee (Cafe), Stella's Place (Cafe), The Belgian Waffle Shop (Cafe), Wheeling Coffee Shoppe (Cafe), Avenue Eats (Restaurant), Boston Fish Market (Restaurant), Carlito's Soul Kitchen (Restaurant), Elle & Jack's (Restaurant), Grecos (Restaurant), Hall of Fame Cafe (Restaurant), HD Cuisine (Restaurant), Kitchen House Cafe (Restaurant), Panda Chinese Kitchen (Restaurant), Rise n Dine Pancake Cafe (Restaurant), Sarah's On Main (Restaurant), Soup Shack (Restaurant), Taqueria 304 (Restaurant), The Windmill (Restaurant), The Wood Fired Pizza Co. (Restaurant), TJ's Sports Garden (Restaurant), Vagabond Kitchen (Restaurant), Ye Olde Alpha (Restaurant)
+
+</details>
 
 ## Cross-check (not yet done)
 

@@ -4,7 +4,8 @@
   {
    "name": "Edible Arrangements",
    "category": "gift",
-   "website": ""
+   "website": "",
+   "brand": "Edible Arrangements"
   },
   {
    "name": "Gathered Boutique & Workshop",
@@ -14,7 +15,8 @@
   {
    "name": "Hallmark",
    "category": "gift",
-   "website": ""
+   "website": "",
+   "brand": "Hallmark"
   },
   {
    "name": "Games Plus",
@@ -29,12 +31,14 @@
   {
    "name": "Old Navy",
    "category": "clothes",
-   "website": "https://oldnavy.gap.com/stores/il/mtprospect/oldnavy-3120.html"
+   "website": "https://oldnavy.gap.com/stores/il/mtprospect/oldnavy-3120.html",
+   "brand": "Old Navy"
   },
   {
    "name": "Torrid",
    "category": "clothes",
-   "website": ""
+   "website": "",
+   "brand": "Torrid"
   },
   {
    "name": "Central Continental Bakery",
@@ -44,7 +48,8 @@
   {
    "name": "Baskin-Robbins",
    "category": "ice_cream",
-   "website": "https://locations.baskinrobbins.com/il/mount-prospect/1001-s-busse-rd-336528-br"
+   "website": "https://locations.baskinrobbins.com/il/mount-prospect/1001-s-busse-rd-336528-br",
+   "brand": "Baskin-Robbins"
   },
   {
    "name": "Cap's Ice Cream",
@@ -54,12 +59,14 @@
   {
    "name": "Andy's Frozen Custard",
    "category": "ice_cream",
-   "website": ""
+   "website": "",
+   "brand": "Andy's Frozen Custard"
   },
   {
    "name": "Oberweis",
    "category": "ice_cream",
-   "website": ""
+   "website": "",
+   "brand": "Oberweis"
   },
   {
    "name": "Avanti Caffe",
@@ -74,7 +81,8 @@
   {
    "name": "Starbucks",
    "category": "cafe",
-   "website": "https://www.starbucks.com/store-locator/store/1010146/northwest-hwy-elmhurst-rd-90-east-northwest-highway-mt-prospect-il-600563223"
+   "website": "https://www.starbucks.com/store-locator/store/1010146/northwest-hwy-elmhurst-rd-90-east-northwest-highway-mt-prospect-il-600563223",
+   "brand": "Starbucks"
   },
   {
    "name": "Le Peep Cafe",
@@ -89,7 +97,8 @@
   {
    "name": "Lou Malnati's Pizzeria",
    "category": "restaurant",
-   "website": "https://www.loumalnatis.com/mount-prospect"
+   "website": "https://www.loumalnatis.com/mount-prospect",
+   "brand": "Lou Malnati's Pizzeria"
   },
   {
    "name": "Moretti's Ristorante & Pizza",
@@ -117,9 +126,15 @@
    "website": "https://www.nutphrees.com/"
   },
   {
+   "name": "Pad Thai",
+   "category": "restaurant",
+   "website": "http://www.padthaifood.com/"
+  },
+  {
    "name": "Sankalp",
    "category": "restaurant",
-   "website": "https://www.sankalprestaurant.com/"
+   "website": "https://www.sankalprestaurant.com/",
+   "brand": "Sankalp"
   },
   {
    "name": "Station 34",
@@ -144,7 +159,8 @@
   {
    "name": "Buffalo Wild Wings",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Buffalo Wild Wings"
   },
   {
    "name": "El Sombrero",
@@ -164,7 +180,8 @@
   {
    "name": "McAlister's Deli",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "McAlister's Deli"
   },
   {
    "name": "Mia's Cantina",
@@ -177,44 +194,40 @@
    "website": ""
   },
   {
-   "name": "Pad Thai",
-   "category": "restaurant",
-   "website": ""
-  },
-  {
    "name": "Texas Roadhouse",
    "category": "restaurant",
-   "website": ""
+   "website": "",
+   "brand": "Texas Roadhouse"
   },
   {
    "name": "Anytime Fitness",
    "category": "fitness_centre",
-   "website": "https://www.anytimefitness.com/gyms/3334/mt-prospect-il-60056/"
+   "website": "https://www.anytimefitness.com/gyms/3334/mt-prospect-il-60056/",
+   "brand": "Anytime Fitness"
   },
   {
    "name": "Club Pilates",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "Club Pilates"
   },
   {
    "name": "Crunch Fitness",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "Crunch Fitness"
   },
   {
    "name": "LA Fitness",
    "category": "fitness_centre",
-   "website": ""
+   "website": "",
+   "brand": "LA Fitness"
   },
   {
    "name": "Orangetheory Fitness",
    "category": "fitness_centre",
-   "website": ""
-  },
-  {
-   "name": "Big Surf Wave Pool",
-   "category": "swimming",
-   "website": "https://www.mppd.org/big-surf/"
+   "website": "",
+   "brand": "Orangetheory Fitness"
   }
  ]
 }
