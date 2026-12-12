@@ -12,10 +12,10 @@
     142
   ],
   "arlington-heights-60005:Arlington Heights Park District \u2014 Events": [
-    5,
     6,
     6,
     5,
+    10,
     10,
     10,
     10,
@@ -42,7 +42,7 @@
     205,
     205,
     205,
-    205,
+    209,
     209,
     209,
     209
@@ -134,23 +134,23 @@
   "des-plaines-60016:Des Plaines Public Library \u2014 Events": [
     448,
     448,
-    448,
     441,
     441,
     443,
     444,
     439,
     439,
+    439,
     439
   ],
   "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
-    51,
     51,
     54,
     52,
     52,
     52,
     52,
+    50,
     50,
     50,
     50
@@ -162,7 +162,7 @@
     205,
     205,
     205,
-    205,
+    209,
     209,
     209,
     209
@@ -198,7 +198,7 @@
     205,
     205,
     205,
-    205,
+    209,
     209,
     209,
     209
@@ -241,7 +241,7 @@
     205,
     205,
     205,
-    205,
+    209,
     209,
     209,
     209
@@ -259,7 +259,6 @@
     0
   ],
   "mount-prospect-60056:Mount Prospect Park District \u2014 Events": [
-    25,
     27,
     25,
     25,
@@ -268,16 +267,17 @@
     25,
     25,
     24,
+    24,
     24
   ],
   "mount-prospect-60056:Mount Prospect Public Library \u2014 Events": [
-    156,
     153,
     153,
     148,
     148,
     148,
     148,
+    146,
     146,
     146,
     146
@@ -326,7 +326,7 @@
     0
   ],
   "mount-prospect-60056:Village of Mount Prospect \u2014 News": [
-    49,
+    50,
     50,
     50,
     50,
@@ -356,7 +356,7 @@
     205,
     205,
     205,
-    205,
+    209,
     209,
     209,
     209
@@ -380,13 +380,12 @@
     13,
     13,
     13,
-    13,
+    12,
     12,
     12,
     12
   ],
   "palatine-60067:Palatine Public Library District \u2014 Events": [
-    22,
     22,
     24,
     13,
@@ -395,7 +394,8 @@
     13,
     13,
     13,
-    11
+    11,
+    19
   ],
   "palatine-60067:RunSignup \u2014 races in Palatine": [
     0,
@@ -417,15 +417,15 @@
     11,
     11,
     11,
-    11,
+    10,
     10,
     10
   ],
   "palatine-60067:Township High School District 211 \u2014 Calendar": [
     19,
     19,
-    19,
     18,
+    20,
     20,
     20,
     20,
@@ -435,7 +435,6 @@
   ],
   "palatine-60067:Village of Palatine \u2014 Calendar": [
     23,
-    23,
     24,
     24,
     24,
@@ -443,6 +442,7 @@
     24,
     23,
     23,
+    18,
     18
   ],
   "palatine-60067:Village of Palatine \u2014 News": [
@@ -464,7 +464,7 @@
     205,
     205,
     205,
-    205,
+    209,
     209,
     209,
     209
@@ -472,11 +472,11 @@
   "wheeling-60090:Indian Trails Public Library \u2014 Events": [
     423,
     423,
-    423,
     420,
     420,
     420,
     420,
+    414,
     414,
     414,
     414
@@ -496,11 +496,11 @@
   "wheeling-60090:Village of Wheeling \u2014 Calendar": [
     138,
     138,
-    138,
     136,
     136,
     136,
     136,
+    134,
     134,
     134,
     134
