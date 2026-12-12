@@ -236,6 +236,82 @@ arts), local restaurants.
    Authority also get their directory listing and guide placement set up
    at the same time.
 
+## Pitches (copy into your own emails)
+
+One per product, each under 150 words (ROADMAP.md item 632). Fill the [brackets]: the business, its event, the town and that town's count from its page this week. Generated from `scripts/pitches.py`; edit there.
+
+### Event Promo
+
+```text
+Hi [Business],
+
+Your [event] on [date] could lead [Town]'s section of Within Ten, the free weekly guide to what's on within ten miles. This week we list [N] things to do in [Town], so first place matters.
+
+An Event Promo puts your event first on the [Town] page and in Thursday morning's email, labelled "Presented by [Business]", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+### Starter: 3 weeks
+
+```text
+Hi [Business],
+
+Families in [Town] plan their weekends from Within Ten, the free weekly guide to what's on within ten miles: [N] things to do there this week. [Your classes / your season] fit right next to them.
+
+The Starter is three Weekly Spots in a row: your name, two sentences and a link at the top of each Thursday issue, at 10% off the weekly rate. Three weeks is long enough to see which clicks it brings.
+
+Reply with the week you'd like to start, and I'll send the details.
+```
+
+### Weekly Spot
+
+```text
+Hi [Business],
+
+[Your shop / your season] is exactly what families in [Town] look for on a weekend. Within Ten, the free weekly guide to what's on within ten miles, lists [N] things to do there this week.
+
+A Weekly Spot puts your name, two sentences and a link at the top of one Thursday issue. No contract: book one week and see.
+
+Reply with the week you want, and I'll hold it.
+```
+
+### Holiday listing
+
+```text
+Hi [Business],
+
+Families in [Town] are planning December now, and Within Ten's [Town] holiday page lists the tree lightings, markets and Santa visits they're looking for: [N] things this week.
+
+A holiday listing adds your shop under them: name, one line, address and link, live through Dec 31.
+
+Reply with the line you'd like, and I'll put it up.
+```
+
+### Welcome sponsor
+
+```text
+Hi [Business],
+
+New families in [Town] find Within Ten's New to Town guide when they search for refuse pickup, library cards and school districts. They're choosing [a dentist / an agent / a mover] in the same weeks.
+
+The Welcome sponsor puts "Welcome to [Town], from [Business]" on that guide: your name, one line and a link, one business per town, $150 a quarter. Within Ten lists [N] things to do in [Town] this week, so the guide stays current.
+
+Reply "yes", and I'll check that [Town] is still open.
+```
+
+### New year, new class
+
+```text
+Hi [Business],
+
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+
+A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
 ## Contact
 
 Open a sponsor inquiry from the live pricing page above, reply to the

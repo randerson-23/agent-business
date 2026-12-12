@@ -354,3 +354,22 @@ def test_january_rows_are_actionable_franchises_first_real_links_no_public_pools
     assert table[0].startswith("| Anytime Fitness | Fitness studio · Franchise: required local marketing budget | [search: Anytime Fitness Arlington Heights](https://duckduckgo.com/?q=Anytime+Fitness+Arlington+Heights+IL)")
     assert "Franchise" in table[1] and "<https://firstascentclimbing.com> (brand site" in table[1]
     assert "| Move The Beat | Dance |" in jan and "visit in person" not in md and "Quiet Yoga (Fitness studio)" in md
+
+
+def test_send_these_ten_shortlist_has_at_most_ten_two_per_town_each_with_a_pitch():
+    """ROADMAP.md item 660."""
+    warm = {f"host {i}": {"name": f"Host {i}", "town": "Palatine" if i < 3 else "Wheeling", "events": [{"title": f"Event {i}", "date": "2026-12-05"}]} for i in range(5)}
+    gyms = [{"name": f"Gym {i}", "category": "fitness_centre", "website": f"https://gym{i}.example", **({"brand": "Anytime Fitness"} if i == 0 else {})} for i in range(6)]
+    towns = {"Arlington Heights": gyms[:3], "Des Plaines": gyms[3:], "Mount Prospect": [], "Elk Grove Village": None}
+    past = [{"name": "Wildbird Shack", "town": "Mount Prospect", "reason": "santa_host_past", "event": "Santa", "note": "Hosted Santa in past seasons: offer"}]
+    picks = op.build_shortlist(towns, warm, datetime(2026, 12, 12, tzinfo=timezone.utc), past)
+    assert len(picks) <= 10
+    from collections import Counter
+    assert max(Counter(p["town"] for p in picks).values()) <= 2
+    assert picks[0]["product"] == "event_promo" and any(p["name"] == "Gym 0" and "Franchise" in p["why"] for p in picks)
+    assert any(p["name"] == "Wildbird Shack" for p in picks)
+    md = op.render_markdown(towns, datetime(2026, 12, 12, tzinfo=timezone.utc))
+    assert md.index(op.SHORTLIST_HEADING) < md.index("## Arlington Heights")
+    assert "Pitch: New year, new class" in md.split("## Arlington Heights")[0]
+    rows = [line for line in md.split(op.SHORTLIST_HEADING)[1].split("<details>")[0].splitlines() if line.startswith("| ") and not line.startswith("| #")]
+    assert rows and all(line.split("|")[5].strip() for line in rows)  # every row names its pitch

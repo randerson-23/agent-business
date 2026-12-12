@@ -10,6 +10,8 @@ this repository is public, so no contact notes belong here.
 import json
 import logging
 import re
+
+import pitches
 from html import unescape
 from datetime import date, timedelta
 from pathlib import Path
@@ -302,6 +304,9 @@ def render_past_hosts(hosts: list[dict]) -> list[str]:
         group = [h for h in hosts if h["reason"] == reason]
         note = group[0]["note"]
         lines += [f"### {note.split(':')[0] if note else reason}", ""] + ([note, ""] if note else [])
+        matched = pitches.for_reason(reason)  # item 632: the pitch that fits this reason
+        if matched:
+            lines += [f"<details><summary>Pitch: {matched[0]} (copy, fill the [brackets])</summary>", "", "```text", matched[1], "```", "", "</details>", ""]
         lines += ["| Host | Town | Event |", "|---|---|---|"]
         lines += [f"| {h['name'].replace('|', '/')} | {h['town']} | {h['event'].replace('|', '/')} |" for h in sorted(group, key=lambda h: (h["town"], h["name"].lower()))]
         lines.append("")

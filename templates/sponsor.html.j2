@@ -335,6 +335,20 @@
     <p class="note" style="margin-top: 12px;">Shows this week's status only — not yet a multi-week calendar. Ask about upcoming weeks when you reach out.</p>
   </section>
 
+  {% if pitches %}
+  {#- ROADMAP.md item 632: the owner's own outreach emails, one per product, under 150 words. #}
+  <section class="block">
+    <details class="pitches">
+      <summary><strong>Copy a pitch</strong> (for writing to a local business; fill the [brackets])</summary>
+      {% for p in pitches %}
+      <h3 style="margin: 14px 0 6px;">{{ p.name }}</h3>
+      <pre style="white-space: pre-wrap; background: var(--card); border: 1px solid var(--border, #ccc); padding: 10px; font: 13.5px/1.5 inherit;">{{ p.text }}</pre>
+      <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.previousElementSibling.textContent).then(()=>{this.textContent='Copied'})">Copy</button>
+      {% endfor %}
+    </details>
+  </section>
+  {% endif %}
+
   <section class="block">
     <h2>Get started</h2>
     <p>Open an inquiry and we'll follow up to confirm your tier and region, collect your blurb/logo and a one-line "why we recommend you," and set up payment — no design work needed on your end.</p>

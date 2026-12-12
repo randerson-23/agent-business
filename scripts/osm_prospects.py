@@ -21,6 +21,7 @@ from pathlib import Path
 
 import requests
 
+import pitches
 import warm_prospects
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -177,6 +178,66 @@ def rows_for_town(elements: list[dict]) -> list[dict]:
     return rows
 
 
+SHORTLIST_HEADING = "## Send these ten this month"
+SHORTLIST_SIZE, SHORTLIST_PER_TOWN = 10, 2
+
+
+def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now: datetime, past_hosts: list[dict] | None = None,
+                    venue_keys: set[str] | None = None) -> list[dict]:
+    """ROADMAP.md item 660: at most ten prospects, two per town, each with its
+    reason and the item 632 pitch that fits. Businesses already hosting public
+    events first, then (Dec - Jan) franchise gyms and studios, then independent
+    class businesses with a website, then past seasonal hosts."""
+    picks: list[dict] = []
+    per_town: dict[str, int] = {}
+    seen: set[str] = set()
+
+    def add(name: str, town: str, why: str, product: str, contact: str = "") -> None:
+        key = warm_prospects.host_key(name)
+        if len(picks) >= SHORTLIST_SIZE or per_town.get(town, 0) >= SHORTLIST_PER_TOWN or key in seen:
+            return
+        seen.add(key)
+        per_town[town] = per_town.get(town, 0) + 1
+        picks.append({"name": name, "town": town, "why": why, "product": product, "contact": contact})
+
+    venue_keys = venue_keys or set()
+    for key, host in sorted((warm or {}).items(), key=lambda kv: (-len(kv[1]["events"]), kv[1]["name"].lower())):
+        if key in venue_keys:
+            continue
+        ev = host["events"][-1]
+        add(host["name"], host["town"], f"Already hosts public events: {ev['title']} ({ev['date']})", "event_promo")
+    if january_season(now):
+        jan = [(town, r) for town, rows in towns.items() for r in rows or [] if r["category"] in JANUARY_ORDER]
+        for town, r in sorted(jan, key=lambda tr: (not tr[1].get("brand"), not tr[1]["website"], RANK[tr[1]["category"]], tr[1]["name"].lower())):
+            contact = contact_cell(r, town)
+            if contact is None:
+                continue
+            why = ("Franchise location: required local marketing budget" if r.get("brand") else f"{CATEGORY_LABEL[r['category']]}: January sign-ups")
+            add(r["name"], town, why, "january", contact)
+    for h in past_hosts or []:
+        product = pitches.REASON_PRODUCT.get(h.get("reason") or "")
+        if product:
+            add(h["name"], h["town"], (h.get("note") or h["reason"]).split(":")[0], product)
+    return picks
+
+
+def render_shortlist(picks: list[dict]) -> list[str]:
+    if not picks:
+        return []
+    lines = [SHORTLIST_HEADING, "",
+             f"At most {SHORTLIST_SIZE}, two per town, each with its reason and the pitch to send (ROADMAP.md item 660). "
+             "The full lists are below.", "",
+             "| # | Name | Town | Why | Pitch | Website |", "|---|---|---|---|---|---|"]
+    for i, p in enumerate(picks, 1):
+        lines.append(f"| {i} | {p['name'].replace('|', '/')} | {p['town']} | {p['why'].replace('|', '/')} | "
+                     f"{pitches.PRODUCTS[p['product']][0]} | {p['contact'] or 'see the warm list below'} |")
+    lines.append("")
+    for product in dict.fromkeys(p["product"] for p in picks):
+        name, text = pitches.PRODUCTS[product]
+        lines += [f"<details><summary>Pitch: {name}</summary>", "", "```text", text, "```", "", "</details>", ""]
+    return lines
+
+
 def render_markdown(towns: dict[str, list[dict] | None], now: datetime, warm: dict | None = None, stale: dict[str, str] | None = None) -> str:
     lines = [
         "# Outreach prospects (OpenStreetMap)",
@@ -192,6 +253,8 @@ def render_markdown(towns: dict[str, list[dict] | None], now: datetime, warm: di
         "site or a visit before writing to it.",
         "",
     ]
+    past = warm_prospects.load_past_hosts() if warm is not None else []
+    lines += render_shortlist(build_shortlist(towns, warm, now, past, warm_prospects.venue_source_keys() if warm is not None else set()))  # item 660
     if warm is not None:  # item 387: hosts already running public events lead the file
         lines += warm_prospects.render_section(warm, warm_prospects.venue_source_keys())
     for town, rows in towns.items():
@@ -218,6 +281,8 @@ def render_markdown(towns: dict[str, list[dict] | None], now: datetime, warm: di
                 lines += [f"### {JANUARY_HEADING}", "",
                           "Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot "
                           "or the Starter is an easy local line item.", "",
+                          "<details><summary>Pitch: New year, new class (copy, fill the [brackets])</summary>", "",
+                          "```text", pitches.pitch("january"), "```", "", "</details>", "",
                           "| Name | Category | Website |", "|---|---|---|"]
                 for r in jan[:MAX_ROWS_PER_TOWN]:
                     site = contact_cell(r, town)
