@@ -1,8 +1,8 @@
 # Outreach prospects (OpenStreetMap)
 
-Generated 2026-12-07 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
+Generated 2026-12-12 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
 
-> Data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL). **For outreach use only; never share or republish this file.** Names and websites only: no emails or phone numbers are kept, even where OSM has them. Order is the likelihood of buying a holiday listing (gifts, toys and books first, restaurants last). OSM coverage is volunteer-made: treat a missing shop as unknown, not as closed, and check the business's own site or a visit before writing to it.
+> Data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL). **For outreach use only; never share or republish this file.** Names and websites only: no emails or phone numbers are kept, even where OSM has them. Order is the likelihood of buying a holiday listing (gifts, toys and books first, restaurants last); from Dec 1 to Jan 31, fitness, swim, dance, music and tutoring businesses lead each town (item 657). OSM coverage is volunteer-made: treat a missing shop as unknown, not as closed, and check the business's own site or a visit before writing to it.
 
 ## Warm: already hosting public events
 
@@ -88,6 +88,27 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 
 ## Arlington Heights
 
+### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
+
+| Name | Category | Website |
+|---|---|---|
+| Precision Training | Fitness studio | <https://www.precisiontrainingpt.com> |
+| Barre3 | Fitness studio | visit in person |
+| Commuter Fitness | Fitness studio | visit in person |
+| CorePower Yoga | Fitness studio | visit in person |
+| First Ascent Arlington Heights | Fitness studio | visit in person |
+| Fitness 19 | Fitness studio | visit in person |
+| Flexx Personal Training | Fitness studio | visit in person |
+| LA Fitness | Fitness studio | visit in person |
+| Planet Fitness | Fitness studio | visit in person |
+| Willow Yoga | Fitness studio | visit in person |
+| Arlington Ridge Center (ARC) | Swim school | <https://www.ahpd.org/facilities/arc/> |
+| Camelot Pool | Swim school | visit in person |
+| The Think Tank | Tutoring | <https://thinktankprep.com/> |
+| Kumon | Tutoring | visit in person |
+
+### Holiday and year-round buyers
+
 | Name | Category | Website |
 |---|---|---|
 | Express Gifts | Gift shop | <http://expressgiftsil.com> |
@@ -172,6 +193,16 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 
 ## Des Plaines
 
+### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
+
+| Name | Category | Website |
+|---|---|---|
+| Anytime Fitness | Fitness studio | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
+| Planet Fitness | Fitness studio | visit in person |
+| Move The Beat | Tutoring | visit in person |
+
+### Holiday and year-round buyers
+
 | Name | Category | Website |
 |---|---|---|
 | 7 Red Roses | Florist | <https://www.sevenredroses.com/> |
@@ -242,7 +273,16 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 
 ## Elk Grove Village
 
-(from the Nov 24 run; today's refresh failed)
+### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
+
+| Name | Category | Website |
+|---|---|---|
+| Royal Academy of Dance | Dance | <https://royaldance.net> |
+| Pavilion Dance Centre | Dance | visit in person |
+| CCSD59 Administration Building | Tutoring | visit in person |
+| District 59 Education Foundation | Tutoring | visit in person |
+
+### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
@@ -267,6 +307,7 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 | Elly's Pncake House | Restaurant | visit in person |
 | Good Tequila | Restaurant | visit in person |
 | Happy Elephant Thai Cuisine | Restaurant | visit in person |
+| Hibachi Grill Buffet | Restaurant | visit in person |
 | Lou Malnati's Pizzeria | Restaurant | visit in person |
 | Ma's | Restaurant | visit in person |
 | Marino's | Restaurant | visit in person |
@@ -281,6 +322,19 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 | Vini's Pizza | Restaurant | visit in person |
 
 ## Mount Prospect
+
+### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
+
+| Name | Category | Website |
+|---|---|---|
+| Anytime Fitness | Fitness studio | <https://www.anytimefitness.com/gyms/3334/mt-prospect-il-60056/> |
+| Club Pilates | Fitness studio | visit in person |
+| Crunch Fitness | Fitness studio | visit in person |
+| LA Fitness | Fitness studio | visit in person |
+| Orangetheory Fitness | Fitness studio | visit in person |
+| Big Surf Wave Pool | Swim school | <https://www.mppd.org/big-surf/> |
+
+### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
@@ -324,7 +378,20 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 
 ## Palatine
 
-(from the Nov 24 run; today's refresh failed)
+### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
+
+| Name | Category | Website |
+|---|---|---|
+| Club Pilates | Fitness studio | <https://www.clubpilates.com/location/palatine> |
+| Crunch Fitness | Fitness studio | <http://www.dominicks.com> |
+| MocaFIT | Fitness studio | <https://www.mocafit.com/> |
+| Move | Fitness studio | visit in person |
+| Planet Fitness | Fitness studio | visit in person |
+| The Exercise Coach | Fitness studio | visit in person |
+| Building M | Swim school | visit in person |
+| Family Aquatic Center | Swim school | visit in person |
+
+### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|
@@ -355,6 +422,25 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 | Tap House | Restaurant | visit in person |
 
 ## Wheeling
+
+### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
+
+| Name | Category | Website |
+|---|---|---|
+| CentreTown Fitness | Fitness studio | visit in person |
+| Happy Goat Yoga Studio | Fitness studio | visit in person |
+| Howard Long Wellness Center | Fitness studio | visit in person |
+| Ohio Valley MMA | Fitness studio | visit in person |
+| St Michael Gym | Fitness studio | visit in person |
+| Wheeling Park Tennis Bubble | Fitness studio | visit in person |
+| Family Aquatic Center | Swim school | <https://www.wheelingparkdistrict.com/family-aquatic-center/> |
+| Bridge Park Pool | Swim school | visit in person |
+| Studio MC Performing Arts Centre | Dance | visit in person |
+| Wheeling Jamboree | Music lessons | visit in person |
+| Russian School of Mathematics | Tutoring | <https://www.mathschool.com/locations/wheeling> |
+| SMART-Center | Tutoring | visit in person |
+
+### Holiday and year-round buyers
 
 | Name | Category | Website |
 |---|---|---|

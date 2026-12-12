@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-12",
  "rows": [
   {
    "name": "Buffalo Creek Country & Primitive Decor",
@@ -364,6 +364,66 @@
   {
    "name": "Ye Olde Alpha",
    "category": "restaurant",
+   "website": ""
+  },
+  {
+   "name": "CentreTown Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Happy Goat Yoga Studio",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Howard Long Wellness Center",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Ohio Valley MMA",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "St Michael Gym",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Wheeling Park Tennis Bubble",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Family Aquatic Center",
+   "category": "swimming",
+   "website": "https://www.wheelingparkdistrict.com/family-aquatic-center/"
+  },
+  {
+   "name": "Bridge Park Pool",
+   "category": "swimming",
+   "website": ""
+  },
+  {
+   "name": "Studio MC Performing Arts Centre",
+   "category": "dance",
+   "website": ""
+  },
+  {
+   "name": "Wheeling Jamboree",
+   "category": "music_school",
+   "website": ""
+  },
+  {
+   "name": "Russian School of Mathematics",
+   "category": "tutoring",
+   "website": "https://www.mathschool.com/locations/wheeling"
+  },
+  {
+   "name": "SMART-Center",
+   "category": "tutoring",
    "website": ""
   }
  ]

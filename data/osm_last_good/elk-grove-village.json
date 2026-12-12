@@ -1,5 +1,5 @@
 {
- "date": "2026-11-24",
+ "date": "2026-12-12",
  "rows": [
   {
    "name": "Blooming Flowers",
@@ -107,6 +107,11 @@
    "website": ""
   },
   {
+   "name": "Hibachi Grill Buffet",
+   "category": "restaurant",
+   "website": ""
+  },
+  {
    "name": "Lou Malnati's Pizzeria",
    "category": "restaurant",
    "website": ""
@@ -164,6 +169,26 @@
   {
    "name": "Vini's Pizza",
    "category": "restaurant",
+   "website": ""
+  },
+  {
+   "name": "Royal Academy of Dance",
+   "category": "dance",
+   "website": "https://royaldance.net"
+  },
+  {
+   "name": "Pavilion Dance Centre",
+   "category": "dance",
+   "website": ""
+  },
+  {
+   "name": "CCSD59 Administration Building",
+   "category": "tutoring",
+   "website": ""
+  },
+  {
+   "name": "District 59 Education Foundation",
+   "category": "tutoring",
    "website": ""
   }
  ]

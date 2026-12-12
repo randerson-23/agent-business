@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-12",
  "rows": [
   {
    "name": "Edible Arrangements",
@@ -185,6 +185,36 @@
    "name": "Texas Roadhouse",
    "category": "restaurant",
    "website": ""
+  },
+  {
+   "name": "Anytime Fitness",
+   "category": "fitness_centre",
+   "website": "https://www.anytimefitness.com/gyms/3334/mt-prospect-il-60056/"
+  },
+  {
+   "name": "Club Pilates",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Crunch Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "LA Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Orangetheory Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Big Surf Wave Pool",
+   "category": "swimming",
+   "website": "https://www.mppd.org/big-surf/"
   }
  ]
 }

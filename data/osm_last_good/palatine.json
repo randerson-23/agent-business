@@ -1,5 +1,5 @@
 {
- "date": "2026-11-24",
+ "date": "2026-12-12",
  "rows": [
   {
    "name": "Lakeshore Learning Store",
@@ -124,6 +124,46 @@
   {
    "name": "Tap House",
    "category": "restaurant",
+   "website": ""
+  },
+  {
+   "name": "Club Pilates",
+   "category": "fitness_centre",
+   "website": "https://www.clubpilates.com/location/palatine"
+  },
+  {
+   "name": "Crunch Fitness",
+   "category": "fitness_centre",
+   "website": "http://www.dominicks.com"
+  },
+  {
+   "name": "MocaFIT",
+   "category": "fitness_centre",
+   "website": "https://www.mocafit.com/"
+  },
+  {
+   "name": "Move",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Planet Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "The Exercise Coach",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Building M",
+   "category": "swimming",
+   "website": ""
+  },
+  {
+   "name": "Family Aquatic Center",
+   "category": "swimming",
    "website": ""
   }
  ]

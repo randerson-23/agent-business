@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-12",
  "rows": [
   {
    "name": "Express Gifts",
@@ -394,6 +394,76 @@
   {
    "name": "Yen Yen",
    "category": "restaurant",
+   "website": ""
+  },
+  {
+   "name": "Precision Training",
+   "category": "fitness_centre",
+   "website": "https://www.precisiontrainingpt.com"
+  },
+  {
+   "name": "Barre3",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Commuter Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "CorePower Yoga",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "First Ascent Arlington Heights",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Fitness 19",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Flexx Personal Training",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "LA Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Planet Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Willow Yoga",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Arlington Ridge Center (ARC)",
+   "category": "swimming",
+   "website": "https://www.ahpd.org/facilities/arc/"
+  },
+  {
+   "name": "Camelot Pool",
+   "category": "swimming",
+   "website": ""
+  },
+  {
+   "name": "The Think Tank",
+   "category": "tutoring",
+   "website": "https://thinktankprep.com/"
+  },
+  {
+   "name": "Kumon",
+   "category": "tutoring",
    "website": ""
   }
  ]

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-12",
  "rows": [
   {
    "name": "7 Red Roses",
@@ -324,6 +324,21 @@
   {
    "name": "Zaika Indian cuisine",
    "category": "restaurant",
+   "website": ""
+  },
+  {
+   "name": "Anytime Fitness",
+   "category": "fitness_centre",
+   "website": "https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/"
+  },
+  {
+   "name": "Planet Fitness",
+   "category": "fitness_centre",
+   "website": ""
+  },
+  {
+   "name": "Move The Beat",
+   "category": "tutoring",
    "website": ""
   }
  ]
