@@ -25028,6 +25028,27 @@ This pass reads those ten as the owner would before sending.
      as a chain studio and ranked below franchises; every shortlist pitch
      has no `[` placeholder left.
 
+#### P3 (new)
+
+663. **Source each brand's franchise status.** In
+     `config/franchise_brands.yaml` (662), give each brand a `source`: its
+     own *"Own a franchise"* page for franchise systems, or a dated news or
+     filing source for company-owned chains (CorePower: Athletech News).
+     Probe LA Fitness and Life Time once each. A brand without a source
+     gets no budget claim in its reason.
+
+     Test: every brand in the file has a `source`; an unsourced brand's
+     row reads only *"Fitness studio"*.
+
+664. **The shortlist remembers who was pitched.** The owner issue (615)
+     gets one checkbox per shortlist row (*"Sent"*). The next run reads the
+     ticks into `data/outreach_sent.json` (business name and month only)
+     and leaves sent businesses off the next two monthly shortlists, so the
+     ten are always new.
+
+     Test: a fixture with three rows ticked produces a shortlist without
+     them next month.
+
 
 ## Working agreements for autonomous iteration
 
