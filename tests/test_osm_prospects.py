@@ -293,3 +293,39 @@ def test_check_main_warns_but_passes_while_owner_details_are_unset(tmp_path, mon
     monkeypatch.setattr(cb, "ROOT", tmp_path)
     assert cb.main() == 0
     assert "::warning::" in capsys.readouterr().out
+
+
+def test_january_buyers_lead_from_december_and_the_holiday_order_returns_in_march():
+    """ROADMAP.md item 657."""
+    elements = [
+        {"tags": {"name": "Core Strength Studio", "leisure": "fitness_centre", "website": "corestrength.example"}},
+        {"tags": {"name": "Tiger Taekwondo", "leisure": "sports_centre", "sport": "taekwondo"}},
+        {"tags": {"name": "Park District Rec Center", "leisure": "sports_centre"}},
+        {"tags": {"name": "Do Re Mi Music", "amenity": "music_school"}},
+        {"tags": {"name": "Toy Box", "shop": "toys", "website": "https://toybox.example"}},
+    ]
+    rows = op.rows_for_town(elements)
+    assert {r["name"] for r in rows} == {"Core Strength Studio", "Tiger Taekwondo", "Do Re Mi Music", "Toy Box"}
+    assert "fitness_centre" in op.build_query("Palatine") and "music_school" in op.build_query("Palatine")
+    dec = op.render_markdown({"Palatine": rows}, datetime(2026, 12, 12, tzinfo=timezone.utc))
+    jan_part = dec.split(op.JANUARY_HEADING)[1].split("Holiday and year-round buyers")[0]
+    assert "| Core Strength Studio | Fitness studio | <https://corestrength.example> |" in jan_part
+    assert "Martial arts" in jan_part and "Music lessons" in jan_part and "Toy Box" not in jan_part
+    mar = op.render_markdown({"Palatine": rows}, datetime(2027, 3, 1, tzinfo=timezone.utc))
+    assert op.JANUARY_HEADING not in mar and mar.index("Toy Box") < mar.index("Core Strength Studio")
+
+
+def test_warm_hosts_are_businesses_not_occasions_or_public_places(caplog):
+    """ROADMAP.md item 658, from the Dec 7 prospects file."""
+    import logging
+    import warm_prospects as wp
+    with caplog.at_level(logging.INFO):
+        for title in ("Holiday Tree Lighting at Holiday Tree Lighting", "Cookie Walk at Christmas",
+                      "Santa Arrives at Palatine Train Station parking lot", "Ice Rink at Metropolitan Square"):
+            assert wp.event_host({"title": title}) is None, title
+    assert "Metropolitan Square" in caplog.text
+    assert wp.event_host({"title": "Trunk or Treat at Napleton's Palatine Mazda"}) == "Napleton's Palatine Mazda"
+    reg = {"christmas": {"name": "Christmas", "town": "Wheeling", "events": [{"title": "Cookie Walk", "date": "2026-12-05"}]},
+           "napleton palatine mazda": {"name": "Napleton's Palatine Mazda", "town": "Palatine", "events": [{"title": "Trunk or Treat", "date": "2026-12-05"}]}}
+    from datetime import date as _date
+    assert list(wp.update_registry(reg, [], _date(2026, 12, 12))) == ["napleton palatine mazda"]  # stored junk goes on the next build

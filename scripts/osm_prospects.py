@@ -40,7 +40,51 @@ CATEGORY_LABEL = {
     "boutique": "Boutique", "clothes": "Clothes", "chocolate": "Chocolate", "confectionery": "Sweets",
     "bakery": "Bakery", "ice_cream": "Ice cream", "cafe": "Cafe", "restaurant": "Restaurant",
 }
-RANK = {key: i for i, key in enumerate(SHOP_ORDER + AMENITY_ORDER)}
+# ROADMAP.md item 657: January's buyers. Fitness studios, swim and martial-arts
+# schools, dance, music lessons and tutoring decide in December, so from Dec 1
+# to Jan 31 they lead each town's list under their own heading; the rest of the
+# year they follow the holiday categories.
+JANUARY_ORDER = ["fitness_centre", "swimming", "martial_arts", "gymnastics", "climbing", "dance", "music_school", "language_school", "tutoring"]
+CATEGORY_LABEL.update({
+    "fitness_centre": "Fitness studio", "swimming": "Swim school", "martial_arts": "Martial arts", "gymnastics": "Gymnastics",
+    "climbing": "Climbing gym", "dance": "Dance", "music_school": "Music lessons", "language_school": "Language school",
+    "tutoring": "Tutoring",
+})
+JANUARY_HEADING = "New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January"
+SPORT_CATEGORY = {"swimming": "swimming", "martial_arts": "martial_arts", "karate": "martial_arts", "taekwondo": "martial_arts",
+                  "judo": "martial_arts", "jiu-jitsu": "martial_arts", "gymnastics": "gymnastics", "climbing": "climbing"}
+RANK = {key: i for i, key in enumerate(SHOP_ORDER + AMENITY_ORDER + JANUARY_ORDER)}
+
+
+def january_season(now: datetime) -> bool:
+    """Item 657: Dec 1 - Jan 31, when class and fitness businesses buy."""
+    return now.month in (12, 1)
+
+
+def _sport_category(tags: dict) -> str | None:
+    for sport in str(tags.get("sport") or "").split(";"):
+        cat = SPORT_CATEGORY.get(sport.strip().lower())
+        if cat:
+            return cat
+    return None
+
+
+def january_category(tags: dict) -> str | None:
+    """Item 657: the January category of an OSM element, or None. A sports
+    centre counts only with a class-type sport (a park district's centre
+    without one is not a prospect)."""
+    leisure, amenity = tags.get("leisure"), tags.get("amenity")
+    if leisure == "fitness_centre":
+        return _sport_category(tags) or "fitness_centre"
+    if leisure == "sports_centre":
+        return _sport_category(tags)
+    if leisure == "dance" or amenity == "dancing_school":
+        return "dance"
+    if amenity in ("music_school", "language_school"):
+        return amenity
+    if amenity == "prep_school" or tags.get("office") == "educational_institution":
+        return "tutoring"
+    return None
 
 
 def build_query(town: str) -> str:
@@ -53,6 +97,9 @@ def build_query(town: str) -> str:
         "(\n"
         f'  nwr["shop"~"^({shops})$"]["name"](area.town);\n'
         f'  nwr["amenity"~"^({amenities})$"]["name"](area.town);\n'
+        '  nwr["leisure"~"^(fitness_centre|sports_centre|dance)$"]["name"](area.town);\n'  # item 657
+        '  nwr["amenity"~"^(music_school|dancing_school|language_school|prep_school)$"]["name"](area.town);\n'
+        '  nwr["office"="educational_institution"]["name"](area.town);\n'
         ");\nout tags center;"
     )
 
@@ -62,7 +109,7 @@ def row_from_element(el: dict) -> dict | None:
     a category we do not list. Website only: contact details are dropped."""
     tags = el.get("tags") or {}
     name = (tags.get("name") or "").strip()
-    category = tags.get("shop") if tags.get("shop") in RANK else tags.get("amenity") if tags.get("amenity") in RANK else None
+    category = tags.get("shop") if tags.get("shop") in SHOP_ORDER else tags.get("amenity") if tags.get("amenity") in AMENITY_ORDER else january_category(tags)
     if not name or category is None:
         return None
     website = (tags.get("website") or tags.get("contact:website") or "").strip()
@@ -92,7 +139,8 @@ def render_markdown(towns: dict[str, list[dict] | None], now: datetime, warm: di
         "> Data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL). "
         "**For outreach use only; never share or republish this file.** Names and websites only: "
         "no emails or phone numbers are kept, even where OSM has them. Order is the likelihood of "
-        "buying a holiday listing (gifts, toys and books first, restaurants last). OSM coverage is "
+        "buying a holiday listing (gifts, toys and books first, restaurants last); from Dec 1 to Jan 31, "
+        "fitness, swim, dance, music and tutoring businesses lead each town (item 657). OSM coverage is "
         "volunteer-made: treat a missing shop as unknown, not as closed, and check the business's own "
         "site or a visit before writing to it.",
         "",
@@ -113,6 +161,16 @@ def render_markdown(towns: dict[str, list[dict] | None], now: datetime, warm: di
             continue
         if len(rows) < 10:
             lines += [f"Only {len(rows)} named shops and eateries came back, so OSM coverage is thin. Do not treat this as the full list.", ""]
+        if january_season(now):  # item 657: January's buyers first, under their own heading
+            jan = [r for r in rows if r["category"] in JANUARY_ORDER]
+            rows = [r for r in rows if r["category"] not in JANUARY_ORDER]
+            if jan:
+                jan.sort(key=lambda r: (RANK[r["category"]], not r["website"], r["name"].lower()))
+                lines += [f"### {JANUARY_HEADING}", "", "| Name | Category | Website |", "|---|---|---|"]
+                for r in jan[:MAX_ROWS_PER_TOWN]:
+                    site = f"<{r['website']}>" if r["website"] else "visit in person"
+                    lines.append(f"| {r['name'].replace('|', '/')} | {CATEGORY_LABEL[r['category']]} | {site} |")
+                lines += ["", "### Holiday and year-round buyers", ""]
         shown = rows[:MAX_ROWS_PER_TOWN]
         lines += ["| Name | Category | Website |", "|---|---|---|"]
         for r in shown:

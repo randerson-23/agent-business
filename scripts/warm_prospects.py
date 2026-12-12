@@ -8,6 +8,7 @@ the top section of OUTREACH_PROSPECTS.md. Names, events, dates and towns only:
 this repository is public, so no contact notes belong here.
 """
 import json
+import logging
 import re
 from html import unescape
 from datetime import date, timedelta
@@ -57,11 +58,27 @@ def host_key(name: str) -> str:
 
 
 _BOOSTER = re.compile(r"\b(?:boosters?|pto|pta|parent teacher)\b", re.IGNORECASE)
+# ROADMAP.md item 658: an "at <Name>" that is an occasion or a public place, not
+# a business ("Holiday Tree Lighting", "Christmas", "Palatine Train Station
+# parking lot", "Metropolitan Square").
+_NOT_A_HOST = re.compile(
+    r"\b(?:christmas|holidays?|tree lighting|santa|halloween|festival|thanksgiving|new year['\u2019]?s?|"
+    r"parking lot|parking deck|parking garage|train station|metra|station|square|plaza|village green|"
+    r"town green|downtown|library|park|pavilion|bandshell|gazebo|city hall|village hall)\b",
+    re.IGNORECASE,
+)
+logger = logging.getLogger(__name__)
+_REJECTED: set[str] = set()
 
 
 def _clean(name: str | None) -> str | None:
     name = re.sub(r"\s+", " ", (name or "")).strip(" .-–—")
     if len(name) < 3 or (_AGENCY.search(name) and not _BOOSTER.search(name)) or _PLACEHOLDER.match(name) or _NOT_A_NAME.search(name):
+        return None
+    if _NOT_A_HOST.search(name) and not _BOOSTER.search(name):
+        if name not in _REJECTED:  # item 658: say so once per name
+            _REJECTED.add(name)
+            logger.info("Warm prospects: %r is an occasion or a public place, not a business host; left out", name)
         return None
     return name
 
