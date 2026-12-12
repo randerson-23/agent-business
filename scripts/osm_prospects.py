@@ -12,7 +12,9 @@ contributors, ODbL; for outreach use only, never republished.
 from __future__ import annotations
 
 import json
+import re
 import sys
+from urllib.parse import quote_plus, urlparse
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -69,6 +71,20 @@ def _sport_category(tags: dict) -> str | None:
     return None
 
 
+# Item 659: an ambiguous OSM tag corrected by the business's own name.
+NAME_CATEGORY = [
+    (re.compile(r"\b(?:dance|dancing|beat|ballet|tap|hip ?hop)\b", re.IGNORECASE), "dance"),
+    (re.compile(r"\b(?:karate|taekwondo|tae kwon do|jiu|jitsu|judo|kung fu|martial|mma|kickboxing)\b", re.IGNORECASE), "martial_arts"),
+    (re.compile(r"\b(?:swim|swimming|aquatic|aquatics)\b", re.IGNORECASE), "swimming"),
+    (re.compile(r"\b(?:music|piano|guitar|violin|drum|voice lessons)\b", re.IGNORECASE), "music_school"),
+    (re.compile(r"\b(?:climb|climbing|boulder|bouldering|ascent)\b", re.IGNORECASE), "climbing"),
+    (re.compile(r"\b(?:gymnastics|tumbling|cheer)\b", re.IGNORECASE), "gymnastics"),
+]
+# Item 659: a park district's or village's own pool or rec centre is not a prospect.
+PUBLIC_OPERATOR = re.compile(r"\b(?:park district|village of|city of|school district|township|ymca)\b", re.IGNORECASE)
+PUBLIC_SITE = re.compile(r"(?:^|\.)(?:[a-z]*pd|[a-z]*parks?|[a-z]*parkdistrict|[a-z]*\.gov)\.(?:org|com|us)$|\.gov$", re.IGNORECASE)
+
+
 def january_category(tags: dict) -> str | None:
     """Item 657: the January category of an OSM element, or None. A sports
     centre counts only with a class-type sport (a park district's centre
@@ -112,10 +128,41 @@ def row_from_element(el: dict) -> dict | None:
     category = tags.get("shop") if tags.get("shop") in SHOP_ORDER else tags.get("amenity") if tags.get("amenity") in AMENITY_ORDER else january_category(tags)
     if not name or category is None:
         return None
-    website = (tags.get("website") or tags.get("contact:website") or "").strip()
+    website = (tags.get("website") or tags.get("contact:website") or tags.get("url") or "").strip()
     if website and not website.startswith(("http://", "https://")):
         website = "https://" + website
-    return {"name": name, "category": category, "website": website}
+    row = {"name": name, "category": category, "website": website}
+    if category in JANUARY_ORDER:  # item 659
+        if PUBLIC_OPERATOR.search(f"{tags.get('operator') or ''} {name}") or PUBLIC_SITE.search(urlparse(website).hostname or ""):
+            return None
+        for pattern, fixed in NAME_CATEGORY:
+            if pattern.search(name):
+                row["category"] = fixed
+                break
+    brand = (tags.get("brand") or "").strip()
+    if brand or tags.get("brand:wikidata"):  # item 659: a franchise location carries a required local budget
+        row["brand"] = brand or name
+        brand_site = (tags.get("brand:website") or "").strip()
+        if brand_site and not brand_site.startswith(("http://", "https://")):
+            brand_site = "https://" + brand_site
+        if brand_site:
+            row["brand_website"] = brand_site
+    return row
+
+
+def contact_cell(row: dict, town: str) -> str | None:
+    """Item 659: where the owner writes to this business: its own site; for a
+    franchise without one, the brand's site, or failing that a labelled web
+    search for that location (never a guessed address); None when there is
+    no way to reach it on the web."""
+    if row.get("website"):
+        return f"<{row['website']}>"
+    if row.get("brand"):
+        if row.get("brand_website"):
+            return f"<{row['brand_website']}> (brand site: use its location finder for {town})"
+        q = quote_plus(f"{row['brand']} {town} IL")
+        return f"[search: {row['brand']} {town}](https://duckduckgo.com/?q={q})"
+    return None
 
 
 def rows_for_town(elements: list[dict]) -> list[dict]:
@@ -161,23 +208,38 @@ def render_markdown(towns: dict[str, list[dict] | None], now: datetime, warm: di
             continue
         if len(rows) < 10:
             lines += [f"Only {len(rows)} named shops and eateries came back, so OSM coverage is thin. Do not treat this as the full list.", ""]
+        no_contact: list[dict] = []  # item 659: no website and no brand: kept out of the tables
         if january_season(now):  # item 657: January's buyers first, under their own heading
             jan = [r for r in rows if r["category"] in JANUARY_ORDER]
             rows = [r for r in rows if r["category"] not in JANUARY_ORDER]
             if jan:
-                jan.sort(key=lambda r: (RANK[r["category"]], not r["website"], r["name"].lower()))
-                lines += [f"### {JANUARY_HEADING}", "", "| Name | Category | Website |", "|---|---|---|"]
+                # Item 659: franchise locations first (a required local marketing budget), then independents.
+                jan.sort(key=lambda r: (not r.get("brand"), RANK[r["category"]], not r["website"], r["name"].lower()))
+                lines += [f"### {JANUARY_HEADING}", "",
+                          "Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot "
+                          "or the Starter is an easy local line item.", "",
+                          "| Name | Category | Website |", "|---|---|---|"]
                 for r in jan[:MAX_ROWS_PER_TOWN]:
-                    site = f"<{r['website']}>" if r["website"] else "visit in person"
-                    lines.append(f"| {r['name'].replace('|', '/')} | {CATEGORY_LABEL[r['category']]} | {site} |")
+                    site = contact_cell(r, town)
+                    if site is None:
+                        no_contact.append(r)
+                        continue
+                    label = CATEGORY_LABEL[r["category"]] + (" · Franchise: required local marketing budget" if r.get("brand") else "")
+                    lines.append(f"| {r['name'].replace('|', '/')} | {label} | {site} |")
                 lines += ["", "### Holiday and year-round buyers", ""]
         shown = rows[:MAX_ROWS_PER_TOWN]
         lines += ["| Name | Category | Website |", "|---|---|---|"]
         for r in shown:
-            site = f"<{r['website']}>" if r["website"] else "visit in person"
+            site = contact_cell(r, town)
+            if site is None:
+                no_contact.append(r)
+                continue
             lines.append(f"| {r['name'].replace('|', '/')} | {CATEGORY_LABEL[r['category']]} | {site} |")
         if len(rows) > len(shown):
             lines += ["", f"{len(rows) - len(shown)} more not shown (lower-priority categories)."]
+        if no_contact:  # item 659: listed, folded away, for a visit or a look-up by hand
+            names = ", ".join(f"{r['name'].replace('|', '/')} ({CATEGORY_LABEL[r['category']]})" for r in no_contact)
+            lines += ["", f"<details><summary>No web contact found ({len(no_contact)})</summary>", "", names, "", "</details>"]
         lines.append("")
     lines += [
         "## Cross-check (not yet done)",

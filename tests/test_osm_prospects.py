@@ -38,7 +38,9 @@ def test_markdown_has_attribution_visit_in_person_thin_coverage_and_failed_town_
     rows = op.rows_for_town([el("Zed Gifts", shop="gift"), el("Alpha Gifts", shop="gift", website="a.example")])
     md = op.render_markdown({"Palatine": rows, "Wheeling": [], "Des Plaines": None}, now)
     assert "OpenStreetMap contributors" in md and "ODbL" in md.replace("Open Database Licence (ODbL)", "ODbL") and "never share or republish" in md
-    assert "| Alpha Gifts | Gift shop | <https://a.example> |" in md and "| Zed Gifts | Gift shop | visit in person |" in md
+    # Item 659: no "visit in person" rows; a business with no web contact is folded away.
+    assert "| Alpha Gifts | Gift shop | <https://a.example> |" in md and "visit in person" not in md
+    assert "No web contact found (1)" in md and "Zed Gifts (Gift shop)" in md
     assert "OSM coverage is thin" in md and "query for this town failed" in md and "Cross-check (not yet done)" in md
 
 
@@ -299,9 +301,9 @@ def test_january_buyers_lead_from_december_and_the_holiday_order_returns_in_marc
     """ROADMAP.md item 657."""
     elements = [
         {"tags": {"name": "Core Strength Studio", "leisure": "fitness_centre", "website": "corestrength.example"}},
-        {"tags": {"name": "Tiger Taekwondo", "leisure": "sports_centre", "sport": "taekwondo"}},
+        {"tags": {"name": "Tiger Taekwondo", "leisure": "sports_centre", "sport": "taekwondo", "website": "tiger.example"}},
         {"tags": {"name": "Park District Rec Center", "leisure": "sports_centre"}},
-        {"tags": {"name": "Do Re Mi Music", "amenity": "music_school"}},
+        {"tags": {"name": "Do Re Mi Music", "amenity": "music_school", "contact:website": "https://doremi.example"}},
         {"tags": {"name": "Toy Box", "shop": "toys", "website": "https://toybox.example"}},
     ]
     rows = op.rows_for_town(elements)
@@ -329,3 +331,26 @@ def test_warm_hosts_are_businesses_not_occasions_or_public_places(caplog):
            "napleton palatine mazda": {"name": "Napleton's Palatine Mazda", "town": "Palatine", "events": [{"title": "Trunk or Treat", "date": "2026-12-05"}]}}
     from datetime import date as _date
     assert list(wp.update_registry(reg, [], _date(2026, 12, 12))) == ["napleton palatine mazda"]  # stored junk goes on the next build
+
+
+def test_january_rows_are_actionable_franchises_first_real_links_no_public_pools():
+    """ROADMAP.md item 659."""
+    elements = [
+        {"tags": {"name": "Precision Training", "leisure": "fitness_centre", "website": "https://precision.example"}},
+        {"tags": {"name": "Anytime Fitness", "leisure": "fitness_centre", "brand": "Anytime Fitness", "brand:wikidata": "Q4778364"}},
+        {"tags": {"name": "Move The Beat", "office": "educational_institution", "website": "https://movethebeat.example"}},
+        {"tags": {"name": "First Ascent Arlington Heights", "leisure": "fitness_centre", "brand": "First Ascent", "brand:website": "firstascentclimbing.com"}},
+        {"tags": {"name": "Camelot Pool", "leisure": "sports_centre", "sport": "swimming", "operator": "Arlington Heights Park District"}},
+        {"tags": {"name": "Arlington Ridge Center (ARC)", "leisure": "sports_centre", "sport": "swimming", "website": "https://www.ahpd.org/facilities/arc/"}},
+        {"tags": {"name": "Quiet Yoga", "leisure": "fitness_centre"}},
+    ]
+    rows = op.rows_for_town(elements)
+    names = {r["name"]: r for r in rows}
+    assert "Camelot Pool" not in names and "Arlington Ridge Center (ARC)" not in names
+    assert names["Move The Beat"]["category"] == "dance" and names["First Ascent Arlington Heights"]["category"] == "climbing"
+    md = op.render_markdown({"Arlington Heights": rows}, datetime(2026, 12, 12, tzinfo=timezone.utc))
+    jan = md.split(op.JANUARY_HEADING)[1].split("Holiday and year-round buyers")[0]
+    table = [line for line in jan.splitlines() if line.startswith("| ") and not line.startswith("| Name")]
+    assert table[0].startswith("| Anytime Fitness | Fitness studio · Franchise: required local marketing budget | [search: Anytime Fitness Arlington Heights](https://duckduckgo.com/?q=Anytime+Fitness+Arlington+Heights+IL)")
+    assert "Franchise" in table[1] and "<https://firstascentclimbing.com> (brand site" in table[1]
+    assert "| Move The Beat | Dance |" in jan and "visit in person" not in md and "Quiet Yoga (Fitness studio)" in md
