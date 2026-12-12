@@ -19,6 +19,20 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 
 Hosted Santa in 2025: offer the free founding Event Promo for 2026.
 
+<details><summary>Pitch: Event Promo (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+Your [event] on [date] could lead [Town]'s section of Within Ten, the free weekly guide to what's on within ten miles. This week we list [N] things to do in [Town], so first place matters.
+
+An Event Promo puts your event first on the [Town] page and in Thursday morning's email, labelled "Presented by [Business]", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
 | Host | Town | Event |
 |---|---|---|
 | Berry Yo | Arlington Heights | Santa visit with a hot-cocoa bar |
@@ -28,6 +42,20 @@ Hosted Santa in 2025: offer the free founding Event Promo for 2026.
 ### Hosted Santa in past seasons (from config/seasonal_candidates.yaml)
 
 Hosted Santa in past seasons (from config/seasonal_candidates.yaml): offer the free founding Event Promo for 2026 Santa dates, and ask for the dates so the site can list them.
+
+<details><summary>Pitch: Event Promo (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+Your [event] on [date] could lead [Town]'s section of Within Ten, the free weekly guide to what's on within ten miles. This week we list [N] things to do in [Town], so first place matters.
+
+An Event Promo puts your event first on the [Town] page and in Thursday morning's email, labelled "Presented by [Business]", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
 
 | Host | Town | Event |
 |---|---|---|
@@ -39,6 +67,20 @@ Hosted Santa in past seasons (from config/seasonal_candidates.yaml): offer the f
 
 Holiday fair organisers: send OUTREACH_TEMPLATES.md section 14b two weeks before the fair, with the free founding Event Promo.
 
+<details><summary>Pitch: Event Promo (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+Your [event] on [date] could lead [Town]'s section of Within Ten, the free weekly guide to what's on within ten miles. This week we list [N] things to do in [Town], so first place matters.
+
+An Event Promo puts your event first on the [Town] page and in Thursday morning's email, labelled "Presented by [Business]", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
 | Host | Town | Event |
 |---|---|---|
 | Fremd Viking Booster Club | Palatine | Holiday Craft Fair, Sat Dec 12, Fremd High School (from listings; confirm on the club's own channels) |
@@ -46,6 +88,20 @@ Holiday fair organisers: send OUTREACH_TEMPLATES.md section 14b two weeks before
 ### Seasonal attractions near the towns
 
 Seasonal attractions near the towns: offer a Weekly Spot at the launch rate for the December issues.
+
+<details><summary>Pitch: Weekly Spot (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+[Your shop / your season] is exactly what families in [Town] look for on a weekend. Within Ten, the free weekly guide to what's on within ten miles, lists [N] things to do there this week.
+
+A Weekly Spot puts your name, two sentences and a link at the top of one Thursday issue. No contract: book one week and see.
+
+Reply with the week you want, and I'll hold it.
+```
+
+</details>
 
 | Host | Town | Event |
 |---|---|---|
@@ -55,6 +111,20 @@ Seasonal attractions near the towns: offer a Weekly Spot at the launch rate for 
 
 Downtown business associations: send OUTREACH_TEMPLATES.md section 13 (Small Business Saturday) and 13a (holiday listing, $20 through Dec 15); one association speaks for many member shops.
 
+<details><summary>Pitch: Holiday listing (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+Families in [Town] are planning December now, and Within Ten's [Town] holiday page lists the tree lightings, markets and Santa visits they're looking for: [N] things this week.
+
+A holiday listing adds your shop under them: name, one line, address and link, live through Dec 31.
+
+Reply with the line you'd like, and I'll put it up.
+```
+
+</details>
+
 | Host | Town | Event |
 |---|---|---|
 | Downtown Palatine Business Association | Palatine | Shop Small Saturday, Sat Nov 28, 2026 (on its own homepage) |
@@ -62,6 +132,20 @@ Downtown business associations: send OUTREACH_TEMPLATES.md section 13 (Small Bus
 ### Winter attractions (rinks, indoor play)
 
 Winter attractions (rinks, indoor play): offer a Weekly Spot for the December-February issues, when outdoor plans fall through.
+
+<details><summary>Pitch: Weekly Spot (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+[Your shop / your season] is exactly what families in [Town] look for on a weekend. Within Ten, the free weekly guide to what's on within ten miles, lists [N] things to do there this week.
+
+A Weekly Spot puts your name, two sentences and a link at the top of one Thursday issue. No contract: book one week and see.
+
+Reply with the week you want, and I'll hold it.
+```
+
+</details>
 
 | Host | Town | Event |
 |---|---|---|

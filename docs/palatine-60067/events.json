@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-12T14:09:37+00:00",
-  "numberOfItems": 21,
+  "dateModified": "2026-12-12T22:04:10+00:00",
+  "numberOfItems": 16,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -40,97 +40,6 @@
       "position": 2,
       "item": {
         "@type": "Event",
-        "name": "American Legion Santa Breakfast",
-        "startDate": "2026-12-12T08:30:00-06:00",
-        "url": "https://withintenmiles.com/e/2026-12-12-american-legion-santa-breakfast/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-12-american-legion-santa-breakfast.png",
-        "description": "The Sons of the American Legion (S.A.L.) are holding a special Holiday pancake breakfast with Santa, which is open to the public, to raise funds for Legion…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Palatine Winter Farmers' Market",
-        "startDate": "2026-12-12T09:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2026-12-12",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Palatine Winter Farmers' Market: Feeding you through the off season https://www.palatine.il.us/calendar.aspx?EID=2224"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Fremd Booster Club Holiday Craft Fair",
-        "startDate": "2026-12-12T09:00:00-06:00",
-        "url": "https://withintenmiles.com/e/2026-12-12-fremd-booster-club-holiday-craft-fair/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-12-fremd-booster-club-holiday-craft-fair.png",
-        "description": "Holiday craft fair at Fremd High School - Free admission, free parking and free shuttles https://www.palatine.il.us/calendar.aspx?EID=2310",
-        "isAccessibleForFree": true
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
         "name": "Breakfast with Santa",
         "startDate": "2026-12-12T09:00:00-06:00",
         "url": "https://withintenmiles.com/e/2026-12-12-breakfast-with-santa/",
@@ -158,67 +67,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Cookie Walk - also Santa & Christmas Treasures",
-        "startDate": "2026-12-12T09:30:00-06:00",
-        "url": "https://withintenmiles.com/e/2026-12-12-cookie-walk-also-santa-christmas-treasures/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-12-cookie-walk-also-santa-christmas-treasures.png",
-        "description": "Presbyterian Women’s Annual Cookie Walk – home-baked cookies; Santa; Christmas Treasures https://www.palatine.il.us/calendar.aspx?EID=2306"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "Christmas Fair",
-        "startDate": "2026-12-12T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-christmas-fair-2026-12-12",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Christmas Crafts and Bake Sale https://www.palatine.il.us/calendar.aspx?EID=2314"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "The Harper Piano Ensemble Concert",
@@ -249,7 +98,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "St. Paul Musical Christmas Program",
@@ -279,7 +128,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Open Tot Play",
@@ -309,7 +158,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "MPAC Japanese 2027 ACCESS Information Session",
@@ -333,7 +182,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "MPAC Russian 2027 ACCESS Information Session",
@@ -357,7 +206,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -381,7 +230,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "MPAC Ukrainian 2027 ACCESS Information Session",
@@ -405,7 +254,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Harp Twins Rockin' Christmas hosted by The Rotary Club of Palatine",
@@ -435,7 +284,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Tales for Tots",
@@ -466,7 +315,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Holiday Puzzle Palooza",
@@ -496,7 +345,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -526,7 +375,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "St. Thomas of Villanova Fun, Free Family Christmas Event",
@@ -557,7 +406,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "St. Paul United Church Christmas Pageant",
@@ -587,7 +436,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Service of Remembrance and Hope",
