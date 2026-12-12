@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **662** (the shortlist's right ten with filled-in pitches; a church is row 1, CorePower isn't a franchise), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**659**~~ **DONE** (2026-12-12; also drops park-district pools and rec centres from the January rows) (January prospect rows actionable: franchises first with a required local budget, real websites, no "visit in person"), ~~**660**~~ **DONE** (2026-12-12; the owner issue has no outreach step to link it from yet), then **627**, ~~**632**~~ **DONE** (2026-12-12), **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**657**~~ **DONE** (2026-12-12; the next prospects run fills it) (January buyers in the prospect list: fitness, swim, dance, music, tutoring; **before Christmas**), ~~**658**~~ **DONE** (2026-12-12) (warm hosts are businesses, not "Christmas" or a parking lot), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**654**~~ **DONE** (2026-12-11; Randhurst Village's own site has no 2026 Santa dates, so no entry) (Santa through Christmas Eve: Woodfield just outside, a Santa line in the issue; **before Wed Dec 16**), ~~**655**~~ **DONE** (2026-12-11) (sold-out events leave the email), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -24988,6 +24989,44 @@ required to spend locally.
      source type and say figures vary by brand and year.
 
      Test: the line names its source type and the caveat.
+
+
+#### Research pass 2026-12-12, evening (two-hundredth pass)
+
+Today the build loop shipped 659 (franchises first, real or search
+links, park-district pools and rec centres dropped) and 660:
+`OUTREACH_PROSPECTS.md` now opens with ***"Send these ten this month"***.
+This pass reads those ten as the owner would before sending.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The ten-row shortlist, read before sending (design/UX)** (`OUTREACH_PROSPECTS.md`, generated Dec 12) | It's close to usable: each row has a reason, a pitch and a link (three franchises with location pages, the rest with a search link). Three faults. (1) **Row 1 is *"Immanuel Palatine"***, a church and school (*"Kindergarten Spotlight"*), pitched an Event Promo, though 658 keeps schools and churches out of sales. (2) **CorePower Yoga** is labelled *"Franchise location: required local marketing budget"*, but it isn't one (next row). (3) The pitches are **templates with blanks** (*"Hi [Business], Your [event] on [date] could lead [Town]'s section… we list [N] things"*), so the owner still has to fill in four fields per email from other parts of the file. | The shortlist exists to cut the owner's outreach to minutes. A wrong first row, a wrong claim about a prospect's budget, and blanks to fill each undo part of that. |
+| **Which fitness brands are franchises** (Athletech News on CorePower's CEO change: *"once franchised… the majority of its locations are now corporate-owned"*; PitchBook and CB Insights on CorePower's ownership by TSG Consumer Partners; FranchiseHelp's listing, internally inconsistent and likely stale; nothing found for LA Fitness in one search) | **CorePower Yoga is mostly company-owned** under private-equity ownership. Its local studios don't hold a franchisee's mandated local budget, and they buy marketing centrally. LA Fitness is widely run as company-owned too, though this pass didn't confirm it. Anytime Fitness, Club Pilates, Barre3, Crunch and Planet Fitness are franchise systems. | 659 inferred *"franchise"* from OSM's `brand` tag, which marks chains, not franchises. Pitching a corporate studio on a franchisee's budget is a wrong claim in the first email. |
+
+#### P2 (new)
+
+662. **The shortlist: the right ten, with filled-in pitches.** Build loop,
+     in `scripts/osm_prospects.py`:
+
+     - Apply 658's rule to the shortlist: no schools, churches or
+       agencies (*Immanuel*, *St. …*, *Lutheran*, *School*, *Academy* when
+       it's a K–12 school, *Park District*, *Library*).
+     - Replace *"brand tag = franchise"* with a small
+       `config/franchise_brands.yaml`: known **franchise** systems (Anytime
+       Fitness, Club Pilates, Barre3, Crunch Fitness, Planet Fitness, Snap
+       Fitness, Orangetheory, F45, Russian School of Mathematics, Kumon,
+       Mathnasium, Goldfish Swim School, British Swim School, School of
+       Rock) and known **company-owned** chains (CorePower Yoga, LA
+       Fitness, Life Time). Company-owned chains get the reason *"Chain
+       studio: pitch the local manager; budgets are usually central"* and
+       rank after independents.
+     - **Fill each row's pitch**: business name, town, this week's event
+       count for that town, and for warm hosts the event and date. The
+       row's email is then ready to paste.
+
+     Tests: Immanuel Palatine isn't on the shortlist; CorePower is labelled
+     as a chain studio and ranked below franchises; every shortlist pitch
+     has no `[` placeholder left.
 
 
 ## Working agreements for autonomous iteration
