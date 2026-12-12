@@ -4707,6 +4707,9 @@ def render_sponsor_page(
         stats=stats,
         audience=audience,
         og_image_url=SITE_BASE_URL + "og/default.png",
+        # Item 632: a pitch for each product the page offers right now (the January one in its season).
+        pitches=[{"name": name, "text": text} for key, (name, text) in __import__("pitches").PRODUCTS.items()
+                 if key in {t.get("payment_key") for t in tiers + year_round} or (key == "january" and (today.month in (1, 2, 3) or (today.month == 12 and today.day >= 15)))],
     )
 
 
