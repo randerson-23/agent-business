@@ -4,6 +4,51 @@ Generated 2026-12-12 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
 
 > Data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL). **For outreach use only; never share or republish this file.** Names and websites only: no emails or phone numbers are kept, even where OSM has them. Order is the likelihood of buying a holiday listing (gifts, toys and books first, restaurants last); from Dec 1 to Jan 31, fitness, swim, dance, music and tutoring businesses lead each town (item 657). OSM coverage is volunteer-made: treat a missing shop as unknown, not as closed, and check the business's own site or a visit before writing to it.
 
+## Send these ten this month
+
+At most 10, two per town, each with its reason and the pitch to send (ROADMAP.md item 660). The full lists are below.
+
+| # | Name | Town | Why | Pitch | Website |
+|---|---|---|---|---|---|
+| 1 | Immanuel Palatine | Palatine | Already hosts public events: Kindergarten Spotlight at Immanuel Palatine (2026-12-09) | Event Promo | see the warm list below |
+| 2 | Napleton Palatine Hyundai | Palatine | Already hosts public events: FREE Trunk or Treat at Napleton Palatine Hyundai (2026-10-24) | Event Promo | see the warm list below |
+| 3 | Anytime Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
+| 4 | Russian School of Mathematics | Wheeling | Franchise location: required local marketing budget | New year, new class | <https://www.mathschool.com/locations/wheeling> |
+| 5 | Barre3 | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: Barre3 Arlington Heights](https://duckduckgo.com/?q=Barre3+Arlington+Heights+IL) |
+| 6 | Club Pilates | Mount Prospect | Franchise location: required local marketing budget | New year, new class | [search: Club Pilates Mount Prospect](https://duckduckgo.com/?q=Club+Pilates+Mount+Prospect+IL) |
+| 7 | CorePower Yoga | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: CorePower Yoga Arlington Heights](https://duckduckgo.com/?q=CorePower+Yoga+Arlington+Heights+IL) |
+| 8 | Crunch Fitness | Mount Prospect | Franchise location: required local marketing budget | New year, new class | [search: Crunch Fitness Mount Prospect](https://duckduckgo.com/?q=Crunch+Fitness+Mount+Prospect+IL) |
+| 9 | Planet Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | [search: Planet Fitness Des Plaines](https://duckduckgo.com/?q=Planet+Fitness+Des+Plaines+IL) |
+| 10 | Royal Academy of Dance | Elk Grove Village | Dance: January sign-ups | New year, new class | <https://royaldance.net> |
+
+<details><summary>Pitch: Event Promo</summary>
+
+```text
+Hi [Business],
+
+Your [event] on [date] could lead [Town]'s section of Within Ten, the free weekly guide to what's on within ten miles. This week we list [N] things to do in [Town], so first place matters.
+
+An Event Promo puts your event first on the [Town] page and in Thursday morning's email, labelled "Presented by [Business]", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
+<details><summary>Pitch: New year, new class</summary>
+
+```text
+Hi [Business],
+
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+
+A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
+</details>
+
 ## Warm: already hosting public events
 
 Businesses whose own events appeared on a town page in the last 60 days or the next 30. Names, events and dates only. Start here: they already hold public events.
@@ -176,6 +221,20 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
 
+<details><summary>Pitch: New year, new class (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+
+A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
+</details>
+
 | Name | Category | Website |
 |---|---|---|
 | Barre3 | Fitness studio · Franchise: required local marketing budget | [search: Barre3 Arlington Heights](https://duckduckgo.com/?q=Barre3+Arlington+Heights+IL) |
@@ -242,6 +301,20 @@ Commuter Fitness (Fitness studio), Flexx Personal Training (Fitness studio), Wil
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
 
+<details><summary>Pitch: New year, new class (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+
+A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
+</details>
+
 | Name | Category | Website |
 |---|---|---|
 | Anytime Fitness | Fitness studio · Franchise: required local marketing budget | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
@@ -291,6 +364,20 @@ Move The Beat (Dance), R.C. Wahl Jewelers (Jeweller), Ania's Style Boutique (Clo
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
 
+<details><summary>Pitch: New year, new class (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+
+A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
+</details>
+
 | Name | Category | Website |
 |---|---|---|
 | Royal Academy of Dance | Dance | <https://royaldance.net> |
@@ -318,6 +405,20 @@ Pavilion Dance Centre (Dance), CCSD59 Administration Building (Tutoring), Distri
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
+
+<details><summary>Pitch: New year, new class (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+
+A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
+</details>
 
 | Name | Category | Website |
 |---|---|---|
@@ -372,6 +473,20 @@ Gathered Boutique & Workshop (Gift shop), European Jewelry (Jeweller), Central C
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
 
+<details><summary>Pitch: New year, new class (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+
+A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
+</details>
+
 | Name | Category | Website |
 |---|---|---|
 | Club Pilates | Fitness studio · Franchise: required local marketing budget | <https://www.clubpilates.com/location/palatine> |
@@ -409,6 +524,20 @@ Move (Fitness studio), Building M (Swim school), Lakeshore Learning Store (Toy s
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item.
+
+<details><summary>Pitch: New year, new class (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+
+A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
+</details>
 
 | Name | Category | Website |
 |---|---|---|
