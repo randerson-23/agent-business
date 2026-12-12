@@ -1,22 +1,6 @@
 {
- "fetched_at": "2026-12-11T22:02:32+00:00",
+ "fetched_at": "2026-12-12T06:10:19+00:00",
  "items": [
-  {
-   "date": "20261211T180000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2242",
-   "end_date": "20261211T200000",
-   "title": "Lollipop Lane",
-   "uid": "2242",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
-  {
-   "date": "20261211T180000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2248",
-   "end_date": "20261211T203000",
-   "title": "Santa on Your Street - Day 5",
-   "uid": "2248",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
   {
    "date": "20261212T140000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2243",
@@ -479,6 +463,22 @@
    "end_date": "20271004T235900",
    "title": "Village Board Regular Meeting",
    "uid": "2016",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20271004T183000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2223",
+   "end_date": "20271004T235959",
+   "title": "Village Board Meeting",
+   "uid": "2223",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20271007T190000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2063",
+   "end_date": "20271007T235900",
+   "title": "Peer Jury",
+   "uid": "2063",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

@@ -1,16 +1,4 @@
 {
- "christmas": {
-  "events": [
-   {
-    "date": "2026-12-22",
-    "time": "14:00",
-    "title": "Leslie Goddard presents Marshall Field's at Christmas",
-    "venue": "Indian Trails Public Library"
-   }
-  ],
-  "name": "Christmas",
-  "town": "Wheeling"
- },
  "des plaines history center": {
   "events": [
    {
@@ -821,17 +809,6 @@
   "name": "Des Plaines Theatre",
   "town": "Des Plaines"
  },
- "holiday tree lighting": {
-  "events": [
-   {
-    "date": "2026-11-21",
-    "time": "16:00",
-    "title": "Helping Hands Pantry Food Drive at Holiday Tree Lighting"
-   }
-  ],
-  "name": "Holiday Tree Lighting",
-  "town": "Palatine"
- },
  "immanuel palatine": {
   "events": [
    {
@@ -923,18 +900,6 @@
   "name": "Metropolis Performing Arts Centre",
   "town": "Arlington Heights"
  },
- "metropolitan square": {
-  "events": [
-   {
-    "date": "2026-12-04",
-    "time": "16:00",
-    "title": "Holiday Tree Lighting at Metropolitan Square",
-    "venue": "Metropolitan Square"
-   }
-  ],
-  "name": "Metropolitan Square",
-  "town": "Des Plaines"
- },
  "napleton palatine hyundai": {
   "events": [
    {
@@ -973,42 +938,6 @@
    }
   ],
   "name": "Palatine High School Boosters",
-  "town": "Palatine"
- },
- "palatine train station parking lot": {
-  "events": [
-   {
-    "date": "2026-11-07",
-    "time": "09:00",
-    "title": "Palatine Winter Farmers' Market",
-    "venue": "Palatine Train Station parking lot"
-   },
-   {
-    "date": "2026-11-21",
-    "time": "09:00",
-    "title": "Palatine Winter Farmers' Market",
-    "venue": "Palatine Train Station parking lot"
-   },
-   {
-    "date": "2026-12-05",
-    "time": "09:00",
-    "title": "Palatine Winter Farmers' Market",
-    "venue": "Palatine Train Station parking lot"
-   },
-   {
-    "date": "2026-12-19",
-    "time": "09:00",
-    "title": "Palatine Winter Farmers' Market",
-    "venue": "Palatine Train Station parking lot"
-   },
-   {
-    "date": "2027-01-02",
-    "time": "09:00",
-    "title": "Palatine Winter Farmers' Market",
-    "venue": "Palatine Train Station parking lot"
-   }
-  ],
-  "name": "Palatine Train Station parking lot",
   "town": "Palatine"
  },
  "phs pirate boosters": {

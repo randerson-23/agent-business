@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-11T22:02:32+00:00",
+ "fetched_at": "2026-12-12T06:10:19+00:00",
  "items": [
-  {
-   "date": "20261211T190000",
-   "detail": "Join a naturalist as we look for local birds. A limited supply of binoculars available for loan at select events. Ages 8 & up.",
-   "end_date": "20261211T190000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Evening Owl Prowl",
-   "url": "https://fpdcc.com/event/evening-owl-prowl/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261212T100000",
    "detail": "Help us work to make River Trail even better. Ages 10 & up. Children under 15 w/ adult.",
@@ -154,28 +143,6 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-23/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20261226T093000",
-   "detail": "Help restore Sagawau’s diverse ecosystems by removing invasive plant species.",
-   "end_date": "20261226T113000",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Ecological Restoration",
-   "url": "https://fpdcc.com/event/ecological-restoration/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
-   "date": "20261226T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261226T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-26/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
   },
   {
    "date": "20261226T150000",
@@ -656,6 +623,38 @@
    "url": "https://fpdcc.com/event/winter-tree-id/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270107T110000",
+   "detail": "Enjoy a guided walk and learn how to identify trees in the winter.",
+   "end_date": "20270107T110000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Winter Tree ID",
+   "url": "https://fpdcc.com/event/winter-tree-id/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270108T170000",
+   "detail": "Join a naturalist as we look for local birds. A limited supply of binoculars available for loan at select events. 3 miles.",
+   "end_date": "20270108T170000",
+   "lat": 41.89585788,
+   "lon": -87.83089023,
+   "title": "Evening Owl Hike",
+   "url": "https://fpdcc.com/event/evening-owl-hike/",
+   "venue_city": "",
+   "venue_name": "Thatcher Woods"
+  },
+  {
+   "date": "20270109",
+   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Beginner Cross-Country Ski Lessons",
+   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-09/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

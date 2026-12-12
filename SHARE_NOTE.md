@@ -19,23 +19,23 @@ I've been building a free weekly email of what's on this weekend in Des Plaines 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. This weekend: Gaming Group, Fun Factory Saturday and Toy Swap. See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
+I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. This weekend: Fun Factory Saturday and Toy Swap. See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
 ```
 
 ## If you're writing to someone in Mount Prospect
 
 ```text
-I've been building a free weekly email of what's on this weekend in Mount Prospect and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Winter Wonderland. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Mount Prospect and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Palatine
 
 ```text
-I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Paint & Craft Night, American Legion Santa Breakfast and Fremd Booster Club Holiday Craft Fair. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: American Legion Santa Breakfast, Fremd Booster Club Holiday Craft Fair and Breakfast with Santa. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Wheeling
 
 ```text
-I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Toddler Storytime, Preschool Storytime and Family Craft Fridays | At The Branch. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: What’s On The Menu? and Guided Wildlife Sketching: Coyote. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
