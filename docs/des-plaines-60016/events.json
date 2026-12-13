@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Des Plaines — Within Ten",
-  "dateModified": "2026-12-13T21:56:07+00:00",
+  "dateModified": "2026-12-13T22:01:29+00:00",
   "numberOfItems": 61,
   "itemListElement": [
     {
@@ -1156,7 +1156,7 @@
         "@type": "Event",
         "name": "Friday Night Films",
         "startDate": "2026-12-18T18:30:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-friday-night-films-2026-12-18",
+        "url": "https://withintenmiles.com/e/2026-12-18-friday-night-films/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -1177,7 +1177,7 @@
           "name": "Des Plaines Public Library",
           "url": "https://desplaines.libnet.info"
         },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-18-friday-night-films.png",
         "description": "Friday, December 18 2026 6:30pm - 8:10pm \n A free screening of the independent film East of Wall.",
         "isAccessibleForFree": true
       }
