@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events across every region — Within Ten",
-  "dateModified": "2026-12-13T06:09:36+00:00",
+  "dateModified": "2026-12-13T14:05:00+00:00",
   "numberOfItems": 185,
   "itemListElement": [
     {
@@ -12,7 +12,7 @@
         "@type": "Event",
         "name": "A Christmas Carol - Main Stage",
         "startDate": "2026-12-13",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-carol-main-stage-2026-12-13",
+        "url": "https://withintenmiles.com/e/2026-12-13-a-christmas-carol-main-stage/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -32,7 +32,7 @@
           "name": "Metropolis Performing Arts Centre",
           "url": "https://www.metropolisarts.com"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-13-a-christmas-carol-main-stage.png",
         "description": "Limited Performances, Full-Length Production Tickets: Regular $50, Students $26 Group Rate: Groups of 8 or more are eligible for a discount. Call 847.577.2121…"
       }
     },
@@ -105,7 +105,7 @@
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
         "startDate": "2026-12-13",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-13",
+        "url": "https://withintenmiles.com/e/2026-12-13-winter-wonderland-seek-and-find/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -124,7 +124,7 @@
           "name": "Elk Grove Village Public Library - Events",
           "url": "https://egvpl.libnet.info"
         },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-13-winter-wonderland-seek-and-find.png",
         "description": "Sunday, December 13 2026 12:00am - 11:59pm \n Search for hidden items in our wintry display case."
       }
     },
@@ -195,7 +195,7 @@
         "@type": "Event",
         "name": "Guided Wildlife Sketching: Coyote",
         "startDate": "2026-12-13T11:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-guided-wildlife-sketching-coyote-2026-12-13",
+        "url": "https://withintenmiles.com/e/2026-12-13-guided-wildlife-sketching-coyote/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -214,7 +214,7 @@
           "name": "Forest Preserves of Cook County",
           "url": "https://fpdcc.com"
         },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-13-guided-wildlife-sketching-coyote.png",
         "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Guided instruction & fun drawing exercises featuring the coyote. We’ll provide drawing…"
       }
     },
@@ -1821,9 +1821,9 @@
       "position": 60,
       "item": {
         "@type": "Event",
-        "name": "Backing Up Your Data with Google Drive and iCloud",
+        "name": "Memory Café",
         "startDate": "2026-12-16",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-memory-caf-2026-12-16",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -1837,14 +1837,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237791",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/195055",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Learn about the different ways you can back up photos, videos, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…"
+        "description": "The Arlington Heights Memory Café is a free monthly social gathering for individuals living with dementia and a family member, friend or care partner. Each…"
       }
     },
     {
@@ -2389,9 +2389,9 @@
       "position": 79,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Current Events",
+        "name": "How to Use Your iPad/iPhone's Apps",
         "startDate": "2026-12-17",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-how-to-use-your-ipad-iphone-s-apps-2026-12-17",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -2405,14 +2405,14 @@
             "streetAddress": "500 N. Dunton Ave."
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233862",
+        "sameAs": "https://www.ahml.info/scheduling/reservation/237793",
         "organizer": {
           "@type": "Organization",
           "name": "Arlington Heights Memorial Library",
           "url": "https://www.ahml.info"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
+        "description": "Explore in-depth many of the default apps available on your iPad or iPhone. Bring your device if you have one. Requirement: Comfortable with the basic…"
       }
     },
     {
@@ -3072,37 +3072,6 @@
       "position": 101,
       "item": {
         "@type": "Event",
-        "name": "Senior Center: Travelogue",
-        "startDate": "2026-12-18",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-18",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233834",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Drop in and join us for a presentation about Hong Kong Live (50 minutes). Rich Godin presents on his past travel to Hong Kong. This program is held in person…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 102,
-      "item": {
-        "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
         "startDate": "2026-12-18",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-18",
@@ -3132,7 +3101,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 103,
+      "position": 102,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -3162,7 +3131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 104,
+      "position": 103,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -3192,7 +3161,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 105,
+      "position": 104,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -3222,7 +3191,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 106,
+      "position": 105,
       "item": {
         "@type": "Event",
         "name": "Youth Services Registration for January Programs",
@@ -3252,7 +3221,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 107,
+      "position": 106,
       "item": {
         "@type": "Event",
         "name": "Tales for Tots",
@@ -3279,6 +3248,37 @@
         "image": "https://withintenmiles.com/og/palatine-60067.png",
         "description": "FREE interactive story time for tots and grown-ups https://www.palatine.il.us/calendar.aspx?EID=2301",
         "isAccessibleForFree": true
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 107,
+      "item": {
+        "@type": "Event",
+        "name": "Improv Workshop for Brain Health",
+        "startDate": "2026-12-18T10:00:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-improv-workshop-for-brain-health-2026-12-18",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights Memorial Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL",
+            "streetAddress": "500 N. Dunton Ave."
+          }
+        },
+        "sameAs": "https://www.ahml.info/scheduling/reservation/195035",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arlington Heights Memorial Library",
+          "url": "https://www.ahml.info"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Improvisational theater exercises, Improv, is increasingly being used to improve the wellbeing of adults. Attend this workshop and engage in exercises aimed…"
       }
     },
     {
