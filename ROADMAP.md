@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **665** (recurring by history; a weekly storytime leads the Dec 17 subject), **666** (the last issue before Christmas says so), **before Wed Dec 16**; then **667**, **663**, **664**, **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**662**~~ **DONE** (2026-12-13; 663 adds each brand's source) (the shortlist's right ten with filled-in pitches; a church is row 1, CorePower isn't a franchise), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**659**~~ **DONE** (2026-12-12; also drops park-district pools and rec centres from the January rows) (January prospect rows actionable: franchises first with a required local budget, real websites, no "visit in person"), ~~**660**~~ **DONE** (2026-12-12; the owner issue has no outreach step to link it from yet), then **627**, ~~**632**~~ **DONE** (2026-12-12), **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**657**~~ **DONE** (2026-12-12; the next prospects run fills it) (January buyers in the prospect list: fitness, swim, dance, music, tutoring; **before Christmas**), ~~**658**~~ **DONE** (2026-12-12) (warm hosts are businesses, not "Christmas" or a parking lot), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25048,6 +25049,57 @@ This pass reads those ten as the owner would before sending.
 
      Test: a fixture with three rows ticked produces a shortlist without
      them next month.
+
+
+#### Research pass 2026-12-13 (two-hundred-and-first pass)
+
+The build loop shipped 662: the outreach shortlist drops the church,
+labels CorePower as a chain studio, and fills in each pitch. This pass
+re-reads the **Dec 17 preview**, the last regular issue before
+Christmas, after 654 and 655, and checks whether Google's November core
+update has settled.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 17 preview's lead (design/UX)** (`docs/previews/2026-12-17/`, built Dec 13) | 654 and 655 hold: *"🎅 Last chance for Santa: Woodfield, through Thu Dec 24"* is in the information box, and the sold-out cards are gone (23 things). But the **subject and first Don't miss pick are now *"Tales for Tots"*** (*"Tales for Tots and 22 more this weekend"*): a **weekly** Friday 9:30 AM storytime from Palatine's village calendar. Item 141 keeps recurring events out of the subject, but Palatine's feed lists only the next instance, so nothing marks it as recurring. Tales for Tots was in the Dec 4 and Dec 11 issues too. For the last weekend before Christmas, the subject says nothing seasonal, though the issue carries Santa, lights and a Christmas skate. | The subject is the one line that decides the open. A weekday-morning storytime that recurs every week is the weakest possible lead for the issue families read the week before Christmas. |
+| **Google's November 2026 core update is done** (Search Engine Roundtable, *"Google November 2026 core update done"*; Search Engine Journal; Google's Search Status Dashboard: rolled out **Nov 10 – Nov 24**, completed 9:03 AM ET; SEJ's advice to compare a week after completion against a pre-update week) | The update finished **Nov 24**. The first full week after it ended Dec 1, so Search Console now has a fair before-and-after comparison. Pass 171 said not to read search numbers until mid-December. That moment is now, but the site has no Search Console or Bing access until the owner does step 1 of the owner issue. | Nothing to build. The indexing gate is still the owner's two-secret step, and the owner issue already leads with it once subscribers pass 20. Recorded so the *"wait for the update"* caveat is retired. |
+
+#### P1 (new)
+
+665. **Recurring by history, not only by feed.** Build loop: treat an event
+     as recurring for the subject and Don't miss (items 141 and 222) when
+     the **same title from the same source** appeared on **three or more
+     distinct dates in the last six weeks** of builds (from the feed
+     history the build already keeps, or the issue archive). It stays in
+     town lists, with item 444's *"🔁"* note when known.
+
+     Tests: *"Tales for Tots"* (Dec 4, 11, 18) is recurring and doesn't
+     lead the Dec 17 subject or Don't miss; a one-off event with the same
+     source is unaffected.
+
+#### P2 (new)
+
+666. **The last issue before Christmas says so.** For the regular issue
+     delivered in the week before Dec 25: when the information box carries
+     the *"Last chance for Santa"* line (654), the subject leads with the
+     season, e.g. *"Last weekend before Christmas: Santa, lights & 23
+     things"*, and Don't miss prefers holiday-tagged events (item 524's
+     holiday headliners) over generic ones. With no holiday events, the
+     normal subject rules apply.
+
+     Test: the Dec 17 preview's subject starts with *"Last weekend before
+     Christmas"*; a fixture with no holiday events keeps the normal
+     subject.
+
+#### P3 (new)
+
+667. **A weekday-morning event doesn't lead the subject.** When choosing
+     the subject's lead event (item 222), rank weekday events before 3 PM
+     below evening and weekend ones, since most readers work. They stay
+     eligible for Don't miss.
+
+     Test: with a Friday 9:30 AM storytime and a Saturday 1 PM walk of
+     equal score, the walk leads.
 
 
 ## Working agreements for autonomous iteration
