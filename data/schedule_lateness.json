@@ -3,6 +3,7 @@
     "audience-snapshot.yml",
     "backfill-send-metrics.yml",
     "build-digest.yml",
+    "build-watchdog.yml",
     "event-form-ingest.yml",
     "link-health.yml",
     "osm-prospects.yml",
@@ -14,7 +15,7 @@
     "tot-watch.yml",
     "workflow-watchdog.yml"
   ],
-  "measured_at": "2026-12-12T23:12:58Z",
+  "measured_at": "2026-12-13T22:56:57Z",
   "window_days": 7,
   "workflows": {
     "audience-snapshot.yml": {
@@ -31,7 +32,7 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 17.3,
-      "median_hours_late": 14.2,
+      "median_hours_late": 15.3,
       "missing": 0,
       "ran": 6
     },
@@ -40,16 +41,16 @@
       "flag_hours": 0.9,
       "flagged": true,
       "max_hours_late": 17.3,
-      "median_hours_late": 15.0,
+      "median_hours_late": 15.5,
       "missing": 1,
       "ran": 7
     },
     "build-watchdog.yml": {
       "expected": 7,
       "flag_hours": 12.0,
-      "flagged": false,
+      "flagged": true,
       "max_hours_late": 14.6,
-      "median_hours_late": 11.9,
+      "median_hours_late": 12.7,
       "missing": 0,
       "ran": 6
     },
@@ -58,7 +59,7 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 17.6,
-      "median_hours_late": 14.2,
+      "median_hours_late": 15.4,
       "missing": 0,
       "ran": 6
     },
@@ -94,7 +95,7 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 16.4,
-      "median_hours_late": 13.8,
+      "median_hours_late": 14.5,
       "missing": 0,
       "ran": 6
     },
@@ -103,7 +104,7 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 16.9,
-      "median_hours_late": 14.0,
+      "median_hours_late": 15.1,
       "missing": 0,
       "ran": 6
     },
@@ -121,8 +122,8 @@
       "flag_hours": 2.5,
       "flagged": true,
       "max_hours_late": 17.2,
-      "median_hours_late": 7.5,
-      "missing": 3,
+      "median_hours_late": 12.7,
+      "missing": 2,
       "ran": 6
     },
     "test-send.yml": {
@@ -138,17 +139,17 @@
       "expected": 14,
       "flag_hours": 5.0,
       "flagged": true,
-      "max_hours_late": 7.8,
+      "max_hours_late": 7.1,
       "median_hours_late": 4.9,
-      "missing": 5,
-      "ran": 8
+      "missing": 6,
+      "ran": 7
     },
     "workflow-watchdog.yml": {
       "expected": 7,
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 17.2,
-      "median_hours_late": 15.2,
+      "median_hours_late": 15.6,
       "missing": 0,
       "ran": 7
     }
