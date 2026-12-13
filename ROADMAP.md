@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **668** (the Dec 30 issue lists the New Year's events it has; Palatine's and AHML's parties are missed; **before Tue Dec 29**), **669**, **670**, then **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**665**~~, ~~**666**~~ **DONE** (2026-12-13) (recurring by history; a weekly storytime leads the Dec 17 subject; the last issue before Christmas says so), **before Wed Dec 16**; then ~~**667**~~ **DONE** (2026-12-13), **663**, **664**, **627**, **632**, ~~**644**~~ **DONE** (2026-12-13), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**662**~~ **DONE** (2026-12-13; 663 adds each brand's source) (the shortlist's right ten with filled-in pitches; a church is row 1, CorePower isn't a franchise), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**659**~~ **DONE** (2026-12-12; also drops park-district pools and rec centres from the January rows) (January prospect rows actionable: franchises first with a required local budget, real websites, no "visit in person"), ~~**660**~~ **DONE** (2026-12-12; the owner issue has no outreach step to link it from yet), then **627**, ~~**632**~~ **DONE** (2026-12-12), **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25100,6 +25101,65 @@ update has settled.
 
      Test: with a Friday 9:30 AM storytime and a Saturday 1 PM walk of
      equal score, the walk leads.
+
+
+#### Research pass 2026-12-13, evening (two-hundred-and-second pass)
+
+Today the build loop shipped 665–667 and 644. The Dec 17 subject now
+reads ***"Last weekend before Christmas: Santa, lights & 22 things"***,
+led by St. Thomas of Villanova's free family Christmas event. This pass
+reads the two issues after it, New Year's (Dec 30) and Jan 7, and checks
+which New Year's Eve family events the towns are known for.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 30 issue ignores its own Noon Year's listings (design/UX)** (`docs/previews/2026-12-30/`, built Dec 13; `docs/new-years-eve/index.html`) | The New Year's issue (*"New Year's Eve & the long weekend: 10 ideas"*) shows its **fallback** line, *"Noon Year's Eve parties for kids: we'll list each one as the libraries and park districts post them"*. But `/new-years-eve/` already lists **Palatine's *"Noon Year's Eve Party"*, Thu Dec 31, 10:45 AM** (and Elk Grove Village's on Dec 30). Don't miss has a single pick, the twice-monthly Palatine farmers' market. The Mount Prospect closure reads *"Mount Prospect library: **Library Closed** at 5 p.m. Thu"*, doubling the agency name. | The New Year's issue's one job is New Year's Eve. The data is there and the block says it isn't. |
+| **The towns' New Year's Eve traditions** (AHML news, *"Families fill the library to welcome 2026 at Noon Year Party"*: 400+ people, formerly the *"Almost New Year's Party"*; Daily Herald's Dec 26–Jan 1 2025 roundup; Mount Prospect Downtown Merchants' daytime family party, **Dec 30, 2025, at Station 34**, with a balloon drop; Palatine's Noon Year's at Salt Creek Sports Center, Dec 31 2025; Mommy Poppins and mykidlist NYE lists) | **Arlington Heights Memorial Library's Noon Year Party** is the area's biggest kids' New Year's event, and AHML's 2026 feed already carries a *"Not-Quite New Year's Dance Party"* on Dec 31. That title doesn't match the NYE matcher (*"Noon Year's"*). **Mount Prospect's Downtown Merchants** ran a Dec 30 family party in 2025, on the day the New Year's issue is delivered. No 2026 page for it is indexed yet. | Two titles the matcher misses or a source the site doesn't have, and both are the year's best-attended family events in their towns. |
+| **Lunar New Year 2027, checked** (Royal Museums Greenwich, PublicHolidays and OfficeHolidays: **Sat Feb 6, 2027**, Year of the Goat, Lantern Festival Feb 20; one city page says Feb 7) | Mount Prospect Public Library's *"Lunar New Year Party"* (lion dance, crafts) is dated **Sat Jan 9** in its own feed, four weeks early. It leads the Jan 7 preview's subject. It may be a deliberate early celebration or a typo; the library's page is the only source. | A holiday-named event far from its holiday shouldn't lead the subject until it's confirmed. Cheap to guard, and it protects against a wrong date at the top of an issue. |
+
+#### P1 (new)
+
+668. **The New Year's issue lists the New Year's events it has.** Build
+     loop:
+
+     - Fix `select_nye_events` so the email's *"Thursday: New Year's Eve"*
+       block uses the same entries as `/new-years-eve/` (Palatine, Dec 31,
+       10:45 AM), plus Wednesday's on the delivery day (item 568).
+     - Widen the matcher: *Noon Year*, *Noon Year's*, *New Year's party*,
+       *New Year's dance*, *Not-Quite New Year*, *Almost New Year*,
+       *balloon drop*, *countdown*, on Dec 30 – Jan 1.
+     - Let these lead Don't miss in that issue.
+
+     Tests: the Dec 30 preview's block lists Palatine's party and AHML's
+     *"Not-Quite New Year's Dance Party"*, with no fallback line; Don't miss
+     has at least two picks.
+
+#### P2 (new)
+
+669. **Mount Prospect's downtown New Year's party.** Add the Mount Prospect
+     Downtown Merchants' daytime New Year's party (Dec 30, 2025, at Station
+     34, with a balloon drop) to `config/seasonal_candidates.yaml`, and
+     probe the association's own site and its Facebook page text (item
+     554) for a 2026 date. List it on `/new-years-eve/` and in the Dec 30
+     issue only from a first-party 2026 page. Add the association to the
+     warm list by name (it already appears under *"Downtown business
+     associations"*).
+
+     Test: no listing without a 2026 page; with a fixture page, it appears
+     on Wed Dec 30 in both places.
+
+#### P3 (new)
+
+670. **Holiday-named events far from their holiday don't lead.** When an
+     event's title names a dated occasion (*Lunar New Year*, *Christmas*,
+     *Halloween*, *Valentine*, *St. Patrick's*) and its date is more than
+     three weeks from that occasion, keep it in its town list but out of
+     the subject and Don't miss, and log it for a check. Also tidy the
+     closure label: *"Mount Prospect library: closes at 5 p.m. Thu"*, not
+     *"library: Library Closed"*.
+
+     Tests: the Jan 9 *"Lunar New Year Party"* doesn't lead the Jan 7
+     subject; a Feb 6 one would; the closure line has no doubled word.
 
 
 ## Working agreements for autonomous iteration
