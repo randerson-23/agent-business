@@ -352,7 +352,10 @@ def test_january_rows_are_actionable_franchises_first_real_links_no_public_pools
     jan = md.split(op.JANUARY_HEADING)[1].split("Holiday and year-round buyers")[0]
     table = [line for line in jan.splitlines() if line.startswith("| ") and not line.startswith("| Name")]
     assert table[0].startswith("| Anytime Fitness | Fitness studio · Franchise: required local marketing budget | [search: Anytime Fitness Arlington Heights](https://duckduckgo.com/?q=Anytime+Fitness+Arlington+Heights+IL)")
-    assert "Franchise" in table[1] and "<https://firstascentclimbing.com> (brand site" in table[1]
+    # Item 662: a brand tag alone is a chain, not a franchise: no budget claim, ranked after independents.
+    first_ascent = next(line for line in table if line.startswith("| First Ascent"))
+    assert "Franchise" not in first_ascent and "<https://firstascentclimbing.com> (brand site" in first_ascent
+    assert table.index(first_ascent) > next(i for i, line in enumerate(table) if line.startswith("| Precision Training"))
     assert "| Move The Beat | Dance |" in jan and "visit in person" not in md and "Quiet Yoga (Fitness studio)" in md
 
 
@@ -370,6 +373,25 @@ def test_send_these_ten_shortlist_has_at_most_ten_two_per_town_each_with_a_pitch
     assert any(p["name"] == "Wildbird Shack" for p in picks)
     md = op.render_markdown(towns, datetime(2026, 12, 12, tzinfo=timezone.utc))
     assert md.index(op.SHORTLIST_HEADING) < md.index("## Arlington Heights")
-    assert "Pitch: New year, new class" in md.split("## Arlington Heights")[0]
+    assert "Email to Gym 0" in md.split("## Arlington Heights")[0]
     rows = [line for line in md.split(op.SHORTLIST_HEADING)[1].split("<details>")[0].splitlines() if line.startswith("| ") and not line.startswith("| #")]
     assert rows and all(line.split("|")[5].strip() for line in rows)  # every row names its pitch
+
+
+def test_the_shortlist_is_the_right_ten_with_pitches_ready_to_paste():
+    """ROADMAP.md item 662, from the Dec 12 shortlist."""
+    warm = {"immanuel palatine": {"name": "Immanuel Palatine", "town": "Palatine", "events": [{"title": "Kindergarten Spotlight at Immanuel Palatine", "date": "2026-12-09"}]},
+            "napleton palatine hyundai": {"name": "Napleton Palatine Hyundai", "town": "Palatine", "events": [{"title": "FREE Trunk or Treat at Napleton Palatine Hyundai", "date": "2026-10-24"}]}}
+    towns = {"Arlington Heights": [{"name": "CorePower Yoga", "category": "fitness_centre", "website": "", "brand": "CorePower Yoga"},
+                                   {"name": "Barre3", "category": "fitness_centre", "website": "", "brand": "Barre3"}],
+             "Des Plaines": [{"name": "Iron Den", "category": "fitness_centre", "website": "https://irondenexample.com"}]}
+    picks = op.build_shortlist(towns, warm, datetime(2026, 12, 13, tzinfo=timezone.utc), [], counts={"Palatine": 4, "Arlington Heights": 5, "Des Plaines": 11})
+    names = [p["name"] for p in picks]
+    assert "Immanuel Palatine" not in names
+    core = next(p for p in picks if p["name"] == "CorePower Yoga")
+    assert core["why"] == op.CHAIN_WHY and names.index("CorePower Yoga") > names.index("Barre3") and names.index("CorePower Yoga") > names.index("Iron Den")
+    assert next(p for p in picks if p["name"] == "Barre3")["why"] == op.FRANCHISE_WHY
+    for p in picks:
+        assert "[" not in p["pitch"], p["pitch"]
+    hyundai = next(p for p in picks if p["name"] == "Napleton Palatine Hyundai")["pitch"]
+    assert hyundai.startswith("Hi Napleton Palatine Hyundai,") and "like Trunk or Treat on Sat Oct 24" in hyundai and "4 things to do in Palatine" in hyundai

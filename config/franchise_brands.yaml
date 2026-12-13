@@ -1,0 +1,28 @@
+# ROADMAP.md item 662: which chains are franchise systems (each location's owner
+# carries a required local marketing budget) and which are company-owned (budgets
+# are usually central; pitch the local manager). OSM's `brand` tag marks a chain,
+# not a franchise, so the outreach file claims a budget only for brands listed
+# under `franchise`. Item 663 adds a `source` per brand.
+#
+# Matching is by the start of the brand or business name, case-insensitive.
+franchise:
+  - name: "Anytime Fitness"
+  - name: "Club Pilates"
+  - name: "Barre3"
+  - name: "Crunch Fitness"
+  - name: "Planet Fitness"
+  - name: "Snap Fitness"
+  - name: "Orangetheory"
+  - name: "F45"
+  - name: "Russian School of Mathematics"
+  - name: "Kumon"
+  - name: "Mathnasium"
+  - name: "Goldfish Swim School"
+  - name: "British Swim School"
+  - name: "School of Rock"
+company_owned:
+  # Athletech News on CorePower's CEO change: "once franchised... the majority of
+  # its locations are now corporate-owned" (research pass 200).
+  - name: "CorePower Yoga"
+  - name: "LA Fitness"
+  - name: "Life Time"
