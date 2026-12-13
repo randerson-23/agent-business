@@ -2,103 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-12T22:28:03+00:00",
-  "numberOfItems": 17,
+  "dateModified": "2026-12-13T06:09:36+00:00",
+  "numberOfItems": 14,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "🚂 Metra Holiday Train (UP Northwest)",
-        "startDate": "2026-12-12",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-metra-holiday-train-up-northwest-2026-12-12",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://metra.com/holidaytrains",
-        "organizer": {
-          "@type": "Organization",
-          "name": "the organiser",
-          "url": "https://metra.com"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Tickets sold out. Watch it pass: Metra's decorated Holiday Train runs the UP Northwest line on Sat Dec 12, which stops in this town (it doesn't stop at every…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Games & Gab",
-        "startDate": "2026-12-12",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-games-gab-2026-12-12",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/221911",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Like to play games and learn in a fun way? Join us to play a game that will help develop your English language skills. We will also talk about how each game…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Frostival",
-        "startDate": "2026-12-12T10:00:00-06:00",
-        "url": "https://withintenmiles.com/e/2026-12-12-frostival/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.ahpd.org/event/frostival-2026/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Park District",
-          "url": "https://www.ahpd.org"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-12-frostival.png",
-        "description": "Come celebrate winter Jack Frost style at the Arlington Heights Historical Museum! Mail a letter to the North Pole, meet a real-life Ice Princess, Ice Queen…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
       "item": {
         "@type": "Event",
         "name": "A Christmas Carol - Main Stage",
@@ -129,7 +38,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Finals Study Lounge",
@@ -160,7 +69,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Stay & Play",
@@ -191,7 +100,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Rescheduled: Social Worker in the Library",
@@ -222,7 +131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Great Moments in Vinyl Gives You The Hits of the Holidays",
@@ -253,7 +162,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Backing Up Your Data with Google Drive and iCloud",
@@ -284,7 +193,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Senior Center: Current Events",
@@ -315,7 +224,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Senior Center: Travelogue",
@@ -346,7 +255,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Family Gingerbread House Decorating",
@@ -376,7 +285,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Beginning ESL",
@@ -407,7 +316,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Winter Express Storytime Train",
@@ -437,7 +346,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Сторітайм українською | Ukrainian Language Storytime",
@@ -468,7 +377,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "LEGO Club",
@@ -499,7 +408,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Social Worker in the Library",

@@ -1,28 +1,6 @@
 {
- "fetched_at": "2026-12-12T22:04:10+00:00",
+ "fetched_at": "2026-12-13T06:09:36+00:00",
  "items": [
-  {
-   "date": "20261212T100000",
-   "detail": "Help us work to make River Trail even better. Ages 10 & up. Children under 15 w/ adult.",
-   "end_date": "20261212T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Volunteer Workday",
-   "url": "https://fpdcc.com/event/volunteer-workday-3/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261212T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261212T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-12/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261213T110000",
    "detail": "Guided instruction & fun drawing exercises featuring the coyote. We’ll provide drawing materials or you are welcome to bring your own. All artistic levels welcome. Led by University of Illinois Extension Master Naturalist volunteers. Ages 16 & up.",
@@ -167,17 +145,6 @@
    "venue_name": "River Trail Nature Center"
   },
   {
-   "date": "20261227T110000",
-   "detail": "Drop in for family fun nature activities including pinecone bird feeders, walking sticks and more. Outdoor activities depend on conditions.",
-   "end_date": "20261227T140000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Winter Nature Day",
-   "url": "https://fpdcc.com/event/winter-nature-day/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
    "date": "20261227T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
    "end_date": "20261227T150000",
@@ -185,39 +152,6 @@
    "lon": -87.88484528,
    "title": "What’s On The Menu?",
    "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-27/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261227T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261227T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-27/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261228T100000",
-   "detail": "Learn by playing at this outdoor/indoor family fun event with self-guided activity stations.",
-   "end_date": "20261228T140000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Winter Play Date",
-   "url": "https://fpdcc.com/event/winter-play-date/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20261229T103000",
-   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
-   "end_date": "20261229T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Wildlife Connections",
-   "url": "https://fpdcc.com/event/wildlife-connections/2026-12-29/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
   },
@@ -233,37 +167,6 @@
    "venue_name": "River Trail Nature Center"
   },
   {
-   "date": "20261229T130000",
-   "detail": "Create art with watercolor and words. Materials provided. Ages 13-19.",
-   "end_date": "20261229T130000",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "TED: Express Yourself Watercolors",
-   "url": "https://fpdcc.com/event/ted-express-yourself-watercolors/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
-   "date": "20261229T160000",
-   "detail": "Celebrate Kwanzaa through the spirit of Ujamaa (Cooperative Economics). Join us at Dan Ryan Woods to honor Pan-African heritage and explore the seven principles of Kwanzaa. Through cultural learning and shared activities, consider how supporting one another strengthens our communities. Bring someone along and join the celebration.",
-   "end_date": "20261229T200000",
-   "lat": 41.73766183,
-   "lon": -87.68113707,
-   "title": "Kwanzaa Celebration",
-   "url": "https://fpdcc.com/event/kwanzaa-celebration/",
-   "venue_city": "",
-   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
-  },
-  {
-   "date": "20261229T170000",
-   "detail": "Learn about what local owls eat and animal digestion while dissecting a real owl pellet!",
-   "end_date": "20261229T170000",
-   "title": "Kid’s Owl Pellet Dissection",
-   "url": "https://fpdcc.com/event/kids-owl-pellet-dissection/",
-   "venue_city": "Brookfield",
-   "venue_name": "Brookfield Public Library"
-  },
-  {
    "date": "20261230T093000",
    "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
    "end_date": "20261230T104500",
@@ -273,50 +176,6 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-30/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20261230T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20261230T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-30/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20261230T100000",
-   "detail": "Learn by playing at this outdoor/indoor family fun event with self-guided activity stations.",
-   "end_date": "20261230T140000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Winter Play Date",
-   "url": "https://fpdcc.com/event/winter-play-date-2/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20261230T110000",
-   "detail": "Celebrate the magic of winter by learning about snow and creating your own snow globe.",
-   "end_date": "20261230T110000",
-   "lat": 41.70896743,
-   "lon": -87.87715272,
-   "title": "Snow Globes",
-   "url": "https://fpdcc.com/event/snow-globes/",
-   "venue_city": "Willow Springs",
-   "venue_name": "Little Red Schoolhouse Nature Center"
-  },
-  {
-   "date": "20261230T130000",
-   "detail": "Learn about animal behavior and craft enrichment items for our ambassador animals! Ages 10 & up.",
-   "end_date": "20261230T130000",
-   "lat": 41.89324535,
-   "lon": -87.82630546,
-   "title": "Animal Enrichment Studio",
-   "url": "https://fpdcc.com/event/animal-enrichment-studio/",
-   "venue_city": "River Forest",
-   "venue_name": "Trailside Museum of Natural History"
   },
   {
    "date": "20261231T103000",
@@ -655,6 +514,148 @@
    "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-09/",
    "venue_city": "Lemont",
    "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270109T093000",
+   "detail": "Remove invasive species. Tools provided. Ages 8 & up w/ adult. High schoolers may earn service hours.",
+   "end_date": "20270109T120000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Restoration Workday",
+   "url": "https://fpdcc.com/event/restoration-workday-10/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270109T100000",
+   "detail": "Learn the basics of natural dyeing with the invasive common buckthorn. Presented by Katelyn Patton.",
+   "end_date": "20270109T120000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Buckthorn Dye Workshop",
+   "url": "https://fpdcc.com/event/buckthorn-dye-workshop/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270109T100000",
+   "detail": "Learn the art and science of botanical preservation! Explore uses for pressed plants and take one home. Materials provided.",
+   "end_date": "20270109T120000",
+   "lat": 42.03603048,
+   "lon": -88.2307714,
+   "title": "Winter Workshop: Plant Press",
+   "url": "https://fpdcc.com/event/winter-workshop-plant-press/",
+   "venue_city": "Elgin",
+   "venue_name": "Rolling Knolls"
+  },
+  {
+   "date": "20270109T100000",
+   "detail": "Learn the basics of natural dyeing with the invasive common buckthorn. Presented by Katelyn Patton.",
+   "end_date": "20270109T120000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Buckthorn Dye Workshop",
+   "url": "https://fpdcc.com/event/buckthorn-dye-workshop/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270109T100000",
+   "detail": "Help us restore native habitats— R emove I nvasive P lants with bow saws or loppers. Tools, gloves & snack provided. Closed toed shoes & long pants encouraged. Ages 15 & under w/ adult.",
+   "end_date": "20270109T120000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "R.I.P. Stewardship",
+   "url": "https://fpdcc.com/event/r-i-p-stewardship-2/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20270109T100000",
+   "detail": "Try out winter seed sowing for your summer garden. Bring seeds to swap and watch presentations. Light refreshments offered.",
+   "end_date": "20270109T140000",
+   "lat": 41.73766183,
+   "lon": -87.68113707,
+   "title": "Seed, Sip, and Sow",
+   "url": "https://fpdcc.com/event/seed-sip-and-sow/",
+   "venue_city": "",
+   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
+  },
+  {
+   "date": "20270109T123000",
+   "detail": "Rent some outdoor gear (for free!) and hit the trail: snowshoes (weather dependent), crampons, trekking poles, binoculars and field guides. Ask our rangers questions, grab some maps, warm up by a fire. ID required for rentals. Grove 7.",
+   "end_date": "20270109T143000",
+   "lat": 41.82217408,
+   "lon": -87.909561,
+   "title": "Winter Outdoor Gear Rentals",
+   "url": "https://fpdcc.com/event/winter-outdoor-gear-rentals/",
+   "venue_city": "",
+   "venue_name": "Bemis Woods-South"
+  },
+  {
+   "date": "20270109T130000",
+   "detail": "Learn how bugs survive the winter and how we can help.",
+   "end_date": "20270109T130000",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Winter Insects",
+   "url": "https://fpdcc.com/event/winter-insects/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270109T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270109T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-09/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270109T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270109T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-09/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270110",
+   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Beginner Cross-Country Ski Lessons",
+   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-10/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270110T063000",
+   "detail": "Step into the quiet stillness of early morning and join us for a early morning hike to witness the beauty of a new day unfolding. Gates and restroom open 15 minutes prior to start time.",
+   "end_date": "20270110T063000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "Sunrise Hike",
+   "url": "https://fpdcc.com/event/sunrise-hike-5/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20270110T100000",
+   "detail": "Create your own masterpiece inspired by nature with step-by-step instruction. Ages 16 & up.",
+   "end_date": "20270110T100000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Winter Painting",
+   "url": "https://fpdcc.com/event/winter-painting/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

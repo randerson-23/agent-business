@@ -7,19 +7,19 @@ Paste into a text or an email. Plain text; the link carries `utm_source=friend&u
 ## If you're writing to someone in Arlington Heights
 
 ```text
-I've been building a free weekly email of what's on this weekend in Arlington Heights and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Frostival and A Christmas Carol - Main Stage. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Arlington Heights and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: A Christmas Carol - Main Stage. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Des Plaines
 
 ```text
-I've been building a free weekly email of what's on this weekend in Des Plaines and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Des Plaines Youth Commission Holiday Hoopla and The Evil Crow or BIRDORABLE?. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Des Plaines and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. This weekend: Fun Factory Saturday and Toy Swap. See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
+I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
 ```
 
 ## If you're writing to someone in Mount Prospect
@@ -31,11 +31,11 @@ I've been building a free weekly email of what's on this weekend in Mount Prospe
 ## If you're writing to someone in Palatine
 
 ```text
-I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Breakfast with Santa and The Harper Piano Ensemble Concert. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Wheeling
 
 ```text
-I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: What’s On The Menu? and Guided Wildlife Sketching: Coyote. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Guided Wildlife Sketching: Coyote and What’s On The Menu?. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
