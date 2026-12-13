@@ -151,6 +151,34 @@ def row_from_element(el: dict) -> dict | None:
     return row
 
 
+FRANCHISE_BRANDS_PATH = ROOT / "config" / "franchise_brands.yaml"
+FRANCHISE_WHY = "Franchise location: required local marketing budget"
+CHAIN_WHY = "Chain studio: pitch the local manager; budgets are usually central"
+
+
+def load_franchise_brands(path: Path | None = None) -> dict[str, list[str]]:
+    """ROADMAP.md item 662: {"franchise": [...], "company_owned": [...]}, lower-cased names."""
+    import yaml
+
+    try:
+        data = yaml.safe_load((path or FRANCHISE_BRANDS_PATH).read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        data = {}
+    return {kind: [str(b.get("name") or "").strip().lower() for b in data.get(kind) or [] if isinstance(b, dict) and b.get("name")]
+            for kind in ("franchise", "company_owned")}
+
+
+def chain_kind(row: dict, brands: dict[str, list[str]] | None = None) -> str | None:
+    """Item 662: "franchise", "company_owned", "chain" (a brand tag only: no
+    budget claim) or None for an independent business."""
+    brands = load_franchise_brands() if brands is None else brands
+    names = [n.lower() for n in (row.get("brand"), row.get("name")) if n]
+    for kind in ("franchise", "company_owned"):
+        if any(n.startswith(b) for n in names for b in brands.get(kind) or []):
+            return kind
+    return "chain" if row.get("brand") else None
+
+
 def contact_cell(row: dict, town: str) -> str | None:
     """Item 659: where the owner writes to this business: its own site; for a
     franchise without one, the brand's site, or failing that a labelled web
@@ -180,44 +208,103 @@ def rows_for_town(elements: list[dict]) -> list[dict]:
 
 SHORTLIST_HEADING = "## Send these ten this month"
 SHORTLIST_SIZE, SHORTLIST_PER_TOWN = 10, 2
+WEEKEND_SIGNAL_PATH = ROOT / "data" / "weekend_signal.json"
+# Item 662: schools, churches and agencies are community hosts, never sales prospects.
+COMMUNITY_HOST = re.compile(
+    r"\b(?:immanuel|lutheran|catholic|methodist|presbyterian|baptist|episcopal|church|parish|chapel|ministr\w*|"
+    r"st\.|saint|temple|synagogue|mosque|kindergarten|preschool|montessori|school|academy|park district|library)\b",
+    re.IGNORECASE)
+
+
+def town_counts(path: Path | None = None) -> dict[str, int]:
+    """Item 662: this weekend's event count per town name, from the build's
+    data/weekend_signal.json ({"region_counts": {"palatine-60067": 4, ...}})."""
+    try:
+        counts = json.loads((path or WEEKEND_SIGNAL_PATH).read_text(encoding="utf-8")).get("region_counts") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+    out = {}
+    for town in TOWNS:
+        slug = town.lower().replace(" ", "-")
+        n = next((v for k, v in counts.items() if k.startswith(slug + "-")), None)
+        if isinstance(n, int) and n > 0:
+            out[town] = n
+    return out
+
+
+def _day_label(iso: str) -> str:
+    d = datetime.fromisoformat(iso[:10])
+    return f"{d.strftime('%a %b')} {d.day}"
+
+
+def fill_pitch(product: str, name: str, town: str, count: int | None, event: str | None = None, event_date: str | None = None,
+               today: datetime | None = None) -> str:
+    """Item 662: the row's pitch with every [bracket] filled, ready to paste."""
+    text = pitches.pitch(product)
+    if event and event_date:
+        when = _day_label(event_date)
+        past = today is not None and event_date[:10] < today.strftime("%Y-%m-%d")
+        text = text.replace("Your [event] on [date] could lead", f"Your next event, like {event} on {when}, could lead" if past
+                            else f"Your {event} on {when} could lead")
+    elif event:
+        text = text.replace("Your [event] on [date] could lead", f"Your next {event} could lead")
+    else:
+        text = text.replace("Your [event] on [date] could lead", "Your next event could lead")
+    if count:
+        text = text.replace("[N] things", f"{count} things")
+    else:
+        text = text.replace("This week we list [N] things to do in [Town], so first place matters.", "First place on the [Town] page matters.")
+        text = re.sub(r"(?:: )?\[N\] things[^.]*\.", ".", text)
+    for slot, value in (("[Your classes / your season]", "Your classes"), ("[Your shop / your season]", "Your shop"),
+                        ("[your studio / your classes]", "your classes"), ("[a dentist / an agent / a mover]", "local services")):
+        text = text.replace(slot, value)
+    return text.replace("[Business]", name).replace("[Town]", town)
 
 
 def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now: datetime, past_hosts: list[dict] | None = None,
-                    venue_keys: set[str] | None = None) -> list[dict]:
-    """ROADMAP.md item 660: at most ten prospects, two per town, each with its
-    reason and the item 632 pitch that fits. Businesses already hosting public
-    events first, then (Dec - Jan) franchise gyms and studios, then independent
-    class businesses with a website, then past seasonal hosts."""
+                    venue_keys: set[str] | None = None, counts: dict[str, int] | None = None,
+                    brands: dict[str, list[str]] | None = None) -> list[dict]:
+    """ROADMAP.md items 660/662: at most ten prospects, two per town, each
+    with its reason and its pitch filled in. Businesses already hosting public
+    events first (never a school, church or agency), then (Dec - Jan)
+    franchise gyms and studios, independents with a website, and company-owned
+    chain studios last; then past seasonal hosts."""
+    counts = town_counts() if counts is None else counts
+    brands = load_franchise_brands() if brands is None else brands
     picks: list[dict] = []
     per_town: dict[str, int] = {}
     seen: set[str] = set()
 
-    def add(name: str, town: str, why: str, product: str, contact: str = "") -> None:
+    def add(name: str, town: str, why: str, product: str, contact: str = "", event: str | None = None, event_date: str | None = None) -> None:
         key = warm_prospects.host_key(name)
         if len(picks) >= SHORTLIST_SIZE or per_town.get(town, 0) >= SHORTLIST_PER_TOWN or key in seen:
             return
         seen.add(key)
         per_town[town] = per_town.get(town, 0) + 1
-        picks.append({"name": name, "town": town, "why": why, "product": product, "contact": contact})
+        picks.append({"name": name, "town": town, "why": why, "product": product, "contact": contact,
+                      "pitch": fill_pitch(product, name, town, counts.get(town), event, event_date, now)})
 
     venue_keys = venue_keys or set()
     for key, host in sorted((warm or {}).items(), key=lambda kv: (-len(kv[1]["events"]), kv[1]["name"].lower())):
-        if key in venue_keys:
+        if key in venue_keys or COMMUNITY_HOST.search(host["name"]):
             continue
         ev = host["events"][-1]
-        add(host["name"], host["town"], f"Already hosts public events: {ev['title']} ({ev['date']})", "event_promo")
+        title = warm_prospects.short_title(ev["title"])
+        add(host["name"], host["town"], f"Already hosts public events: {ev['title']} ({ev['date']})", "event_promo", "", title, ev["date"])
     if january_season(now):
+        order = {"franchise": 0, None: 1, "chain": 2, "company_owned": 3}
         jan = [(town, r) for town, rows in towns.items() for r in rows or [] if r["category"] in JANUARY_ORDER]
-        for town, r in sorted(jan, key=lambda tr: (not tr[1].get("brand"), not tr[1]["website"], RANK[tr[1]["category"]], tr[1]["name"].lower())):
+        for town, r in sorted(jan, key=lambda tr: (order[chain_kind(tr[1], brands)], not tr[1]["website"], RANK[tr[1]["category"]], tr[1]["name"].lower())):
             contact = contact_cell(r, town)
             if contact is None:
                 continue
-            why = ("Franchise location: required local marketing budget" if r.get("brand") else f"{CATEGORY_LABEL[r['category']]}: January sign-ups")
+            kind = chain_kind(r, brands)
+            why = FRANCHISE_WHY if kind == "franchise" else CHAIN_WHY if kind == "company_owned" else f"{CATEGORY_LABEL[r['category']]}: January sign-ups"
             add(r["name"], town, why, "january", contact)
     for h in past_hosts or []:
         product = pitches.REASON_PRODUCT.get(h.get("reason") or "")
-        if product:
-            add(h["name"], h["town"], (h.get("note") or h["reason"]).split(":")[0], product)
+        if product and not COMMUNITY_HOST.search(h["name"]):
+            add(h["name"], h["town"], (h.get("note") or h["reason"]).split(":")[0], product, "", h.get("event") or None)
     return picks
 
 
@@ -225,16 +312,15 @@ def render_shortlist(picks: list[dict]) -> list[str]:
     if not picks:
         return []
     lines = [SHORTLIST_HEADING, "",
-             f"At most {SHORTLIST_SIZE}, two per town, each with its reason and the pitch to send (ROADMAP.md item 660). "
-             "The full lists are below.", "",
+             f"At most {SHORTLIST_SIZE}, two per town, each with its reason and its email filled in, ready to paste "
+             "(ROADMAP.md items 660, 662). The full lists are below.", "",
              "| # | Name | Town | Why | Pitch | Website |", "|---|---|---|---|---|---|"]
     for i, p in enumerate(picks, 1):
         lines.append(f"| {i} | {p['name'].replace('|', '/')} | {p['town']} | {p['why'].replace('|', '/')} | "
                      f"{pitches.PRODUCTS[p['product']][0]} | {p['contact'] or 'see the warm list below'} |")
     lines.append("")
-    for product in dict.fromkeys(p["product"] for p in picks):
-        name, text = pitches.PRODUCTS[product]
-        lines += [f"<details><summary>Pitch: {name}</summary>", "", "```text", text, "```", "", "</details>", ""]
+    for i, p in enumerate(picks, 1):
+        lines += [f"<details><summary>{i}. Email to {p['name'].replace('<', '')}</summary>", "", "```text", p["pitch"], "```", "", "</details>", ""]
     return lines
 
 
@@ -277,10 +363,12 @@ def render_markdown(towns: dict[str, list[dict] | None], now: datetime, warm: di
             rows = [r for r in rows if r["category"] not in JANUARY_ORDER]
             if jan:
                 # Item 659: franchise locations first (a required local marketing budget), then independents.
-                jan.sort(key=lambda r: (not r.get("brand"), RANK[r["category"]], not r["website"], r["name"].lower()))
+                brands = load_franchise_brands()
+                order = {"franchise": 0, None: 1, "chain": 2, "company_owned": 3}  # item 662: franchises, independents, chains
+                jan.sort(key=lambda r: (order[chain_kind(r, brands)], RANK[r["category"]], not r["website"], r["name"].lower()))
                 lines += [f"### {JANUARY_HEADING}", "",
                           "Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot "
-                          "or the Starter is an easy local line item.", "",
+                          "or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.", "",
                           "<details><summary>Pitch: New year, new class (copy, fill the [brackets])</summary>", "",
                           "```text", pitches.pitch("january"), "```", "", "</details>", "",
                           "| Name | Category | Website |", "|---|---|---|"]
@@ -289,7 +377,9 @@ def render_markdown(towns: dict[str, list[dict] | None], now: datetime, warm: di
                     if site is None:
                         no_contact.append(r)
                         continue
-                    label = CATEGORY_LABEL[r["category"]] + (" · Franchise: required local marketing budget" if r.get("brand") else "")
+                    kind = chain_kind(r, brands)
+                    label = CATEGORY_LABEL[r["category"]] + (" · Franchise: required local marketing budget" if kind == "franchise"
+                                                             else " · Chain studio: pitch the local manager" if kind == "company_owned" else "")
                     lines.append(f"| {r['name'].replace('|', '/')} | {label} | {site} |")
                 lines += ["", "### Holiday and year-round buyers", ""]
         shown = rows[:MAX_ROWS_PER_TOWN]
