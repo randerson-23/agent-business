@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **665** (recurring by history; a weekly storytime leads the Dec 17 subject), **666** (the last issue before Christmas says so), **before Wed Dec 16**; then **667**, **663**, **664**, **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**665**~~, ~~**666**~~ **DONE** (2026-12-13) (recurring by history; a weekly storytime leads the Dec 17 subject; the last issue before Christmas says so), **before Wed Dec 16**; then **667**, **663**, **664**, **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**662**~~ **DONE** (2026-12-13; 663 adds each brand's source) (the shortlist's right ten with filled-in pitches; a church is row 1, CorePower isn't a franchise), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**659**~~ **DONE** (2026-12-12; also drops park-district pools and rec centres from the January rows) (January prospect rows actionable: franchises first with a required local budget, real websites, no "visit in person"), ~~**660**~~ **DONE** (2026-12-12; the owner issue has no outreach step to link it from yet), then **627**, ~~**632**~~ **DONE** (2026-12-12), **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**657**~~ **DONE** (2026-12-12; the next prospects run fills it) (January buyers in the prospect list: fitness, swim, dance, music, tutoring; **before Christmas**), ~~**658**~~ **DONE** (2026-12-12) (warm hosts are businesses, not "Christmas" or a parking lot), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25066,7 +25066,7 @@ update has settled.
 
 #### P1 (new)
 
-665. **Recurring by history, not only by feed.** Build loop: treat an event
+665. **DONE (2026-12-13, build loop; `data/title_history.json`, `config/recurring_titles.yaml`)** **Recurring by history, not only by feed.** Build loop: treat an event
      as recurring for the subject and Don't miss (items 141 and 222) when
      the **same title from the same source** appeared on **three or more
      distinct dates in the last six weeks** of builds (from the feed
@@ -25079,7 +25079,7 @@ update has settled.
 
 #### P2 (new)
 
-666. **The last issue before Christmas says so.** For the regular issue
+666. **DONE (2026-12-13, build loop)** **The last issue before Christmas says so.** For the regular issue
      delivered in the week before Dec 25: when the information box carries
      the *"Last chance for Santa"* line (654), the subject leads with the
      season, e.g. *"Last weekend before Christmas: Santa, lights & 23
@@ -25143,7 +25143,8 @@ update has settled.
   this sandbox, never stage any of them. `data/source_last_good/`
   (item 262) is the same: CI writes it, a local sandbox build never does,
   and nothing under it is hand-committed except the `.gitkeep`. Likewise
-  `data/date_checks.json` (item 598, committed by build-digest.yml) and
+  `data/date_checks.json` (item 598, committed by build-digest.yml), `data/title_history.json`
+  (item 665, committed by build-digest.yml) and
   `data/buttondown_tracking.json` (item 536, written by backfill-send-metrics.yml) is the
   same: never hand-commit it. `data/source_failure_window.json` (item 194): CI appends to it, a sandbox
   build would append all-failure outcomes, so `git restore` it after a

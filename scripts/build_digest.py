@@ -27,7 +27,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from email.utils import format_datetime, parsedate_to_datetime
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import quote, urlencode, urlparse
+from urllib.parse import quote, unquote_plus, urlencode, urlparse
 from html import escape, unescape
 from xml.sax.saxutils import escape as xml_escape
 from zoneinfo import ZoneInfo
@@ -3565,6 +3565,21 @@ def load_just_outside(today: date, towns: list[dict] | None = None) -> list[dict
         })
     out.sort(key=lambda e: e["date"])
     return out
+
+
+def last_weekend_before_christmas(now: datetime, santa_line: dict | None, special_edition: bool = False) -> bool:
+    """ROADMAP.md item 666: the regular issue delivered in the week before
+    Dec 25 (Dec 17 - 24), when the information box carries the "Last chance
+    for Santa" line (item 654). Never a moved special edition."""
+    delivery = email_delivery_time(now).date()
+    return (not special_edition and date(delivery.year, 12, 17) <= delivery <= date(delivery.year, 12, 24)
+            and bool(santa_line) and "Last chance for Santa" in santa_line.get("text", ""))
+
+
+def christmas_week_subject(count: int, lights_line: dict | None = None) -> str:
+    """Item 666: "Last weekend before Christmas: Santa, lights & 23 things"."""
+    things = f"{count} thing{'s' if count != 1 else ''}"
+    return f"Last weekend before Christmas: Santa, lights & {things}" if lights_line else f"Last weekend before Christmas: Santa & {things}"
 
 
 SANTA_EMAIL_WINDOW = ((11, 26), (12, 24))  # item 654: issues delivered Nov 26 - Dec 24
@@ -8754,9 +8769,89 @@ def recurring_titles(upcoming: list[dict], days: int = 28) -> set[str]:
     return out
 
 
+TITLE_HISTORY_PATH = ROOT / "data" / "title_history.json"
+RECURRING_TITLES_PATH = CONFIG_DIR / "recurring_titles.yaml"
+TITLE_HISTORY_DAYS = 42  # item 665: six weeks of builds
+TITLE_HISTORY_MIN_DATES = 3
+HISTORY_RECURRING: set[str] = set()  # item 665: "<town>|<title words>" or "*|<title words>", set by main()
+_ARCHIVE_GCAL = re.compile(r"action=TEMPLATE&(?:amp;)?text=([^&\"]+)&(?:amp;)?dates=(\d{8})")
+
+
+def _history_title(title: str) -> str:
+    return " ".join(_title_words(title or "", keep_order=True))
+
+
+def update_title_history(history: dict, sections: list[dict], today: date) -> dict:
+    """Item 665: each town's event titles and the dates they were listed for,
+    kept for six weeks: {"Palatine|tales for tots": ["2026-12-04", ...]}."""
+    out = {k: set(v) for k, v in (history or {}).items()}
+    for sec in sections:
+        town = sec.get("region_name") or ""
+        for e in (sec.get("upcoming_events") or []) + (sec.get("weekend_events") or []):
+            key = _history_title(e.get("title") or "")
+            if key and (e.get("date_iso") or "")[:10]:
+                out.setdefault(f"{town}|{key}", set()).add(e["date_iso"][:10])
+    oldest = (today - timedelta(days=TITLE_HISTORY_DAYS)).isoformat()
+    return {k: sorted(d for d in v if d >= oldest) for k, v in sorted(out.items()) if any(d >= oldest for d in v)}
+
+
+def archive_title_dates(directory: Path | None = None) -> dict[str, set[str]]:
+    """Item 665: event titles and dates from the archived issues' Google
+    Calendar links, keyed by title words (the archive doesn't say which town)."""
+    out: dict[str, set[str]] = {}
+    for path in sorted((directory or ROOT / "data" / "issues").glob("*.html")):
+        for raw, ymd in _ARCHIVE_GCAL.findall(path.read_text(encoding="utf-8", errors="ignore")):
+            key = _history_title(unquote_plus(raw))
+            if key:
+                out.setdefault(key, set()).add(f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:]}")
+    return out
+
+
+def history_recurring(history: dict, archive: dict[str, set[str]], today: date, config_path: Path | None = None) -> set[str]:
+    """Item 665: the titles listed on three or more dates in the last six
+    weeks (by town from the build's history, by title from the archive and
+    the two together), plus config/recurring_titles.yaml."""
+    oldest = (today - timedelta(days=TITLE_HISTORY_DAYS)).isoformat()
+    out = set()
+    by_title: dict[str, set[str]] = {}
+    for key, dates in (history or {}).items():
+        town, _, words = key.partition("|")
+        recent = {d for d in dates if d >= oldest}
+        if len(recent) >= TITLE_HISTORY_MIN_DATES:
+            out.add(key)
+        by_title.setdefault(words, set()).update(recent)
+    for words, dates in archive.items():
+        by_title.setdefault(words, set()).update(d for d in dates if d >= oldest)
+    out |= {f"*|{w}" for w, dates in by_title.items() if len(dates) >= TITLE_HISTORY_MIN_DATES}
+    path = config_path or RECURRING_TITLES_PATH
+    for row in ((load_yaml(path) if path.exists() else {}) or {}).get("recurring") or []:
+        words = _history_title(str(row.get("title") or ""))
+        if words:
+            out.add(f"{str(row.get('town') or '*').strip() or '*'}|{words}")
+    return out
+
+
+def mark_history_recurring(sections: list[dict], recurring: set[str] | None = None) -> list[dict]:
+    """Item 665: flag events whose title recurs by history as `recurring`, so
+    they don't lead the subject or Don't miss; they stay in the town lists."""
+    recurring = HISTORY_RECURRING if recurring is None else recurring
+    if not recurring:
+        return sections
+    out = []
+    for sec in sections:
+        town = sec.get("region_name") or ""
+
+        def mark(e: dict) -> dict:
+            key = _history_title(e.get("title") or "")
+            return dict(e, recurring=True) if key and (f"{town}|{key}" in recurring or f"*|{key}" in recurring) else e
+        out.append(dict(sec, weekend_events=[mark(e) for e in sec.get("weekend_events") or []],
+                        upcoming_events=[mark(e) for e in sec.get("upcoming_events") or []]))
+    return out
+
+
 def is_recurring_programme(event: dict, series: set[str] | None = None) -> bool:
     title = event.get("title") or ""
-    return bool(RECURRING_TITLE.search(title) or event.get("sessions") or event.get("recurrence_note") or event.get("run_through")
+    return bool(RECURRING_TITLE.search(title) or event.get("recurring") or event.get("sessions") or event.get("recurrence_note") or event.get("run_through")
                 or (series and " ".join(_title_words(title, keep_order=True)) in series))
 
 
@@ -9194,7 +9289,7 @@ def is_moved_delivery(now: datetime) -> bool:
     return any(moved == delivery for moved in load_delivery_overrides().values())
 
 
-def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2) -> list[dict]:
+def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2, prefer_holiday: bool = False) -> list[dict]:
     """Up to `limit` "Don't miss" events for the top of the combined email,
     at most one per town: the most family-relevant attendable event in each
     town (paid promotions excluded, since they already lead their own town's
@@ -9211,13 +9306,14 @@ def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2)
             e["_recurring"] = is_recurring_programme(e, series)  # item 484
         for e in pool:
             e["_headliner"] = is_headliner(e, _pick_today(e))  # item 524
-        ranked = sorted(pool, key=lambda e: (not e["_headliner"], e["_recurring"], bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999"))  # item 521
+        hol = (lambda e: not HOLIDAY_TITLE.search(e.get("title") or "")) if prefer_holiday else (lambda e: False)  # item 666
+        ranked = sorted(pool, key=lambda e: (not e["_headliner"], hol(e), e["_recurring"], bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999"))  # item 521
         color = block.get("color", EMAIL_TOWN_COLORS[0][0])
         candidates.append(dict(ranked[0], pick_town=block["region_name"], pick_color=color))
         spare += [dict(e, pick_town=block["region_name"], pick_color=color) for e in ranked[1:]]
     if len(candidates) < min_towns or not candidates:  # item 633: a special edition needs only one town
         return []
-    key = lambda e: (not e.get("_headliner", False), e.get("_recurring", False), bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999")  # noqa: E731
+    key = lambda e: (not e.get("_headliner", False), prefer_holiday and not HOLIDAY_TITLE.search(e.get("title") or ""), e.get("_recurring", False), bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999")  # noqa: E731
     candidates.sort(key=key)
     if len(candidates) < limit:  # the empty towns' slots go to the strongest events elsewhere
         spare.sort(key=key)
@@ -9394,6 +9490,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     # Item 655: a sold-out event is nothing a reader can go to: out of the town
     # lists, the picks and the "N things" count alike.
     sections = [dict(s, weekend_events=[e for e in s.get("weekend_events") or [] if not is_sold_out(e)]) for s in sections]
+    sections = mark_history_recurring(sections)  # item 665: weekly by history, not only by feed
     env = get_template_env()
     template = env.get_template("combined_email_digest.html.j2")
     all_blocks = []
@@ -9470,7 +9567,8 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     winter_outdoors_links = winter_outdoors_email_links(now) if special_edition else []  # item 634
     skate_line = build_skate_line(sections, email_delivery_time(now).date(), skate_outdoor)  # item 547
     santa_line = build_santa_email_line(sections, now)  # item 654
-    top_picks = pick_email_top_picks(region_blocks, min_towns=1 if special_edition else 2)
+    christmas_week = last_weekend_before_christmas(now, santa_line, special_edition)  # item 666
+    top_picks = pick_email_top_picks(region_blocks, min_towns=1 if special_edition else 2, prefer_holiday=christmas_week)
     tonight = select_tonight(sections, now)  # item 497
     new_years_eve = select_new_years_eve(sections, now)  # item 538
     thanksgiving = thanksgiving_morning(sections, now)  # items 510, 512
@@ -9523,7 +9621,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         empty_regions_summary=empty_regions_summary,
         house_ad=house_ad,
         weekend_date_range=weekend_date_range,
-        subject_line=winter_break_subject(region_blocks) if winter_break else new_years_subject(event_total) if new_years_eve else build_combined_email_subject_line(sections, now, top_picks, on_sale),
+        subject_line=winter_break_subject(region_blocks) if winter_break else new_years_subject(event_total) if new_years_eve else christmas_week_subject(event_total, lights_line) if christmas_week else build_combined_email_subject_line(sections, now, top_picks, on_sale),
         winter_break=winter_break,
         preheader=truncate(f"Two weeks of things to do across {_join_names([sec['region_name'] for sec in sections])}", PREHEADER_MAX_LEN) if winter_break else build_combined_email_preheader(sections),
         newsletter=newsletter or {"configured": False},
@@ -11720,6 +11818,15 @@ def main() -> None:
     no_email_ids = {c["region"]["id"] for c in regions if c["region"].get("email") is False}
     email_sections = [sec for sec in combined_email_sections if sec["region_url"].rstrip("/").rsplit("/", 1)[-1] not in no_email_ids]
     new_towns = [{"name": c["region"]["name"], "url": SITE_BASE_URL + c["region"]["id"] + "/?utm_source=email&utm_campaign=new_town"} for c in regions if c["region"]["id"] in no_email_ids]
+    try:  # item 665: titles that recur by history (weekly programmes whose feed lists one date)
+        today_local = now.astimezone(LOCAL_TZ).date()
+        title_history = update_title_history(json.loads(TITLE_HISTORY_PATH.read_text(encoding="utf-8")) if TITLE_HISTORY_PATH.exists() else {}, combined_email_sections, today_local)
+        TITLE_HISTORY_PATH.write_text(json.dumps(title_history, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        HISTORY_RECURRING.clear()
+        HISTORY_RECURRING.update(history_recurring(title_history, archive_title_dates(), today_local))
+        logger.info("Recurring by history: %d title(s)", len(HISTORY_RECURRING))
+    except (OSError, ValueError) as exc:
+        logger.warning("Title history skipped: %s", exc)
     combined_email_args = (email_sections, hub_weekend_date_range or "", now, newsletter)
     combined_email_extra = {
         "halloween": build_halloween_banner(trick_or_treat_entries, now),
