@@ -7964,7 +7964,7 @@ def _round_robin_attendable(sections: list[dict]) -> list[dict]:
 _OCCASION_WORDS = re.compile(
     r"\b(?:fest|festival|oktoberfest|fair|parade|market|concert|tree lighting|"
     r"trick[- ]or[- ]treat|carnival|celebration|halloween|harvest|holiday|"
-    r"fireworks|craft show|art show|block party|5k|fun run)\b",
+    r"fireworks|craft show|art show|block party|5k|fun run|kwanzaa|first day hikes?|new year['\u2019]?s day hikes?)\b",  # item 644
     re.I,
 )
 _ROUTINE_WORDS = re.compile(
@@ -8082,6 +8082,19 @@ def on_sale_subject(on_sale: list[dict] | None, now: datetime | None, count: int
     return f"{o['emoji']} {o['short']} go on sale {day}{tail}"
 
 
+def is_weekday_daytime(event: dict) -> bool:
+    """ROADMAP.md item 667: Monday - Friday, starting before 3 PM (most
+    readers are at work). A date-only event isn't."""
+    iso = event.get("date_iso") or ""
+    if len(iso) < 16 or iso[11:16] == "00:00":
+        return False
+    try:
+        start = datetime.fromisoformat(iso)
+    except ValueError:
+        return False
+    return start.weekday() < 5 and start.time() < time(15, 0)
+
+
 def build_combined_email_subject_line(sections: list[dict], now: datetime | None = None, top_picks: list[dict] | None = None, on_sale: list[dict] | None = None) -> str:
     """ROADMAP.md Phase 11 #105: one subject line for every region, since
     Buttondown's free-plan list has no per-region segmentation and every
@@ -8114,7 +8127,7 @@ def build_combined_email_subject_line(sections: list[dict], now: datetime | None
     # Item 222: lead with the most notable occasion, not whichever event
     # round-robin order puts first. sorted() is stable, so ties keep the
     # round-robin spread across towns.
-    ranked = sorted(attendable, key=_occasion_score, reverse=True)
+    ranked = sorted(attendable, key=lambda e: (not is_weekday_daytime(e), _occasion_score(e)), reverse=True)  # item 667
     # ROADMAP.md item 364: lead with the email's first "Don't miss" pick and
     # name a pick from a different town second; the occasion score only
     # orders what is left.
@@ -8123,8 +8136,10 @@ def build_combined_email_subject_line(sections: list[dict], now: datetime | None
     if top_picks and top_picks[0].get("_headliner"):  # item 524: the season's headliner leads the subject
         return headliner_subject(top_picks[0], len(attendable))
     if lead_first:
-        first = top_picks[0]
-        second = next((p for p in top_picks[1:] if p.get("pick_town") != first.get("pick_town")), None) or (top_picks[1] if len(top_picks) > 1 else None)
+        # Item 667: a weekday-morning or -afternoon pick doesn't lead the subject when an evening or weekend one can.
+        first = next((p for p in top_picks if not is_weekday_daytime(p)), top_picks[0])
+        rest = [p for p in top_picks if p is not first]
+        second = next((p for p in rest if p.get("pick_town") != first.get("pick_town")), None) or (rest[0] if rest else None)
         chosen = [p for p in (first, second) if p]
         keys = {(p.get("title"), p.get("url")) for p in chosen}
         ordered = chosen + [e for e in ranked if (e.get("title"), e.get("url")) not in keys]
@@ -9173,16 +9188,33 @@ def _pick_today(event: dict) -> date | None:
         return None
 
 
+# ROADMAP.md item 644: winter-break occasions, from the feeds only (nothing invented).
+KWANZAA_TITLE = re.compile(r"\bkwanzaa\b", re.IGNORECASE)
+FIRST_DAY_HIKE = re.compile(r"\bfirst day hikes?\b|\bnew year['\u2019]?s day (?:hike|walk)s?\b", re.IGNORECASE)
+
+
+def winter_break_occasion(event: dict, day: date | None) -> bool:
+    """Item 644: Kwanzaa (Dec 26 - Jan 1) and a First Day / New Year's Day hike
+    (Jan 1), on their own dates."""
+    if day is None:
+        return False
+    title = event.get("title") or ""
+    if KWANZAA_TITLE.search(title):
+        return (day.month, day.day) >= (12, 26) or (day.month, day.day) == (1, 1)
+    return bool(FIRST_DAY_HIKE.search(title)) and (day.month, day.day) == (1, 1)
+
+
 def is_headliner(event: dict, today: date | None = None) -> bool:
     """ROADMAP.md item 524: Nov 15 - Dec 24, the season's headliners (a tree
     lighting, a Santa visit, a holiday market, a confirmed seasonal event) lead
     "Don't miss". Never one that is sold out, cancelled or recurring weekly."""
     title = event.get("title") or ""
-    if today is not None and not (date(today.year, 11, 15) <= today <= date(today.year, 12, 24)):
+    occasion = winter_break_occasion(event, today)  # item 644
+    if today is not None and not occasion and not (date(today.year, 11, 15) <= today <= date(today.year, 12, 24)):
         return False
     if event.get("event_status") or event.get("sold_out") or _SOLD_OUT.search(f"{title} {event.get('detail') or ''}") or RECURRING_TITLE.search(title):
         return False
-    return bool(TREE_LIGHTING_TITLE.search(title) or MENORAH_TITLE.search(title) or SEASONAL_HEADLINER.search(title) or HOLIDAY_MARKET.search(title)
+    return bool(occasion or TREE_LIGHTING_TITLE.search(title) or MENORAH_TITLE.search(title) or SEASONAL_HEADLINER.search(title) or HOLIDAY_MARKET.search(title)
                 or any(n.lower() in title.lower() for n in HEADLINER_NAMES) or santa_reason(event))
 
 

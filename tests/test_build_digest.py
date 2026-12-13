@@ -9384,3 +9384,29 @@ def test_the_last_issue_before_christmas_says_so():
     walk = {"title": "Nature Walk", "date_iso": "2026-12-19T09:00:00", "url": "https://x/n", "attendable": True, "tags": ["kid_friendly", "outdoor", "free"]}
     blocks = [{"region_name": "Palatine", "pick_pool": [walk, gingerbread], "series": set()}]
     assert build_digest.pick_email_top_picks(blocks, min_towns=1, prefer_holiday=True)[0]["title"] == "Holiday Gingerbread Party"
+
+
+def test_a_weekday_morning_event_does_not_lead_the_subject():
+    """ROADMAP.md item 667."""
+    tots = {"title": "Friday Morning Puppet Show", "date_iso": "2026-12-11T09:30:00", "url": "https://x/p", "attendable": True, "tags": ["kid_friendly"]}
+    walk = {"title": "Snowflake Walk", "date_iso": "2026-12-12T13:00:00", "url": "https://x/w", "attendable": True, "tags": ["kid_friendly"]}
+    assert build_digest.is_weekday_daytime(tots) and not build_digest.is_weekday_daytime(walk)
+    assert not build_digest.is_weekday_daytime({"date_iso": "2026-12-11T19:00:00"}) and not build_digest.is_weekday_daytime({"date_iso": "2026-12-11"})
+    secs = [{"region_name": "Palatine", "weekend_events": [tots]}, {"region_name": "Wheeling", "weekend_events": [walk]}]
+    picks = [dict(tots, pick_town="Palatine"), dict(walk, pick_town="Wheeling")]
+    subject = build_digest.build_combined_email_subject_line(secs, datetime(2026, 12, 10, 2, tzinfo=timezone.utc), picks)
+    assert subject.startswith("Snowflake Walk")
+    assert build_digest.build_combined_email_subject_line(secs, datetime(2026, 12, 10, 2, tzinfo=timezone.utc)).startswith("Snowflake Walk")
+
+
+def test_kwanzaa_and_first_day_hikes_are_winter_break_occasions():
+    """ROADMAP.md item 644: from the feeds only; nothing changes without them."""
+    kwanzaa = {"title": "Kwanzaa Celebration", "date_iso": "2026-12-29T14:00:00", "url": "https://x/k", "attendable": True, "tags": ["kid_friendly"]}
+    hike = {"title": "First Day Hike at River Trail", "date_iso": "2027-01-01T10:00:00", "url": "https://x/h", "attendable": True, "tags": ["outdoor"]}
+    craft = {"title": "Snow Globe Crafts", "date_iso": "2026-12-29T11:00:00", "url": "https://x/c", "attendable": True, "tags": ["kid_friendly"]}
+    assert build_digest.is_headliner(kwanzaa, date(2026, 12, 29)) and build_digest.is_headliner(hike, date(2027, 1, 1))
+    assert not build_digest.is_headliner(dict(hike, date_iso="2027-01-09T10:00:00"), date(2027, 1, 9))
+    assert not build_digest.is_headliner(craft, date(2026, 12, 29))
+    blocks = [{"region_name": "Wheeling", "pick_pool": [craft, kwanzaa], "series": set()}]
+    assert build_digest.pick_email_top_picks(blocks, min_towns=1)[0]["title"] == "Kwanzaa Celebration"
+    assert build_digest._OCCASION_WORDS.search("Kwanzaa Celebration") and build_digest._OCCASION_WORDS.search("New Year's Day Hike")
