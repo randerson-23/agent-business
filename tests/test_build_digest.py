@@ -9342,3 +9342,45 @@ def test_sold_out_events_leave_the_email_and_say_so_on_the_site():
     page = build_digest.render_region_page({"region": REGION}, [{"section": "Library", "events": [dict(gb), dict(open_)]}],
                                            {"title": "Sponsor", "detail": "", "url": ""}, [], datetime(2026, 12, 15, tzinfo=timezone.utc))
     assert '<span class="status-chip">Sold out</span>' in page and "SOLD OUT" not in page
+
+
+def test_recurring_by_history_keeps_a_weekly_storytime_out_of_the_lead(tmp_path, monkeypatch):
+    """ROADMAP.md item 665, from the Dec 17 preview's subject."""
+    today = date(2026, 12, 13)
+    hist = build_digest.update_title_history({}, [], today)
+    for d in ("2026-12-04", "2026-12-11"):
+        hist = build_digest.update_title_history(hist, [{"region_name": "Palatine", "upcoming_events": [{"title": "Tales for Tots", "date_iso": d + "T09:30:00"}]}], today)
+    one_off = {"title": "Winter Wonderland Walk", "date_iso": "2026-12-19T13:00:00", "url": "https://x/w", "attendable": True, "tags": ["kid_friendly", "outdoor"]}
+    tots = {"title": "Tales for Tots", "date_iso": "2026-12-18T09:30:00", "url": "https://x/t", "attendable": True, "tags": ["kid_friendly"]}
+    hist = build_digest.update_title_history(hist, [{"region_name": "Palatine", "upcoming_events": [tots, one_off]}], today)
+    empty_cfg = tmp_path / "none.yaml"
+    rec = build_digest.history_recurring(hist, {}, today, empty_cfg)
+    assert "Palatine|tales for tots" in rec and not any("winter wonderland" in k for k in rec)
+    # The archive's calendar links count too, by title.
+    (tmp_path / "2026-12-03.html").write_text('<a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Story+Hour&amp;dates=20261204T093000">', encoding="utf-8")
+    assert build_digest.archive_title_dates(tmp_path) == {"story hour": {"2026-12-04"}}
+    # The config seeds what the site's own history already shows.
+    assert "Palatine|tales for tots" in build_digest.history_recurring({}, {}, today)
+    monkeypatch.setattr(build_digest, "HISTORY_RECURRING", {"Palatine|tales for tots"})
+    other = {"title": "Cocoa and Crafts", "date_iso": "2026-12-19T11:00:00", "url": "https://x/c", "attendable": True, "tags": ["kid_friendly"]}
+    secs = [{"region_name": "Palatine", "region_url": "https://x/palatine-60067/", "weekend_events": [tots, one_off], "upcoming_events": [], "evergreen": [], "sponsor": None},
+            {"region_name": "Wheeling", "region_url": "https://x/wheeling-60090/", "weekend_events": [other], "upcoming_events": [], "evergreen": [], "sponsor": None}]
+    html = build_digest.render_combined_email_digest(secs, "Dec 18–20", datetime(2026, 12, 10, 2, tzinfo=timezone.utc))
+    subject = re.search(r"<title>(.*?)</title>", html).group(1)
+    assert not subject.startswith("Tales for Tots") and "Tales for Tots" in html  # out of the lead, still in Palatine's list
+
+
+def test_the_last_issue_before_christmas_says_so():
+    """ROADMAP.md item 666."""
+    dec17 = datetime(2026, 12, 17, 2, tzinfo=timezone.utc)
+    last = {"text": "\U0001F385 Last chance for Santa: Woodfield, through Thu Dec 24", "url": "x"}
+    assert build_digest.last_weekend_before_christmas(dec17, last)
+    assert not build_digest.last_weekend_before_christmas(dec17, {"text": "\U0001F385 Santa this weekend: 2 visits", "url": "x"})
+    assert not build_digest.last_weekend_before_christmas(datetime(2026, 12, 10, 2, tzinfo=timezone.utc), last)
+    assert not build_digest.last_weekend_before_christmas(dec17, last, special_edition=True)
+    assert build_digest.christmas_week_subject(23, {"x": 1}) == "Last weekend before Christmas: Santa, lights & 23 things"
+    assert build_digest.christmas_week_subject(1) == "Last weekend before Christmas: Santa & 1 thing"
+    gingerbread = {"title": "Holiday Gingerbread Party", "date_iso": "2026-12-19T10:00:00", "url": "https://x/g", "attendable": True, "tags": ["kid_friendly"]}
+    walk = {"title": "Nature Walk", "date_iso": "2026-12-19T09:00:00", "url": "https://x/n", "attendable": True, "tags": ["kid_friendly", "outdoor", "free"]}
+    blocks = [{"region_name": "Palatine", "pick_pool": [walk, gingerbread], "series": set()}]
+    assert build_digest.pick_email_top_picks(blocks, min_towns=1, prefer_holiday=True)[0]["title"] == "Holiday Gingerbread Party"

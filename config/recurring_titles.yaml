@@ -1,0 +1,12 @@
+# ROADMAP.md item 665: weekly programmes whose feed lists only the next date, so
+# nothing in one build shows they recur. Each is kept out of the email subject's
+# lead and yields "Don't miss" to one-off events (items 141, 484); it stays in
+# its town's list. The build also learns these on its own from
+# data/title_history.json (3+ dates in six weeks); this file seeds what the
+# site's own history already shows.
+recurring:
+  # Village of Palatine calendar, Fridays 9:30 AM: on Palatine's page Nov 20,
+  # Nov 27, Dec 4 and Dec 11, 2026 (the site's own build history), and in the
+  # Dec 3 issue for Fri Dec 4.
+  - town: "Palatine"
+    title: "Tales for Tots"
