@@ -206,5 +206,14 @@
       "open_rate": 1.0,
       "click_rate": 0.0
     }
+  },
+  {
+    "timestamp": "2026-12-14T06:05:33.840258+00:00",
+    "subject": "Last weekend before Christmas: Santa, lights & 21 things",
+    "buttondown_id": "em_040h8kyzxn8kbrk6hds9gjg7ts",
+    "region": "combined",
+    "mode": "schedule",
+    "pre_send_subscriber_count": 1,
+    "publish_date": "2026-12-17T13:00:00Z"
   }
 ]
