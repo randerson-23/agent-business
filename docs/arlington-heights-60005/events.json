@@ -2,136 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-13T22:01:29+00:00",
-  "numberOfItems": 14,
+  "dateModified": "2026-12-14T06:02:21+00:00",
+  "numberOfItems": 4,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "A Christmas Carol - Main Stage",
-        "startDate": "2026-12-13",
-        "url": "https://withintenmiles.com/e/2026-12-13-a-christmas-carol-main-stage/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Metropolis Performing Arts Centre",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "111 W Campbell Street"
-          }
-        },
-        "sameAs": "https://www.metropolisarts.com/event/a-christmas-carol-main-stage/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Metropolis Performing Arts Centre",
-          "url": "https://www.metropolisarts.com"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-13-a-christmas-carol-main-stage.png",
-        "description": "Limited Performances, Full-Length Production Tickets: Regular $50, Students $26 Group Rate: Groups of 8 or more are eligible for a discount. Call 847.577.2121…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Finals Study Lounge",
-        "startDate": "2026-12-13T12:00:00-06:00",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-finals-study-lounge-2026-12-13",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/231081",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Finals Study Lounge Saturday, December 12, 12-5 p.m. Sunday, December 13, 12-6 p.m. Monday, December 14, 3-9 p.m. Tuesday, December 15, 3-9 p.m. Wednesday,…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Stay & Play",
-        "startDate": "2026-12-14",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-stay-play-2026-12-14",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/196155",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Explore hands-on activities with your little one and mingle with other caregivers during this special play group. Enjoy different play experiences at each…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Rescheduled: Social Worker in the Library",
-        "startDate": "2026-12-15",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-rescheduled-social-worker-in-the-library-2026-12-15",
-        "eventStatus": "https://schema.org/EventRescheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/241097",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "The Village of Arlington Heights Social Services team has regular office hours to assist individuals who have questions about services in Arlington Heights.…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Great Moments in Vinyl Gives You The Hits of the Holidays",
@@ -162,100 +38,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Backing Up Your Data with Google Drive and iCloud",
-        "startDate": "2026-12-16",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-backing-up-your-data-with-google-drive-and-icloud-2026-12-16",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/237791",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Learn about the different ways you can back up photos, videos, and more from your phone and/or computer for safe keeping. We will cover cloud storage options…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "Senior Center: Current Events",
-        "startDate": "2026-12-17",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-current-events-2026-12-17",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233862",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Discuss current topics. Register for the November / December current events sessions by calling 847-870-3712. Join us in person or via Zoom. We strive to host…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "item": {
-        "@type": "Event",
-        "name": "Senior Center: Travelogue",
-        "startDate": "2026-12-18",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-senior-center-travelogue-2026-12-18",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/233834",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Drop in and join us for a presentation about Hong Kong Live (50 minutes). Rich Godin presents on his past travel to Hong Kong. This program is held in person…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 9,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Family Gingerbread House Decorating",
@@ -285,38 +68,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
-      "item": {
-        "@type": "Event",
-        "name": "Beginning ESL",
-        "startDate": "2026-12-19",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-beginning-esl-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/239881",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Join other beginning-level adult English language learners to practice speaking, listening, and pronunciation. We strive to host inclusive, accessible events…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 11,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Winter Express Storytime Train",
@@ -346,95 +98,33 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 4,
       "item": {
         "@type": "Event",
-        "name": "Сторітайм українською | Ukrainian Language Storytime",
-        "startDate": "2026-12-20",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-ukrainian-language-storytime-2026-12-20",
+        "name": "The Second City's Nut-Cracking Holiday Revue",
+        "startDate": "2026-12-27T19:30:00-06:00",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-the-second-city-s-nut-cracking-holiday-revue-2026-12-27",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
+          "name": "Metropolis Performing Arts Centre",
           "address": {
             "@type": "PostalAddress",
             "addressCountry": "US",
             "addressLocality": "Arlington Heights",
             "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
+            "streetAddress": "111 W Campbell Street"
           }
         },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/226528",
+        "sameAs": "https://www.metropolisarts.com/event/the-second-city-nut-cracking-holiday-revue/",
         "organizer": {
           "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
+          "name": "Metropolis Performing Arts Centre",
+          "url": "https://www.metropolisarts.com"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Запрошуємо послухати оповідання та пісні українською мовою. Після заходу буде можливість погратися і поспілкуватися. Для дітей у віці від 2 років у супроводі…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 13,
-      "item": {
-        "@type": "Event",
-        "name": "LEGO Club",
-        "startDate": "2026-12-21",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-lego-club-2026-12-21",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/196159",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Calling all Master Builders! Toss those instructions aside and let your imagination soar. Make incredible models using LEGO bricks. Ages 4 and up. Caregiver…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 14,
-      "item": {
-        "@type": "Event",
-        "name": "Social Worker in the Library",
-        "startDate": "2026-12-22",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-social-worker-in-the-library-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights Memorial Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL",
-            "streetAddress": "500 N. Dunton Ave."
-          }
-        },
-        "sameAs": "https://www.ahml.info/scheduling/reservation/218156",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Arlington Heights Memorial Library",
-          "url": "https://www.ahml.info"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "The Village of Arlington Heights Social Services team has regular office hours to assist individuals who have questions about services in Arlington Heights.…"
+        "description": "Need something better than old reruns of Hallmark Movies? Want to see some real nutcrackers this holiday season?! Dash on through the snow (even though we…"
       }
     }
   ]
