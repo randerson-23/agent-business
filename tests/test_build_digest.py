@@ -9442,3 +9442,23 @@ def test_holiday_named_events_far_from_their_holiday_do_not_lead():
     line = build_digest.build_closures_email_line([{"region_name": "Mount Prospect", "region_url": "https://x/mp/",
         "closures": [{"title": "Library Closed at 5 p.m.", "source": "Mount Prospect Public Library — Events", "date": date(2026, 12, 31), "day_span": "Thu"}]}], datetime(2026, 12, 30, tzinfo=timezone.utc))
     assert line["text"] == "🔒 Mount Prospect library: closes at 5 p.m. Thu"
+
+
+def test_winter_break_pages_show_the_whole_break():
+    """ROADMAP.md item 671."""
+    hunt = {"title": "Holiday Hunt", "date_iso": "2026-12-21T16:30:00", "url": "https://x/h", "attendable": True, "tags": ["kid_friendly"]}
+    dance = {"title": "Not-Quite New Year's Dance Party", "date_iso": "2026-12-31T10:00:00", "url": "https://x/d", "attendable": True, "tags": ["kid_friendly"]}
+    board = {"title": "Board of Trustees Meeting", "date_iso": "2026-12-22T19:00:00", "url": "https://x/b", "attendable": True, "tags": []}
+    sold = {"title": "Cookie Decorating", "sold_out": True, "date_iso": "2026-12-22T10:00:00", "url": "https://x/c", "attendable": True, "tags": ["kid_friendly"]}
+    camp = {"title": "Winter Break Camp", "date_iso": "2026-12-28T09:00:00", "url": "https://x/camp", "attendable": True, "tags": ["kid_friendly"]}
+    days = [date(2026, 12, 21) + timedelta(days=i) for i in range(14)]
+    secs = build_digest.winter_break_day_sections([{"events": [hunt, dance, board, sold, camp]}], days, exclude=[camp])
+    assert [(sec["section"], [e["title"] for e in sec["events"]]) for sec in secs] == [
+        ("Mon Dec 21", ["Holiday Hunt"]), ("Thu Dec 31", ["Not-Quite New Year's Dance Party"])]
+    woodfield = {"town": "Schaumburg", "title": "Santa Photo Experience", "short_name": "Woodfield", "date": date(2026, 12, 20), "until": date(2026, 12, 24)}
+    box = build_digest.winter_break_answer_box("Arlington Heights", "arlington-heights-60005", [dance], [woodfield], True, [], [], date(2026, 12, 14))
+    labels = {l["label"]: l for l in box}
+    assert labels["Sledding and rinks"]["text"] == "Arlington Heights' sled hills and outdoor rinks"
+    assert labels["New Year's Eve"]["text"].startswith("Not-Quite New Year's Dance Party, Thu Dec 31") and labels["New Year's Eve"]["url"].endswith("/new-years-eve/")
+    assert labels["Santa"]["text"] == "Woodfield, through Thu Dec 24"
+    assert "Santa" not in {l["label"] for l in build_digest.winter_break_answer_box("Palatine", "palatine-60067", [], [woodfield], False, [], [], date(2026, 12, 26))}
