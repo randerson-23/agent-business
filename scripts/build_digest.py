@@ -9871,6 +9871,66 @@ def select_winter_break_events(blocks: list[dict], now: datetime, limit: int = 4
     return picked[:limit]
 
 
+WINTER_BREAK_PER_DAY = 8
+
+
+def winter_break_day_sections(blocks: list[dict], days: list[date], exclude: list[dict] | None = None) -> list[dict]:
+    """ROADMAP.md item 671: the town's family events on each remaining day of
+    the break, one section per day ("Mon Dec 21"), camps (listed above them)
+    left out. Kid- or family-tagged or family-relevant, attendable, in person,
+    not sold out or cancelled."""
+    wanted = set(days)
+    skip = {((e.get("title") or "").strip().lower(), e.get("date_iso")) for e in exclude or []}
+    by_day: dict[date, list[dict]] = {}
+    seen = set()
+    for block in blocks:
+        for e in block.get("events", []):
+            day = _event_day(e)
+            key = ((e.get("title") or "").strip().lower(), e.get("date_iso"))
+            if day not in wanted or key in skip or key in seen or not e.get("url"):
+                continue
+            if (not e.get("attendable", True) or e.get("online") or e.get("event_status") or is_sold_out(e)
+                    or e.get("registration_notice") or e.get("date_conflict")):
+                continue
+            if not ("kid_friendly" in (e.get("tags") or []) or family_relevance(e) > 0):
+                continue
+            seen.add(key)
+            by_day.setdefault(day, []).append(dict(e))
+    out = []
+    for day in sorted(by_day):
+        events = sorted(by_day[day], key=lambda e: (-family_relevance(e), e.get("date_iso") or ""))[:WINTER_BREAK_PER_DAY]
+        events.sort(key=lambda e: e.get("date_iso") or "")
+        out.append({"section": f"{day.strftime('%a %b')} {day.day}", "events": events})
+    return out
+
+
+def winter_break_answer_box(town: str, region_id: str, nye: list[dict], outside: list[dict], has_outdoors: bool,
+                            camps: list[dict], catalogues: list[dict], today: date) -> list[dict]:
+    """Item 671: quick lines above the days: sledding and rinks, Noon Year's
+    (the same entries as /new-years-eve/), Santa just outside through Dec 24,
+    and camps."""
+    lines = []
+    if has_outdoors:
+        owner = f"{town}'" if town.endswith("s") else f"{town}'s"
+        lines.append({"label": "Sledding and rinks", "text": f"{owner} sled hills and outdoor rinks", "url": f"{SITE_BASE_URL}{region_id}/winter-outdoors/"})
+    if nye:
+        first = nye[0]
+        when = _event_day(first)
+        label = f"{display_title(first['title'])}, {when.strftime('%a %b')} {when.day}" if when else display_title(first["title"])
+        more = f" (+{len(nye) - 1} more)" if len(nye) > 1 else ""
+        lines.append({"label": "New Year's Eve", "text": label + more, "url": SITE_BASE_URL + "new-years-eve/"})
+    santa = [o for o in outside if SANTA_TITLE.search(o.get("title") or "") and (o.get("until") or o["date"]) >= today]
+    if santa:
+        o = santa[0]
+        end = o.get("until") or o["date"]
+        lines.append({"label": "Santa", "text": f"{o.get('short_name') or o['town']}, through {end.strftime('%a %b')} {end.day}", "url": SITE_BASE_URL + "santa/"})
+    if camps:
+        lines.append({"label": "Camps", "text": f"{len(camps)} listed below", "url": None})
+    elif catalogues:
+        lines.append({"label": "Camps", "text": f"{catalogues[0].get('title') or 'Camp catalogue'}", "url": catalogues[0].get("url")})
+    return lines
+
+
 def winter_break_catalogues(evergreen: list[dict]) -> list[dict]:
     """Evergreen entries a region already carries that mention camps (park
     district camp catalogues), shown even when no dated camp is in the feeds."""
@@ -11670,25 +11730,29 @@ def main() -> None:
             (holiday_dir / "index.html").write_text(holiday_html, encoding="utf-8")
             logger.info("Wrote %s (%d event%s, %d listing%s)", holiday_dir / "index.html", len(holiday_events), "" if len(holiday_events) == 1 else "s", len(holiday_listings), "" if len(holiday_listings) == 1 else "s")
 
-        # ROADMAP.md item 259: the winter-break camps page, Nov 1 - Jan 4.
+        # ROADMAP.md item 259: the winter-break page, Nov 1 - Jan 4; item 671: the whole break, not just camps.
         winter_live = winter_break_season(now)
         if winter_live:
             winter_events = select_winter_break_events(blocks, now)
+            break_start, break_end = winter_break_window(now)
+            break_days = [break_start + timedelta(days=i) for i in range((break_end - break_start).days + 1)]
+            break_days = [d for d in break_days if d >= local_today]
             winter_sections = []
             if winter_events:
                 winter_sections.append({"section": "Camps and school-break programmes", "events": winter_events})
+            winter_sections += winter_break_day_sections(blocks, break_days, winter_events)
             catalogues = winter_break_catalogues(evergreen)
-            winter_html = render_region_page(
-                region_cfg,
-                winter_sections,
-                sponsor,
-                catalogues,
-                now,
-                heading=f"Winter Break Camps and Activities — {region['name']}",
-                subheading=f"Camps and things to do while school is out, December 21 – January 3 in {region['name']}.",
-                empty_message="No winter-break camps are listed in the town's calendars yet. We add them here as they are published; the park district's camp catalogue is linked below when it has one.",
+            nye_for_break = select_nye_events(blocks, local_today)  # item 446: the same entries as /new-years-eve/
+            winter_answer = winter_break_answer_box(
+                region["name"], region_id, nye_for_break, load_just_outside(local_today, TOWN_CENTRES),
+                bool(winter_outdoors_season(now) and prepare_winter_outdoors(region_cfg, blocks, local_today, live_status)),
+                winter_events, catalogues, local_today)
+            winter_kwargs = dict(
+                heading=f"Winter break {break_start.year} in {region['name']}: things to do with kids, Dec {break_start.day} \u2013 Jan {break_end.day}",
+                subheading=f"Library, park district and village events for kids and families each day of the break, then what's on nearby. Camps when they're posted.",
+                empty_message=f"Nothing dated for the break in {region['name']}{chr(39) if region['name'].endswith('s') else chr(39) + 's'} own calendars yet. The lines above and the nearby towns below have more; we add events as the calendars post them.",
                 nav_current="winter-break",
-                og_title=f"Winter break camps in {region['name']}, {now.year}"[:60],
+                og_title=f"Winter break {break_start.year} in {region['name']}: things to do"[:60],
                 canonical_suffix="winter-break/",
                 guides_url=guides_url,
                 directory_url=directory_url,
@@ -11697,12 +11761,19 @@ def main() -> None:
                 analytics=analytics,
                 days_off_sponsor=build_days_off_sponsor(sponsors_cfg, region_id, local_today, key="winter_break_sponsor"),
                 camp_links=winter_break_camp_links(region_cfg, catalogues),
-                nye_events=select_nye_events(blocks, local_today),  # item 446
+                nye_events=nye_for_break,
+                answer_box=winter_answer,
             )
+            winter_html = render_region_page(region_cfg, winter_sections, sponsor, catalogues, now, **winter_kwargs)
             winter_dir = region_dir / "winter-break"
             winter_dir.mkdir(parents=True, exist_ok=True)
             (winter_dir / "index.html").write_text(winter_html, encoding="utf-8")
-            logger.info("Wrote %s (%d event%s)", winter_dir / "index.html", len(winter_events), "" if len(winter_events) == 1 else "s")
+            winter_own = sum(len(sec["events"]) for sec in winter_sections)
+            nearby_jobs.append({"region_cfg": region_cfg, "blocks": winter_sections, "sponsor": sponsor, "kwargs": winter_kwargs, "slug": "winter-break",
+                                "path": winter_dir / "index.html", "name": region["name"], "lat": region.get("lat"), "lon": region.get("lon"),
+                                "own": winter_own + len(winter_answer), "days": set(break_days), "evergreen": catalogues})  # item 671: nearby over the break
+            logger.info("Wrote %s (%d camp%s, %d event%s over the break)", winter_dir / "index.html", len(winter_events), "" if len(winter_events) == 1 else "s",
+                        winter_own - len(winter_events), "" if winter_own - len(winter_events) == 1 else "s")
 
         # ROADMAP.md item 311: Winter outdoors, Dec 1 - Feb 28, for a town with configured data.
         winter_outdoors = prepare_winter_outdoors(region_cfg, blocks, local_today, live_status) if winter_outdoors_season(now) else None
@@ -11925,12 +11996,12 @@ def main() -> None:
             if job["own"] < THIN_PAGE_MIN:  # item 584: item 516's rule on town pages too
                 job["path"].write_text(apply_thin_page(job["path"].read_text(encoding="utf-8"), rel, job["own"], thin_paths), encoding="utf-8")
             continue
-        when = "this weekend" if job["slug"] == "this-weekend" else "today"
+        when = {"this-weekend": "this weekend", "winter-break": "over the break"}.get(job["slug"], "today")
         title = f"Quiet in {job['name']} {when}; here's what's on within ten miles" if job["own"] == 0 and not extras else f"Nearby {when}"
         blocks = ([{"section": f"Also in {job['name']} {when}", "events": extras}] if extras else []) + [b for b in job["blocks"] if b.get("events")]
         if nearby:
             blocks.append({"section": title, "events": nearby, "nearby": True})
-        html = render_region_page(job["region_cfg"], blocks, job["sponsor"], [], now, **job["kwargs"])
+        html = render_region_page(job["region_cfg"], blocks, job["sponsor"], job.get("evergreen") or [], now, **job["kwargs"])
         job["path"].write_text(apply_thin_page(html, rel, job["own"] + len(extras) + len(nearby), thin_paths), encoding="utf-8")
         if job["slug"] == "this-weekend" and job["name"] in summary_jobs:
             summary_path, args = summary_jobs[job["name"]]
