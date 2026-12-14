@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **674** (kid-friendly from ages, read properly; winter-break pages thin without it), then **652** (re-ranked up), **675**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**671**~~ **DONE** (2026-12-14; events chrome kept) (winter-break pages show the whole break; five of six open with "No winter-break camps"; **this week**), then ~~**669**~~ **WIRED** (2026-12-14; no 2026 page yet), ~~**672**~~ **DONE** (Breakaway only), **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**668**~~, ~~**670**~~ **DONE** (2026-12-14; the Dec 14 preview already listed Palatine's party: the pass read an earlier build) (the Dec 30 issue lists the New Year's events it has; Palatine's and AHML's parties are missed; **before Tue Dec 29**), **669**, **670**, then **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**665**~~, ~~**666**~~ **DONE** (2026-12-13) (recurring by history; a weekly storytime leads the Dec 17 subject; the last issue before Christmas says so), **before Wed Dec 16**; then ~~**667**~~ **DONE** (2026-12-13), **663**, **664**, **627**, **632**, ~~**644**~~ **DONE** (2026-12-13), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25220,6 +25221,55 @@ parents will search for this week and next: **winter break**.
      agreements for autonomous iteration*.
 
      Test: none (process); the bullet exists.
+
+
+#### Research pass 2026-12-14, evening (two-hundred-and-fourth pass)
+
+Today the build loop shipped 671: the winter-break pages are now titled
+*"Winter break 2026 in <town>: things to do with kids, Dec 21 – Jan 3"*
+and list the break by day with a nearby section. It also wired 669 and
+added Breakaway Basketball (672). The Dec 17 issue was scheduled at 06:05
+UTC Monday. Following 673, this pass read Mount Prospect's winter-break
+page from the 22:02 UTC build, after #561 merged at 14:01.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Mount Prospect's winter-break page, rebuilt (design/UX)** (`docs/mount-prospect-60056/winter-break/`, 22:02 UTC; `data/source_last_good/…mount-prospect-public-library-events.json`) | Much better: the RecPlex *"Holiday Hunt (Ages 3-12)"* on Dec 21, then nearby: Small Serendipity, Winter Nature Day and Palatine's Noon Year's Eve Party. But **only one Mount Prospect event** makes it. The library's own break programmes, such as ***"Sugar Cookie Decorating"*** (Dec 21), aren't tagged kid-friendly, and the same gap shows elsewhere: *"Ornament Workshop (All Ages)"* and Indian Trails' *"Super Saturday: Magician Bill Cook — Ages 5 and older with a caregiver"* carry no kid tag. Item 610 removed the generic *"ages \\d"* family signal (it had matched the revue's *"Recommended ages 16+"*), and nothing **age-aware** replaced it. | Winter-break pages and the email's family picks both select on `kid_friendly`. Losing the age signal thins exactly the pages parents search this fortnight. |
+| **Who ranks for this weekend across the region** (search for weekend things to do in Arlington Heights, Schaumburg and Palatine; Hoodline not found for these suburbs) | **Meet Chicago Northwest's *"Weekend events"*** page (chicagonorthwest.com/events/this-weekend) ranks at the top, then Patch calendars, Eventbrite, the Daily Herald, and Baird & Warner's *"Five things to do in the northern suburbs: Jan 2–4, 2026"*. Hoodline publishes nothing indexed for these towns. | The tourism bureau's weekend page is the regional competitor that actually ranks. Item 652 (its calendar as a source) is still open and should move up, and its weekend picks are a free weekly check on what the site misses. |
+
+**Re-ranked:** **652** (Meet Chicago Northwest's calendar) moves up, ahead
+of the P3s.
+
+#### P1 (new)
+
+674. **Kid-friendly from ages, read properly.** Build loop, in
+     `infer_tags`:
+
+     - Parse age phrases (*"Ages 3-12"*, *"ages 5 and older"*, *"grades
+       K–5"*, *"All Ages"*, *"families"*, *"with a caregiver"*,
+       *"children"*). Tag `kid_friendly` when the stated range starts at
+       12 or younger, or says *all ages* or *families*.
+     - Never from *"ages 13+"*, *"16+"*, *"18+"*, *"21+"* or *"adults"*
+       (keeping 610's fix).
+     - Add *decorating*, *storytime*, *craft* and *LEGO* as family signals
+       when no adult age is stated.
+
+     Tests: *"Ages 3-12"*, *"All Ages"* and *"Ages 5 and older with a
+     caregiver"* are kid-friendly; the revue's *"Recommended ages 16+"* is
+     not; *"Sugar Cookie Decorating"* with no adult age is.
+
+#### P2 (new)
+
+675. **A weekly coverage check against the region's top-ranking weekend
+     page.** Build loop: once a week, read Meet Chicago Northwest's
+     *"this weekend"* page (via 652's feed, or the page if it answers).
+     For events in the six towns, log any the site doesn't have to
+     `data/coverage_gaps.json`, with their organiser. An organiser missing
+     twice becomes a source candidate in item 535's list. Nothing is
+     listed from the bureau's page itself unless 652 adds it as a source.
+
+     Test: a fixture page with one known and one unknown Arlington Heights
+     event logs only the unknown one.
 
 
 ## Working agreements for autonomous iteration
