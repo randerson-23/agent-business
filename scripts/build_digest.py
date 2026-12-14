@@ -3109,7 +3109,7 @@ def santa_look_links(region_cfg: dict) -> list[dict]:
 
 # ROADMAP.md item 478: aggregator and roundup sites are never a source; an
 # organiser's own page (or, labelled, a news report) is.
-ROUNDUP_DOMAINS = ("mykidlist.com", "patch.com", "allevents.in", "eventbrite.com", "timeout.com", "macaronikid.com", "chicagoparent.com", "bringfido", "racemob.com", "runguides.com", "findtherun.com")
+ROUNDUP_DOMAINS = ("mykidlist.com", "patch.com", "dailyherald.com", "allevents.in", "eventbrite.com", "timeout.com", "macaronikid.com", "chicagoparent.com", "bringfido", "racemob.com", "runguides.com", "findtherun.com")
 JUST_OUTSIDE_MAX_MILES = 10
 
 
@@ -3656,6 +3656,15 @@ def select_nye_events(blocks: list[dict], today: date) -> list[dict]:
                 picked.append(dict(event))
     picked.sort(key=lambda e: e["date_iso"])
     return picked
+
+
+def nye_candidate_events(region_id: str, today: date) -> list[dict]:
+    """ROADMAP.md item 669: a confirmed `category: nye` seasonal candidate (the
+    Mount Prospect Downtown Merchants' daytime party) as an event for the town's
+    New Year's lists and the New Year's issue: only from the organiser's own
+    2026 page, never a roundup (item 535)."""
+    return [dict(e, attendable=True, tags=["kid_friendly"], detail=e.get("detail") or "")
+            for e in confirmed_candidate_events(load_seasonal_candidates(), region_id, "nye", today)]
 
 
 SENSORY_WINDOW_DAYS = 30
@@ -11484,7 +11493,7 @@ def main() -> None:
                 "region_lat": region.get("lat"),
                 "region_lon": region.get("lon"),
                 "weekend_events": weekend_events,
-                "upcoming_events": [e for b in blocks for e in b.get("events", []) if e.get("date_iso") and e.get("attendable", True)],  # item 470
+                "upcoming_events": [e for b in blocks for e in b.get("events", []) if e.get("date_iso") and e.get("attendable", True)] + nye_candidate_events(region_id, local_today),  # item 470; item 669
                 "evergreen": evergreen,
                 "sponsor": sponsor,
                 "days_off": region_days_off,
@@ -11690,7 +11699,7 @@ def main() -> None:
         give_events, give_volunteer = select_give_events(blocks, local_today)
         give_entries.append({"name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "links": santa_look_links(region_cfg), "drives": prepare_give_drives(region_id, give_cfg, local_today), "events": give_events, "volunteer": give_volunteer})
         warm_found += warm_prospects.collect_hosts([e for b in blocks for e in b.get("events", [])], region["name"])
-        nye_entries.append({"region_name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "events": select_nye_events(blocks, local_today)})
+        nye_entries.append({"region_name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "events": select_nye_events(blocks + [{"events": nye_candidate_events(region_id, local_today)}], local_today)})  # item 669
         sensory_entries.append({"region_name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "events": select_sensory_events(blocks, local_today) + sensory_candidates(region_id, local_today)})  # item 627
         santa_entries.append({"region_name": region["name"], "region_url": SITE_BASE_URL + region_id + "/", "tree": tree_lighting, "links": santa_look_links(region_cfg), "events": [dict(e, town=e.get("town") or region["name"], state=e.get("state") or region.get("state")) for e in select_santa_events(blocks, local_today, (region_cfg.get("tree_lighting") or {}).get("match") or ()) + confirmed_candidate_events(load_seasonal_candidates(), region_id, "santa", local_today)]})  # item 535
         # ROADMAP.md item 258: the town's holiday page - free events from its
@@ -11742,7 +11751,7 @@ def main() -> None:
                 winter_sections.append({"section": "Camps and school-break programmes", "events": winter_events})
             winter_sections += winter_break_day_sections(blocks, break_days, winter_events)
             catalogues = winter_break_catalogues(evergreen)
-            nye_for_break = select_nye_events(blocks, local_today)  # item 446: the same entries as /new-years-eve/
+            nye_for_break = select_nye_events(blocks + [{"events": nye_candidate_events(region_id, local_today)}], local_today)  # item 446: the same entries as /new-years-eve/
             winter_answer = winter_break_answer_box(
                 region["name"], region_id, nye_for_break, load_just_outside(local_today, TOWN_CENTRES),
                 bool(winter_outdoors_season(now) and prepare_winter_outdoors(region_cfg, blocks, local_today, live_status)),

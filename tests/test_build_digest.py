@@ -7724,7 +7724,7 @@ def test_past_hosts_are_warm_leads_with_their_reason_and_no_contacts(tmp_path):
     import warm_prospects as wp
     hosts = wp.load_past_hosts()
     assert {h["name"] for h in hosts} >= {"Berry Yo", "Golden Brunch"}
-    assert all(h["reason"] in ("santa_host_2025", "fair_organiser_2026", "holiday_attraction", "business_association", "winter_attraction", "santa_host_past") and "@" not in str(h) for h in hosts)
+    assert all(h["reason"] in ("santa_host_2025", "fair_organiser_2026", "holiday_attraction", "business_association", "winter_attraction", "santa_host_past", "camp_provider") and "@" not in str(h) for h in hosts)
     assert any(h["reason"] == "fair_organiser_2026" and h["name"] == "Fremd Viking Booster Club" for h in hosts)  # item 526
     bad = tmp_path / "p.yaml"
     bad.write_text('hosts:\n  - name: "Shop"\n    town: "x"\n    reason: r\n    event: "call 847-555-1234"\n', encoding="utf-8")
@@ -9462,3 +9462,30 @@ def test_winter_break_pages_show_the_whole_break():
     assert labels["New Year's Eve"]["text"].startswith("Not-Quite New Year's Dance Party, Thu Dec 31") and labels["New Year's Eve"]["url"].endswith("/new-years-eve/")
     assert labels["Santa"]["text"] == "Woodfield, through Thu Dec 24"
     assert "Santa" not in {l["label"] for l in build_digest.winter_break_answer_box("Palatine", "palatine-60067", [], [woodfield], False, [], [], date(2026, 12, 26))}
+
+
+def test_downtown_new_years_party_is_listed_only_from_a_2026_page(monkeypatch):
+    """ROADMAP.md item 669."""
+    today = date(2026, 12, 14)
+    assert build_digest.nye_candidate_events("mount-prospect-60056", today) == []  # confirmed: null today
+    cand = {"name": "Downtown Merchants New Year's Party", "organiser": "Mount Prospect Downtown Merchants Association",
+            "town": "mount-prospect-60056", "category": "nye",
+            "confirmed": {"date": "2026-12-30", "time": "11 AM", "place": "Station 34", "url": "https://example.org/nye-2026", "confirmed_via": "probe"}}
+    monkeypatch.setattr(build_digest, "load_seasonal_candidates", lambda: [cand])
+    events = build_digest.nye_candidate_events("mount-prospect-60056", today)
+    assert [e["title"] for e in events] == ["Downtown Merchants New Year's Party"] and events[0]["date_iso"] == "2026-12-30"
+    assert [e["title"] for e in build_digest.select_nye_events([{"events": events}], today)] == ["Downtown Merchants New Year's Party"]
+    block = build_digest.select_new_years_eve([{"region_name": "Mount Prospect", "upcoming_events": events}], datetime(2026, 12, 30, 1, tzinfo=timezone.utc))
+    assert block["events"] and block["events"][0]["tonight_when"].startswith("Today")
+    roundup = dict(cand, confirmed=dict(cand["confirmed"], url="https://www.dailyherald.com/x"))
+    monkeypatch.setattr(build_digest, "load_seasonal_candidates", lambda: [roundup])
+    assert build_digest.nye_candidate_events("mount-prospect-60056", today) == []
+
+
+def test_breakaway_basketball_is_a_camp_provider_prospect_without_contact_details():
+    """ROADMAP.md item 672."""
+    import warm_prospects
+    hosts = [h for h in warm_prospects.load_past_hosts() if h["name"] == "Breakaway Basketball"]
+    assert hosts and hosts[0]["reason"] == "camp_provider" and hosts[0]["note"] and "@" not in str(hosts[0])
+    text = "\n".join(warm_prospects.render_past_hosts(hosts))
+    assert "Camp providers" in text and "Pitch: Starter: 3 weeks" in text

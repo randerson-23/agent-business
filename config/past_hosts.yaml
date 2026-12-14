@@ -4,6 +4,15 @@
 # repository is public, so no people, emails or phone numbers. OUTREACH_PROSPECTS.md
 # lists them under Warm with `note`.
 hosts:
+  # ROADMAP.md item 672: winter-break camp provider, by business name only, from the
+  # mykidlist listing (a roundup: it sources the prospect, never a site listing).
+  # Clayground Art Studio (also named by research pass 203) had no listing found by
+  # search on 2026-12-14, so it isn't added.
+  - name: "Breakaway Basketball"
+    town: "Mount Prospect"
+    reason: camp_provider
+    event: "Winter break basketball camps at Lions Rec Center"
+    source: "https://mykidlist.com/?p=87416"
   - name: "GENEROC.I.T.Y. toy shop (C.I.T.Y. of Support)"
     town: "Arlington Heights"
     reason: santa_host_2025
@@ -55,6 +64,7 @@ hosts:
     source: "https://www.nicholassportsplex.com/public-skate"
 
 notes:
+  camp_provider: "Camp providers: pitch the Starter (three weekly spots) for the weeks before their next camp session."
   santa_host_2025: "Hosted Santa in 2025: offer the free founding Event Promo for 2026."
   holiday_attraction: "Seasonal attractions near the towns: offer a Weekly Spot at the launch rate for the December issues."
   fair_organiser_2026: "Holiday fair organisers: send OUTREACH_TEMPLATES.md section 14b two weeks before the fair, with the free founding Event Promo."
