@@ -3620,7 +3620,8 @@ def build_santa_email_line(sections: list[dict], now: datetime, outside: list[di
 
 
 # ROADMAP.md item 446: Noon Year's Eve and family New Year's Eve events, Dec 30 - Jan 1.
-NYE_TITLE = re.compile(r"\b(?:noon year|new year['\u2019]?s eve|almost new year|countdown|balloon drop)", re.IGNORECASE)
+NYE_TITLE = re.compile(r"\b(?:noon year|new year['\u2019]?s eve|almost new year|not[- ]quite new year|countdown|balloon drop|"
+                       r"new year['\u2019]?s? (?:party|dance|celebration|bash|jam))", re.IGNORECASE)  # item 668: AHML's "Not-Quite New Year's Dance Party"
 NYE_ADULT = re.compile(r"\b(?:21\+|adults? only|ages 21|cocktail|champagne toast|bar crawl|open bar)\b", re.IGNORECASE)
 
 
@@ -7835,7 +7836,7 @@ def _pick_preheader_titles(attendable_events: list[dict], limit: int = 2) -> lis
     "what is actually distinctive about this issue" question, just
     feeding the preheader instead.
     """
-    candidates = [e for e in attendable_events if not e.get("recurring")]
+    candidates = [e for e in attendable_events if not e.get("recurring") and not occasion_far(e)]  # item 670
     picked: list[str] = []
     for e in candidates:
         title = e["title"]
@@ -8617,6 +8618,8 @@ def is_pick_worthy(event: dict) -> bool:
     events stay on every list; they just never lead one."""
     if (event.get("sold_out") or _SOLD_OUT.search(f"{event.get('title') or ''} {event.get('detail') or ''}")):  # item 500
         return False
+    if occasion_far(event):  # item 670
+        return False
     if event.get("event_status"):  # item 504: never pick what isn't happening as listed
         return False
     if event.get("registration_notice") or is_registration_notice(event.get("title")):  # item 541
@@ -9201,7 +9204,40 @@ def winter_break_occasion(event: dict, day: date | None) -> bool:
     title = event.get("title") or ""
     if KWANZAA_TITLE.search(title):
         return (day.month, day.day) >= (12, 26) or (day.month, day.day) == (1, 1)
+    if NYE_TITLE.search(title) and not NYE_ADULT.search(f"{title} {event.get('detail') or ''}"):  # item 668: Dec 30 - Jan 1
+        return (day.month, day.day) in ((12, 30), (12, 31), (1, 1))
     return bool(FIRST_DAY_HIKE.search(title)) and (day.month, day.day) == (1, 1)
+
+
+# ROADMAP.md item 670: a holiday-named event dated far from its holiday (a "Lunar
+# New Year Party" four weeks early) stays in its town list but doesn't lead.
+LUNAR_NEW_YEAR = {2026: date(2026, 2, 17), 2027: date(2027, 2, 6), 2028: date(2028, 1, 26), 2029: date(2029, 2, 13), 2030: date(2030, 2, 3)}
+_DATED_OCCASIONS = (
+    (re.compile(r"\b(?:lunar new year|chinese new year|year of the)\b", re.IGNORECASE), lambda y: LUNAR_NEW_YEAR.get(y)),
+    (re.compile(r"\bchristmas\b", re.IGNORECASE), lambda y: date(y, 12, 25)),
+    (re.compile(r"\bhalloween\b", re.IGNORECASE), lambda y: date(y, 10, 31)),
+    (re.compile(r"\bvalentine", re.IGNORECASE), lambda y: date(y, 2, 14)),
+    (re.compile(r"\b(?:st\.?|saint) patrick", re.IGNORECASE), lambda y: date(y, 3, 17)),
+)
+OCCASION_FAR_DAYS = 21
+
+
+def occasion_far(event: dict) -> bool:
+    """Item 670: the title names a dated occasion and the event is more than
+    three weeks from it (in either direction, nearest year)."""
+    title = event.get("title") or ""
+    try:
+        day = datetime.fromisoformat((event.get("date_iso") or "")[:10]).date()
+    except ValueError:
+        return False
+    for pattern, when in _DATED_OCCASIONS:
+        if pattern.search(title):
+            dates = [d for d in (when(day.year - 1), when(day.year), when(day.year + 1)) if d]
+            if dates and min(abs((d - day).days) for d in dates) > OCCASION_FAR_DAYS:
+                logger.info("Occasion check: %r on %s is far from its holiday; kept out of the subject and Don't miss", title, day)
+                return True
+            return False
+    return False
 
 
 def is_headliner(event: dict, today: date | None = None) -> bool:
@@ -10250,6 +10286,7 @@ def text_friend_url() -> str:
 
 
 _PLAIN_CLOSED = re.compile(r"^\s*(?:[\w']+\s+){0,2}closed\b(?!\s+(?:early|at|until|from)\b)", re.IGNORECASE)
+_CLOSED_AT = re.compile(r"^\s*(?:[\w']+\s+){0,2}closed\s+(at|early|until|from)\b(.{0,40}?)\s*$", re.IGNORECASE)
 
 
 def closure_agency(source: str, town: str) -> str:
@@ -10279,7 +10316,10 @@ def build_closures_email_line(sections: list[dict], now: datetime) -> dict | Non
         for c in s.get("closures") or []:
             agency = closure_agency(c.get("source") or "", s["region_name"])  # item 612
             span = c.get("day_span") or c["date"].strftime("%a")
-            what = "closed" if agency != s["region_name"] and _PLAIN_CLOSED.search(c["title"]) else display_title(c["title"])[:60]
+            early = _CLOSED_AT.match(c["title"]) if agency != s["region_name"] else None  # item 670: "Library Closed at 5 p.m."
+            what = ("closed" if agency != s["region_name"] and _PLAIN_CLOSED.search(c["title"])
+                    else f"{'closes' if early.group(1).lower() in ('at', 'early') else 'closed'} {early.group(1).lower()}{early.group(2)}".strip() if early
+                    else display_title(c["title"])[:60])
             part = f"{agency}: {what} {span}"  # items 557, 566, 612
             if part not in parts:
                 parts.append(part)

@@ -5,16 +5,27 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import owner_issue as oi  # noqa: E402
+from datetime import date, datetime, timezone  # noqa: E402
+
+# These tests read the real ROADMAP.md, whose dated asks expire (item 621: step
+# 3, the Meta test, ends after Dec 13): they read it as of a fixed day.
+AS_OF = date(2026, 12, 5)
+
+
+class _FixedDatetime(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return datetime(2026, 12, 5, 12, tzinfo=timezone.utc)
 
 
 def test_steps_parse_from_the_real_roadmap():
-    steps = oi.parse_steps((ROOT / "ROADMAP.md").read_text(encoding="utf-8"))
+    steps = oi.parse_steps((ROOT / "ROADMAP.md").read_text(encoding="utf-8"), AS_OF)
     assert [s["n"] for s in steps] == [1, 2, 3, 4, 5]
     assert all(s["minutes"] > 0 for s in steps) and steps[0]["title"] == "Two secrets"
 
 
 def test_step_4_detected_from_config_and_step_2_first_under_20_subscribers():
-    steps = oi.parse_steps((ROOT / "ROADMAP.md").read_text(encoding="utf-8"))
+    steps = oi.parse_steps((ROOT / "ROADMAP.md").read_text(encoding="utf-8"), AS_OF)
     assert not oi.auto_done(4, {"owner_name": "", "mailing_address": ""}, {})
     assert oi.auto_done(4, {"owner_name": "R", "mailing_address": "PO Box 1"}, {})
     assert not oi.auto_done(1, {}, {"HAS_BING_KEY": "false", "HAS_GOATCOUNTER_TOKEN": "true"})
@@ -26,6 +37,7 @@ def test_step_4_detected_from_config_and_step_2_first_under_20_subscribers():
 
 
 def test_ticks_are_read_back_and_a_rerun_edits_the_same_issue(monkeypatch):
+    monkeypatch.setattr(oi, "datetime", _FixedDatetime)
     assert oi.ticked("- [x] Step 3: Meta\n- [ ] Step 5: x\n- [X] Step 2: y") == {2, 3}
     calls = []
 

@@ -9410,3 +9410,35 @@ def test_kwanzaa_and_first_day_hikes_are_winter_break_occasions():
     blocks = [{"region_name": "Wheeling", "pick_pool": [craft, kwanzaa], "series": set()}]
     assert build_digest.pick_email_top_picks(blocks, min_towns=1)[0]["title"] == "Kwanzaa Celebration"
     assert build_digest._OCCASION_WORDS.search("Kwanzaa Celebration") and build_digest._OCCASION_WORDS.search("New Year's Day Hike")
+
+
+def test_the_new_years_issue_lists_and_leads_with_its_new_years_parties():
+    """ROADMAP.md item 668."""
+    noon = {"title": "Noon Year's Eve Party", "date_iso": "2026-12-31T10:45:00", "url": "https://x/n", "attendable": True, "tags": ["kid_friendly"]}
+    dance = {"title": "Not-Quite New Year's Dance Party", "date_iso": "2026-12-31T10:00:00", "url": "https://x/d", "attendable": True, "tags": ["kid_friendly"]}
+    market = {"title": "Palatine Winter Farmers' Market", "date_iso": "2027-01-02T09:00:00", "url": "https://x/m", "attendable": True, "tags": ["kid_friendly", "free"]}
+    now = datetime(2026, 12, 30, 1, tzinfo=timezone.utc)
+    block = build_digest.select_new_years_eve([{"region_name": "Palatine", "upcoming_events": [noon, market]},
+                                               {"region_name": "Arlington Heights", "upcoming_events": [dance]}], now)
+    assert {e["title"] for e in block["events"]} == {"Noon Year's Eve Party", "Not-Quite New Year's Dance Party"} and block["empty_line"] is None
+    assert build_digest.is_headliner(dance, date(2026, 12, 31)) and not build_digest.is_headliner(dict(dance, date_iso="2027-01-09T10:00:00"), date(2027, 1, 9))
+    assert not build_digest.is_headliner({"title": "New Year's Eve Champagne Toast (21+)"}, date(2026, 12, 31))
+    picks = build_digest.pick_email_top_picks([{"region_name": "Palatine", "pick_pool": [market, noon], "series": set()},
+                                               {"region_name": "Arlington Heights", "pick_pool": [dance], "series": set()}])
+    assert len(picks) >= 2 and picks[0]["title"] != "Palatine Winter Farmers' Market"
+
+
+def test_holiday_named_events_far_from_their_holiday_do_not_lead():
+    """ROADMAP.md item 670."""
+    early = {"title": "Lunar New Year Party", "date_iso": "2027-01-09T14:00:00", "url": "https://x/l", "attendable": True, "tags": ["kid_friendly"]}
+    on_time = dict(early, date_iso="2027-02-06T14:00:00")
+    assert build_digest.occasion_far(early) and not build_digest.occasion_far(on_time)
+    assert not build_digest.is_pick_worthy(early)
+    assert not build_digest.occasion_far({"title": "Christmas Cookie Walk", "date_iso": "2026-12-12T10:00:00"})
+    assert build_digest.occasion_far({"title": "Christmas in July", "date_iso": "2027-07-25T10:00:00"})
+    walk = {"title": "Snowshoe Walk", "date_iso": "2027-01-09T10:00:00", "url": "https://x/s", "attendable": True, "tags": ["outdoor"]}
+    secs = [{"region_name": "Mount Prospect", "weekend_events": [early]}, {"region_name": "Palatine", "weekend_events": [walk]}]
+    assert not build_digest.build_combined_email_subject_line(secs, datetime(2027, 1, 7, 2, tzinfo=timezone.utc)).startswith("Lunar New Year")
+    line = build_digest.build_closures_email_line([{"region_name": "Mount Prospect", "region_url": "https://x/mp/",
+        "closures": [{"title": "Library Closed at 5 p.m.", "source": "Mount Prospect Public Library — Events", "date": date(2026, 12, 31), "day_span": "Thu"}]}], datetime(2026, 12, 30, tzinfo=timezone.utc))
+    assert line["text"] == "🔒 Mount Prospect library: closes at 5 p.m. Thu"
