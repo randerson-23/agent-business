@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **671** (winter-break pages show the whole break; five of six open with "No winter-break camps"; **this week**), then **669**, **672**, **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**668**~~, ~~**670**~~ **DONE** (2026-12-14; the Dec 14 preview already listed Palatine's party: the pass read an earlier build) (the Dec 30 issue lists the New Year's events it has; Palatine's and AHML's parties are missed; **before Tue Dec 29**), **669**, **670**, then **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**665**~~, ~~**666**~~ **DONE** (2026-12-13) (recurring by history; a weekly storytime leads the Dec 17 subject; the last issue before Christmas says so), **before Wed Dec 16**; then ~~**667**~~ **DONE** (2026-12-13), **663**, **664**, **627**, **632**, ~~**644**~~ **DONE** (2026-12-13), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**662**~~ **DONE** (2026-12-13; 663 adds each brand's source) (the shortlist's right ten with filled-in pitches; a church is row 1, CorePower isn't a franchise), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25162,7 +25163,68 @@ which New Year's Eve family events the towns are known for.
      subject; a Feb 6 one would; the closure line has no doubled word.
 
 
+#### Research pass 2026-12-14 (two-hundred-and-third pass)
+
+The build loop shipped 668 and 670. It noted that pass 202 read an earlier
+build of the Dec 30 preview, which already listed Palatine's party: a
+second stale read after pass 184's. A rule for that is below (673). The
+Dec 17 issue was scheduled on Monday under 641. This pass checks the pages
+parents will search for this week and next: **winter break**.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The towns' winter-break pages are near-empty (design/UX)** (`docs/<town>/winter-break/`, built Dec 14 06:02 UTC, all six in the sitemap) | Arlington Heights, Elk Grove Village, Mount Prospect, Palatine and Wheeling each open with ***"No winter-break camps are listed in the town's calendars yet"***. Four also say no Noon Year's party is posted. Des Plaines shows one card (*"School's Out Drop-in Craft"*). The pages only collect **camps** and Noon Year's Eve. The library programmes, skating, sledding, Woodfield's Santa and the nearby fill that the email's winter-break edition already gathers for Dec 23 – Jan 3 (22 ideas) never reach them. Each page still wears the events chrome and a generic sponsor box. | *"Things to do with kids over winter break in <town>"* is searched hardest between now and Jan 3. Six indexable pages that say *"nothing yet"* are the thin pages item 516 warns about, at the moment they could rank. |
+| **Who answers the winter-break search** (mykidlist's *"Winter break activities"* and its 2025–26 roundup; Mommy Poppins' Chicago holiday-break guide; Patch's *"10 Chicagoland events to keep kids busy"*; Daily Herald listings; Groupon's Arlington Heights kids' activities) | Regional roundups from 2025–26, nothing for the 2026–27 break in these towns yet. Mykidlist's listings name local businesses running break programmes: **Breakaway Basketball** (winter break camps at Lions Rec Center, Mount Prospect) and **Clayground Art Studio** (Mount Prospect clay classes and camps). Neither is in the prospect lists. *Clearbrook's lights at Arlington Park* turned up again, but item 527 already handles it (list only from clearbrook.org), and no 2026 page is indexed. | The query is open for 2026–27, and the site has the data to answer it town by town. Two more camp providers join item 576's and 640's list. |
+
+#### P1 (new)
+
+671. **Winter-break pages show the whole break, not just camps.** Build
+     loop, for `/<town>/winter-break/` from Dec 1 to Jan 3:
+
+     - Title and H1: *"Winter break 2026 in <town>: things to do with
+       kids, Dec 21 – Jan 3"*.
+     - List, by day, the town's kid- and family-tagged events in the break
+       window (the same selection the winter-break edition uses, item
+       633), then a *"Nearby"* section from item 581's fill. Add lines for
+       the town's winter-outdoors page (sledding, rinks), the Noon Year's
+       entries (from `/new-years-eve/`'s data, so the two always agree),
+       Woodfield's Santa through Dec 24, and camps when posted.
+     - Drop the events chrome as items 600 and 604 did. Keep the item 516
+       rule: noindex if the filled page has fewer than three entries.
+
+     Tests: Mount Prospect's page lists its library and park-district
+     events from Dec 21 to Jan 3 and the nearby fill; Arlington Heights'
+     shows AHML's *"Not-Quite New Year's Dance Party"*; no page says *"No
+     winter-break camps"* as its first line.
+
+#### P2 (new)
+
+672. **Two break-camp providers into the prospect list.** Add **Breakaway
+     Basketball** (winter-break camps at Lions Rec Center, Mount Prospect)
+     and **Clayground Art Studio** (Mount Prospect) to the warm list with
+     reason `"camp_provider"`, by business name only, sourced to the
+     mykidlist listings. List their camps on the site only from their own
+     pages (item 478).
+
+     Test: both appear in `OUTREACH_PROSPECTS.md` under camp providers,
+     with no contact details.
+
+#### P3 (new)
+
+673. **Working agreement: read a preview only after the latest merge.**
+     Before quoting a preview, the research loop checks that its *"Preview
+     built"* time is later than the newest merged PR touching
+     `scripts/` or `templates/`. If it isn't, it says so in the pass or
+     rebuilds locally. Passes 184 and 202 both reported faults a merged
+     fix had already cleared. Add this as a bullet under *Working
+     agreements for autonomous iteration*.
+
+     Test: none (process); the bullet exists.
+
+
 ## Working agreements for autonomous iteration
+
+- **Read a preview only after the latest merge (item 673).** Before quoting a preview, the research loop checks its *"Preview built"* time against the newest merged PR touching `scripts/` or `templates/`; if older, it says so or rebuilds locally.
 
 - **Confirm three blocked leads per research pass (item 554, from pass 161).** Each research pass takes up to three open candidates from `data/seasonal_candidates.json` whose first-party site blocks the runner, searches for the organiser's own page, and quotes any confirmed 2026 date, time and place (with the URL) in the pass for the build loop to add with `confirmed_via: search`. Roundups never count.
 
