@@ -8,7 +8,7 @@
 #   - name: "Holiday Hoopla"
 #     organiser: "Wheeling Park District"
 #     town: wheeling-60090
-#     category: santa          # santa | lights | menorah | fair | drive
+#     category: santa          # santa | lights | menorah | fair | drive | nye (item 669)
 #     organiser_url: "https://..."
 #     found_in: "https://..."  # the roundup; never shown, never a source
 #     confirmed:               # null until the organiser's own 2026 page says so
@@ -81,3 +81,15 @@ candidates:
 # Item 635 (2026-12-07): Faith in Place's winter indoor farmers' markets (once at First
 # United Methodist and Our Saviour's Lutheran, Arlington Heights; LocalHarvest, no year):
 # faithinplace.org/farmers-markets answered 404. None this season; not a candidate.
+  # ROADMAP.md item 669: Mount Prospect Downtown Merchants Association's daytime family
+  # New Year's party (Dec 30, 2025, at Station 34, two seatings, music, pizza and a
+  # midday balloon drop). No first-party 2026 page found by search on 2026-12-14; a
+  # family-events listing says it's on again "one day early" but gives no date or town.
+  - name: "Downtown Merchants New Year's Party"
+    organiser: "Mount Prospect Downtown Merchants Association"
+    town: mount-prospect-60056
+    category: nye
+    organiser_url: null  # the association's own site is not confirmed yet; never guessed
+    found_in: "https://www.dailyherald.com/20251222/entertainment/things-to-do-dec-26-to-jan-1-trans-siberian-orchestra-holiday-concerts-new-years-eve-events-an/"
+    warm_reason: business_association
+    confirmed: null
