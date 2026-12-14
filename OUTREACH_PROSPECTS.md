@@ -172,6 +172,28 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 | Napleton's Palatine Mazda | Palatine | FREE Trunk or Treat at Napleton's Palatine Mazda (2026-10-24) |
 | Napleton's Palatine Subaru | Palatine | FREE Trunk or Treat at Napleton's Palatine Subaru (2026-10-24) |
 
+### Camp providers
+
+Camp providers: pitch the Starter (three weekly spots) for the weeks before their next camp session.
+
+<details><summary>Pitch: Starter: 3 weeks (copy, fill the [brackets])</summary>
+
+```text
+Hi [Business],
+
+Families in [Town] plan their weekends from Within Ten, the free weekly guide to what's on within ten miles: [N] things to do there this week. [Your classes / your season] fit right next to them.
+
+The Starter is three Weekly Spots in a row: your name, two sentences and a link at the top of each Thursday issue, at 10% off the weekly rate. Three weeks is long enough to see which clicks it brings.
+
+Reply with the week you'd like to start, and I'll send the details.
+```
+
+</details>
+
+| Host | Town | Event |
+|---|---|---|
+| Breakaway Basketball | Mount Prospect | Winter break basketball camps at Lions Rec Center |
+
 ### Hosted Santa in 2025
 
 Hosted Santa in 2025: offer the free founding Event Promo for 2026.
@@ -284,6 +306,7 @@ Reply with the line you'd like, and I'll put it up.
 
 | Host | Town | Event |
 |---|---|---|
+| Mount Prospect Downtown Merchants Association | Mount Prospect | Downtown Merchants New Year's Party |
 | Downtown Palatine Business Association | Palatine | Shop Small Saturday, Sat Nov 28, 2026 (on its own homepage) |
 
 ### Winter attractions (rinks, indoor play)

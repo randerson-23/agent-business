@@ -4,7 +4,7 @@
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
   <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 45 configured sources.</description>
-  <lastBuildDate>Mon, 14 Dec 2026 14:01:34 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 22:02:28 +0000</lastBuildDate>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-14</link>
@@ -51,12 +51,12 @@
     <source url="https://indiantrails.libnet.info/event/17118983">Indian Trails Public Library — Events</source>
   </item>
   <item>
-    <title>Palatine: Open Tot Play</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-open-tot-play-2026-12-14</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-open-tot-play-2026-12-14</guid>
-    <description>Adult &amp; tot drop-in playtime https://www.palatine.il.us/calendar.aspx?EID=2303 Official listing: https://www.palatine.il.us/calendar.aspx?CID=14</description>
-    <pubDate>Mon, 14 Dec 2026 09:30:00 +0000</pubDate>
-    <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
+    <title>Palatine: Notice: Temporary Service Interruption</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-notice-temporary-service-interruption-2026-12-14</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-notice-temporary-service-interruption-2026-12-14</guid>
+    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=519</description>
+    <pubDate>Mon, 14 Dec 2026 10:07:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=519">Village of Palatine — News</source>
   </item>
   <item>
     <title>Des Plaines: Des Plaines Community Partners Meeting</title>
@@ -192,15 +192,6 @@
  For more information, please contact Oakton College at 847-635-1426 Official listing: https://desplaines.libnet.info/event/15801738</description>
     <pubDate>Tue, 15 Dec 2026 09:15:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/15801738">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: ICash - Do You Have Unclaimed Property?</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-icash-do-you-have-unclaimed-property-2026-12-15</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-icash-do-you-have-unclaimed-property-2026-12-15</guid>
-    <description>Tuesday, December 15 2026 10:00am - 1:00pm 
- A representative from the Illinois State Treasurer's Office will be in the library lobby assisting in looking up… Official listing: https://desplaines.libnet.info/event/14656083</description>
-    <pubDate>Tue, 15 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/14656083">Des Plaines Public Library — Events</source>
   </item>
   <item>
     <title>Elk Grove Village: Candy Land Playland</title>
@@ -448,6 +439,15 @@
  Earn service hours by making bookmarks for incarcerated youth! Materials will be provided. For teens in grades… Official listing: https://desplaines.libnet.info/event/17036425</description>
     <pubDate>Wed, 16 Dec 2026 16:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/17036425">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Test Fest!</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-test-fest-2026-12-16</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-test-fest-2026-12-16</guid>
+    <description>Wednesday, December 16 2026 4:00pm - 8:30pm 
+ Test Fest is back! Take a break from studying to enjoy snacks, pizza, and drinks in the High School Hub! Official listing: https://egvpl.libnet.info/event/17433897</description>
+    <pubDate>Wed, 16 Dec 2026 16:00:00 +0000</pubDate>
+    <source url="https://egvpl.libnet.info/event/17433897">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
