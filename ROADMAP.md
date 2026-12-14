@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **668** (the Dec 30 issue lists the New Year's events it has; Palatine's and AHML's parties are missed; **before Tue Dec 29**), **669**, **670**, then **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**668**~~, ~~**670**~~ **DONE** (2026-12-14; the Dec 14 preview already listed Palatine's party: the pass read an earlier build) (the Dec 30 issue lists the New Year's events it has; Palatine's and AHML's parties are missed; **before Tue Dec 29**), **669**, **670**, then **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**665**~~, ~~**666**~~ **DONE** (2026-12-13) (recurring by history; a weekly storytime leads the Dec 17 subject; the last issue before Christmas says so), **before Wed Dec 16**; then ~~**667**~~ **DONE** (2026-12-13), **663**, **664**, **627**, **632**, ~~**644**~~ **DONE** (2026-12-13), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**662**~~ **DONE** (2026-12-13; 663 adds each brand's source) (the shortlist's right ten with filled-in pitches; a church is row 1, CorePower isn't a franchise), then **627**, **632**, **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**659**~~ **DONE** (2026-12-12; also drops park-district pools and rec centres from the January rows) (January prospect rows actionable: franchises first with a required local budget, real websites, no "visit in person"), ~~**660**~~ **DONE** (2026-12-12; the owner issue has no outreach step to link it from yet), then **627**, ~~**632**~~ **DONE** (2026-12-12), **644** (before Dec 22), **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25119,7 +25119,7 @@ which New Year's Eve family events the towns are known for.
 
 #### P1 (new)
 
-668. **The New Year's issue lists the New Year's events it has.** Build
+668. **DONE (2026-12-14, build loop)** **The New Year's issue lists the New Year's events it has.** Build
      loop:
 
      - Fix `select_nye_events` so the email's *"Thursday: New Year's Eve"*
@@ -25150,7 +25150,7 @@ which New Year's Eve family events the towns are known for.
 
 #### P3 (new)
 
-670. **Holiday-named events far from their holiday don't lead.** When an
+670. **DONE (2026-12-14, build loop)** **Holiday-named events far from their holiday don't lead.** When an
      event's title names a dated occasion (*Lunar New Year*, *Christmas*,
      *Halloween*, *Valentine*, *St. Patrick's*) and its date is more than
      three weeks from that occasion, keep it in its town list but out of
