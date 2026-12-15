@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **652**, **675**, then **676** (spring-break edition, Mar 22–26 shared by the districts; by Feb 15), **677** (spring-break camps in sign-ups from January), **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**674**~~ **DONE** (2026-12-15) (kid-friendly from ages, read properly; winter-break pages thin without it), then **652** (re-ranked up), **675**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**671**~~ **DONE** (2026-12-14; events chrome kept) (winter-break pages show the whole break; five of six open with "No winter-break camps"; **this week**), then ~~**669**~~ **WIRED** (2026-12-14; no 2026 page yet), ~~**672**~~ **DONE** (Breakaway only), **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**668**~~, ~~**670**~~ **DONE** (2026-12-14; the Dec 14 preview already listed Palatine's party: the pass read an earlier build) (the Dec 30 issue lists the New Year's events it has; Palatine's and AHML's parties are missed; **before Tue Dec 29**), **669**, **670**, then **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25270,6 +25271,68 @@ of the P3s.
 
      Test: a fixture page with one known and one unknown Arlington Heights
      event logs only the unknown one.
+
+
+#### Research pass 2026-12-15 (two-hundred-and-fifth pass)
+
+The build loop shipped 674. Mount Prospect's winter-break page now
+carries the library's *"Sugar Cookie Decorating"* (Dec 21, 5 PM, South
+Branch), because age-aware tagging reads *"drop in… decorate"* as family.
+I checked this against the 06:01 UTC build, after the 06:00 merge, per
+item 673. The Dec 17 issue is scheduled. With winter break covered, this
+pass looks at the next one, which the roadmap has never mentioned:
+**spring break**.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Spring break 2027 is one shared week** (the site's own district feeds: Mount Prospect D57 *"Spring Break - No School"* Mon Mar 22; D211 *"Spring Break"* Mar 22; CCSD 15 *"No School \| Spring Break"* Mar 22; calendar aggregators calendarstates.com and educounty.net for Arlington Heights D25, **Mar 22–26, 2027**, and D214, *"Spring Break begins at close of classes"* Fri Mar 19, classes resume Mar 29) | The elementary districts in Arlington Heights, Mount Prospect and Palatine, and both high-school districts, break **the same week: Mon Mar 22 – Fri Mar 26, 2027**. D214 starts after classes Fri Mar 19. Three dates come from first-party feeds the build already reads; D25's and D214's come from aggregators, so they need the district's own calendar. `ROADMAP.md` has **no** spring-break item. | A synchronised break is the second-biggest *"what do we do with the kids"* week of the year, after winter break. The winter-break machinery (539, 633, 671) can be reused almost entirely, and spring-break camps are exactly what the February Featured camp product (575) sells. |
+| **When spring-break camp sign-ups open** (AHPD's winter/spring registration, Dec 1 residents, Dec 8 non-residents (item 605); park-district winter/spring guides; Northbrook PD's guide timing, early February) | Park-district **spring-break camps** are in the **winter/spring guides already open for registration** (AHPD since Dec 1). Private camps (Breakaway Basketball, Clayground, the camp-fair exhibitors) sell spring-break sessions from January. | The sign-ups block and Featured camp can carry spring break from January, months before the week itself. |
+
+#### P2 (new)
+
+676. **A spring-break edition, generalised from winter break.** Build
+     loop:
+
+     - Move the hard-coded winter-break window into a `school_breaks`
+       list derived from the district feeds (*"Spring Break"*, *"Winter
+       Break"*, *"No School | … Break"*): name, start, end, districts.
+       Confirm D25 and D214 from their own calendars before using their
+       dates.
+     - The issue delivered the Thursday before a break of four or more
+       weekdays shared by most districts becomes that break's edition,
+       like 539. For spring 2027 that's **Thu Mar 18**, covering Fri Mar
+       19 – Sun Mar 28. Its subject and hero say *"Spring break"*, it picks
+       across the whole window (633), and it carries the camps line.
+     - `/<town>/spring-break/` pages, built like 671 and live from Feb 15,
+       noindex until filled (516).
+
+     Tests: from the fixture feeds, `school_breaks` yields winter (Dec 21 –
+     Jan 1) and spring (Mar 22–26); a Mar 18 preview is a spring-break
+     edition; the winter-break edition is unchanged.
+
+677. **Spring-break camps in sign-ups and the Featured camp pitch.** Build
+     loop: add *"spring break camp"* and *"spring break program"* to the
+     registration-days matcher (460 and 636), so park-district spring-break
+     camp registrations reach *"Sign-ups this week and next"* from January.
+     Extend item 575's Featured camp copy and item 632's pitch to *"summer
+     and spring-break camps"*, and let the spot run from Feb 1 through
+     spring break as well as into June.
+
+     Test: a fixture *"Spring Break Camp — registration opens Jan 12"*
+     reaches the Jan 7 sign-ups block.
+
+#### P3 (new)
+
+678. **One-day school holidays from the same list.** From `school_breaks`
+     (676), also surface the spring's single no-school days shared by most
+     districts (e.g. MLK Day, Mon Jan 18, and Presidents' Day, Mon Feb 15,
+     2027, if the feeds list them) as a *"🏫 No school Monday for most
+     districts"* line in the issue before, with that day's family events
+     linked. The days-off line (560) already lists them by district; this
+     adds the shared-day hook.
+
+     Test: a fixture where four districts are off Mon Feb 15 yields the
+     line in the Feb 11 preview.
 
 
 ## Working agreements for autonomous iteration
