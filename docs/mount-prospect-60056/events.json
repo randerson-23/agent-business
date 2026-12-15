@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Mount Prospect — Within Ten",
-  "dateModified": "2026-12-15T05:15:00+00:00",
-  "numberOfItems": 12,
+  "dateModified": "2026-12-15T06:01:20+00:00",
+  "numberOfItems": 13,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -72,6 +72,37 @@
       "position": 3,
       "item": {
         "@type": "Event",
+        "name": "Meet the Board",
+        "startDate": "2026-12-15T18:00:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-meet-the-board-2026-12-15",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL",
+            "streetAddress": "125 S Emerson St"
+          }
+        },
+        "sameAs": "https://mppl.libnet.info/event/18109281",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Public Library",
+          "url": "https://mppl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Tuesday, December 15 2026 6:00pm - 7:00pm \n Drop by for cookies and an informal chat with a Mount Prospect Public Library Board member."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
         "name": "Holiday Concert: The Saddle Shoe Sisters",
         "startDate": "2026-12-15T19:00:00-06:00",
         "url": "https://withintenmiles.com/mount-prospect-60056/#ev-holiday-concert-the-saddle-shoe-sisters-2026-12-15",
@@ -100,7 +131,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "$1 Bingo Bonanza",
@@ -130,7 +161,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Minecraft Engineers",
@@ -161,7 +192,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Happy Holidays Storytime",
@@ -192,7 +223,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Career Coaching Appointment",
@@ -223,7 +254,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Teen Volunteering",
@@ -254,7 +285,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Holiday Hunt",
@@ -284,7 +315,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Sugar Cookie Decorating",
@@ -315,7 +346,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "MPPL Writers Group",
@@ -346,7 +377,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Movies @ MPPL: The Devil Wears Prada",

@@ -3,16 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 39 of 45 configured sources. 1 source is shown from its last update, up to 7 hours ago.</description>
-  <lastBuildDate>Tue, 15 Dec 2026 05:15:00 +0000</lastBuildDate>
-  <item>
-    <title>Palatine: Notice: Temporary Service Interruption</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-notice-temporary-service-interruption-2026-12-14</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-notice-temporary-service-interruption-2026-12-14</guid>
-    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=519</description>
-    <pubDate>Mon, 14 Dec 2026 10:07:00 +0000</pubDate>
-    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=519">Village of Palatine — News</source>
-  </item>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 41 of 45 configured sources.</description>
+  <lastBuildDate>Tue, 15 Dec 2026 06:01:20 +0000</lastBuildDate>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-15</link>
@@ -164,6 +156,15 @@
  Learn to shape, mold, and bake a polymer clay winter ornament and turn it into a keychain. No experience needed… Official listing: https://egvpl.libnet.info/event/17497622</description>
     <pubDate>Tue, 15 Dec 2026 18:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17497622">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Meet the Board</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-meet-the-board-2026-12-15</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-meet-the-board-2026-12-15</guid>
+    <description>Tuesday, December 15 2026 6:00pm - 7:00pm 
+ Drop by for cookies and an informal chat with a Mount Prospect Public Library Board member. Official listing: https://mppl.libnet.info/event/18109281</description>
+    <pubDate>Tue, 15 Dec 2026 18:00:00 +0000</pubDate>
+    <source url="https://mppl.libnet.info/event/18109281">Mount Prospect Public Library — Events</source>
   </item>
   <item>
     <title>Elk Grove Village: Bill the Baker</title>

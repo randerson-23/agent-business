@@ -31,11 +31,11 @@ I've been building a free weekly email of what's on this weekend in Mount Prospe
 ## If you're writing to someone in Palatine
 
 ```text
-I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Tales for Tots, Holiday Puzzle Palooza and St. Thomas of Villanova Fun, Free Family Christmas Event. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Tales for Tots, Palatine Winter Farmers' Market and St. Thomas of Villanova Fun, Free Family Christmas Event. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```
 
 ## If you're writing to someone in Wheeling
 
 ```text
-I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: What’s On The Menu? and Winter Wildlife Walk. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Holiday Cookie Decorating | At the Branch, Super Saturday: Magician Bill Cook and What’s On The Menu?. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
 ```

@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Wheeling — Within Ten",
-  "dateModified": "2026-12-15T05:15:00+00:00",
-  "numberOfItems": 21,
+  "dateModified": "2026-12-15T06:01:20+00:00",
+  "numberOfItems": 22,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -647,6 +647,37 @@
         },
         "image": "https://withintenmiles.com/og/wheeling-60090.png",
         "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Drop in for family fun nature activities including pinecone bird feeders, walking sticks and…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "item": {
+        "@type": "Event",
+        "name": "Craftapalooza",
+        "startDate": "2026-12-28T15:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-craftapalooza-2026-12-28",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17138842",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Monday, December 28 2026 3:00pm - 3:45pm \n Get crafty and creative with this hodgepodge event. There will be an assortment of crafts available to choose from.…"
       }
     }
   ]
