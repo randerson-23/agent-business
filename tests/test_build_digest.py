@@ -9489,3 +9489,20 @@ def test_breakaway_basketball_is_a_camp_provider_prospect_without_contact_detail
     assert hosts and hosts[0]["reason"] == "camp_provider" and hosts[0]["note"] and "@" not in str(hosts[0])
     text = "\n".join(warm_prospects.render_past_hosts(hosts))
     assert "Camp providers" in text and "Pitch: Starter: 3 weeks" in text
+
+
+def test_spring_break_camp_registrations_reach_january_signups():
+    """ROADMAP.md item 677: the registration matcher has no camp-season filter,
+    so a spring-break camp's opening reaches "Sign-ups this week and next"."""
+    camp = {"title": "Spring Break Camp", "date_iso": "2027-03-22T09:00:00", "url": "https://x/sb", "attendable": True,
+            "detail": "Full-day camp for grades K-5. Registration opens Jan 12."}
+    notice = {"title": "Spring Break Program — registration opens", "date_iso": "2027-01-11T09:00:00", "url": "https://x/sbp",
+              "attendable": True, "registration_notice": True}
+    from tagging import parse_registration_opens
+    camp["registration_opens"] = parse_registration_opens(camp["detail"], date(2027, 3, 22)).isoformat()  # as the fetch sets it
+    assert camp["registration_opens"] == "2027-01-12"
+    blocks = [{"section": "Park District", "events": [camp, notice]}]
+    today = date(2027, 1, 7)
+    build_digest.annotate_registration(blocks, today)
+    lines = build_digest.build_signups_opening(blocks, today)
+    assert any("Spring Break Camp" in (l.get("title") or "") for l in lines), lines
