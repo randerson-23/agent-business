@@ -4,7 +4,7 @@
       "url": "https://withintenmiles.com/f3b7799bed06aac4295ec9134d53b014.txt",
       "purpose": "IndexNow key file on the live domain - still served and still equal to the key?",
       "item": 224,
-      "probed_at": "2026-12-15T14:10:52+00:00",
+      "probed_at": "2026-12-15T14:20:21+00:00",
       "status": 200,
       "final_url": "https://withintenmiles.com/f3b7799bed06aac4295ec9134d53b014.txt",
       "content_type": "text/plain; charset=utf-8",
@@ -22,7 +22,7 @@
       "url": "https://www.ahpd.org/parks/",
       "purpose": "Arlington Heights Park District - park list; does Pioneer Park's page give its street address?",
       "item": 376,
-      "probed_at": "2026-12-15T14:10:52+00:00",
+      "probed_at": "2026-12-15T14:20:22+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/parks/",
       "content_type": "text/html; charset=UTF-8",
@@ -95,7 +95,7 @@
       "url": "https://events.harpercollege.edu/api/2/events?days=60&pp=100",
       "purpose": "Harper College (Localist) - venue ids, venue names and event types in use",
       "item": 286,
-      "probed_at": "2026-12-15T14:10:52+00:00",
+      "probed_at": "2026-12-15T14:20:22+00:00",
       "status": 200,
       "final_url": "https://events.harpercollege.edu/api/2/events?days=60&pp=100",
       "content_type": "application/json; charset=utf-8",
@@ -331,11 +331,11 @@
       "url": "https://www.sd25.org/calendar",
       "purpose": "Arlington Heights District 25 - does the calendar page list no-school dates in the HTML?",
       "item": 300,
-      "probed_at": "2026-12-15T14:10:54+00:00",
+      "probed_at": "2026-12-15T14:20:23+00:00",
       "status": 403,
       "final_url": "https://www.sd25.org/calendar",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5402,
+      "bytes": 5393,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -349,29 +349,127 @@
       "url": "https://ccsd21.org/parent-resources/calendars/",
       "purpose": "Wheeling CCSD 21 - does the calendars page link a 2026-27 calendar and list no-school dates?",
       "item": 300,
-      "probed_at": "2026-12-15T14:10:55+00:00",
-      "status": 403,
+      "probed_at": "2026-12-15T14:20:23+00:00",
+      "status": 200,
       "final_url": "https://ccsd21.org/parent-resources/calendars/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 8234,
-      "title": "Access denied | ccsd21.org used Cloudflare to restrict access | ccsd21.org | Cloudflare",
-      "feed_links": [],
-      "calendar_links": [],
+      "bytes": 76355,
+      "title": "CCSD21 - Calendars",
+      "feed_links": [
+        {
+          "href": "https://ccsd21.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fccsd21.org%2Fparent-resources%2Fcalendars%2F",
+          "type": "application/json+oembed",
+          "title": "oEmbed (JSON)"
+        },
+        {
+          "href": "https://ccsd21.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fccsd21.org%2Fparent-resources%2Fcalendars%2F&format=xml",
+          "type": "text/xml+oembed",
+          "title": "oEmbed (XML)"
+        },
+        {
+          "href": "https://ccsd21.org/wp-json/wp/v2/pages/1759",
+          "type": "application/json",
+          "title": "JSON"
+        }
+      ],
+      "calendar_links": [
+        "https://www.parentsquare.com/feeds/34098112"
+      ],
       "pattern_matches": {
         "(?i)no school[^<]{0,80}": [],
-        "(?i)2026[-–/ ]?(?:20)?27[^<]{0,60}": []
+        "(?i)2026[-–/ ]?(?:20)?27[^<]{0,60}": [
+          {
+            "match": "2026-2027 School Year English Español Русский Україн ська &nbsp;\" />\n",
+            "context": "ars. CCSD 21 Google Calendar (events and activities) &nbsp; 2026-2027 School Year English Español Русский Україн ська &nbsp;\" /> <meta property=\"og:url\" content=\"https://ccsd21.org/parent-"
+          },
+          {
+            "match": "2026-2027 School Year",
+            "context": "ts and activities)</li> </ul> <hr> <p>&nbsp;</p> <p><strong>2026-2027 School Year</strong></p> <ul> <li><a href=\"https://ccsd21.org/wp-conten"
+          },
+          {
+            "match": "2026-2027-Academic-Calendar-ENG.pdf\">",
+            "context": "href=\"https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-ENG.pdf\"><strong>English</strong></a></li> <li><a href=\"https://ccsd2"
+          },
+          {
+            "match": "2026-2027-Academic-Calendar-SPA_FINAL.pdf\">",
+            "context": "href=\"https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-SPA_FINAL.pdf\"><strong>Español</strong></a></li> <li><a href=\"https://ccsd2"
+          },
+          {
+            "match": "2026-2027-Academic-Calendar-RUS_NEW.pdf\">",
+            "context": "href=\"https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-RUS_NEW.pdf\"><strong>Русский</strong></a></li> <li><strong><a href=\"https"
+          },
+          {
+            "match": "2026-2027-Academic-Calendar-UKR_NEW.pdf\">Україн ська",
+            "context": "href=\"https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-UKR_NEW.pdf\">Україн ська</a></strong></li> </ul> <hr> <p>&nbsp;</p> <div class=\""
+          }
+        ]
       },
-      "followed": null
+      "followed": {
+        "url": "https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-ENG.pdf",
+        "purpose": "",
+        "item": null,
+        "probed_at": "2026-12-15T14:20:23+00:00",
+        "status": 200,
+        "final_url": "https://ccsd21.org/wp-content/uploads/2026/08/Amended-2026-2027-Academic-Calendar-ENG.pdf",
+        "content_type": "application/pdf",
+        "bytes": 292323,
+        "pattern_matches": {
+          "(?i)no school[^<]{0,80}": [
+            {
+              "match": "No School\\))\n/Pg 10 0 R\n/K [337]\n>>\nendobj\n570 0 obj\n",
+              "context": "9 0 obj << /Type /StructElem /S /P /P 230 0 R /E (Holiday \\(No School\\)) /Pg 10 0 R /K [337] >> endobj 570 0 obj << /Type /StructElem /S /P /P 230 0 R /E (Institute Day \\(No"
+            },
+            {
+              "match": "No School\\))\n/Pg 10 0 R\n/K [338]\n>>\nendobj\n571 0 obj\n",
+              "context": "j << /Type /StructElem /S /P /P 230 0 R /E (Institute Day \\(No School\\)) /Pg 10 0 R /K [338] >> endobj 571 0 obj << /Type /StructElem /S /P /P 230 0 R /E (School Improvement"
+            },
+            {
+              "match": "No School for K-B No School for K-A)\n/E (No School for K-B No School for K-A)\n/Pg 11 0 R\n",
+              "context": "endobj 685 0 obj << /Type /StructElem /S /H4 /P 231 0 R /T (No School for K-B No School for K-A) /E (No School for K-B No School for K-A) /Pg 11 0 R /K [6] >> endobj 686 0 obj << /Type /StructElem /S /H4 /P 23"
+            },
+            {
+              "match": "No School for K-B No School for K-A)\n/Dest [11 0 R /Fit]\n/Parent 1381 0 R\n/Prev 1404 0 R\n",
+              "context": "ent 1381 0 R /Next 1405 0 R >> endobj 1405 0 obj << /Title (No School for K-B No School for K-A) /Dest [11 0 R /Fit] /Parent 1381 0 R /Prev 1404 0 R >> endobj 1406 0 obj << /Title (Labor Day Yom Kippur School"
+            }
+          ],
+          "(?i)2026[-–/ ]?(?:20)?27[^<]{0,60}": [
+            {
+              "match": "2026-2027 Academic Calendar \\(ENG\\))\n/Creator (Canva)\n/Producer (Canv",
+              "context": "/OutputIntents [8 0 R] >> endobj 9 0 obj << /Title (Amended 2026-2027 Academic Calendar \\(ENG\\)) /Creator (Canva) /Producer (Canva) /CreationDate (D:20260820201651+00'00') /ModDate (D:20260"
+            },
+            {
+              "match": "2026-2027 Academic Calendar (ENG)",
+              "context": "<rdf:Alt> <rdf:li xml:lang=\"x-default\">Amended 2026-2027 Academic Calendar (ENG)</rdf:li> <rdf:li xml:lang=\"en\">Amended 2026-2027 Ac"
+            },
+            {
+              "match": "2026-2027 ACADEMIC CALENDAR)\n/E (2026-2027 ACADEMIC CALENDAR)\n/Pg 10 ",
+              "context": "endobj 234 0 obj << /Type /StructElem /S /H2 /P 230 0 R /T (2026-2027 ACADEMIC CALENDAR) /E (2026-2027 ACADEMIC CALENDAR) /Pg 10 0 R /K [2] >> endobj 235 0 obj << /Type /StructElem /S /P /P"
+            },
+            {
+              "match": "2026-2027 ACADEMIC CALENDAR)\n/E (2026-2027 ACADEMIC CALENDAR)\n/Pg 11 ",
+              "context": "endobj 679 0 obj << /Type /StructElem /S /H2 /P 231 0 R /T (2026-2027 ACADEMIC CALENDAR) /E (2026-2027 ACADEMIC CALENDAR) /Pg 11 0 R /K [0] >> endobj 680 0 obj << /Type /StructElem /S /H1 /"
+            },
+            {
+              "match": "2026-2027 ACADEMIC CALENDAR)\n/Dest [10 0 R /Fit]\n/Parent 15 0 R\n/Firs",
+              "context": "0 R /A [1375 0 R 0] /K [57] >> endobj 735 0 obj << /Title (2026-2027 ACADEMIC CALENDAR) /Dest [10 0 R /Fit] /Parent 15 0 R /First 1376 0 R /Last 1377 0 R /Count -2 /Next 1378 0 R >> endobj"
+            },
+            {
+              "match": "2026-2027 ACADEMIC CALENDAR)\n/Dest [11 0 R /Fit]\n/Parent 15 0 R\n/Prev",
+              "context": "0 R /Count -2 /Next 1378 0 R >> endobj 736 0 obj << /Title (2026-2027 ACADEMIC CALENDAR) /Dest [11 0 R /Fit] /Parent 15 0 R /Prev 1379 0 R >> endobj 737 0 obj << /Title (AUGUST 2026) /Dest"
+            }
+          ]
+        }
+      }
     },
     {
       "url": "https://www.d62.org/calendars",
       "purpose": "Des Plaines District 62 - official 2026-27 calendar",
       "item": 300,
-      "probed_at": "2026-12-15T14:10:55+00:00",
+      "probed_at": "2026-12-15T14:20:23+00:00",
       "status": 403,
       "final_url": "https://www.d62.org/calendars",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5408,
+      "bytes": 5391,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -385,7 +483,7 @@
       "url": "https://www.d214.org/calendar",
       "purpose": "High School District 214 - official 2026-27 calendar",
       "item": 300,
-      "probed_at": "2026-12-15T14:10:55+00:00",
+      "probed_at": "2026-12-15T14:20:23+00:00",
       "status": 404,
       "final_url": "https://www.d214.org/calendar",
       "content_type": "text/html;charset=utf-8",
@@ -428,7 +526,7 @@
       "url": "https://www.mountprospect.org/",
       "purpose": "Village of Mount Prospect - home page; a 2026 tree-lighting notice",
       "item": 427,
-      "probed_at": "2026-12-15T14:10:56+00:00",
+      "probed_at": "2026-12-15T14:20:24+00:00",
       "status": 200,
       "final_url": "https://www.mountprospect.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -446,7 +544,7 @@
         "url": "https://www.mountprospect.org/services/tree_care.php",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:10:56+00:00",
+        "probed_at": "2026-12-15T14:20:24+00:00",
         "status": 200,
         "final_url": "https://www.mountprospect.org/services/tree_care.php",
         "content_type": "text/html; charset=UTF-8",
@@ -466,7 +564,7 @@
       "url": "https://mpdowntown.com/events/",
       "purpose": "Downtown Mount Prospect - events page; tree lighting or Christkindlmarket dates",
       "item": 427,
-      "probed_at": "2026-12-15T14:10:57+00:00",
+      "probed_at": "2026-12-15T14:20:24+00:00",
       "status": 200,
       "final_url": "https://mpdowntown.com/events/",
       "content_type": "text/html; charset=UTF-8",
@@ -508,7 +606,7 @@
       "url": "https://www.wheelingil.gov/",
       "purpose": "Village of Wheeling - home page; Lights Around Wheeling or a tree-lighting notice",
       "item": 427,
-      "probed_at": "2026-12-15T14:10:59+00:00",
+      "probed_at": "2026-12-15T14:20:27+00:00",
       "status": 200,
       "final_url": "https://www.wheelingil.gov/",
       "content_type": "text/html; charset=utf-8",
@@ -536,11 +634,11 @@
       "url": "https://www.desplainesil.gov/",
       "purpose": "City of Des Plaines - home page; a 2026 tree-lighting or holiday-event notice (also item 367)",
       "item": 427,
-      "probed_at": "2026-12-15T14:11:00+00:00",
+      "probed_at": "2026-12-15T14:20:28+00:00",
       "status": 200,
       "final_url": "https://www.desplainesil.gov/Home",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 278386,
+      "bytes": 280196,
       "title": "Home | City of Des Plaines, IL",
       "feed_links": [],
       "calendar_links": [
@@ -600,11 +698,11 @@
         "url": "https://www.desplainesil.gov/Departments/Public-Works-and-Engineering/Street-Maintenance",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:00+00:00",
+        "probed_at": "2026-12-15T14:20:30+00:00",
         "status": 200,
         "final_url": "https://www.desplainesil.gov/Departments/Public-Works-and-Engineering/Street-Maintenance",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 77436,
+        "bytes": 77441,
         "title": "Street Maintenance | City of Des Plaines, IL",
         "feed_links": [],
         "calendar_links": [
@@ -620,11 +718,11 @@
       "url": "https://www.desplainesil.gov/Departments/Media-Services/Events/Tree-Lighting-and-Winter-Fair",
       "purpose": "City of Des Plaines - Holiday Tree Lighting and Winter Fair page, the 2026 date, time and place",
       "item": 427,
-      "probed_at": "2026-12-15T14:11:01+00:00",
+      "probed_at": "2026-12-15T14:20:31+00:00",
       "status": 200,
       "final_url": "https://www.desplainesil.gov/Departments/Media-Services/Events/Tree-Lighting-and-Winter-Fair",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 78370,
+      "bytes": 78371,
       "title": "Holiday Tree Lighting and Winter Fair | City of Des Plaines, IL",
       "feed_links": [],
       "calendar_links": [
@@ -682,7 +780,7 @@
       "url": "https://www.rtpd.org/",
       "purpose": "River Trails Park District - home page; an events calendar, a camp page, an ICS/webcal feed",
       "item": 439,
-      "probed_at": "2026-12-15T14:11:01+00:00",
+      "probed_at": "2026-12-15T14:20:32+00:00",
       "status": 200,
       "final_url": "https://www.rtpd.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -771,7 +869,7 @@
         "url": "https://www.rtpd.org/programs/athletics/youth-leagues-classes/sports-camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:01+00:00",
+        "probed_at": "2026-12-15T14:20:33+00:00",
         "status": 200,
         "final_url": "https://www.rtpd.org/programs/athletics/youth-leagues-classes/sports-camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -906,7 +1004,7 @@
       "url": "https://www.mppd.org/",
       "purpose": "Mount Prospect Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-15T14:11:02+00:00",
+      "probed_at": "2026-12-15T14:20:33+00:00",
       "status": 200,
       "final_url": "https://www.mppd.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -958,7 +1056,7 @@
         "url": "https://www.mppd.org/summer-camp/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:02+00:00",
+        "probed_at": "2026-12-15T14:20:33+00:00",
         "status": 200,
         "final_url": "https://www.mppd.org/summer-camp/",
         "content_type": "text/html; charset=UTF-8",
@@ -1088,11 +1186,11 @@
       "url": "https://www.ahpd.org/",
       "purpose": "Arlington Heights Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-15T14:11:03+00:00",
+      "probed_at": "2026-12-15T14:20:33+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 182649,
+      "bytes": 182641,
       "title": "Arlington Heights Park District - Arlington Heights, Illinois",
       "feed_links": [
         {
@@ -1152,7 +1250,7 @@
         "url": "https://www.ahpd.org/programs/camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:03+00:00",
+        "probed_at": "2026-12-15T14:20:34+00:00",
         "status": 200,
         "final_url": "https://www.ahpd.org/programs/camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -1309,7 +1407,7 @@
       "url": "https://www.dpparks.org/",
       "purpose": "Des Plaines Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-15T14:11:06+00:00",
+      "probed_at": "2026-12-15T14:20:34+00:00",
       "status": 200,
       "final_url": "https://www.dpparks.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -1370,7 +1468,7 @@
         "url": "https://www.dpparks.org/preschool-summer-camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:07+00:00",
+        "probed_at": "2026-12-15T14:20:35+00:00",
         "status": 200,
         "final_url": "https://www.dpparks.org/preschool-summer-camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -1505,7 +1603,7 @@
       "url": "https://www.wheelingparkdistrict.com/",
       "purpose": "Wheeling Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-15T14:11:08+00:00",
+      "probed_at": "2026-12-15T14:20:35+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/",
       "content_type": "text/html; charset=UTF-8",
@@ -1549,7 +1647,7 @@
         "url": "https://www.wheelingparkdistrict.com/summer-camp/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:08+00:00",
+        "probed_at": "2026-12-15T14:20:35+00:00",
         "status": 200,
         "final_url": "https://www.wheelingparkdistrict.com/summer-camp/",
         "content_type": "text/html; charset=UTF-8",
@@ -1671,7 +1769,7 @@
       "url": "https://www.palatineparks.org/",
       "purpose": "Palatine Park District - the href behind the home page's Winter Break Programming link",
       "item": 438,
-      "probed_at": "2026-12-15T14:11:10+00:00",
+      "probed_at": "2026-12-15T14:20:36+00:00",
       "status": 200,
       "final_url": "https://www.palatineparks.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -1716,7 +1814,7 @@
       "url": "https://www.vah.com/",
       "purpose": "Village of Arlington Heights - home page; a 2026 toy, coat or food drive notice",
       "item": 441,
-      "probed_at": "2026-12-15T14:11:10+00:00",
+      "probed_at": "2026-12-15T14:20:36+00:00",
       "status": 200,
       "final_url": "https://www.vah.com/",
       "content_type": "text/html; charset=UTF-8",
@@ -1772,7 +1870,7 @@
       "url": "https://www.palatine.il.us/",
       "purpose": "Village of Palatine - home page; a 2026 toy, coat or food drive notice",
       "item": 441,
-      "probed_at": "2026-12-15T14:11:11+00:00",
+      "probed_at": "2026-12-15T14:20:36+00:00",
       "status": 200,
       "final_url": "https://www.palatine.il.us/",
       "content_type": "text/html; charset=utf-8",
@@ -1795,7 +1893,7 @@
       "url": "https://chicago-il.toysfortots.org/",
       "purpose": "Toys for Tots Chicago campaign - home page; 2026 drop-off locations, last day, and the local drop form",
       "item": 447,
-      "probed_at": "2026-12-15T14:11:11+00:00",
+      "probed_at": "2026-12-15T14:20:37+00:00",
       "status": 200,
       "final_url": "https://chicago-il.toysfortots.org/local-coordinator-sites/lco-sites/default.aspx?nPageID=0&nPreviewInd=0&nRedirectInd=3",
       "content_type": "text/html; charset=utf-8",
@@ -1811,7 +1909,7 @@
         "url": "https://secure.toysfortots.org/a/donatelocal?campaign_code=ILCHIC&campaign_name=Chicago IL",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:11+00:00",
+        "probed_at": "2026-12-15T14:20:37+00:00",
         "status": 200,
         "final_url": "https://secure.toysfortots.org/a/donatelocal?campaign_code=ILCHIC&campaign_name=Chicago%20IL",
         "content_type": "text/html; charset=utf-8",
@@ -1829,7 +1927,7 @@
       "url": "https://www.chicagolandtft.org/",
       "purpose": "Chicagoland Toys for Tots - drop box locations across the region (2026)",
       "item": 447,
-      "probed_at": "2026-12-15T14:11:12+00:00",
+      "probed_at": "2026-12-15T14:20:38+00:00",
       "status": 200,
       "final_url": "https://chicagolandtft.org/",
       "content_type": "text/html;charset=utf-8",
@@ -1860,7 +1958,7 @@
       "url": "https://www.vah.com/news_detail_T13_R609.php",
       "purpose": "Village of Arlington Heights - Community Food Drive Nov 9-18 news item (organiser, drop-off sites, last day)",
       "item": 441,
-      "probed_at": "2026-12-15T14:11:12+00:00",
+      "probed_at": "2026-12-15T14:20:38+00:00",
       "status": 200,
       "final_url": "https://www.vah.com/news_detail_T13_R609.php",
       "content_type": "text/html; charset=UTF-8",
@@ -2061,7 +2159,7 @@
       "url": "https://www.dpparks.org/how-to-register/",
       "purpose": "Des Plaines Park District - how to register page; the registration platform and catalogue link",
       "item": 456,
-      "probed_at": "2026-12-15T14:11:12+00:00",
+      "probed_at": "2026-12-15T14:20:38+00:00",
       "status": 200,
       "final_url": "https://www.dpparks.org/how-to-register/",
       "content_type": "text/html; charset=UTF-8",
@@ -2121,7 +2219,7 @@
       "url": "https://www.wheelingparkdistrict.com/registration/",
       "purpose": "Wheeling Park District - registration page; the registration platform and catalogue link",
       "item": 456,
-      "probed_at": "2026-12-15T14:11:14+00:00",
+      "probed_at": "2026-12-15T14:20:38+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/registration/",
       "content_type": "text/html; charset=UTF-8",
@@ -2160,27 +2258,27 @@
       "url": "https://register.desplainesparks.org/webtrac/web/search.html?Action=Start&keyword=santa&keywordoption=Match+One&search=yes",
       "purpose": "Des Plaines Park District WebTrac - keyword search for Santa programmes (names, dates, registration links)",
       "item": 456,
-      "probed_at": "2026-12-15T14:11:16+00:00",
+      "probed_at": "2026-12-15T14:20:39+00:00",
       "status": 403,
       "final_url": "https://register.desplainesparks.org/webtrac/web/search.html?Action=Start&keyword=santa&keywordoption=Match+One&search=yes",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5757,
+      "bytes": 5745,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
       "pattern_matches": {
         "(?is)santa.{0,300}": [
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=Ctc7R68hagHzlDmWmu06BEKGh2jRT_3MTnbbtQ873q2w4zCKYMFZM9vqH052mKgvSFdCm8q4PiJlAGUyVVdLLHj1cQMGtCjzDWzxAZZxJcpaSyQiYX0LZXaDTgTTqxS2D790Ph8SJaEzLO8FHDSl32WZSxyId-x6iznNYaI929_qaoh3878Y\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/we",
-            "context": "cUPMDTk:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=Ctc7R68hagHzlDmWmu06BEKGh2jRT_3MTnbbtQ873q2w4zCKYMFZM9vqH052mKgvSFdCm8q4PiJlAGUyVVdLLHj1cQMGtCjzDWzxAZZxJcpaSyQiYX0LZXaDTgTTqxS2D790Ph8SJaEzLO8FHDSl32WZSxyId-x6iznNYaI929_qaoh3878Y\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026k"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=CnfD-nT3MgAyFEYXcg6SvCGhkmmSiBUNY3bh3aboDSeHZkCaexGSqFStc90vmrQYb6yZiHIzblXaFLOyGzX9O7O-gl921MeRO5QSw6PqmrNd2DJeXDK6dGfGk_r6plWtHPV7LNK3hOtSJTbxmyp8plkmxKHNXro7KTSNw8qU_qzNVc0Dyw\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/webt",
+            "context": "cUPMDTk:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=CnfD-nT3MgAyFEYXcg6SvCGhkmmSiBUNY3bh3aboDSeHZkCaexGSqFStc90vmrQYb6yZiHIzblXaFLOyGzX9O7O-gl921MeRO5QSw6PqmrNd2DJeXDK6dGfGk_r6plWtHPV7LNK3hOtSJTbxmyp8plkmxKHNXro7KTSNw8qU_qzNVc0Dyw\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026key"
           },
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=Ctc7R68hagHzlDmWmu06BEKGh2jRT_3MTnbbtQ873q2w4zCKYMFZM9vqH052mKgvSFdCm8q4PiJlAGUyVVdLLHj1cQMGtCjzDWzxAZZxJcpaSyQiYX0LZXaDTgTTqxS2D790Ph8SJaEzLO8FHDSl32WZSxyId-x6iznNYaI929_qaoh3878Y\",md: 'ChBeActmrVviwQYlK8d_RVXeLFsbNz8IzbZfmDakATtjQaGI",
-            "context": "org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=Ctc7R68hagHzlDmWmu06BEKGh2jRT_3MTnbbtQ873q2w4zCKYMFZM9vqH052mKgvSFdCm8q4PiJlAGUyVVdLLHj1cQMGtCjzDWzxAZZxJcpaSyQiYX0LZXaDTgTTqxS2D790Ph8SJaEzLO8FHDSl32WZSxyId-x6iznNYaI929_qaoh3878Y\",md: 'ChBeActmrVviwQYlK8d_RVXeLFsbNz8IzbZfmDakATtjQaGIFKEtgD-FSzyHChw81eE5Ms_7hhrtp1-ue5cX6HnCPOizYMsJm2oxRzamGpHO"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=CnfD-nT3MgAyFEYXcg6SvCGhkmmSiBUNY3bh3aboDSeHZkCaexGSqFStc90vmrQYb6yZiHIzblXaFLOyGzX9O7O-gl921MeRO5QSw6PqmrNd2DJeXDK6dGfGk_r6plWtHPV7LNK3hOtSJTbxmyp8plkmxKHNXro7KTSNw8qU_qzNVc0Dyw\",md: 'CrQJ-Uz-Z6vdjPIaZu6C8WLnUSEzrjZml27haz9WQ-stHFq_ON",
+            "context": "org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=CnfD-nT3MgAyFEYXcg6SvCGhkmmSiBUNY3bh3aboDSeHZkCaexGSqFStc90vmrQYb6yZiHIzblXaFLOyGzX9O7O-gl921MeRO5QSw6PqmrNd2DJeXDK6dGfGk_r6plWtHPV7LNK3hOtSJTbxmyp8plkmxKHNXro7KTSNw8qU_qzNVc0Dyw\",md: 'CrQJ-Uz-Z6vdjPIaZu6C8WLnUSEzrjZml27haz9WQ-stHFq_ONBSdvSKpO1HWkBsgpkZkkPA9W-SzP-HM880jIqJvKaTKAdZD_vd2BZ7RYXr_T"
           },
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=Ctc7R68hagHzlDmWmu06BEKGh2jRT_3MTnbbtQ873q2w4zCKYMFZM9vqH052mKgvSFdCm8q4PiJlAGUyVVdLLHj1cQMGtCjzDWzxAZZxJcpaSyQiYX0LZXaDTgTTqxS2D790Ph8SJaEzLO8FHDSl32WZSxyId-x6iznNYaI929_qaoh3878Y\"+ window._cf_chl_opt.cOgUHash);a.onload = function() ",
-            "context": "l, null,\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=Ctc7R68hagHzlDmWmu06BEKGh2jRT_3MTnbbtQ873q2w4zCKYMFZM9vqH052mKgvSFdCm8q4PiJlAGUyVVdLLHj1cQMGtCjzDWzxAZZxJcpaSyQiYX0LZXaDTgTTqxS2D790Ph8SJaEzLO8FHDSl32WZSxyId-x6iznNYaI929_qaoh3878Y\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElement"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=CnfD-nT3MgAyFEYXcg6SvCGhkmmSiBUNY3bh3aboDSeHZkCaexGSqFStc90vmrQYb6yZiHIzblXaFLOyGzX9O7O-gl921MeRO5QSw6PqmrNd2DJeXDK6dGfGk_r6plWtHPV7LNK3hOtSJTbxmyp8plkmxKHNXro7KTSNw8qU_qzNVc0Dyw\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {h",
+            "context": "l, null,\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=CnfD-nT3MgAyFEYXcg6SvCGhkmmSiBUNY3bh3aboDSeHZkCaexGSqFStc90vmrQYb6yZiHIzblXaFLOyGzX9O7O-gl921MeRO5QSw6PqmrNd2DJeXDK6dGfGk_r6plWtHPV7LNK3hOtSJTbxmyp8plkmxKHNXro7KTSNw8qU_qzNVc0Dyw\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsB"
           }
         ],
         "(?i)(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.? \\d{1,2}[^<]{0,80}": [],
@@ -2191,7 +2289,7 @@
       "url": "https://www.skokieparks.org/events/breakfast-with-santa/26/",
       "purpose": "Skokie Park District - Breakfast with Santa 2026 page (date, time, place, registration)",
       "item": 458,
-      "probed_at": "2026-12-15T14:11:16+00:00",
+      "probed_at": "2026-12-15T14:20:39+00:00",
       "status": 200,
       "final_url": "https://www.skokieparks.org/events/breakfast-with-santa-26",
       "content_type": "text/html; charset=utf-8",
@@ -2286,7 +2384,7 @@
       "url": "https://niles-parks.org/calendar-list/event/7-breakfast-with-santa",
       "purpose": "Niles Park District - Breakfast with Santa page (is there a 2026 date?)",
       "item": 458,
-      "probed_at": "2026-12-15T14:11:16+00:00",
+      "probed_at": "2026-12-15T14:20:39+00:00",
       "status": 404,
       "final_url": "https://niles-parks.org/calendar-list/event/7-breakfast-with-santa",
       "content_type": "text/html; charset=utf-8",
@@ -2303,7 +2401,7 @@
       "url": "https://www.palatineparks.org/wp-json/tribe/events/v1/events?per_page=3",
       "purpose": "Palatine Park District - The Events Calendar REST route (JSON with an \"events\" list?)",
       "item": 465,
-      "probed_at": "2026-12-15T14:11:17+00:00",
+      "probed_at": "2026-12-15T14:20:40+00:00",
       "status": 404,
       "final_url": "https://www.palatineparks.org/wp-json/tribe/events/v1/events?per_page=3",
       "content_type": "application/json; charset=UTF-8",
@@ -2318,7 +2416,7 @@
       "url": "https://www.palatineparks.org/events/?ical=1",
       "purpose": "Palatine Park District - The Events Calendar iCal export (BEGIN:VCALENDAR?)",
       "item": 465,
-      "probed_at": "2026-12-15T14:11:17+00:00",
+      "probed_at": "2026-12-15T14:20:40+00:00",
       "status": 200,
       "final_url": "https://www.palatineparks.org/events/?ical=1",
       "content_type": "text/html; charset=UTF-8",
@@ -2346,11 +2444,11 @@
       "url": "https://runsignup.com/Race/IL/ArlingtonHeights/RotaryClubSantaRun",
       "purpose": "Arlington Heights Rotary Santa Run Walk & Reindeer Dash - registration page (2026 date, start times, place)",
       "item": 466,
-      "probed_at": "2026-12-15T14:11:17+00:00",
+      "probed_at": "2026-12-15T14:20:40+00:00",
       "status": 200,
       "final_url": "https://runsignup.com/Race/IL/ArlingtonHeights/RotaryClubSantaRun",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 59933,
+      "bytes": 59934,
       "title": "Rotary Santa Run Walk & Reindeer Dash",
       "feed_links": [],
       "calendar_links": [],
@@ -2411,8 +2509,8 @@
             "context": "vents/IL/ArlingtonHeights/RotaryClubSantaRun#event-1147714\">Reindeer Dash (10 and under)</a> </h2> <div class=\"rsuEventTile__information\">"
           },
           {
-            "match": "Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1797343877,\"recaptchaSi",
-            "context": "ace\\/Contact\\/48627\",\"contactName\":\"Rotary Santa Run Walk & Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1797343877,\"recaptchaSiteKey\":\"6LcdnRATAAAAAA4C48ibTO2oi9ikfu_Avc1VfsZP\",\"contactPr"
+            "match": "Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1797344441,\"recaptchaSi",
+            "context": "ace\\/Contact\\/48627\",\"contactName\":\"Rotary Santa Run Walk & Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1797344441,\"recaptchaSiteKey\":\"6LcdnRATAAAAAA4C48ibTO2oi9ikfu_Avc1VfsZP\",\"contactPr"
           },
           {
             "match": "Reindeer Dash\",\"location\":{\"@type\":\"Place\",\"name\":\"Arlington Heights\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"220 West Campbell\",\"addressLocality\":\"Arlington Hei",
@@ -2459,14 +2557,134 @@
       "url": "https://www.palatinelibrary.org/events",
       "purpose": "Palatine Public Library - events page head and links; LibraryCalendar export paths (rss, ical, json, webcal)",
       "item": 471,
-      "probed_at": "2026-12-15T14:11:17+00:00",
-      "status": 403,
-      "final_url": "https://www.palatinelibrary.org/events",
-      "content_type": "text/plain; charset=utf-8",
-      "bytes": 72,
+      "probed_at": "2026-12-15T14:20:41+00:00",
+      "status": 200,
+      "final_url": "https://www.palatinelibrary.org/events/month",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 175055,
+      "title": "Month Calendar | Palatine Library District",
+      "feed_links": [],
+      "calendar_links": [
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-11-29&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-11-30&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-01&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-02&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-03&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-04&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-05&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-06&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-07&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-08&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-09&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-10&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-11&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-12&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-13&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-14&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-15&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-16&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-17&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-18&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-19&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-20&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-21&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-22&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-23&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-24&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-25&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-26&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-27&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-28&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-29&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-30&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2026-12-31&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2027-01-01&ongoing_events=hide",
+        "https://www.palatinelibrary.org/events/feed/html?_wrapper_format=lc_calendar_feed&adjust_range=1&current_date=2027-01-02&ongoing_events=hide"
+      ],
       "pattern_matches": {
         "(?i)<link[^>]{0,200}type=\"application/(?:rss|atom)\\+xml\"[^>]{0,200}>": [],
-        "(?i)href=\"[^\"]{0,200}(?:feed|\\.ics|ical|webcal:|_format=json|/rss)[^\"]{0,120}\"": [],
+        "(?i)href=\"[^\"]{0,200}(?:feed|\\.ics|ical|webcal:|_format=json|/rss)[^\"]{0,120}\"": [
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-11-29&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-11-29&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-11-29\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-11-30&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-11-30&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-11-30\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-01&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-01&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-01\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-02&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-02&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-02\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-03&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-03&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-03\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-04&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-04&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-04\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-05&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-05&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-05\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-06&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-06&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-06\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-07&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-07&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-07\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-08&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-08&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-08\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-09&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-09&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-09\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-10&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-10&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-10\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-11&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-11&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-11\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-12&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-12&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-12\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-13&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-13&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-13\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-14&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-14&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-14\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-15&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-15&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-15\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-16&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-16&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-16\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-17&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-17&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-17\""
+          },
+          {
+            "match": "href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-18&amp;ongoing_events=hide\"",
+            "context": "<a href=\"/events/feed/html?_wrapper_format=lc_calendar_feed&amp;adjust_range=1&amp;current_date=2026-12-18&amp;ongoing_events=hide\" data-ajax-http-method=\"GET\" data-current_date=\"2026-12-18\""
+          }
+        ],
         "(?i)href=\"[^\"]{0,120}[?&]page=\\d+[^\"]{0,60}\"": []
       }
     },
@@ -2474,11 +2692,14 @@
       "url": "https://www.palatinelibrary.org/events/feed",
       "purpose": "Palatine Public Library - LibraryCalendar feed path (RSS/XML?)",
       "item": 471,
-      "probed_at": "2026-12-15T14:11:18+00:00",
-      "status": 403,
+      "probed_at": "2026-12-15T14:20:42+00:00",
+      "status": 404,
       "final_url": "https://www.palatinelibrary.org/events/feed",
-      "content_type": "text/plain; charset=utf-8",
-      "bytes": 72,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 70291,
+      "title": "Page not found | Palatine Library District",
+      "feed_links": [],
+      "calendar_links": [],
       "pattern_matches": {
         "(?i)<rss|<feed|BEGIN:VCALENDAR": [],
         "(?i)<item>|<entry>": []
@@ -2488,7 +2709,7 @@
       "url": "https://www.ahml.info/events",
       "purpose": "Arlington Heights Memorial Library - events page; same export patterns (238 events, 22-day horizon)",
       "item": 471,
-      "probed_at": "2026-12-15T14:11:18+00:00",
+      "probed_at": "2026-12-15T14:20:42+00:00",
       "status": 200,
       "final_url": "https://www.ahml.info/attend/events",
       "content_type": "text/html; charset=utf-8",
@@ -2505,7 +2726,7 @@
       "url": "https://metra.com/HolidayTrains",
       "purpose": "Metra Holiday Trains 2026 - UP Northwest date, ticket sale date and time, price",
       "item": 474,
-      "probed_at": "2026-12-15T14:11:18+00:00",
+      "probed_at": "2026-12-15T14:20:43+00:00",
       "status": 403,
       "final_url": "https://metra.com/HolidayTrains",
       "content_type": "text/html",
@@ -2525,7 +2746,7 @@
       "url": "https://metra.com/newsroom/nita-holiday-trains-and-buses",
       "purpose": "Metra newsroom - NITA holiday trains and buses (Holiday Train dates, ticket sale date and time)",
       "item": 474,
-      "probed_at": "2026-12-15T14:11:18+00:00",
+      "probed_at": "2026-12-15T14:20:43+00:00",
       "status": 403,
       "final_url": "https://metra.com/newsroom/nita-holiday-trains-and-buses",
       "content_type": "text/html",
@@ -2542,7 +2763,7 @@
       "url": "https://www.metra.com/holidaytrains",
       "purpose": "Metra Holiday Trains 2026 page via the www host (UP-NW date, sale time, price)",
       "item": 474,
-      "probed_at": "2026-12-15T14:11:19+00:00",
+      "probed_at": "2026-12-15T14:20:43+00:00",
       "status": 403,
       "final_url": "https://www.metra.com/holidaytrains",
       "content_type": "text/html",
@@ -2560,7 +2781,7 @@
       "url": "https://assets.metra.com/s3fs-public/2026-10/2026.12.12_Holiday_UPNW.pdf?VersionId=qtLgWz3HYWGhD0ojhIgFiPHLk7Rx.lY6",
       "purpose": "Metra's own UP-NW Dec 12, 2026 Holiday Train timetable (PDF) - does it exist and name train 7902?",
       "item": 474,
-      "probed_at": "2026-12-15T14:11:19+00:00",
+      "probed_at": "2026-12-15T14:20:43+00:00",
       "status": 403,
       "final_url": "https://assets.metra.com/s3fs-public/2026-10/2026.12.12_Holiday_UPNW.pdf?VersionId=qtLgWz3HYWGhD0ojhIgFiPHLk7Rx.lY6",
       "content_type": "text/html",
@@ -2577,11 +2798,11 @@
       "url": "https://www.cpkcr.com/",
       "purpose": "CPKC home page - link to the Holiday Train schedule page; Franklin Park stop date, time and place",
       "item": 475,
-      "probed_at": "2026-12-15T14:11:19+00:00",
+      "probed_at": "2026-12-15T14:20:43+00:00",
       "status": 200,
       "final_url": "https://www.cpkcr.com/en",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 251921,
+      "bytes": 253834,
       "title": "",
       "feed_links": [],
       "calendar_links": [],
@@ -2595,11 +2816,11 @@
       "url": "https://www.elkgrove.org/Home/Components/Calendar/Event/8782/17",
       "purpose": "Village of Elk Grove Village - Holiday Tree Lighting Ceremony 2026 (date, time, place)",
       "item": 482,
-      "probed_at": "2026-12-15T14:11:19+00:00",
+      "probed_at": "2026-12-15T14:20:43+00:00",
       "status": 403,
       "final_url": "https://www.elkgrove.org/Home/Components/Calendar/Event/8782/17",
       "content_type": "text/html",
-      "bytes": 462,
+      "bytes": 466,
       "title": "Access Denied",
       "feed_links": [],
       "calendar_links": [],
@@ -2612,7 +2833,7 @@
       "url": "https://rainoutline.com/search/dnis/8475742233",
       "purpose": "AHPD Rainout Line organisation page - list of programmes/facilities and their statuses",
       "item": 505,
-      "probed_at": "2026-12-15T14:11:19+00:00",
+      "probed_at": "2026-12-15T14:20:44+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/dnis/8475742233",
       "content_type": "text/html",
@@ -2712,7 +2933,7 @@
       "url": "https://rainoutline.com/search/extension/8475742233/31",
       "purpose": "AHPD Rainout Line extension 31 - one programme's status and note as served",
       "item": 505,
-      "probed_at": "2026-12-15T14:11:19+00:00",
+      "probed_at": "2026-12-15T14:20:44+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/extension/8475742233/31",
       "content_type": "text/html",
@@ -2747,7 +2968,7 @@
       "url": "https://rainoutline.com/search/extension/8475742233/5",
       "purpose": "AHPD Rainout Line extension 5 - one programme's status and note as served",
       "item": 505,
-      "probed_at": "2026-12-15T14:11:20+00:00",
+      "probed_at": "2026-12-15T14:20:44+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/extension/8475742233/5",
       "content_type": "text/html",
@@ -2763,7 +2984,7 @@
       "url": "https://rainoutline.com/search/dnis_refresh/8475742233",
       "purpose": "AHPD Rainout Line extension list as loaded by the organisation page's script (names, extensions, statuses)",
       "item": 505,
-      "probed_at": "2026-12-15T14:11:20+00:00",
+      "probed_at": "2026-12-15T14:20:44+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/dnis_refresh/8475742233",
       "content_type": "text/html",
@@ -2818,7 +3039,7 @@
       "url": "https://runsignup.com/Rest/races?format=json&zipcode=60056&radius=10&events=T&results_per_page=50",
       "purpose": "RunSignup races within 10 miles of 60056, no API key (name, next_date, address.city, url, events)",
       "item": 511,
-      "probed_at": "2026-12-15T14:11:20+00:00",
+      "probed_at": "2026-12-15T14:20:44+00:00",
       "status": 200,
       "final_url": "https://runsignup.com/Rest/races?format=json&zipcode=60056&radius=10&events=T&results_per_page=50",
       "content_type": "application/json; charset=utf-8",
@@ -2975,7 +3196,7 @@
       "url": "https://fpdcc.com/wp-json/tribe/events/v1/events?per_page=50&categories=north",
       "purpose": "FPCC Events Calendar REST, north category - titles, dates, venue name/city/lat-lng",
       "item": 519,
-      "probed_at": "2026-12-15T14:11:20+00:00",
+      "probed_at": "2026-12-15T14:20:45+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/wp-json/tribe/events/v1/events?per_page=50&categories=north",
       "content_type": "application/json; charset=UTF-8",
@@ -3093,7 +3314,7 @@
       "url": "https://fpdcc.com/events/?ical=1",
       "purpose": "FPCC iCal export (all categories) - VEVENTs with LOCATION and GEO",
       "item": 519,
-      "probed_at": "2026-12-15T14:11:21+00:00",
+      "probed_at": "2026-12-15T14:20:46+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/events/?ical=1",
       "content_type": "text/calendar; charset=UTF-8",
@@ -3208,7 +3429,7 @@
       "url": "https://fpdcc.com/events/category/north/?ical=1",
       "purpose": "FPCC iCal export, north category",
       "item": 519,
-      "probed_at": "2026-12-15T14:11:21+00:00",
+      "probed_at": "2026-12-15T14:20:46+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/events/category/north/?ical=1",
       "content_type": "text/calendar; charset=UTF-8",
@@ -3237,11 +3458,11 @@
       "url": "https://www.amctheatres.com/programs/sensory-friendly-films",
       "purpose": "AMC Sensory Friendly Films - how often, which theatres, Randhurst named?",
       "item": 518,
-      "probed_at": "2026-12-15T14:11:22+00:00",
+      "probed_at": "2026-12-15T14:20:46+00:00",
       "status": 403,
       "final_url": "https://www.amctheatres.com/programs/sensory-friendly-films",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5666,
+      "bytes": 5662,
       "title": "Attention Required! | Cloudflare",
       "feed_links": [],
       "calendar_links": [],
@@ -3254,11 +3475,11 @@
       "url": "https://www.wheelingchabad.com/",
       "purpose": "Chabad of Wheeling - 2026 public menorah lighting (date, time, place)",
       "item": 533,
-      "probed_at": "2026-12-15T14:11:22+00:00",
+      "probed_at": "2026-12-15T14:20:46+00:00",
       "status": 403,
       "final_url": "https://www.wheelingchabad.com/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5330,
+      "bytes": 5315,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -3271,7 +3492,7 @@
       "url": "https://www.parkfun.com/wp-json/tribe/events/v1/events?per_page=50",
       "purpose": "Schaumburg Park District Events Calendar REST - venues (Spring Valley Nature Center?) and geo",
       "item": 522,
-      "probed_at": "2026-12-15T14:11:22+00:00",
+      "probed_at": "2026-12-15T14:20:47+00:00",
       "status": 404,
       "final_url": "https://www.parkfun.com/wp-json/tribe/events/v1/events?per_page=50",
       "content_type": "text/html; charset=utf-8",
@@ -3288,7 +3509,7 @@
       "url": "https://www.ahml.info/youth-reading-programs",
       "purpose": "AHML winter reading 2026-27 - dates and wording",
       "item": 548,
-      "probed_at": "2026-12-15T14:11:22+00:00",
+      "probed_at": "2026-12-15T14:20:47+00:00",
       "status": 200,
       "final_url": "https://www.ahml.info/youth-reading-programs",
       "content_type": "text/html; charset=utf-8",
@@ -3330,7 +3551,7 @@
       "url": "https://www.palatinelibrary.org/",
       "purpose": "Palatine library winter reading 2026-27 - dates and wording",
       "item": 548,
-      "probed_at": "2026-12-15T14:11:23+00:00",
+      "probed_at": "2026-12-15T14:20:47+00:00",
       "status": 200,
       "final_url": "https://www.palatinelibrary.org/",
       "content_type": "text/html; charset=utf-8",
@@ -3368,13 +3589,55 @@
         "url": "https://www.palatinelibrary.org/winterreadingchallenge",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:23+00:00",
-        "status": 403,
+        "probed_at": "2026-12-15T14:20:48+00:00",
+        "status": 200,
         "final_url": "https://www.palatinelibrary.org/winterreadingchallenge",
-        "content_type": "text/plain; charset=utf-8",
-        "bytes": 72,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 92154,
+        "title": "Winter Reading Challenge 2026 - 2027 | Palatine Library District",
+        "feed_links": [
+          {
+            "href": "https://www.palatinelibrary.org/winterreadingchallenge?language_content_entity=en",
+            "type": "",
+            "title": ""
+          }
+        ],
+        "calendar_links": [],
         "pattern_matches": {
-          "(?i)winter reading[^<]{0,160}": []
+          "(?i)winter reading[^<]{0,160}": [
+            {
+              "match": "Winter Reading Challenge, you help the community!\" />\n",
+              "context": "<meta name=\"description\" content=\"When you take part in the Winter Reading Challenge, you help the community!\" /> <meta name=\"geo.placename\" content=\"Palatine, IL\" /> <meta n"
+            },
+            {
+              "match": "Winter Reading Challenge 2026 - 2027 | Palatine Library District\" />\n",
+              "context": "ent, and community.\" /> <meta name=\"twitter:title\" content=\"Winter Reading Challenge 2026 - 2027 | Palatine Library District\" /> <meta name=\"twitter:image\" content=\"https://www.palatinelibr"
+            },
+            {
+              "match": "Winter Reading Challenge 2026 - 2027 | Palatine Library District",
+              "context": "readingchallenge?language_content_entity=en\" /> <title>Winter Reading Challenge 2026 - 2027 | Palatine Library District</title> <link rel=\"apple-touch-icon\" sizes=\"180x180\" hr"
+            },
+            {
+              "match": "Winter Reading Challenge 2026 - 2027",
+              "context": "d field--name-title field--type-string field--label-hidden\">Winter Reading Challenge 2026 - 2027</span> </h1> </div> <div id=\"block-lm-custom-site-theme"
+            },
+            {
+              "match": "Winter Reading Challenge",
+              "context": "xt-with-summary field--label-hidden field__item\"><p><strong>Winter Reading Challenge</strong><br><strong>Tuesday, December 15 – Sunday, January"
+            },
+            {
+              "match": "Winter Reading Challenge.\">\n\n",
+              "context": "with northern lights background. Text: Read S'more Stories Winter Reading Challenge.\"> </div> </article> </div> </div> <div class"
+            },
+            {
+              "match": "Winter Reading Challenge, you help the community! When we all read a total of 12,000 books, these generous partners will donate to JOURNEYS.&nbsp;",
+              "context": "d--label-hidden field__item\"><p>When you participate in the Winter Reading Challenge, you help the community! When we all read a total of 12,000 books, these generous partners will donate to JOURNEYS.&nbsp;</p><p><strong>$500 – </strong><a href=\"https://www.cnbtc.ba"
+            },
+            {
+              "match": "Winter Reading Donation",
+              "context": "xt-with-summary field--label-hidden field__item\"><p><strong>Winter Reading Donation</strong><br><strong>Tuesday, December 15 – Sunday, January"
+            }
+          ]
         }
       }
     },
@@ -3382,7 +3645,7 @@
       "url": "https://mppl.org/",
       "purpose": "Mount Prospect library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-15T14:11:23+00:00",
+      "probed_at": "2026-12-15T14:20:48+00:00",
       "status": 200,
       "final_url": "https://mppl.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3422,11 +3685,11 @@
       "url": "https://www.dppl.org/",
       "purpose": "Des Plaines library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-15T14:11:23+00:00",
+      "probed_at": "2026-12-15T14:20:49+00:00",
       "status": 200,
       "final_url": "https://www.dppl.org/",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 84266,
+      "bytes": 84705,
       "title": "Homepage | Des Plaines Public Library",
       "feed_links": [
         {
@@ -3456,11 +3719,11 @@
         "url": "https://www.dppl.org/news/adult-winter-reading-2027",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:24+00:00",
+        "probed_at": "2026-12-15T14:20:49+00:00",
         "status": 200,
         "final_url": "https://www.dppl.org/news/adult-winter-reading-2027",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 52589,
+        "bytes": 53028,
         "title": "Adult Winter Reading 2027 | Des Plaines Public Library",
         "feed_links": [
           {
@@ -3504,7 +3767,7 @@
       "url": "https://www.indiantrailslibrary.org/",
       "purpose": "Indian Trails (Wheeling) library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-15T14:11:25+00:00",
+      "probed_at": "2026-12-15T14:20:49+00:00",
       "status": 200,
       "final_url": "https://www.indiantrailslibrary.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3545,7 +3808,7 @@
         "url": "https://www.indiantrailslibrary.org/winter-reading-challenge-2/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:27+00:00",
+        "probed_at": "2026-12-15T14:20:51+00:00",
         "status": 200,
         "final_url": "https://www.indiantrailslibrary.org/winter-reading-challenge-2/",
         "content_type": "text/html; charset=UTF-8",
@@ -3624,7 +3887,7 @@
       "url": "https://www.egvpl.org/",
       "purpose": "Elk Grove Village library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-15T14:11:28+00:00",
+      "probed_at": "2026-12-15T14:20:53+00:00",
       "status": 200,
       "final_url": "https://www.egvpl.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3641,7 +3904,7 @@
       "url": "https://wildbirdshack.com/",
       "purpose": "Wildbird Shack (Mount Prospect) - 2026 Santa visit dates on its own site?",
       "item": 559,
-      "probed_at": "2026-12-15T14:11:29+00:00",
+      "probed_at": "2026-12-15T14:20:54+00:00",
       "status": 200,
       "final_url": "https://wildbirdshack.com/",
       "content_type": "text/html; charset=UTF-8",
@@ -3669,7 +3932,7 @@
       "url": "https://www.dppd.org/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-15T14:11:29+00:00",
+      "probed_at": "2026-12-15T14:20:54+00:00",
       "status": 200,
       "final_url": "https://www.dpparks.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3721,7 +3984,7 @@
         "url": "https://www.dpparks.org/preschool-summer-camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:30+00:00",
+        "probed_at": "2026-12-15T14:20:55+00:00",
         "status": 200,
         "final_url": "https://www.dpparks.org/preschool-summer-camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -3807,11 +4070,11 @@
       "url": "https://www.elkgroveparks.org/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-15T14:11:30+00:00",
+      "probed_at": "2026-12-15T14:20:55+00:00",
       "status": 403,
       "final_url": "https://www.elkgroveparks.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5330,
+      "bytes": 5313,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -3825,7 +4088,7 @@
       "url": "https://www.ahpd.org/programs/camps/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-15T14:11:30+00:00",
+      "probed_at": "2026-12-15T14:20:55+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/programs/camps/",
       "content_type": "text/html; charset=UTF-8",
@@ -3879,7 +4142,7 @@
         "url": "https://anc.apm.activecommunities.com/ahpd/activity/search?onlineSiteId=0&activity_select_param=2&activity_keyword=aces%20camp&viewMode=list",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-15T14:11:31+00:00",
+        "probed_at": "2026-12-15T14:20:55+00:00",
         "status": 200,
         "final_url": "https://anc.apm.activecommunities.com/ahpd/activity/search?onlineSiteId=0&activity_select_param=2&activity_keyword=aces%20camp&viewMode=list&locale=en-US",
         "content_type": "text/html;charset=utf-8",
@@ -3897,7 +4160,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/154/Soccer-Registration",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-15T14:11:31+00:00",
+      "probed_at": "2026-12-15T14:20:56+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/154/Soccer-Registration",
       "content_type": "text/html; charset=utf-8",
@@ -3925,7 +4188,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/14840/Baseball-Registration-Information",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-15T14:11:31+00:00",
+      "probed_at": "2026-12-15T14:20:56+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/14840/Baseball-Registration-Information",
       "content_type": "text/html; charset=utf-8",
@@ -3953,7 +4216,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/14841/Girls-Softball-Registration-Information",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-15T14:11:31+00:00",
+      "probed_at": "2026-12-15T14:20:56+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/14841/Girls-Softball-Registration-Information",
       "content_type": "text/html; charset=utf-8",
@@ -3981,7 +4244,7 @@
       "url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=sled",
       "purpose": "Wheeling Park District - any page about a sled hill (and its park and rules)?",
       "item": 608,
-      "probed_at": "2026-12-15T14:11:32+00:00",
+      "probed_at": "2026-12-15T14:20:56+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=sled",
       "content_type": "application/json; charset=UTF-8",
@@ -3995,7 +4258,7 @@
       "url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=skating",
       "purpose": "Wheeling Park District - any page about outdoor skating or a rink?",
       "item": 608,
-      "probed_at": "2026-12-15T14:11:33+00:00",
+      "probed_at": "2026-12-15T14:20:58+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=skating",
       "content_type": "application/json; charset=UTF-8",
@@ -4027,7 +4290,7 @@
       "url": "https://www.wheelingparkdistrict.com/?s=sledding",
       "purpose": "Wheeling Park District - site search for sledding (HTML fallback)",
       "item": 608,
-      "probed_at": "2026-12-15T14:11:35+00:00",
+      "probed_at": "2026-12-15T14:20:59+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/?s=sledding",
       "content_type": "text/html; charset=UTF-8",
@@ -4057,7 +4320,7 @@
       "url": "https://www.chicagonorthwest.com/events/",
       "purpose": "Meet Chicago Northwest events calendar - any RSS, iCal or JSON feed link, or Simpleview REST path?",
       "item": 652,
-      "probed_at": "2026-12-15T14:11:36+00:00",
+      "probed_at": "2026-12-15T14:20:59+00:00",
       "status": 200,
       "final_url": "https://www.chicagonorthwest.com/events/",
       "content_type": "text/html; charset=utf-8",
@@ -4091,134 +4354,56 @@
       }
     },
     {
-      "url": "https://www.chicagonorthwest.com/event/rss/",
-      "purpose": "Meet Chicago Northwest RSS - the first two whole items (date, venue and town fields)",
+      "url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+      "purpose": "One bureau event page - address, city and start date in static markup or JSON-LD?",
       "item": 652,
-      "probed_at": "2026-12-15T14:11:37+00:00",
+      "probed_at": "2026-12-15T14:21:00+00:00",
       "status": 200,
-      "final_url": "https://www.chicagonorthwest.com/event/rss/",
-      "content_type": "application/rss+xml; charset=UTF-8",
-      "bytes": 36320,
+      "final_url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 167432,
+      "title": "Carousel Rides at the Pavilion | Elk Grove Village, IL",
+      "feed_links": [],
+      "calendar_links": [],
       "pattern_matches": {
-        "(?s)<item>.{0,1800}?</item>": [
+        "(?i)\"(?:addressLocality|streetAddress|startDate|endDate)\"\\s*:\\s*\"[^\"]{0,80}\"": [
           {
-            "match": "<item>\r\n\t\t\t\t<title>Atomic Bingo at Rookies</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/atomic-bingo-at-rookies/26881/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Wine/Beer ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Trivia/Bingo ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Free Event ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/atomic-bingo-at-rookies/26881/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/bingo-roselle_39F8A1CD-F32C-3F4D-00DDAF486744859D_3a06a3cd-d953-d186-968ef15df3b2e06f.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tStarting 01/13/2026\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>A high-energy bingo experience that turns a classic game into a social and interactive night out! Jackpot up to $10,000.</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "pubdate>Tue, 15 Dec 2026 14:03:13 +0000</pubdate> <item> <title>Atomic Bingo at Rookies</title> <link>https://www.chicagonorthwest.com/event/atomic-bingo-at-rookies/26881/</link> <category><![CDATA[ Wine/Beer ]]></category> <category><![CDATA[ Trivia/Bingo ]]></category> <category><![CDATA[ Free Event ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/atomic-bingo-at-rookies/26881/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/bingo-roselle_39F8A1CD-F32C-3F4D-00DDAF486744859D_3a06a3cd-d953-d186-968ef15df3b2e06f.jpg'/> Starting 01/13/2026 - <p>A high-energy bingo experience that turns a classic game into a social and interactive night out! Jackpot up to $10,000.</p> ]]> </description> </item> <item> <title>Carousel Rides at the Pavilion</"
+            "match": "\"streetAddress\":\"1933 North Meacham Road Suite 210\"",
+            "context": "elephone\":\"847-490-1010\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1933 North Meacham Road Suite 210\",\"addressLocality\":\"Schaumburg\",\"addressRegion\":\"Illinois\",\""
           },
           {
-            "match": "<item>\r\n\t\t\t\t<title>Carousel Rides at the Pavilion</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Community ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/24_09_23_Elk-Grove_0Q1A3988_77720641-7799-4CE9-ACC7AC50FB47B7EF_fb861d91-d029-4a60-ab81f7bb94b8a96c.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tStarting 02/26/2026\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N&apos; Jiggles play area adjacent to</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "000.</p> ]]> </description> </item> <item> <title>Carousel Rides at the Pavilion</title> <link>https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</link> <category><![CDATA[ Kid-Friendly ]]></category> <category><![CDATA[ Community ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/24_09_23_Elk-Grove_0Q1A3988_77720641-7799-4CE9-ACC7AC50FB47B7EF_fb861d91-d029-4a60-ab81f7bb94b8a96c.jpg'/> Starting 02/26/2026 - <p>The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N&apos; Jiggles play area adjacent to</p> ]]> </description> </item> <item> <title>Classical Blast Dark Side of the"
+            "match": "\"addressLocality\":\"Schaumburg\"",
+            "context": "ddress\",\"streetAddress\":\"1933 North Meacham Road Suite 210\",\"addressLocality\":\"Schaumburg\",\"addressRegion\":\"Illinois\",\"postalCode\":\"60173\"}},{\"@type\":"
           },
           {
-            "match": "<item>\r\n\t\t\t\t<title>Classical Blast Dark Side of the Yule</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/classical-blast-dark-side-of-the-yule/27720/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Music ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Food ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Wine/Beer ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/classical-blast-dark-side-of-the-yule/27720/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/6aa730cf0bfd0f44767764df_classical_blast__9A1BBB3E-97BD-0826-E982B867B9FEFC6A_9a201247-ee97-e008-1ea58373d09ad1cc.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/15/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/15/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<div> <div> <p>Christmas Meets Classic Rock in Classical Blast&#x2019;s live holiday concert, Dark Side of the Yule. The show melds traditional Christmas and rock music in ways never heard before, with music by bands</p></div></div> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "t to</p> ]]> </description> </item> <item> <title>Classical Blast Dark Side of the Yule</title> <link>https://www.chicagonorthwest.com/event/classical-blast-dark-side-of-the-yule/27720/</link> <category><![CDATA[ Music ]]></category> <category><![CDATA[ Food ]]></category> <category><![CDATA[ Wine/Beer ]]></category> <category><![CDATA[ Holiday Events ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/classical-blast-dark-side-of-the-yule/27720/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/6aa730cf0bfd0f44767764df_classical_blast__9A1BBB3E-97BD-0826-E982B867B9FEFC6A_9a201247-ee97-e008-1ea58373d09ad1cc.jpg'/> 12/15/2026 to 12/15/2026 - <div> <div> <p>Christmas Meets Classic Rock in Classical Blast&#x2019;s live holiday concert, Dark Side of the Yule. The show melds traditional Christmas and rock music in ways never heard before, with music by bands</p></div></div> ]]> </description> </item> <item> <title>Dog Photos with the Grinch</titl"
+            "match": "\"startDate\":\"2026-02-26\"",
+            "context": "s also available for private rentals and birthday parties.\",\"startDate\":\"2026-02-26\",\"keywords\":\"Kid-Friendly, Community, One-Time Event\",\"event"
           },
           {
-            "match": "<item>\r\n\t\t\t\t<title>Dog Photos with the Grinch</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/dog-photos-with-the-grinch/26691/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Free Event ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/dog-photos-with-the-grinch/26691/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/grinch_EE4B65F1-BC08-2D36-CCB295A5B7389F21_ee4d1204-949b-86b1-a856283627076ac1.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/06/2025 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/15/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Bring your four-legged friend to the Barking Lot Dog Park for a free holiday photo with the Grinch! Capture a festive memory with your pup and enjoy a little holiday cheer with a Grinchy twist. Free</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "v></div> ]]> </description> </item> <item> <title>Dog Photos with the Grinch</title> <link>https://www.chicagonorthwest.com/event/dog-photos-with-the-grinch/26691/</link> <category><![CDATA[ Kid-Friendly ]]></category> <category><![CDATA[ Holiday Events ]]></category> <category><![CDATA[ Free Event ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/dog-photos-with-the-grinch/26691/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/grinch_EE4B65F1-BC08-2D36-CCB295A5B7389F21_ee4d1204-949b-86b1-a856283627076ac1.jpg'/> 12/06/2025 to 12/15/2026 - <p>Bring your four-legged friend to the Barking Lot Dog Park for a free holiday photo with the Grinch! Capture a festive memory with your pup and enjoy a little holiday cheer with a Grinchy twist. Free</p> ]]> </description> </item> <item> <title>Great Moments in Vinyl Plays The"
+            "match": "\"streetAddress\":\"1000 Wellington Ave.\"",
+            "context": ",\"name\":\"Carousel Grove\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1000 Wellington Ave.\",\"addressLocality\":\"Elk Grove Village\",\"addressRegion\":\"IL\","
           },
           {
-            "match": "<item>\r\n\t\t\t\t<title>Great Moments in Vinyl Plays The Hits of the Holidays</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/great-moments-in-vinyl-plays-the-hits-of-the-holidays/27577/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Music ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Theater/Performing Arts ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Cultural/Arts ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/great-moments-in-vinyl-plays-the-hits-of-the-holidays/27577/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/unnamed-2_EA3E37A8-F087-FE9F-205F48FFE45DFC30_ea44f59b-b3c8-96fd-de0ed28ebac217d9.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/15/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/15/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Great Moments in Vinyl brings you some of the best loved tunes of the holiday season and tells the stories of how they came to be so popular. You&#x2019;ll hear songs from the radio, traditional carols,</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "Free</p> ]]> </description> </item> <item> <title>Great Moments in Vinyl Plays The Hits of the Holidays</title> <link>https://www.chicagonorthwest.com/event/great-moments-in-vinyl-plays-the-hits-of-the-holidays/27577/</link> <category><![CDATA[ Music ]]></category> <category><![CDATA[ Theater/Performing Arts ]]></category> <category><![CDATA[ Cultural/Arts ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/great-moments-in-vinyl-plays-the-hits-of-the-holidays/27577/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/unnamed-2_EA3E37A8-F087-FE9F-205F48FFE45DFC30_ea44f59b-b3c8-96fd-de0ed28ebac217d9.jpg'/> 12/15/2026 to 12/15/2026 - <p>Great Moments in Vinyl brings you some of the best loved tunes of the holiday season and tells the stories of how they came to be so popular. You&#x2019;ll hear songs from the radio, traditional carols,</p> ]]> </description> </item> <item> <title>Happy Holidays from Nintendo!</t"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Happy Holidays from Nintendo!</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/W_566803_9D7E93EE-DEB4-2723-61A63CB6B1E84D27_9d8d2a2d-c5f4-b233-54dc1da3013c90cc.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t11/25/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/23/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<div class=\"item-desc\"> <p>The Nintendo Switch&#x2122; 2 Holiday Experience offers hands-on play with Nintendo&#x2019;s most powerful system yet. Play a selection of this season&#x2019;s must-have games for Nintendo Switch 2, including Mario Kart&#x2122;</p></div> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "ols,</p> ]]> </description> </item> <item> <title>Happy Holidays from Nintendo!</title> <link>https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/</link> <category><![CDATA[ Holiday Events ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/W_566803_9D7E93EE-DEB4-2723-61A63CB6B1E84D27_9d8d2a2d-c5f4-b233-54dc1da3013c90cc.jpg'/> 11/25/2026 to 12/23/2026 - <div class=\"item-desc\"> <p>The Nintendo Switch&#x2122; 2 Holiday Experience offers hands-on play with Nintendo&#x2019;s most powerful system yet. Play a selection of this season&#x2019;s must-have games for Nintendo Switch 2, including Mario Kart&#x2122;</p></div> ]]> </description> </item> <item> <title>Meet Baby Evie at Peppa Pig Worl"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Meet Baby Evie at Peppa Pig World of Play!</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/Peppa-800x600_A038234B-04C4-4BBE-BBA29425FD46559F_aadab119-c979-49d5-bcc815254a9f1e21.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tStarting 07/16/2025\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Capture a sweet photo with the newest little one in Peppa&#x2019;s family, Baby Evie, at her all-new meet and greet. Giggles, smiles, and snorts are the perfect welcome for Baby Evie!</p> <p>Meet Baby Evie</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "p></div> ]]> </description> </item> <item> <title>Meet Baby Evie at Peppa Pig World of Play!</title> <link>https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/</link> <category><![CDATA[ Kid-Friendly ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/Peppa-800x600_A038234B-04C4-4BBE-BBA29425FD46559F_aadab119-c979-49d5-bcc815254a9f1e21.jpg'/> Starting 07/16/2025 - <p>Capture a sweet photo with the newest little one in Peppa&#x2019;s family, Baby Evie, at her all-new meet and greet. Giggles, smiles, and snorts are the perfect welcome for Baby Evie!</p> <p>Meet Baby Evie</p> ]]> </description> </item> <item> <title>Santa Photo Experience at Woodfi"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Santa Photo Experience at Woodfield Mall</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/W_542267_DDD3D571-E610-1E56-CA5B36298990582B_ddd47ca4-b1f3-61ba-2b430d3f19bc5dc3.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t11/05/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/24/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p><strong>Time for Santa photos!</strong></p> <p>The ultimate holiday tradition awaits. And Santa is making a list and checking it twice - so reserve your photos with Santa today! Santa arrives on Thursday, November 5th and</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "Evie</p> ]]> </description> </item> <item> <title>Santa Photo Experience at Woodfield Mall</title> <link>https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/</link> <category><![CDATA[ Kid-Friendly ]]></category> <category><![CDATA[ Holiday Events ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/W_542267_DDD3D571-E610-1E56-CA5B36298990582B_ddd47ca4-b1f3-61ba-2b430d3f19bc5dc3.jpg'/> 11/05/2026 to 12/24/2026 - <p><strong>Time for Santa photos!</strong></p> <p>The ultimate holiday tradition awaits. And Santa is making a list and checking it twice - so reserve your photos with Santa today! Santa arrives on Thursday, November 5th and</p> ]]> </description> </item> <item> <title>Skate on Eastman Ice Rink</title"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Skate on Eastman Ice Rink</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Sporting Event ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/</guid>\r\n\t\t\t\t<pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/IMG_2701_F868E4BC-E362-E677-4E7B49F0D5C22907_f86a1a47-00f5-f6be-de75b7473ff342c4.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t11/24/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t01/31/2027\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>The Arlington Heights Park District and the Village of Arlington Heights are proud to announce a new partnership bringing Skate on Eastman at North School Park&#x2014;a brand-new outdoor ice-skating</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "and</p> ]]> </description> </item> <item> <title>Skate on Eastman Ice Rink</title> <link>https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/</link> <category><![CDATA[ Kid-Friendly ]]></category> <category><![CDATA[ Sporting Event ]]></category> <category><![CDATA[ Holiday Events ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/</guid> <pubDate>Tue, 15 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/IMG_2701_F868E4BC-E362-E677-4E7B49F0D5C22907_f86a1a47-00f5-f6be-de75b7473ff342c4.jpg'/> 11/24/2026 to 01/31/2027 - <p>The Arlington Heights Park District and the Village of Arlington Heights are proud to announce a new partnership bringing Skate on Eastman at North School Park&#x2014;a brand-new outdoor ice-skating</p> ]]> </description> </item> <item> <title>4 Chairs Theatre Presents: Out W"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>4 Chairs Theatre Presents: Out With The Old, In With The New</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/4-chairs-theatre-presents%3a-out-with-the-old-in-with-the-new/27553/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Theater/Performing Arts ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Cultural/Arts ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/4-chairs-theatre-presents%3a-out-with-the-old-in-with-the-new/27553/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/6ab9c31f2b9872d11f65f929_4_Chairs_-_Old_and_New_HORIZONTAL_883DB00D-CC3A-79EF-BDE6F134351FD67B_885a3540-d933-e405-c6e106779e1e7fca.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/16/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/16/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>4 Chairs Theatre presents: Out With the Old, In With the New</p> <p>Featuring: Elise De Roulet, Sebastian Fabal, Rachel Harris, Naomi Hershman, and Matanel Roitman</p> <p>Accompanist: Tyeese Braslavsky</p> <p>Director:</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "ting</p> ]]> </description> </item> <item> <title>4 Chairs Theatre Presents: Out With The Old, In With The New</title> <link>https://www.chicagonorthwest.com/event/4-chairs-theatre-presents%3a-out-with-the-old-in-with-the-new/27553/</link> <category><![CDATA[ Theater/Performing Arts ]]></category> <category><![CDATA[ Cultural/Arts ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/4-chairs-theatre-presents%3a-out-with-the-old-in-with-the-new/27553/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/6ab9c31f2b9872d11f65f929_4_Chairs_-_Old_and_New_HORIZONTAL_883DB00D-CC3A-79EF-BDE6F134351FD67B_885a3540-d933-e405-c6e106779e1e7fca.jpg'/> 12/16/2026 to 12/16/2026 - <p>4 Chairs Theatre presents: Out With the Old, In With the New</p> <p>Featuring: Elise De Roulet, Sebastian Fabal, Rachel Harris, Naomi Hershman, and Matanel Roitman</p> <p>Accompanist: Tyeese Braslavsky</p> <p>Director:</p> ]]> </description> </item> <item> <title>A Christmas Offering at Opera In"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>A Christmas Offering at Opera In Focus</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Music ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Theater/Performing Arts ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/c5ebb4caweb01_18766e16-5056-a348-3a383357392f4c4e.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/02/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/23/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Experience the magic of opera in miniature with Opera in Focus, where beautifully handcrafted rod puppets bring beloved operatic works to life on stage. Unlike traditional marionettes controlled by</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "tor:</p> ]]> </description> </item> <item> <title>A Christmas Offering at Opera In Focus</title> <link>https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/</link> <category><![CDATA[ Kid-Friendly ]]></category> <category><![CDATA[ Music ]]></category> <category><![CDATA[ Theater/Performing Arts ]]></category> <category><![CDATA[ Holiday Events ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/c5ebb4caweb01_18766e16-5056-a348-3a383357392f4c4e.jpg'/> 12/02/2026 to 12/23/2026 - <p>Experience the magic of opera in miniature with Opera in Focus, where beautifully handcrafted rod puppets bring beloved operatic works to life on stage. Unlike traditional marionettes controlled by</p> ]]> </description> </item> <item> <title>Free Pictures with Santa</title>"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Free Pictures with Santa</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/free-pictures-with-santa/26690/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Free Event ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/free-pictures-with-santa/26690/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/Pictures-with-Santa-Trolley-Posters-851x315_F0A1031F-0D7C-874F-CDC9B846D9D55B11_f0b9c986-e6be-10fb-880cb8328a0b663c.png'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/08/2024 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/16/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Get a free photo with Santa at the New Usher Park Gazebo! Bring your camera and take home a holiday token.</p> <p><em>Donations of new toys (Toys for Tots) and non-perishable food (Itasca Food Pantry) are</em></p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "d by</p> ]]> </description> </item> <item> <title>Free Pictures with Santa</title> <link>https://www.chicagonorthwest.com/event/free-pictures-with-santa/26690/</link> <category><![CDATA[ Kid-Friendly ]]></category> <category><![CDATA[ Holiday Events ]]></category> <category><![CDATA[ Free Event ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/free-pictures-with-santa/26690/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/Pictures-with-Santa-Trolley-Posters-851x315_F0A1031F-0D7C-874F-CDC9B846D9D55B11_f0b9c986-e6be-10fb-880cb8328a0b663c.png'/> 12/08/2024 to 12/16/2026 - <p>Get a free photo with Santa at the New Usher Park Gazebo! Bring your camera and take home a holiday token.</p> <p><em>Donations of new toys (Toys for Tots) and non-perishable food (Itasca Food Pantry) are</em></p> ]]> </description> </item> <item> <title>Guided tours at The Schweikher H"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Guided tours at The Schweikher House</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26476/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Cultural/Arts ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Community ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26476/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/DSC_6582-6-_FA9EFE1E-A4A1-8335-C707C3E60EC943B2_faaf369f-b72b-71f2-e3b58897d9c07450.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tStarting 08/06/2025\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<div id=\"block-2ca204186100c1c94cc3\" data-block-type=\"2\" data-border-radii=\"{\" topleft\":{\"unit\":\"px\",\"value\":0.0},\"topright\":{\"unit\":\"px\",\"value\":0.0},\"bottomleft\":{\"unit\":\"px\",\"value\":0.0},\"bottomright\":{\"unit\":\"px\",\"value\":0.0}}\"> <div> <div> <p>Guests will be led through the House &amp; Studio by an expert docent and learn about the history of the property, Modernist architect Paul Schweikher and the home&#x2019;s second/residents, the Langsdorf</p></div></div></div> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "/em></p> ]]> </description> </item> <item> <title>Guided tours at The Schweikher House</title> <link>https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26476/</link> <category><![CDATA[ Kid-Friendly ]]></category> <category><![CDATA[ Cultural/Arts ]]></category> <category><![CDATA[ Community ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26476/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/DSC_6582-6-_FA9EFE1E-A4A1-8335-C707C3E60EC943B2_faaf369f-b72b-71f2-e3b58897d9c07450.jpg'/> Starting 08/06/2025 - <div id=\"block-2ca204186100c1c94cc3\" data-block-type=\"2\" data-border-radii=\"{\" topleft\":{\"unit\":\"px\",\"value\":0.0},\"topright\":{\"unit\":\"px\",\"value\":0.0},\"bottomleft\":{\"unit\":\"px\",\"value\":0.0},\"bottomright\":{\"unit\":\"px\",\"value\":0.0}}\"> <div> <div> <p>Guests will be led through the House &amp; Studio by an expert docent and learn about the history of the property, Modernist architect Paul Schweikher and the home&#x2019;s second/residents, the Langsdorf</p></div></div></div> ]]> </description> </item> <item> <title>Happy Hour at 400 Park Bistro</t"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Happy Hour at 400 Park Bistro</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/happy-hour-at-400-park-bistro/23965/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Food ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Wine/Beer ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/happy-hour-at-400-park-bistro/23965/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/20170322_Westin_400_Park-jpg_973B954C-5056-BF65-D61DCCFE834B0232_973f84d0-5056-bf65-d6a275a38cb07aa6.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tStarting 08/09/2023\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Grab a drink or two at 400 Park Bistro where every Wednesday is Happy Hour.  Live music, drink specials and 20% off appetizers.</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "v></div> ]]> </description> </item> <item> <title>Happy Hour at 400 Park Bistro</title> <link>https://www.chicagonorthwest.com/event/happy-hour-at-400-park-bistro/23965/</link> <category><![CDATA[ Food ]]></category> <category><![CDATA[ Wine/Beer ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/happy-hour-at-400-park-bistro/23965/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/20170322_Westin_400_Park-jpg_973B954C-5056-BF65-D61DCCFE834B0232_973f84d0-5056-bf65-d6a275a38cb07aa6.jpg'/> Starting 08/09/2023 - <p>Grab a drink or two at 400 Park Bistro where every Wednesday is Happy Hour. Live music, drink specials and 20% off appetizers.</p> ]]> </description> </item> <item> <title>Hitmix Bingo at Local Bar and Gr"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Hitmix Bingo at Local Bar and Grille</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/hitmix-bingo-at-local-bar-and-grille/25693/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Trivia/Bingo ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Free Event ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/hitmix-bingo-at-local-bar-and-grille/25693/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/789ba521-85fc-40c9-99be-c2a685da0570_82387DF1-AF5E-8686-BE598B8F58BF8AB1_823ba59f-b6d4-4018-0116115d157f2ab3.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tStarting 12/04/2024\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Hitmix is a new and exciting musical spin on the traditional game of Bingo. Instead of listening for a number, players are listening to their favorite music.<br><br>Come out to join the fun and win the</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "ers.</p> ]]> </description> </item> <item> <title>Hitmix Bingo at Local Bar and Grille</title> <link>https://www.chicagonorthwest.com/event/hitmix-bingo-at-local-bar-and-grille/25693/</link> <category><![CDATA[ Trivia/Bingo ]]></category> <category><![CDATA[ Free Event ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/hitmix-bingo-at-local-bar-and-grille/25693/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/789ba521-85fc-40c9-99be-c2a685da0570_82387DF1-AF5E-8686-BE598B8F58BF8AB1_823ba59f-b6d4-4018-0116115d157f2ab3.jpg'/> Starting 12/04/2024 - <p>Hitmix is a new and exciting musical spin on the traditional game of Bingo. Instead of listening for a number, players are listening to their favorite music.<br><br>Come out to join the fun and win the</p> ]]> </description> </item> <item> <title>Itasca Holiday Trolley Lights To"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Itasca Holiday Trolley Lights Tour</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/itasca-holiday-trolley-lights-tour/24394/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Kid-Friendly ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/itasca-holiday-trolley-lights-tour/24394/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/399649569_754470506723050_2852698745276766433_n_E18DACAF-F513-BC33-8EDF81CE31962B12_e199a75b-e1b9-e1a1-c6cae5dea0673c3d.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/13/2023 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/17/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>All aboard! While on the Trolley, you will enjoy hot chocolate as you travel and see the lights around Itasca and Usher Park&#x2019;s Winter Wonderland. A special guest will bring holiday magic on board. All</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "the</p> ]]> </description> </item> <item> <title>Itasca Holiday Trolley Lights Tour</title> <link>https://www.chicagonorthwest.com/event/itasca-holiday-trolley-lights-tour/24394/</link> <category><![CDATA[ Kid-Friendly ]]></category> <category><![CDATA[ Holiday Events ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/itasca-holiday-trolley-lights-tour/24394/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/399649569_754470506723050_2852698745276766433_n_E18DACAF-F513-BC33-8EDF81CE31962B12_e199a75b-e1b9-e1a1-c6cae5dea0673c3d.jpg'/> 12/13/2023 to 12/17/2026 - <p>All aboard! While on the Trolley, you will enjoy hot chocolate as you travel and see the lights around Itasca and Usher Park&#x2019;s Winter Wonderland. A special guest will bring holiday magic on board. All</p> ]]> </description> </item> <item> <title>Jersey Girls Live @ Rosario&apos"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Jersey Girls Live @ Rosario&apos;s</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/jersey-girls-live-%40-rosarios/27460/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Music ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Food ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Free Event ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/jersey-girls-live-%40-rosarios/27460/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/616820441_1454245773375372_6316005136353498400_n_0D8F8CB9-9306-139E-2850F5A3A95D3C54_0d9260ac-c64d-01af-23a4244a78b69087.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/16/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/16/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p><span class=\"x193iq5w xeuugli x13faqbe x1vvkbs xlh3980 xvmahel x1n0sxbx x1lliihq x1s928wv xhkezso x1gmr53x x1cpjm7i x1fgarty x1943h6x xudqn12 x3x7a5m x1f6kntn xvq8zen xo1l8bm xzsf02u\" dir=\"auto\">The Jersey Girls LIVE at Rosario&apos;s! <span class=\"html-span xexx8yu xyri2b x18d9i69 x1c1uobl x1hl2dhg x16tdsg8 x1vvkbs x3nfvp2 x1j61x8r x1fcty0u xdj266r xat24cr xm2jcoa x1mpyi22 xxymvpz xlup9mm x1kky2od\"> </span>Get ready for a high-energy night of live music, powerhouse vocals, and all your favorite sing-along hits.<br class=\"html-br\">Grab a drink, bring your friends, and party with The</span></p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "All</p> ]]> </description> </item> <item> <title>Jersey Girls Live @ Rosario&apos;s</title> <link>https://www.chicagonorthwest.com/event/jersey-girls-live-%40-rosarios/27460/</link> <category><![CDATA[ Music ]]></category> <category><![CDATA[ Food ]]></category> <category><![CDATA[ Free Event ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/jersey-girls-live-%40-rosarios/27460/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/616820441_1454245773375372_6316005136353498400_n_0D8F8CB9-9306-139E-2850F5A3A95D3C54_0d9260ac-c64d-01af-23a4244a78b69087.jpg'/> 12/16/2026 to 12/16/2026 - <p><span class=\"x193iq5w xeuugli x13faqbe x1vvkbs xlh3980 xvmahel x1n0sxbx x1lliihq x1s928wv xhkezso x1gmr53x x1cpjm7i x1fgarty x1943h6x xudqn12 x3x7a5m x1f6kntn xvq8zen xo1l8bm xzsf02u\" dir=\"auto\">The Jersey Girls LIVE at Rosario&apos;s! <span class=\"html-span xexx8yu xyri2b x18d9i69 x1c1uobl x1hl2dhg x16tdsg8 x1vvkbs x3nfvp2 x1j61x8r x1fcty0u xdj266r xat24cr xm2jcoa x1mpyi22 xxymvpz xlup9mm x1kky2od\"> </span>Get ready for a high-energy night of live music, powerhouse vocals, and all your favorite sing-along hits.<br class=\"html-br\">Grab a drink, bring your friends, and party with The</span></p> ]]> </description> </item> <item> <title>Jingle Bell Swing</title> <"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Jingle Bell Swing</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/jingle-bell-swing/27695/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Theater/Performing Arts ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Holiday Events ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/jingle-bell-swing/27695/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/ClientFile-639962-_9DCA97C5-F6E6-62FC-F50502FF0D5DCE79_9ec577bb-cfe6-153d-3596d2550783d280.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t12/16/2026 to\r\n\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t12/16/2026\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Join the Schaumburg Youth Jazz Orchestra for an evening that&#x2019;s sure to put a swing in your step and sparkle in your season. Enjoy a mix of timeless jazz standards, exciting new tunes, and spontaneous</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "pan></p> ]]> </description> </item> <item> <title>Jingle Bell Swing</title> <link>https://www.chicagonorthwest.com/event/jingle-bell-swing/27695/</link> <category><![CDATA[ Theater/Performing Arts ]]></category> <category><![CDATA[ Holiday Events ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/jingle-bell-swing/27695/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/ClientFile-639962-_9DCA97C5-F6E6-62FC-F50502FF0D5DCE79_9ec577bb-cfe6-153d-3596d2550783d280.jpg'/> 12/16/2026 to 12/16/2026 - <p>Join the Schaumburg Youth Jazz Orchestra for an evening that&#x2019;s sure to put a swing in your step and sparkle in your season. Enjoy a mix of timeless jazz standards, exciting new tunes, and spontaneous</p> ]]> </description> </item> <item> <title>Karaoke at The Hideout</title>"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Karaoke at The Hideout</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/karaoke-at-the-hideout/25916/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Music ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Wine/Beer ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Free Event ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/karaoke-at-the-hideout/25916/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/Andy_9B9E7E5D-B723-DB59-BC733B2AB3AF7FCA_9ba32d83-9dd4-9662-ac922320b7e5e49b.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tStarting 02/12/2025\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Karoake weekly on Wednesdays, Thursdays, Fridays and Saturdays starting at 8:00 PM. Check out our songbook at <a href=\"http://my-hideout.com\" target=\"_blank\" rel=\"noopener\">my-hideout.com</a>.</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "eous</p> ]]> </description> </item> <item> <title>Karaoke at The Hideout</title> <link>https://www.chicagonorthwest.com/event/karaoke-at-the-hideout/25916/</link> <category><![CDATA[ Music ]]></category> <category><![CDATA[ Wine/Beer ]]></category> <category><![CDATA[ Free Event ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/karaoke-at-the-hideout/25916/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/Andy_9B9E7E5D-B723-DB59-BC733B2AB3AF7FCA_9ba32d83-9dd4-9662-ac922320b7e5e49b.jpg'/> Starting 02/12/2025 - <p>Karoake weekly on Wednesdays, Thursdays, Fridays and Saturdays starting at 8:00 PM. Check out our songbook at <a href=\"http://my-hideout.com\" target=\"_blank\" rel=\"noopener\">my-hideout.com</a>.</p> ]]> </description> </item> <item> <title>Latin Wednesdays at Drink</title"
-          },
-          {
-            "match": "<item>\r\n\t\t\t\t<title>Latin Wednesdays at Drink</title>\r\n\t\t\t\t<link>https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/</link>\r\n\t\t\t\t\r\n\t\t\t\t\t<category><![CDATA[ Music ]]></category>\r\n\t\t\t\t\r\n\t\t\t\t<guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/</guid>\r\n\t\t\t\t<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate>\r\n\t\t\t\t<description>\r\n\t\t\t\t\t<![CDATA[\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t<img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/84a83914-5d9a-439d-a332-430e2385069a_0312BEB2-C596-ED2E-CD7575F023EDA113_034662bb-dafe-e989-5bfd9cd1c837a49f.jpg'/>\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\tStarting 12/24/2025\r\n\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t\r\n\t\t\t\t\t\t-\r\n\t\t\t\t\t\t<p>Join us for an unforgettable dance experience. Get ready to groove at Latin Wednesdays, the hottest dnace night in the suburbs. Don&apos;t miss out on this exciting event. A curated night filled with</p> \r\n\t\t\t\t\t]]>\r\n\t\t\t\t</description>\r\n\t\t\t</item>",
-            "context": "/a>.</p> ]]> </description> </item> <item> <title>Latin Wednesdays at Drink</title> <link>https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/</link> <category><![CDATA[ Music ]]></category> <guid ispermalink=\"false\">https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/</guid> <pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate> <description> <![CDATA[ <img src='https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_100,q_75,w_150/v1/crm/chicagonorthwest/84a83914-5d9a-439d-a332-430e2385069a_0312BEB2-C596-ED2E-CD7575F023EDA113_034662bb-dafe-e989-5bfd9cd1c837a49f.jpg'/> Starting 12/24/2025 - <p>Join us for an unforgettable dance experience. Get ready to groove at Latin Wednesdays, the hottest dnace night in the suburbs. Don&apos;t miss out on this exciting event. A curated night filled with</p> ]]> </description> </item> <item> <title>Music Bingo at Church Street Bre"
+            "match": "\"addressLocality\":\"Elk Grove Village\"",
+            "context": "ype\":\"PostalAddress\",\"streetAddress\":\"1000 Wellington Ave.\",\"addressLocality\":\"Elk Grove Village\",\"addressRegion\":\"IL\",\"postalCode\":\"60007\"},\"geo\":{\"@type\":\""
           }
         ],
-        "(?i)<(?:ev|event|sv|dc):[a-z]+[^>]*>[^<]{0,80}": [],
-        "(?i)xmlns:[a-z]+=\"[^\"]+\"": [
+        "(?i)(?:Arlington Heights|Des Plaines|Elk Grove Village|Mount Prospect|Palatine|Wheeling|Schaumburg),?\\s*IL[^<]{0,30}": [
           {
-            "match": "xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"",
-            "context": "?xml version=\"1.0\" encoding=\"UTF-8\"?> <rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:"
+            "match": "Elk Grove Village, IL",
+            "context": "arset=\"utf-8\" /> <title>Carousel Rides at the Pavilion | Elk Grove Village, IL</title> <link rel=\"canonical\" href=\"https://www.chicagon"
           },
           {
-            "match": "xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\"",
-            "context": "xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom="
+            "match": "Elk Grove Village, IL\" />\r\n\t\t",
+            "context": "operty=\"og:title\" content=\"Carousel Rides at the Pavilion | Elk Grove Village, IL\" /> <meta property=\"og:url\" content=\"https://www.chicagonorthwes"
           },
           {
-            "match": "xmlns:dc=\"http://purl.org/dc/elements/1.1/\"",
-            "context": "tent/\" xmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http"
+            "match": "Elk Grove Village, IL 60007\";\r\n\t\tvar streetAddress ",
+            "context": "-43d6-8e41-571826770859\").html()); var cityStateZip = \"Elk Grove Village, IL 60007\"; var streetAddress = \"1000 Wellington Ave.\"; var listingUrl = \"/listing/caro"
           },
           {
-            "match": "xmlns:atom=\"http://www.w3.org/2005/Atom\"",
-            "context": "ommentAPI/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\""
-          },
-          {
-            "match": "xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\"",
-            "context": "elements/1.1/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xm"
-          },
-          {
-            "match": "xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\"",
-            "context": "xmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:georss=\"http://www.georss.org/georss\" xmlns:geo=\""
-          },
-          {
-            "match": "xmlns:georss=\"http://www.georss.org/georss\"",
-            "context": "/\" xmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" xmlns:georss=\"http://www.georss.org/georss\" xmlns:geo=\"http://www.w3.org/2003/01/geo/wgs84_pos#\" xm"
-          },
-          {
-            "match": "xmlns:geo=\"http://www.w3.org/2003/01/geo/wgs84_pos#\"",
-            "context": "les/slash/\" xmlns:georss=\"http://www.georss.org/georss\" xmlns:geo=\"http://www.w3.org/2003/01/geo/wgs84_pos#\" xmlns:media=\"http://search.yahoo.com/mrss/\" > <channe"
-          },
-          {
-            "match": "xmlns:media=\"http://search.yahoo.com/mrss/\"",
-            "context": "s\" xmlns:geo=\"http://www.w3.org/2003/01/geo/wgs84_pos#\" xmlns:media=\"http://search.yahoo.com/mrss/\" > <channel> <title>Events Calendar</title> <atom:"
+            "match": "Schaumburg, IL 60173",
+            "context": "ontentNum\" : \"1\" } }'> <p>1933 N. Meacham Rd. Suite 210 | Schaumburg, IL 60173</p> <p>(847) 490-1010 | (800) 847-4849 Toll Free</p>"
           }
         ]
       }
@@ -4227,7 +4412,7 @@
       "url": "https://www.chicagonorthwest.com/events/this-weekend/",
       "purpose": "Meet Chicago Northwest \"this weekend\" page - event titles and towns in static markup?",
       "item": 675,
-      "probed_at": "2026-12-15T14:11:37+00:00",
+      "probed_at": "2026-12-15T14:21:01+00:00",
       "status": 200,
       "final_url": "https://www.chicagonorthwest.com/events/this-weekend/",
       "content_type": "text/html; charset=utf-8",
