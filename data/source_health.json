@@ -38,10 +38,10 @@
   "arlington-heights-60005:Forest Preserves of Cook County \u2014 north": [
     200,
     200,
-    200,
     195,
     195,
     195,
+    201,
     201,
     201,
     201,
@@ -50,7 +50,7 @@
   "arlington-heights-60005:Metropolis Performing Arts Centre \u2014 Shows": [
     17,
     17,
-    17,
+    16,
     16,
     16,
     16,
@@ -134,10 +134,10 @@
   "des-plaines-60016:Des Plaines Public Library \u2014 Events": [
     433,
     433,
-    433,
     431,
     431,
     436,
+    431,
     431,
     431,
     431,
@@ -146,7 +146,7 @@
   "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
     49,
     49,
-    49,
+    48,
     48,
     48,
     48,
@@ -158,10 +158,10 @@
   "des-plaines-60016:Forest Preserves of Cook County \u2014 north": [
     200,
     200,
-    200,
     195,
     195,
     195,
+    201,
     201,
     201,
     201,
@@ -194,10 +194,10 @@
   "elk-grove-village-60007:Forest Preserves of Cook County \u2014 north": [
     200,
     200,
-    200,
     195,
     195,
     195,
+    201,
     201,
     201,
     201,
@@ -237,10 +237,10 @@
   "mount-prospect-60056:Forest Preserves of Cook County \u2014 north": [
     200,
     200,
-    200,
     195,
     195,
     195,
+    201,
     201,
     201,
     201,
@@ -276,9 +276,9 @@
     146,
     146,
     146,
-    146,
     142,
     142,
+    143,
     143,
     143
   ],
@@ -352,10 +352,10 @@
   "palatine-60067:Forest Preserves of Cook County \u2014 north": [
     200,
     200,
-    200,
     195,
     195,
     195,
+    201,
     201,
     201,
     201,
@@ -386,7 +386,6 @@
     12
   ],
   "palatine-60067:Palatine Public Library District \u2014 Events": [
-    13,
     11,
     19,
     19,
@@ -395,7 +394,8 @@
     19,
     19,
     18,
-    23
+    23,
+    11
   ],
   "palatine-60067:RunSignup \u2014 races in Palatine": [
     0,
@@ -436,9 +436,9 @@
   "palatine-60067:Village of Palatine \u2014 Calendar": [
     18,
     18,
-    18,
     17,
     17,
+    16,
     16,
     16,
     16,
@@ -455,15 +455,15 @@
     4,
     4,
     4,
-    4
+    3
   ],
   "wheeling-60090:Forest Preserves of Cook County \u2014 north": [
     200,
     200,
-    200,
     195,
     195,
     195,
+    201,
     201,
     201,
     201,
@@ -472,10 +472,10 @@
   "wheeling-60090:Indian Trails Public Library \u2014 Events": [
     413,
     413,
-    413,
     411,
     411,
     411,
+    409,
     409,
     409,
     409,
@@ -496,9 +496,9 @@
   "wheeling-60090:Village of Wheeling \u2014 Calendar": [
     133,
     133,
-    133,
     132,
     132,
+    156,
     156,
     156,
     156,
