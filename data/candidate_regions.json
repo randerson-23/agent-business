@@ -473,14 +473,14 @@
    }
   },
   {
-   "attendable": 16,
+   "attendable": 14,
    "date": "2026-12-14",
-   "dated": 16,
-   "distinct": 16,
+   "dated": 14,
+   "distinct": 14,
    "family": 3,
    "source_items": {
     "City Calendar": 0,
-    "Library Events": 197,
+    "Library Events": 195,
     "Park District Events": 5
    }
   }
