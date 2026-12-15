@@ -23,13 +23,6 @@
   },
   {
    "count": 142,
-   "date": "2026-12-13",
-   "horizon_days": 18,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 142,
    "date": "2026-12-14",
    "horizon_days": null,
    "route": "html_events",
@@ -69,16 +62,16 @@
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
+  },
+  {
+   "count": 142,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
   }
  ],
  "arlington-heights-60005:Arlington Heights Park District \u2014 Events": [
-  {
-   "count": 10,
-   "date": "2026-12-12",
-   "horizon_days": 71,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
   {
    "count": 9,
    "date": "2026-12-13",
@@ -141,16 +134,16 @@
    "horizon_days": 68,
    "route": "month_ics",
    "type": "tribe_events"
+  },
+  {
+   "count": 9,
+   "date": "2026-12-15",
+   "horizon_days": 68,
+   "route": "month_ics",
+   "type": "tribe_events"
   }
  ],
  "arlington-heights-60005:C.I.T.Y. of Support \u2014 Events": [
-  {
-   "count": 11,
-   "date": "2026-12-13",
-   "horizon_days": 65,
-   "route": "rest",
-   "type": "tribe_events"
-  },
   {
    "count": 11,
    "date": "2026-12-13",
@@ -213,16 +206,16 @@
    "horizon_days": 63,
    "route": "rest",
    "type": "tribe_events"
+  },
+  {
+   "count": 11,
+   "date": "2026-12-15",
+   "horizon_days": 63,
+   "route": "rest",
+   "type": "tribe_events"
   }
  ],
  "arlington-heights-60005:Forest Preserves of Cook County \u2014 north": [
-  {
-   "count": 200,
-   "date": "2026-12-13",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
   {
    "count": 200,
    "date": "2026-12-13",
@@ -285,16 +278,16 @@
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
+  },
+  {
+   "count": 201,
+   "date": "2026-12-15",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
   }
  ],
  "arlington-heights-60005:Metropolis Performing Arts Centre \u2014 Shows": [
-  {
-   "count": 17,
-   "date": "2026-12-13",
-   "horizon_days": 162,
-   "route": "ics",
-   "type": "ics"
-  },
   {
    "count": 17,
    "date": "2026-12-13",
@@ -357,6 +350,13 @@
    "horizon_days": 160,
    "route": "ics",
    "type": "ics"
+  },
+  {
+   "count": 16,
+   "date": "2026-12-15",
+   "horizon_days": 160,
+   "route": "ics",
+   "type": "ics"
   }
  ],
  "arlington-heights-60005:RunSignup \u2014 races in Arlington Heights": [
@@ -383,13 +383,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-12-14",
    "horizon_days": null,
    "route": "runsignup",
@@ -419,6 +412,13 @@
   {
    "count": 0,
    "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -455,6 +455,71 @@
   },
   {
    "count": 10,
+   "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  }
+ ],
+ "des-plaines-60016:City of Des Plaines \u2014 News": [
+  {
+   "count": 10,
+   "date": "2026-12-13",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-13",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
    "date": "2026-12-13",
    "horizon_days": null,
    "route": "html_events",
@@ -498,71 +563,6 @@
   {
    "count": 10,
    "date": "2026-12-15",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  }
- ],
- "des-plaines-60016:City of Des Plaines \u2014 News": [
-  {
-   "count": 10,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
-   "date": "2026-12-14",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
-   "date": "2026-12-14",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
-   "date": "2026-12-14",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
-   "date": "2026-12-14",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
-   "date": "2026-12-14",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -671,13 +671,6 @@
   },
   {
    "count": 3,
-   "date": "2026-12-13",
-   "horizon_days": 38,
-   "route": "squarespace_events",
-   "type": "squarespace_events"
-  },
-  {
-   "count": 3,
    "date": "2026-12-14",
    "horizon_days": 37,
    "route": "squarespace_events",
@@ -717,16 +710,16 @@
    "horizon_days": 36,
    "route": "squarespace_events",
    "type": "squarespace_events"
+  },
+  {
+   "count": 3,
+   "date": "2026-12-15",
+   "horizon_days": 36,
+   "route": "squarespace_events",
+   "type": "squarespace_events"
   }
  ],
  "des-plaines-60016:Des Plaines Park District \u2014 Events": [
-  {
-   "count": 21,
-   "date": "2026-12-12",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
   {
    "count": 21,
    "date": "2026-12-13",
@@ -789,16 +782,16 @@
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
+  },
+  {
+   "count": 21,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
   }
  ],
  "des-plaines-60016:Des Plaines Public Library \u2014 Events": [
-  {
-   "count": 433,
-   "date": "2026-12-13",
-   "horizon_days": 384,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 433,
    "date": "2026-12-13",
@@ -861,16 +854,16 @@
    "horizon_days": 382,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 431,
+   "date": "2026-12-15",
+   "horizon_days": 382,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
-  {
-   "count": 49,
-   "date": "2026-12-13",
-   "horizon_days": 77,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
   {
    "count": 49,
    "date": "2026-12-13",
@@ -933,6 +926,13 @@
    "horizon_days": 75,
    "route": "month_ics",
    "type": "tribe_events"
+  },
+  {
+   "count": 48,
+   "date": "2026-12-15",
+   "horizon_days": 75,
+   "route": "month_ics",
+   "type": "tribe_events"
   }
  ],
  "des-plaines-60016:Forest Preserves of Cook County \u2014 north": [
@@ -958,13 +958,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 200,
-   "date": "2026-12-13",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 195,
    "date": "2026-12-14",
    "horizon_days": 60,
@@ -996,6 +989,13 @@
    "count": 201,
    "date": "2026-12-14",
    "horizon_days": 61,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 201,
+   "date": "2026-12-15",
+   "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
   },
@@ -1031,13 +1031,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-12-14",
    "horizon_days": null,
    "route": "runsignup",
@@ -1077,16 +1070,16 @@
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
   }
  ],
  "elk-grove-village-60007:Elk Grove Village Public Library - Events": [
-  {
-   "count": 500,
-   "date": "2026-12-13",
-   "horizon_days": 86,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 500,
    "date": "2026-12-13",
@@ -1149,16 +1142,16 @@
    "horizon_days": 85,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 500,
+   "date": "2026-12-15",
+   "horizon_days": 85,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "elk-grove-village-60007:Forest Preserves of Cook County \u2014 north": [
-  {
-   "count": 200,
-   "date": "2026-12-13",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
   {
    "count": 200,
    "date": "2026-12-13",
@@ -1221,16 +1214,16 @@
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
+  },
+  {
+   "count": 201,
+   "date": "2026-12-15",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
   }
  ],
  "elk-grove-village-60007:RunSignup \u2014 races in Elk Grove Village": [
-  {
-   "count": 1,
-   "date": "2026-12-13",
-   "horizon_days": 14,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
   {
    "count": 1,
    "date": "2026-12-13",
@@ -1293,6 +1286,13 @@
    "horizon_days": 12,
    "route": "runsignup",
    "type": "runsignup"
+  },
+  {
+   "count": 1,
+   "date": "2026-12-15",
+   "horizon_days": 12,
+   "route": "runsignup",
+   "type": "runsignup"
   }
  ],
  "mount-prospect-60056:Downtown Mount Prospect \u2014 Events": [
@@ -1334,13 +1334,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 200,
-   "date": "2026-12-13",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 195,
    "date": "2026-12-14",
    "horizon_days": 60,
@@ -1372,6 +1365,13 @@
    "count": 201,
    "date": "2026-12-14",
    "horizon_days": 61,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 201,
+   "date": "2026-12-15",
+   "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
   },
@@ -1407,13 +1407,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "rest",
-   "type": "tribe_events"
-  },
-  {
-   "count": 0,
    "date": "2026-12-14",
    "horizon_days": null,
    "route": "rest",
@@ -1453,16 +1446,16 @@
    "horizon_days": null,
    "route": "rest",
    "type": "tribe_events"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "rest",
+   "type": "tribe_events"
   }
  ],
  "mount-prospect-60056:Mount Prospect Park District \u2014 Events": [
-  {
-   "count": 24,
-   "date": "2026-12-12",
-   "horizon_days": 74,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
   {
    "count": 23,
    "date": "2026-12-13",
@@ -1525,16 +1518,16 @@
    "horizon_days": 71,
    "route": "month_ics",
    "type": "tribe_events"
+  },
+  {
+   "count": 23,
+   "date": "2026-12-15",
+   "horizon_days": 71,
+   "route": "month_ics",
+   "type": "tribe_events"
   }
  ],
  "mount-prospect-60056:Mount Prospect Public Library \u2014 Events": [
-  {
-   "count": 146,
-   "date": "2026-12-13",
-   "horizon_days": 383,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 146,
    "date": "2026-12-13",
@@ -1597,16 +1590,16 @@
    "horizon_days": 381,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 143,
+   "date": "2026-12-15",
+   "horizon_days": 381,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "mount-prospect-60056:Mount Prospect School District 57 \u2014 Calendar": [
-  {
-   "count": 48,
-   "date": "2026-12-13",
-   "horizon_days": 186,
-   "route": "ics",
-   "type": "ics"
-  },
   {
    "count": 48,
    "date": "2026-12-13",
@@ -1669,6 +1662,13 @@
    "horizon_days": 184,
    "route": "ics",
    "type": "ics"
+  },
+  {
+   "count": 48,
+   "date": "2026-12-15",
+   "horizon_days": 184,
+   "route": "ics",
+   "type": "ics"
   }
  ],
  "mount-prospect-60056:Randhurst Village \u2014 Events": [
@@ -1695,13 +1695,6 @@
   },
   {
    "count": 2,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 2,
    "date": "2026-12-14",
    "horizon_days": null,
    "route": "html_events",
@@ -1731,6 +1724,13 @@
   {
    "count": 2,
    "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 2,
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -1767,13 +1767,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-12-14",
    "horizon_days": null,
    "route": "runsignup",
@@ -1813,16 +1806,16 @@
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
   }
  ],
  "mount-prospect-60056:Village of Mount Prospect \u2014 News": [
-  {
-   "count": 50,
-   "date": "2026-12-13",
-   "horizon_days": -3,
-   "route": "revize_news_json",
-   "type": "revize_news_json"
-  },
   {
    "count": 50,
    "date": "2026-12-13",
@@ -1885,16 +1878,16 @@
    "horizon_days": -5,
    "route": "revize_news_json",
    "type": "revize_news_json"
+  },
+  {
+   "count": 50,
+   "date": "2026-12-15",
+   "horizon_days": -5,
+   "route": "revize_news_json",
+   "type": "revize_news_json"
   }
  ],
  "palatine-60067:Community Consolidated School District 15 \u2014 Calendar": [
-  {
-   "count": 29,
-   "date": "2026-12-13",
-   "horizon_days": 178,
-   "route": "ics",
-   "type": "ics"
-  },
   {
    "count": 29,
    "date": "2026-12-13",
@@ -1957,16 +1950,16 @@
    "horizon_days": 176,
    "route": "ics",
    "type": "ics"
+  },
+  {
+   "count": 29,
+   "date": "2026-12-15",
+   "horizon_days": 176,
+   "route": "ics",
+   "type": "ics"
   }
  ],
  "palatine-60067:Forest Preserves of Cook County \u2014 north": [
-  {
-   "count": 200,
-   "date": "2026-12-13",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
   {
    "count": 200,
    "date": "2026-12-13",
@@ -2029,16 +2022,16 @@
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
+  },
+  {
+   "count": 201,
+   "date": "2026-12-15",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
   }
  ],
  "palatine-60067:Harper College \u2014 Public Events": [
-  {
-   "count": 1,
-   "date": "2026-12-13",
-   "horizon_days": 44,
-   "route": "localist",
-   "type": "localist"
-  },
   {
    "count": 1,
    "date": "2026-12-13",
@@ -2101,6 +2094,13 @@
    "horizon_days": 42,
    "route": "localist",
    "type": "localist"
+  },
+  {
+   "count": 1,
+   "date": "2026-12-15",
+   "horizon_days": 42,
+   "route": "localist",
+   "type": "localist"
   }
  ],
  "palatine-60067:Palatine Park District \u2014 Events": [
@@ -2127,13 +2127,6 @@
   },
   {
    "count": 12,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 12,
    "date": "2026-12-14",
    "horizon_days": null,
    "route": "html_events",
@@ -2163,6 +2156,13 @@
   {
    "count": 12,
    "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 12,
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -2271,13 +2271,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-12-14",
    "horizon_days": null,
    "route": "runsignup",
@@ -2317,16 +2310,16 @@
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
   }
  ],
  "palatine-60067:Salt Creek Rural Park District \u2014 Events": [
-  {
-   "count": 10,
-   "date": "2026-12-12",
-   "horizon_days": 76,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
   {
    "count": 9,
    "date": "2026-12-13",
@@ -2389,16 +2382,16 @@
    "horizon_days": 73,
    "route": "month_ics",
    "type": "tribe_events"
+  },
+  {
+   "count": 9,
+   "date": "2026-12-15",
+   "horizon_days": 73,
+   "route": "month_ics",
+   "type": "tribe_events"
   }
  ],
  "palatine-60067:Township High School District 211 \u2014 Calendar": [
-  {
-   "count": 20,
-   "date": "2026-12-13",
-   "horizon_days": 282,
-   "route": "ics",
-   "type": "ics"
-  },
   {
    "count": 20,
    "date": "2026-12-13",
@@ -2461,16 +2454,16 @@
    "horizon_days": 280,
    "route": "ics",
    "type": "ics"
+  },
+  {
+   "count": 20,
+   "date": "2026-12-15",
+   "horizon_days": 280,
+   "route": "ics",
+   "type": "ics"
   }
  ],
  "palatine-60067:Village of Palatine \u2014 Calendar": [
-  {
-   "count": 18,
-   "date": "2026-12-13",
-   "horizon_days": 125,
-   "route": "ics",
-   "type": "ics"
-  },
   {
    "count": 18,
    "date": "2026-12-13",
@@ -2533,16 +2526,16 @@
    "horizon_days": 123,
    "route": "ics",
    "type": "ics"
+  },
+  {
+   "count": 16,
+   "date": "2026-12-15",
+   "horizon_days": 123,
+   "route": "ics",
+   "type": "ics"
   }
  ],
  "palatine-60067:Village of Palatine \u2014 News": [
-  {
-   "count": 4,
-   "date": "2026-12-13",
-   "horizon_days": -2,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 4,
    "date": "2026-12-13",
@@ -2605,16 +2598,16 @@
    "horizon_days": -1,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 4,
+   "date": "2026-12-15",
+   "horizon_days": -1,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "wheeling-60090:Forest Preserves of Cook County \u2014 north": [
-  {
-   "count": 200,
-   "date": "2026-12-13",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
   {
    "count": 200,
    "date": "2026-12-13",
@@ -2677,16 +2670,16 @@
    "horizon_days": 60,
    "route": "tribe_venues",
    "type": "tribe_venues"
+  },
+  {
+   "count": 201,
+   "date": "2026-12-15",
+   "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
   }
  ],
  "wheeling-60090:Indian Trails Public Library \u2014 Events": [
-  {
-   "count": 413,
-   "date": "2026-12-13",
-   "horizon_days": 766,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 413,
    "date": "2026-12-13",
@@ -2749,16 +2742,16 @@
    "horizon_days": 764,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 409,
+   "date": "2026-12-15",
+   "horizon_days": 764,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "wheeling-60090:RunSignup \u2014 races in Wheeling": [
-  {
-   "count": 0,
-   "date": "2026-12-13",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
   {
    "count": 0,
    "date": "2026-12-13",
@@ -2821,6 +2814,13 @@
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-15",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
   }
  ],
  "wheeling-60090:Village of Wheeling \u2014 Calendar": [
@@ -2846,13 +2846,6 @@
    "type": "ics"
   },
   {
-   "count": 133,
-   "date": "2026-12-13",
-   "horizon_days": 1121,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
    "count": 132,
    "date": "2026-12-14",
    "horizon_days": 1120,
@@ -2884,6 +2877,13 @@
    "count": 156,
    "date": "2026-12-14",
    "horizon_days": 1120,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 156,
+   "date": "2026-12-15",
+   "horizon_days": 1119,
    "route": "ics",
    "type": "ics"
   },
@@ -2970,13 +2970,6 @@
  "wheeling-60090:Wheeling Park District \u2014 Events": [
   {
    "count": 0,
-   "date": "2026-12-12",
-   "horizon_days": null,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 0,
    "date": "2026-12-13",
    "horizon_days": null,
    "route": "ics",
@@ -3027,6 +3020,13 @@
   {
    "count": 0,
    "date": "2026-12-14",
+   "horizon_days": null,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "ics",
    "type": "ics"
