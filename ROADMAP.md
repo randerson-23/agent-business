@@ -24797,7 +24797,7 @@ named.
      Dec 30 and Jan 7, and not for Dec 10; at 12:00 UTC the same day, Dec
      10 is still previewed.
 
-652. **PROBING (2026-12-15, build loop: `/events/`, `/event/rss/`, `/events/this-weekend/` in config/url_probes.yaml)** **Meet Chicago Northwest's calendar as a source.** Build loop:
+652. **PROBING (2026-12-15, build loop; rounds 1-2 answered: `/event/rss/` is RSS 2.0 but a "today" feed with no venue or town, every pubDate today 23:59, items carry categories such as Kid-Friendly and "Starting MM/DD/YYYY"; the this-weekend page is script-rendered. Round 3 asks one public event page for its address and start date)** **Meet Chicago Northwest's calendar as a source.** Build loop:
 
      - Probe `chicagonorthwest.com/events/` for a feed (Simpleview sites
        often expose RSS or iCal per listing, or a JSON events endpoint).

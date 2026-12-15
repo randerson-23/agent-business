@@ -570,15 +570,16 @@ probes:
       - 'rest_v2[^"''\s]{0,120}'
       - '(?i)plugins_events[^"''\s]{0,120}'
       - '(?i)"(?:token|apiKey)"\s*:\s*"[^"]{0,60}"'
-  # Round answered 2026-12-15: /event/rss/ is RSS 2.0 (36 KB). Next question: where
-  # does each item keep its event date, venue and town (pubDate is the feed's build time)?
-  - url: https://www.chicagonorthwest.com/event/rss/
+  # Rounds answered 2026-12-15: /event/rss/ is a "today" feed (every pubDate is today
+  # 23:59; items carry title, link, categories such as Kid-Friendly, and "Starting
+  # MM/DD/YYYY"), with no venue or town, so the ten-mile rule can't run on it alone.
+  # Next: does a public event page carry its address and start date (JSON-LD)?
+  - url: https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/
     item: 652
-    purpose: Meet Chicago Northwest RSS - the first two whole items (date, venue and town fields)
+    purpose: One bureau event page - address, city and start date in static markup or JSON-LD?
     patterns:
-      - '(?s)<item>.{0,1800}?</item>'
-      - '(?i)<(?:ev|event|sv|dc):[a-z]+[^>]*>[^<]{0,80}'
-      - '(?i)xmlns:[a-z]+="[^"]+"'
+      - '(?i)"(?:addressLocality|streetAddress|startDate|endDate)"\s*:\s*"[^"]{0,80}"'
+      - '(?i)(?:Arlington Heights|Des Plaines|Elk Grove Village|Mount Prospect|Palatine|Wheeling|Schaumburg),?\s*IL[^<]{0,30}'
   - url: https://www.chicagonorthwest.com/events/this-weekend/
     item: 675
     purpose: Meet Chicago Northwest "this weekend" page - event titles and towns in static markup?
