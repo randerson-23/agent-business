@@ -1,6 +1,6 @@
 # Outreach prospects (OpenStreetMap)
 
-Generated 2026-12-13 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
+Generated 2026-12-15 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
 
 > Data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL). **For outreach use only; never share or republish this file.** Names and websites only: no emails or phone numbers are kept, even where OSM has them. Order is the likelihood of buying a holiday listing (gifts, toys and books first, restaurants last); from Dec 1 to Jan 31, fitness, swim, dance, music and tutoring businesses lead each town (item 657). OSM coverage is volunteer-made: treat a missing shop as unknown, not as closed, and check the business's own site or a visit before writing to it.
 
@@ -26,7 +26,7 @@ At most 10, two per town, each with its reason and its email filled in, ready to
 ```text
 Hi Napleton Palatine Hyundai,
 
-Your next event, like Trunk or Treat on Sat Oct 24, could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 4 things to do in Palatine, so first place matters.
+Your next event, like Trunk or Treat on Sat Oct 24, could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 6 things to do in Palatine, so first place matters.
 
 An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by Napleton Palatine Hyundai", until the day itself. It's $20, and while our founding offer lasts your first one is free.
 
@@ -40,7 +40,7 @@ Reply "yes" with the link you want it to open, and I'll set it up.
 ```text
 Hi Napleton's Palatine Mazda,
 
-Your next event, like Trunk or Treat on Sat Oct 24, could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 4 things to do in Palatine, so first place matters.
+Your next event, like Trunk or Treat on Sat Oct 24, could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 6 things to do in Palatine, so first place matters.
 
 An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by Napleton's Palatine Mazda", until the day itself. It's $20, and while our founding offer lasts your first one is free.
 
@@ -54,7 +54,7 @@ Reply "yes" with the link you want it to open, and I'll set it up.
 ```text
 Hi Anytime Fitness,
 
-January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 11 things to do in Des Plaines this week.
+January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 10 things to do in Des Plaines this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -68,7 +68,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Russian School of Mathematics,
 
-January is when Wheeling families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 7 things to do in Wheeling this week.
+January is when Wheeling families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 4 things to do in Wheeling this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -82,7 +82,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Barre3,
 
-January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 5 things to do in Arlington Heights this week.
+January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 2 things to do in Arlington Heights this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -96,7 +96,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Club Pilates,
 
-January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 2 things to do in Mount Prospect this week.
+January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 1 things to do in Mount Prospect this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -110,7 +110,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Crunch Fitness,
 
-January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 2 things to do in Mount Prospect this week.
+January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 1 things to do in Mount Prospect this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -124,7 +124,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Planet Fitness,
 
-January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 5 things to do in Arlington Heights this week.
+January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 2 things to do in Arlington Heights this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -138,7 +138,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Royal Academy of Dance,
 
-January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 8 things to do in Elk Grove Village this week.
+January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 10 things to do in Elk Grove Village this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
