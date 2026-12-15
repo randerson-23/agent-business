@@ -25,6 +25,7 @@ TAG_KEYWORDS: dict[str, tuple[str, ...]] = {
         # letters the way "kidney" extends "kid".
         " kid ", "kids", "child", "children", "family", "toddler", "preschool",
         "storytime", "story time", "youth", "playgroup", "craft",
+        "decorating", " lego",  # ROADMAP.md item 674: when no adult age is stated
     ),
     "dog_friendly": (
         # " pup " (not bare "pup") - unpadded, "pup" is a literal prefix
@@ -168,10 +169,42 @@ def infer_tags(*text_parts: str, section: str = "") -> list[str]:
     # word "outdoor(s)" itself keeps the tag.
     if "outdoor" in matched and _INDOOR_VENUE.search(text) and "outdoor" not in text:
         matched.discard("outdoor")
+    # ROADMAP.md item 674: a stated age or grade range decides: kid-friendly when
+    # it starts at 12 or younger ("Ages 3-12", "ages 5 and older"), never when it
+    # starts at 13 or older ("Recommended ages 16+", item 610). Without one, "all
+    # ages", "families" or "with a caregiver" say kid-friendly, and a programme
+    # "for adults" says not.
+    youngest = stated_youngest_age(text)
+    if youngest is not None:
+        if youngest <= 12:
+            matched.add("kid_friendly")
+        else:
+            matched.discard("kid_friendly")
+    elif _ALL_AGES.search(text):
+        matched.add("kid_friendly")
+    elif _FOR_ADULTS.search(text):
+        matched.discard("kid_friendly")
     # An adult signal only ever removes the kid-friendly tag.
     if "kid_friendly" in matched and any(signal in haystack for signal in ADULT_SIGNALS):
         matched.discard("kid_friendly")
     return sorted(matched)
+
+
+_AGE_FROM = _re.compile(r"\bages?\s*:?\s*(\d{1,2})(?=\s*(?:[-\u2013\u2014]|to\b|\+|and\b|&|or\b|years?\b|yrs?\b|\)|,|\.|\s|$))", _re.IGNORECASE)
+_GRADE_FROM = _re.compile(r"\bgrades?\s*:?\s*(pre-?k|k|kindergarten|\d{1,2})(?:st|nd|rd|th)?\b", _re.IGNORECASE)
+_ALL_AGES = _re.compile(r"\ball[- ]ages\b|\bfamilies\b|\bfamily[- ]friendly\b|\bwith (?:a |an |their )?(?:caregiver|parent|grown[- ]?up|adult)\b", _re.IGNORECASE)
+_FOR_ADULTS = _re.compile(r"\b(?:for|just for|adults? only)\s+adults?\b|^\s*adults?\b|\badult (?:program|class|coloring|craft|book club|workshop)", _re.IGNORECASE)
+
+
+def stated_youngest_age(text: str) -> int | None:
+    """Item 674: the youngest age an event's text states ("Ages 3-12" -> 3,
+    "ages 5 and older" -> 5, "grades K-5" -> 5, "Recommended ages 16+" -> 16),
+    or None when it states none. A grade counts as its usual age (grade + 5)."""
+    ages = [int(m.group(1)) for m in _AGE_FROM.finditer(text or "")]
+    for m in _GRADE_FROM.finditer(text or ""):
+        g = m.group(1).lower()
+        ages.append(4 if g.startswith("pre") else 5 if g in ("k", "kindergarten") else int(g) + 5)
+    return min(ages) if ages else None
 
 
 # A real thing worth knowing about, but not something to plan an outing

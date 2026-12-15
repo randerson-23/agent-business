@@ -198,3 +198,18 @@ def test_merge_default_tags_ignores_empty_and_bad_values():
     assert merge_default_tags([], ["outdoor"]) == ["outdoor"]
     assert merge_default_tags("free", ["outdoor"]) == ["outdoor"]
     assert merge_default_tags([None, "", "free"], ["outdoor"]) == ["outdoor", "free"]
+
+
+def test_kid_friendly_from_stated_ages():
+    """ROADMAP.md item 674, from the Dec 14 winter-break pages."""
+    from tagging import infer_tags, stated_youngest_age
+    kid = lambda *t: "kid_friendly" in infer_tags(*t)  # noqa: E731
+    assert kid("Holiday Hunt (Ages 3-12)")
+    assert kid("Ornament Workshop (All Ages)")
+    assert kid("Super Saturday: Magician Bill Cook", "Ages 5 and older with a caregiver.")
+    assert kid("Sugar Cookie Decorating")
+    assert kid("LEGO Build Club") and kid("Science Night", "For grades K-5")
+    assert not kid("The Second City Holiday Revue", "Recommended ages 16+.")
+    assert not kid("Teen Craft Night", "Ages 13-18")
+    assert not kid("Adult Coloring Club") and not kid("Wreath Decorating", "For adults.")
+    assert stated_youngest_age("Ages 3-12") == 3 and stated_youngest_age("grades 2-3") == 7 and stated_youngest_age("no ages here") is None
