@@ -559,3 +559,27 @@ probes:
     patterns:
       - '(?i)sled(?:ding)?\s+hill[^<]{0,80}'
       - '(?i)(?:outdoor\s+)?ice\s+(?:rink|skating)[^<]{0,80}'
+  # Item 652: Meet Chicago Northwest (the regional tourism bureau, Simpleview CMS) as a
+  # shared regional source. Does its events calendar expose a feed (RSS / iCal / JSON)?
+  # Simpleview sites often serve /event/rss/ and a REST plugin path in the page script.
+  - url: https://www.chicagonorthwest.com/events/
+    item: 652
+    purpose: Meet Chicago Northwest events calendar - any RSS, iCal or JSON feed link, or Simpleview REST path?
+    patterns:
+      - '(?i)href="[^"]*(?:rss|ical|\.ics|/feed)[^"]*"'
+      - 'rest_v2[^"''\s]{0,120}'
+      - '(?i)plugins_events[^"''\s]{0,120}'
+      - '(?i)"(?:token|apiKey)"\s*:\s*"[^"]{0,60}"'
+  - url: https://www.chicagonorthwest.com/event/rss/
+    item: 652
+    purpose: Meet Chicago Northwest - does the usual Simpleview event RSS answer, with which towns?
+    patterns:
+      - '<item>'
+      - '(?i)<title>[^<]{0,100}</title>'
+      - '(?i)(?:Arlington Heights|Des Plaines|Elk Grove|Mount Prospect|Palatine|Wheeling|Schaumburg|Rolling Meadows)'
+  - url: https://www.chicagonorthwest.com/events/this-weekend/
+    item: 675
+    purpose: Meet Chicago Northwest "this weekend" page - event titles and towns in static markup?
+    patterns:
+      - '(?i)(?:Arlington Heights|Des Plaines|Elk Grove|Mount Prospect|Palatine|Wheeling)[^<]{0,60}'
+      - '(?i)class="[^"]*(?:event|listing)[^"]*title[^"]*"[^>]*>[^<]{0,100}'
