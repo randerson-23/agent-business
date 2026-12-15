@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Mount Prospect</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Mount Prospect, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 24 of 29 configured sources. 1 source is shown from its last update, up to 1 hour ago.</description>
-  <lastBuildDate>Tue, 15 Dec 2026 14:20:29 +0000</lastBuildDate>
+  <description>Upcoming events in Mount Prospect, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 25 of 29 configured sources.</description>
+  <lastBuildDate>Tue, 15 Dec 2026 22:02:37 +0000</lastBuildDate>
   <item>
     <title>Mount Prospect: Creation Station: Tote-ally Terrific</title>
     <link>https://withintenmiles.com/mount-prospect-60056/#ev-creation-station-tote-ally-terrific-2026-12-15</link>
@@ -66,6 +66,15 @@
  Cozy up at storytime to celebrate the warmth, sparkle, and togetherness that makes this time of year so special. Official listing: https://mppl.libnet.info/event/17096954</description>
     <pubDate>Thu, 17 Dec 2026 10:00:00 +0000</pubDate>
     <source url="https://mppl.libnet.info/event/17096954">Mount Prospect Public Library — Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Elected Officials Office Hours</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-elected-officials-office-hours-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-elected-officials-office-hours-2026-12-17</guid>
+    <description>Thursday, December 17 2026 11:00am - 3:00pm 
+ A representative from will share information about services offered through the Cook County Clerks Office. Official listing: https://mppl.libnet.info/event/17892537</description>
+    <pubDate>Thu, 17 Dec 2026 11:00:00 +0000</pubDate>
+    <source url="https://mppl.libnet.info/event/17892537">Mount Prospect Public Library — Events</source>
   </item>
   <item>
     <title>Mount Prospect: Career Coaching Appointment</title>
@@ -438,14 +447,6 @@
  Get your pickaxe ready! Build unique structures that solve various design challenges. Then share your digital… Official listing: https://mppl.libnet.info/event/17091750</description>
     <pubDate>Wed, 13 Jan 2027 18:00:00 +0000</pubDate>
     <source url="https://mppl.libnet.info/event/17091750">Mount Prospect Public Library — Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: Free Healthy Lecture Series</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-free-healthy-lecture-series-2027-01-13</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-free-healthy-lecture-series-2027-01-13</guid>
-    <description>Free Healthy Lecture Series Topic: The Gift of Letting Go A one-hour lecture focused on the connection between fitness, wellness, and the power of letting go.… Official listing: https://www.mppd.org/event/free-healthy-lecture-series-7/</description>
-    <pubDate>Wed, 13 Jan 2027 18:30:00 +0000</pubDate>
-    <source url="https://www.mppd.org/event/free-healthy-lecture-series-7/">Mount Prospect Park District — Events</source>
   </item>
 </channel>
 </rss>

@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 39 of 45 configured sources. 1 source is shown from its last update, up to 1 hour ago.</description>
-  <lastBuildDate>Tue, 15 Dec 2026 14:20:29 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 45 configured sources.</description>
+  <lastBuildDate>Tue, 15 Dec 2026 22:02:37 +0000</lastBuildDate>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-15</link>
@@ -75,6 +75,14 @@
     <description>River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Stop by the visitor center to learn about reptiles, mammals and birds from the residents of… Official listing: https://fpdcc.com/event/wildlife-connections/2026-12-15/</description>
     <pubDate>Tue, 15 Dec 2026 10:30:00 +0000</pubDate>
     <source url="https://fpdcc.com/event/wildlife-connections/2026-12-15/">Forest Preserves of Cook County — north</source>
+  </item>
+  <item>
+    <title>Palatine: Bagged/Bundled Yard Waste COLLECTION UPDATE - 12/15/26</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-bagged-bundled-yard-waste-collection-update-12-15-26-2026-12-15</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-bagged-bundled-yard-waste-collection-update-12-15-26-2026-12-15</guid>
+    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=518</description>
+    <pubDate>Tue, 15 Dec 2026 10:54:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=518">Village of Palatine — News</source>
   </item>
   <item>
     <title>Elk Grove Village: Tuesday Tech Help</title>
@@ -437,15 +445,6 @@
  Cozy up at storytime to celebrate the warmth, sparkle, and togetherness that makes this time of year so special. Official listing: https://mppl.libnet.info/event/17096954</description>
     <pubDate>Thu, 17 Dec 2026 10:00:00 +0000</pubDate>
     <source url="https://mppl.libnet.info/event/17096954">Mount Prospect Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Cook County Clerk's Office - Resource Table</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-cook-county-clerk-s-office-resource-table-2026-12-17</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-cook-county-clerk-s-office-resource-table-2026-12-17</guid>
-    <description>Thursday, December 17 2026 11:00am - 3:00pm 
- Please call the 4th Floor desk at 847-376-2841. Official listing: https://desplaines.libnet.info/event/17851610</description>
-    <pubDate>Thu, 17 Dec 2026 11:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17851610">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>

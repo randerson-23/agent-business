@@ -174,7 +174,7 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 
 ### Camp providers
 
-Camp providers: pitch the Starter (three weekly spots) for the weeks before their next camp session.
+Camp providers: pitch the Starter (three weekly spots) for the weeks before their next camp session: spring break (Mar 22-26, 2027, shared by most districts; item 677), then summer.
 
 <details><summary>Pitch: Starter: 3 weeks (copy, fill the [brackets])</summary>
 
