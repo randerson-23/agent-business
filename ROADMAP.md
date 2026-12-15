@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **652** (probing), **675**, **676** (by Feb 15), then **679** (Fit4Mom: source, prospect, partner), **680** (partner list), **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. **652** (**PROBING** 2026-12-15: three probes out for a feed and the weekend page; the sandbox can't reach the site), **675**, then **676** (spring-break edition, Mar 22–26 shared by the districts; by Feb 15), ~~**677**~~ **DONE in part** (2026-12-15: sign-ups already carry them, now tested; the Featured camp copy waits on 575, never built), **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**674**~~ **DONE** (2026-12-15) (kid-friendly from ages, read properly; winter-break pages thin without it), then **652** (re-ranked up), **675**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**671**~~ **DONE** (2026-12-14; events chrome kept) (winter-break pages show the whole break; five of six open with "No winter-break camps"; **this week**), then ~~**669**~~ **WIRED** (2026-12-14; no 2026 page yet), ~~**672**~~ **DONE** (Breakaway only), **663**, **664**, **627**, **632**, **645**, **648**, **652**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25333,6 +25334,65 @@ pass looks at the next one, which the roadmap has never mentioned:
 
      Test: a fixture where four districts are off Mon Feb 15 yields the
      line in the Feb 11 preview.
+
+
+#### Research pass 2026-12-15, evening (two-hundred-and-sixth pass)
+
+Today the build loop sent item 652's probes (Meet Chicago Northwest's RSS
+turned out to be a date-range feed) and shipped 677's sign-ups half. The
+Dec 17 issue's scheduled email has been refreshed twice since Monday
+(item 641's PATCH, `refreshed_at` 22:05 UTC), so the refresh-until-close
+design is working. This pass looks at **who could pass the weekly picks to
+parents of young children**, the people item 582's free share block was
+built for, and checks whether any of them already run a list here.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Local moms' networks: who covers these towns** (The Local Moms Network's *Chicago North Shore Moms*: founded 2018, a local events calendar and *"Mom Mail"* newsletter; *The Mama League North Shore*, founded by moms who grew up in the northwest suburbs; Feedspot's *"40 best Chicago mom blogs"*; mykidlist's *"Mom groups and playgroups"*; Meetup's *Suburban Shenanigans*) | The North Shore has a franchised moms' site with an events calendar and newsletter. **No equivalent exists for the northwest suburbs**: no *Local Moms Network* chapter, no *City Moms* site. Town moms' Facebook groups are private and not indexed. | A gap in the market a moms' brand would fill with ads. Within Ten already covers the same ground for these six towns, so the honest move is partnership: offer the share block to whoever runs the groups that do exist. |
+| **Fit4Mom Chicago Northwest** (Feedspot's listing of the Fit4Mom Chicago Northwest blog at chicagonorthwest.fit4mom.com; Fit4Mom is a national franchise) | A **franchise** running stroller-fitness classes and a moms' community, with **its own blog**, across the northwest suburbs. As a franchise it carries a local marketing budget (items 659, 661). It already gathers exactly the audience Within Ten's family picks serve. The roadmap has never mentioned it. | Both a prospect (franchise, fitness, January) and a distribution partner (its members' newsletter or group could carry the weekly share block, credited). |
+
+#### P2 (new)
+
+679. **Fit4Mom Chicago Northwest: source, prospect and partner.** Build
+     loop:
+
+     - Probe its site for a public schedule or events page. If free public
+       events are listed (stroller walks, free trial classes,
+       moms'-community meetups), add it as a source under the towns it
+       meets in, using item 646's venue check.
+     - Add it to `config/franchise_brands.yaml` (Fit4Mom: franchise,
+       sourced to Fit4Mom's own franchise page) so it lands in January's
+       franchise rows.
+     - Add a *"Partner"* row for it in the shortlist (660): the pitch is
+       the free share block (582) for its members' newsletter, with a
+       credit line and `utm_source=partner&utm_content=fit4mom`.
+
+     Tests: the brand file has a sourced Fit4Mom entry; the shortlist's
+     partner row carries the share-block pitch and its tracking.
+
+680. **A partner list, separate from sponsors.** Build loop: add a
+     *"Partners (free share block, no ask for money)"* section to
+     `OUTREACH_PROSPECTS.md` for groups that already send their own
+     updates to local families: moms' groups and playgroups (from
+     mykidlist's list, names only), Fit4Mom, PTO/PTA newsletters' public
+     pages, HOAs found in the feeds, church family ministries. Each row
+     gets a 100-word note offering the weekly block, with its UTM. At most
+     two partner rows join the monthly shortlist.
+
+     Tests: the section exists with names and no contact details; the
+     shortlist never has more than two partner rows.
+
+#### P3 (new)
+
+681. **A "little ones" variant of the share block.** Alongside each town's
+     share block (582), write `/<town>/share-little.html`: the same format,
+     but only `toddler` and `kid_friendly` events with a stated youngest age
+     of 5 or under (item 674's age parse), titled *"This weekend for little
+     ones in <town>"*. This is what moms' groups and playgroups would
+     paste.
+
+     Test: a fixture with a storytime (ages 2–5) and a teen club yields a
+     block with only the storytime.
 
 
 ## Working agreements for autonomous iteration
