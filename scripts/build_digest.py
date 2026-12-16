@@ -1123,6 +1123,16 @@ def save_last_good(directory: Path, region_id: str, source_name: str, raw_items:
     return True
 
 
+def copy_clock(now: datetime) -> datetime:
+    """ROADMAP.md item 682: the time a source's last good copy is aged by. A
+    preview build runs with its clock set to the evening before a future
+    delivery (item 553), which made every saved copy look days old: a source
+    that timed out during the Dec 23 preview's build (Salt Creek, and with it
+    Palatine's Noon Year's Eve Party) vanished instead of falling back to its
+    copy. Copies are always aged, and stamped, by the real clock."""
+    return datetime.now(timezone.utc) if os.environ.get(AS_OF_ENV, "").strip() else now
+
+
 def load_last_good(directory: Path, region_id: str, source_name: str, now: datetime) -> tuple[list[dict], timedelta] | None:
     """(items, age) for a copy younger than LAST_GOOD_MAX_AGE, else None.
     Anything unreadable counts as no copy: this must never break a build."""
@@ -1367,11 +1377,11 @@ def fetch_region_sections(
             if last_good_dir is not None and now is not None:
                 if not transport_failed:
                     try:
-                        save_last_good(last_good_dir, region_id, source["name"], raw_items, now, region_local_date(region_cfg["region"], now))
+                        save_last_good(last_good_dir, region_id, source["name"], raw_items, copy_clock(now), region_local_date(region_cfg["region"], now))
                     except OSError as exc:
                         logger.warning("Could not save last-good copy for %s: %s", source["name"], exc)
                 else:
-                    saved = load_last_good(last_good_dir, region_id, source["name"], now)
+                    saved = load_last_good(last_good_dir, region_id, source["name"], copy_clock(now))  # item 682: real time, even in a preview
                     if saved is not None:
                         raw_items, age = saved
                         logger.warning(

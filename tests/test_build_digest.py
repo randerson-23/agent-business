@@ -9506,3 +9506,16 @@ def test_spring_break_camp_registrations_reach_january_signups():
     build_digest.annotate_registration(blocks, today)
     lines = build_digest.build_signups_opening(blocks, today)
     assert any("Spring Break Camp" in (l.get("title") or "") for l in lines), lines
+
+
+def test_a_preview_build_ages_last_good_copies_by_the_real_clock(tmp_path, monkeypatch):
+    """ROADMAP.md item 682: the Dec 23 preview (clock: Dec 23) dropped Salt Creek's
+    copy saved hours earlier as days old, and with it Palatine's Noon Year's party."""
+    real_now = datetime.now(timezone.utc)
+    build_digest.save_last_good(tmp_path, "palatine-60067", "Salt Creek", [{"title": "Noon Year's Eve Party", "date": "20261231T104500"}],
+                                real_now - timedelta(hours=8), real_now.date())
+    preview_clock = real_now + timedelta(days=7)
+    monkeypatch.setenv(build_digest.AS_OF_ENV, "2026-12-23")
+    assert build_digest.load_last_good(tmp_path, "palatine-60067", "Salt Creek", build_digest.copy_clock(preview_clock)) is not None
+    monkeypatch.delenv(build_digest.AS_OF_ENV)
+    assert build_digest.copy_clock(preview_clock) == preview_clock  # a live build keeps its own clock
