@@ -1123,6 +1123,40 @@ def save_last_good(directory: Path, region_id: str, source_name: str, raw_items:
     return True
 
 
+# ROADMAP.md item 683: what this build left out, and why, for the preview's
+# "Left out of this issue" appendix (never in the send).
+BUILD_EXCLUSIONS: list[dict] = []
+EXCLUSION_LABELS = {
+    "source_failed": "Source failed, no saved copy",
+    "source_copy": "Source failed, shown from its saved copy",
+    "placeholder": "Placeholder title",
+    "venue_status": "Venue status notice",
+    "sold_out": "Sold out",
+    "date_conflict": "Date conflict (text vs. stored date)",
+}
+
+
+def note_exclusion(rule: str, title: str, town: str = "", source: str = "", date_iso: str = "") -> None:
+    """Item 683: record one thing the build kept out (de-duplicated)."""
+    row = {"rule": rule, "title": str(title or ""), "town": town, "source": source, "date_iso": date_iso or ""}
+    if row not in BUILD_EXCLUSIONS:
+        BUILD_EXCLUSIONS.append(row)
+
+
+def exclusion_summary(rows: list[dict] | None = None) -> dict | None:
+    """Item 683: counts per rule (a failed source with no copy first) and the rows, for the preview."""
+    rows = BUILD_EXCLUSIONS if rows is None else rows
+    if not rows:
+        return None
+    counts: dict[str, int] = {}
+    for r in rows:
+        counts[r["rule"]] = counts.get(r["rule"], 0) + 1
+    priority = list(EXCLUSION_LABELS)  # a source with no copy first: it hides the most
+    order = sorted(counts, key=lambda k: (priority.index(k) if k in priority else len(priority), -counts[k], k))
+    return {"counts": [{"label": EXCLUSION_LABELS.get(k, k), "n": counts[k]} for k in order],
+            "rows": [dict(r, label=EXCLUSION_LABELS.get(r["rule"], r["rule"])) for k in order for r in rows if r["rule"] == k]}
+
+
 def copy_clock(now: datetime) -> datetime:
     """ROADMAP.md item 682: the time a source's last good copy is aged by. A
     preview build runs with its clock set to the evening before a future
@@ -1382,6 +1416,7 @@ def fetch_region_sections(
                         logger.warning("Could not save last-good copy for %s: %s", source["name"], exc)
                 else:
                     saved = load_last_good(last_good_dir, region_id, source["name"], copy_clock(now))  # item 682: real time, even in a preview
+                    note_exclusion("source_copy" if saved is not None else "source_failed", source["name"], region_name, source["name"])  # item 683
                     if saved is not None:
                         raw_items, age = saved
                         logger.warning(
@@ -1434,9 +1469,11 @@ def fetch_region_sections(
         for item in raw_items:
             if is_placeholder_title(item.get("title")):  # item 565: "test", "TBD"... never an event
                 logger.info("Dropped placeholder event %r from %s", item.get("title"), source["name"])
+                note_exclusion("placeholder", item.get("title"), region_name, source["name"])  # item 683
                 continue
             if is_venue_status_title(item.get("title")):  # item 629: a venue's closure notice, not an event
                 logger.info("Dropped venue-status notice %r from %s", item.get("title"), source["name"])
+                note_exclusion("venue_status", item.get("title"), region_name, source["name"])  # item 683
                 continue
             tags = infer_tags(item.get("title", ""), item.get("detail", ""), section=source["section"])
             tags = merge_default_tags(source.get("default_tags"), tags)
@@ -1511,6 +1548,7 @@ def fetch_region_sections(
                 event["google_calendar_url"] = build_google_calendar_url(event, event_location_text(event), SITE_BASE_URL + region_cfg["region"]["id"] + "/this-weekend/")
             if conflict:  # item 594: the text and the stored date disagree
                 event["date_conflict"] = conflict
+                note_exclusion("date_conflict", event["title"], region_name, source["name"], event.get("date_iso") or "")  # item 683
                 logger.warning("Date conflict: %r (%s) is stored for %s but its text says %s; kept out of the email until they agree.",
                                event["title"], source["name"], event["date_iso"][:10], conflict)
             if source.get("read_event_pages") and event["url"] and (event.get("date_iso") or "").endswith("T00:00:00"):  # item 611
@@ -9576,6 +9614,10 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     sections = dedupe_multi_town_events(sections)  # item 617
     # Item 655: a sold-out event is nothing a reader can go to: out of the town
     # lists, the picks and the "N things" count alike.
+    for sec in sections:  # item 683: the preview says what sold out
+        for e in sec.get("weekend_events") or []:
+            if is_sold_out(e):
+                note_exclusion("sold_out", e.get("title"), sec.get("region_name") or "", e.get("source") or "", e.get("date_iso") or "")
     sections = [dict(s, weekend_events=[e for e in s.get("weekend_events") or [] if not is_sold_out(e)]) for s in sections]
     sections = mark_history_recurring(sections)  # item 665: weekly by history, not only by feed
     env = get_template_env()
@@ -9708,6 +9750,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         empty_regions_summary=empty_regions_summary,
         house_ad=house_ad,
         weekend_date_range=weekend_date_range,
+        left_out=exclusion_summary() if preview else None,  # item 683: preview only, never the send
         subject_line=winter_break_subject(region_blocks) if winter_break else new_years_subject(event_total) if new_years_eve else christmas_week_subject(event_total, lights_line) if christmas_week else build_combined_email_subject_line(sections, now, top_picks, on_sale),
         winter_break=winter_break,
         preheader=truncate(f"Two weeks of things to do across {_join_names([sec['region_name'] for sec in sections])}", PREHEADER_MAX_LEN) if winter_break else build_combined_email_preheader(sections),
