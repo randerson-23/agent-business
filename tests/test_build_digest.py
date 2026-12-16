@@ -9519,3 +9519,21 @@ def test_a_preview_build_ages_last_good_copies_by_the_real_clock(tmp_path, monke
     assert build_digest.load_last_good(tmp_path, "palatine-60067", "Salt Creek", build_digest.copy_clock(preview_clock)) is not None
     monkeypatch.delenv(build_digest.AS_OF_ENV)
     assert build_digest.copy_clock(preview_clock) == preview_clock  # a live build keeps its own clock
+
+
+def test_previews_say_what_was_left_out_and_why(monkeypatch):
+    """ROADMAP.md item 683."""
+    monkeypatch.setattr(build_digest, "BUILD_EXCLUSIONS", [])
+    build_digest.note_exclusion("source_failed", "Salt Creek Rural Park District — Events", "Palatine", "Salt Creek Rural Park District — Events")
+    sold = {"title": "Family Gingerbread House Decorating", "sold_out": True, "date_iso": "2026-12-19T10:00:00", "url": "https://x/g", "attendable": True, "tags": ["kid_friendly"]}
+    ok = {"title": "Holiday Puzzle Palooza", "date_iso": "2026-12-19T13:00:00", "url": "https://x/p", "attendable": True, "tags": ["kid_friendly"]}
+    secs = [{"region_name": "Arlington Heights", "region_url": "https://x/arlington-heights-60005/", "weekend_events": [sold, ok], "upcoming_events": [], "evergreen": [], "sponsor": None}]
+    now = datetime(2026, 12, 17, 2, tzinfo=timezone.utc)
+    preview = build_digest.render_combined_email_digest(secs, "Dec 18–20", now, preview=True)
+    assert "LEFT OUT OF THIS ISSUE" in preview
+    assert "Sold out: Family Gingerbread House Decorating (Arlington Heights, 2026-12-19)" in preview
+    assert "Source failed, no saved copy: Salt Creek Rural Park District — Events (Palatine)" in preview
+    send = build_digest.render_combined_email_digest(secs, "Dec 18–20", now)
+    assert "LEFT OUT OF THIS ISSUE" not in send and "Gingerbread" not in send
+    summary = build_digest.exclusion_summary()
+    assert summary["counts"][0]["n"] == 1 and len(summary["rows"]) == 2
