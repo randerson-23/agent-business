@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **685 first** (Mount Prospect reads as blank for both weeks of the winter-break issue; fold empty towns and show what's open; **before Tue Dec 22**), **686** (Meet Chicago Northwest's date ranges, so it can fill weeks more than two days out), then **687** (back-to-school dates in the break issue), **688**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**682**~~ **DONE** (2026-12-16; cause: the preview aged last-good copies by its fake clock, so Salt Creek's timeout dropped the whole source) (Palatine's Noon Year's party silently dropped from the Dec 23 issue, 22 → 16 ideas; **before Tue Dec 22**), ~~**683**~~ **DONE** (2026-12-16) (previews list what they left out and why), **684**, then **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**652**~~ **DONE** (2026-12-16: the bureau's RSS is a source, placed by each event page's venue), **675**, **676** (by Feb 15), then **679** (Fit4Mom: source, prospect, partner), **680** (partner list), **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. **652** (**PROBING** 2026-12-15: three probes out for a feed and the weekend page; the sandbox can't reach the site), **675**, then **676** (spring-break edition, Mar 22–26 shared by the districts; by Feb 15), ~~**677**~~ **DONE in part** (2026-12-15: sign-ups already carry them, now tested; the Featured camp copy waits on 575, never built), **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25448,6 +25449,95 @@ winter-break preview from Dec 16's build, after the latest merges (item
 
      Test: the 22 → 16 drop with unchanged source counts fails the check.
 
+
+#### Research pass 2026-12-16, evening (two-hundred-and-eighth pass)
+
+The build loop shipped 682 and 683 today. The Dec 23 preview was rebuilt at
+22:41, after both merges (item 673), so it can be quoted. Palatine's Noon
+Year's party is back at the top of Don't miss, and the subject reads *"18
+ideas"*. The new *"Left out of this issue"* appendix works. It lists 4
+failed sources with no saved copy, 1 placeholder (*"test"*, Des Plaines),
+and 7 date conflicts. Read alongside the rest of the preview, the appendix
+shows the next problem: the site's own flagship town is empty.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Mount Prospect is blank for the whole winter break (design/UX)** (`docs/previews/2026-12-23/combined-email-preview.html`, built Dec 16 22:41; `data/source_last_good/mount-prospect-60056__*`; `data/source_failure_window.json`) | Mount Prospect's card has two headers, *"This week (Dec 23–27)"* and *"Next week (Dec 28 – Jan 3)"*. Each one says only *"Nothing dated yet; the town guide has more."* Four things combine to cause this. The Village calendar returns 404 and Experience Mount Prospect returns 403, both on all 24 builds in the window. The park district's saved feed has 0 events between Dec 23 and Jan 3. The library's 60 saved items include nothing in the window except *"Library Closed"* notices. The template (`combined_email_digest.html.j2:339`) still draws the card, because `week_groups` exists even when both weeks are empty. That skips the shared *"Nothing dated yet in …"* fold that every other edition uses. | Mount Prospect is the town the head search term is about, and it reads as dead in the year's biggest issue. Readers say irrelevant content is their top reason to unsubscribe (item 214's research), and two empty boxes is exactly that. |
+| **Meet Chicago Northwest only looks two days ahead** (`data/source_last_good/mount-prospect-60056__meet-chicago-northwest-events.json`, fetched Dec 16 22:01; `fetchers.py` `fetch_simpleview_rss`) | All 23 saved items are dated Dec 16 or 17. The RSS lists one item per occurrence for *"the next few days"*, and pubDate is that day. Each item's text still carries its real run: *"Happy Holidays from Nintendo! … 11/25/2026 to 12/23/2026"* (Schaumburg) and *"A Christmas Offering at Opera In Focus … 12/02/2026 to 12/23/2026"* (Rolling Meadows). A Dec 23 build sees none of them, because they're all dated a week earlier. | Item 652 added the bureau to fill thin weeks, but it can't help a week that's more than two days out. That covers every preview and the Monday-scheduled send (item 641). Multi-day runs are the bureau's strength, and the dates are already in the text. |
+| **School calendars over break: two districts are missing** (`source_transport_failure_details.json`; search for *"District 62 Des Plaines winter break 2026-27"* and *"Arlington Heights District 25 winter break"*) | D62's calendar has returned 403 on every build since about Dec 8, and its saved copy (Dec 8) is now past the age limit. D25 has always returned 403. Searches turn up break dates (D62 Dec 21 – Jan 3, D25 Dec 21 – Jan 1) only on aggregators (calendarstates.com, educounty.net), and item 478 says not to use those. The preview's box reads *"No school this week: D211 Wed Dec 23 · next week: D57 Mon Dec 28 · D211 Thu Dec 31"*, listing single days in the middle of a two-week break. | The break issue goes to parents whose kids are already home. The date they need is when school starts again, and the box doesn't give it. |
+
+#### P1 (new)
+
+685. **A town with nothing in either break week folds into one line, and Mount Prospect gets its undated winter things instead (before Tue Dec 22).**
+     Build loop, in `build_digest.py` and the combined template:
+     - **Fold empty towns.** When a winter-break block's `week_groups` are
+       all empty, treat the town as empty, so it joins the existing
+       *"Nothing dated yet in …"* fold (item 214's line, with the town's
+       own links). Don't draw a card with two empty headers.
+     - **Show what's open in Mount Prospect.** Under the folded line, give
+       Mount Prospect one row of things that are open over break and
+       already in config or data: the Mt. Prospect Ice Arena public skate
+       link, sledding hills, and the light displays in
+       `light_displays.yaml`. Use only first-party links that are already
+       there; add no new sources.
+
+     Owner time: none. Tests:
+     - A fixture town with two empty weeks appears in the fold, not as a
+       card.
+     - A town with one empty week keeps its card and the *"Nothing dated
+       yet"* line for that week.
+     - Re-run the Dec 23 preview. It must have no *"Nothing dated yet;
+       the town guide has more"* line under Mount Prospect, and its idea
+       count must not fall.
+
+686. **Meet Chicago Northwest events carry their real date range.** In
+     `fetch_simpleview_rss`, read the *"MM/DD/YYYY to MM/DD/YYYY"* run at
+     the start of each item's text (or the cached page's JSON-LD
+     `startDate`/`endDate` if it has them):
+     - Set `date` to the later of the start and today, and `end_date` to
+       the end, so the existing multi-day handling places the event in
+       every window it covers.
+     - Drop runs whose start is more than a year old. *"12/08/2024 to
+       12/16/2026"* is a standing listing, not news. Item 665's recurring
+       rule already handles these.
+     - Spend one probe on whether `/event/rss/` takes a date-range query
+       (Simpleview sites often accept `startDate`/`endDate`). Record the
+       answer in the item either way. If it doesn't, one-day events
+       beyond two days stay invisible, and the item says so.
+
+     Tests: a fixture item, *"11/25/2026 to 12/23/2026"*, appears in a
+     Dec 21 window with an end date of Dec 23; a one-day item is
+     unchanged. Re-run the Dec 23 preview: it gains at least one
+     bureau event or shows why in the left-out appendix.
+
+#### P2 (new)
+
+687. **The break issue says when school starts again.** In the
+     winter-break edition, replace the *"No school this week / next
+     week"* line with *"Back to school: D57 Mon Jan 4 · D211 Tue Jan 5
+     · …"*. Each date is the first school day after the break run in
+     each feed the site already reads (D57, D211, D15 and D214 where
+     present).
+     - Leave out any district whose date isn't first-party: D62 and D25
+       are failing, and their dates appear only on aggregators, which
+       item 478 rules out.
+     - Add D62's and D25's official calendar PDFs to `url_probes.yaml`
+       under item 300. If a probe confirms the return date in
+       first-party text (item 554), it goes into `days_off:` and joins
+       the line. Otherwise those districts stay out of it.
+
+     Tests: a fixture break run Dec 21 – Jan 1 gives *"Mon Jan 4"*; a
+     district with no data is absent, not guessed.
+
+#### P3 (new)
+
+688. **"Night out" names the day and date in a two-week issue.** The Dec
+     23 preview's Night out reads *"Des Plaines Theatre, Saturday 8:00
+     PM"*. In an issue covering Dec 23 – Jan 3, *"Saturday"* could mean
+     Dec 26 or Jan 2. In multi-week editions, render it as *"Sat Dec 26,
+     8:00 PM"*. Weekly issues keep the bare weekday.
+
+     Test: the Dec 23 preview's Night out line contains *"Dec 26"*.
 
 ## Working agreements for autonomous iteration
 
