@@ -1,4 +1,14 @@
 {
+ "arlington ale house": {
+  "events": [
+   {
+    "date": "2026-12-17",
+    "title": "Open Mic Night at Arlington Ale House"
+   }
+  ],
+  "name": "Arlington Ale House",
+  "town": "Arlington Heights"
+ },
  "at work sports bar": {
   "events": [
    {
@@ -851,6 +861,16 @@
   "name": "Drink",
   "town": "Palatine"
  },
+ "fox turtle": {
+  "events": [
+   {
+    "date": "2026-12-17",
+    "title": "Music Bingo at Fox & Turtle"
+   }
+  ],
+  "name": "Fox & Turtle",
+  "town": "Elk Grove Village"
+ },
  "immanuel palatine": {
   "events": [
    {
@@ -861,6 +881,16 @@
   ],
   "name": "Immanuel Palatine",
   "town": "Palatine"
+ },
+ "improv chicago": {
+  "events": [
+   {
+    "date": "2026-12-17",
+    "title": "Natasha Leggero at IMPROV Chicago"
+   }
+  ],
+  "name": "IMPROV Chicago",
+  "town": "Arlington Heights"
  },
  "local bar and grille": {
   "events": [
@@ -1016,6 +1046,16 @@
   "name": "Palatine High School Boosters",
   "town": "Palatine"
  },
+ "peppa pig world of play": {
+  "events": [
+   {
+    "date": "2026-12-16",
+    "title": "Meet Baby Evie at Peppa Pig World of Play!"
+   }
+  ],
+  "name": "Peppa Pig World of Play!",
+  "town": "Arlington Heights"
+ },
  "phs pirate boosters": {
   "events": [
    {
@@ -1045,5 +1085,15 @@
   ],
   "name": "The Schweikher House",
   "town": "Elk Grove Village"
+ },
+ "woodfield mall": {
+  "events": [
+   {
+    "date": "2026-12-16",
+    "title": "Santa Photo Experience at Woodfield Mall"
+   }
+  ],
+  "name": "Woodfield Mall",
+  "town": "Arlington Heights"
  }
 }

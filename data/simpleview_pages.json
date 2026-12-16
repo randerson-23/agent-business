@@ -125,12 +125,33 @@
   "venue_city": "Schaumburg",
   "venue_name": "Peppa Pig World of Play Chicago"
  },
+ "https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/": {
+  "lat": 41.971977,
+  "lon": -88.009632,
+  "read": "2026-12-16",
+  "venue_city": "Itasca",
+  "venue_name": "Fox & Turtle"
+ },
  "https://www.chicagonorthwest.com/event/music-bingo-at-pollyanna/27646/": {
   "lat": 41.982512,
   "lon": -88.0738525,
   "read": "2026-12-16",
   "venue_city": "Roselle",
   "venue_name": "Pollyanna Brewing Company - Roselare"
+ },
+ "https://www.chicagonorthwest.com/event/natasha-leggero-at-improv-chicago/24789/": {
+  "lat": 42.0462458,
+  "lon": -88.0374012,
+  "read": "2026-12-16",
+  "venue_city": "Schaumburg",
+  "venue_name": "IMPROV"
+ },
+ "https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/": {
+  "lat": 42.0827359,
+  "lon": -87.984773,
+  "read": "2026-12-16",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Arlington Ale House"
  },
  "https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/": {
   "lat": 42.045435,
