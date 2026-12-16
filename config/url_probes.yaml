@@ -559,30 +559,7 @@ probes:
     patterns:
       - '(?i)sled(?:ding)?\s+hill[^<]{0,80}'
       - '(?i)(?:outdoor\s+)?ice\s+(?:rink|skating)[^<]{0,80}'
-  # Item 652: Meet Chicago Northwest (the regional tourism bureau, Simpleview CMS) as a
-  # shared regional source. Does its events calendar expose a feed (RSS / iCal / JSON)?
-  # Simpleview sites often serve /event/rss/ and a REST plugin path in the page script.
-  - url: https://www.chicagonorthwest.com/events/
-    item: 652
-    purpose: Meet Chicago Northwest events calendar - any RSS, iCal or JSON feed link, or Simpleview REST path?
-    patterns:
-      - '(?i)href="[^"]*(?:rss|ical|\.ics|/feed)[^"]*"'
-      - 'rest_v2[^"''\s]{0,120}'
-      - '(?i)plugins_events[^"''\s]{0,120}'
-      - '(?i)"(?:token|apiKey)"\s*:\s*"[^"]{0,60}"'
-  # Rounds answered 2026-12-15: /event/rss/ is a "today" feed (every pubDate today 23:59;
-  # no venue or town), but each event page carries JSON-LD with its venue, town
-  # (addressLocality), geo and startDate. Next: does the RSS take a date range, so a
-  # Thursday build can see the weekend? (pubDates on Dec 18-20 would say yes.)
-  - url: https://www.chicagonorthwest.com/event/rss/?startDate=12/18/2026&endDate=12/20/2026
-    item: 652
-    purpose: Bureau RSS with a date range - do item pubDates move to Dec 18-20?
-    patterns:
-      - '(?i)<pubDate>[^<]{0,40}</pubDate>'
-      - '<item>'
-  - url: https://www.chicagonorthwest.com/events/this-weekend/
-    item: 675
-    purpose: Meet Chicago Northwest "this weekend" page - event titles and towns in static markup?
-    patterns:
-      - '(?i)(?:Arlington Heights|Des Plaines|Elk Grove|Mount Prospect|Palatine|Wheeling)[^<]{0,60}'
-      - '(?i)class="[^"]*(?:event|listing)[^"]*title[^"]*"[^>]*>[^<]{0,100}'
+  # Item 652 answered and removed (2026-12-15/16, four rounds): chicagonorthwest.com/event/rss/
+  # lists the next few days' occurrences (pubDate = the day) with no venue and ignores date
+  # parameters; each event page's JSON-LD has the venue, town and geo. Now a source
+  # (type simpleview_rss). The this-weekend page is script-rendered (675 uses the RSS).

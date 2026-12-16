@@ -1220,6 +1220,113 @@ def _submit_indexnow_fallbacks(host: str, key: str, key_location: str, urls: lis
 # Cook County) whose events sit between the towns. Its REST route carries each
 # venue's name, city and coordinates; the build keeps an event only in the
 # nearest town within ten miles (item 520). One response serves every town.
+# ROADMAP.md item 652: Meet Chicago Northwest (Simpleview CMS). Its /event/rss/ lists
+# the next few days' events, one item per occurrence (pubDate = that day, 23:59), with
+# no venue; each event's own page carries JSON-LD with the venue, town and coordinates.
+# Pages are read once and cached on disk (data/simpleview_pages.json, committed by
+# build-digest.yml) so a build asks the bureau only for events it hasn't seen.
+_SIMPLEVIEW_CACHE: dict[str, list[dict] | None] = {}
+SIMPLEVIEW_PAGES_PATH = __import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "simpleview_pages.json"
+SIMPLEVIEW_PAGE_DAYS = 30  # re-read a page's venue after this long
+SIMPLEVIEW_NEW_PAGES_PER_BUILD = 40
+_SIMPLEVIEW_ADULT = re.compile(r"\b(?:wine/beer|nightlife|bars?|21\+|breweries)\b", re.IGNORECASE)
+_LD_JSON = re.compile(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', re.IGNORECASE | re.DOTALL)
+
+
+def simpleview_event_place(page_html: str) -> dict | None:
+    """The Event's own location from a Simpleview event page's JSON-LD:
+    {"venue_name", "venue_city", "lat", "lon"}, or None without coordinates."""
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("@type") == "Event" and isinstance(node.get("location"), dict):
+                yield node["location"]
+            for v in node.values():
+                yield from walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from walk(v)
+
+    for block in _LD_JSON.findall(page_html or ""):
+        try:
+            data = json.loads(block.strip())
+        except ValueError:
+            continue
+        for loc in walk(data):
+            geo = loc.get("geo") or {}
+            try:
+                lat, lon = float(geo.get("latitude")), float(geo.get("longitude"))
+            except (TypeError, ValueError):
+                continue
+            address = loc.get("address") if isinstance(loc.get("address"), dict) else {}
+            return {"venue_name": str(loc.get("name") or "").strip(), "venue_city": str(address.get("addressLocality") or "").strip(), "lat": lat, "lon": lon}
+    return None
+
+
+def _load_simpleview_pages() -> dict:
+    try:
+        data = json.loads(SIMPLEVIEW_PAGES_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def fetch_simpleview_rss(url: str, limit: int = MAX_ITEMS_PER_SOURCE, *, failure_info: dict | None = None, today: date | None = None, **_ignored) -> list[dict] | None:
+    """Item 652: a Simpleview event RSS, each occurrence placed by its event
+    page's venue (lat/lon for item 520's nearest-town rule). Bar and
+    nightlife categories are left out. None only when the feed fails."""
+    if url in _SIMPLEVIEW_CACHE:
+        cached = _SIMPLEVIEW_CACHE[url]
+        return None if cached is None else [dict(i) for i in cached]
+    today = today or datetime.now(timezone.utc).date()
+    try:
+        resp = _get(url)
+        root = ET.fromstring(resp.content)
+    except Exception as exc:  # noqa: BLE001 - fail soft by design
+        logger.warning("Simpleview RSS fetch failed for %s: %s", url, exc)
+        _record_failure(exc, failure_info)
+        _SIMPLEVIEW_CACHE[url] = None
+        return None
+    pages = _load_simpleview_pages()
+    new_pages, items = 0, []
+    for item in root.findall("./channel/item")[:limit]:
+        title = (item.findtext("title") or "").strip()
+        link = _resolve_url(resp.url, (item.findtext("link") or "").strip())
+        categories = [(c.text or "").strip() for c in item.findall("category")]
+        if not title or not link or any(_SIMPLEVIEW_ADULT.search(c) for c in categories):
+            continue
+        try:
+            day = datetime.strptime((item.findtext("pubDate") or "").strip()[:16], "%a, %d %b %Y").date()
+        except ValueError:
+            continue
+        cached = pages.get(link)
+        fresh = cached and (today - date.fromisoformat(cached.get("read", "2000-01-01"))).days < SIMPLEVIEW_PAGE_DAYS
+        if not fresh and new_pages < SIMPLEVIEW_NEW_PAGES_PER_BUILD:
+            new_pages += 1
+            try:
+                place = simpleview_event_place(_get(link).text)
+            except Exception as exc:  # noqa: BLE001 - one page failing drops one item
+                logger.info("Simpleview page unreadable %s: %s", link, exc)
+                place = None
+            pages[link] = dict(place or {}, read=today.isoformat())
+            cached = pages[link]
+        if not cached or cached.get("lat") is None:
+            continue
+        raw = unescape(item.findtext("description") or "")
+        text = re.sub(r"<[^>]+>", " ", raw)
+        text = re.sub(r"^\s*Starting\s+\d{1,2}/\d{1,2}/\d{4}\s*-?\s*", "", re.sub(r"\s+", " ", text).strip())
+        items.append({"title": title, "url": link, "date": day.isoformat(), "detail": text, "lat": cached["lat"], "lon": cached["lon"],
+                      "venue_name": cached.get("venue_name") or "", "venue_city": cached.get("venue_city") or ""})
+    if new_pages:
+        try:
+            SIMPLEVIEW_PAGES_PATH.parent.mkdir(parents=True, exist_ok=True)
+            SIMPLEVIEW_PAGES_PATH.write_text(json.dumps(pages, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        except OSError as exc:
+            logger.warning("Could not save %s: %s", SIMPLEVIEW_PAGES_PATH, exc)
+    logger.info("Simpleview %s: %d placed item(s), %d page(s) read", url, len(items), new_pages)
+    _SIMPLEVIEW_CACHE[url] = items
+    return [dict(i) for i in items]
+
+
 _TRIBE_VENUE_CACHE: dict[str, list[dict] | None] = {}
 
 
@@ -1426,4 +1533,5 @@ FETCHERS = {
     "localist": fetch_localist,
     "runsignup": fetch_runsignup,  # item 511
     "tribe_venues": fetch_tribe_venues,  # item 519
+    "simpleview_rss": fetch_simpleview_rss,  # item 652
 }
