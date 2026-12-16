@@ -1,4 +1,18 @@
 {
+ "at work sports bar": {
+  "events": [
+   {
+    "date": "2026-12-16",
+    "title": "Trivia Night at At Work Sports Bar"
+   },
+   {
+    "date": "2026-12-17",
+    "title": "Karoake Night at At Work Sports Bar"
+   }
+  ],
+  "name": "At Work Sports Bar",
+  "town": "Elk Grove Village"
+ },
  "des plaines history center": {
   "events": [
    {
@@ -810,10 +824,32 @@
     "time": "19:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE BLUES SHOW WITH SEAN McKEE BLUES BAND",
     "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-15",
+    "time": "20:00",
+    "title": "Sabbath: Long Live Ozzy",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-15",
+    "time": "20:30",
+    "title": "Bourbon 'N Brass Speakeasy: Live Jazz with Nick Pontarelli Trio",
+    "venue": "Des Plaines Theatre"
    }
   ],
   "name": "Des Plaines Theatre",
   "town": "Des Plaines"
+ },
+ "drink": {
+  "events": [
+   {
+    "date": "2026-12-16",
+    "title": "Latin Wednesdays at Drink"
+   }
+  ],
+  "name": "Drink",
+  "town": "Palatine"
  },
  "immanuel palatine": {
   "events": [
@@ -825,6 +861,20 @@
   ],
   "name": "Immanuel Palatine",
   "town": "Palatine"
+ },
+ "local bar and grille": {
+  "events": [
+   {
+    "date": "2026-12-16",
+    "title": "Hitmix Bingo at Local Bar and Grille"
+   },
+   {
+    "date": "2026-12-17",
+    "title": "Karaoke at Local Bar and Grille"
+   }
+  ],
+  "name": "Local Bar and Grille",
+  "town": "Elk Grove Village"
  },
  "metropolis performing arts centre": {
   "events": [
@@ -906,6 +956,16 @@
   "name": "Metropolis Performing Arts Centre",
   "town": "Arlington Heights"
  },
+ "moretti": {
+  "events": [
+   {
+    "date": "2026-12-17",
+    "title": "Bar Bingo at Moretti's"
+   }
+  ],
+  "name": "Moretti's",
+  "town": "Arlington Heights"
+ },
  "napleton palatine hyundai": {
   "events": [
    {
@@ -936,6 +996,16 @@
   "name": "Napleton's Palatine Subaru",
   "town": "Palatine"
  },
+ "opera in focus": {
+  "events": [
+   {
+    "date": "2026-12-16",
+    "title": "A Christmas Offering at Opera In Focus"
+   }
+  ],
+  "name": "Opera In Focus",
+  "town": "Arlington Heights"
+ },
  "palatine high school boosters": {
   "events": [
    {
@@ -955,5 +1025,25 @@
   ],
   "name": "PHS Pirate Boosters",
   "town": "Palatine"
+ },
+ "pollyanna": {
+  "events": [
+   {
+    "date": "2026-12-16",
+    "title": "Music Bingo at Pollyanna"
+   }
+  ],
+  "name": "Pollyanna",
+  "town": "Elk Grove Village"
+ },
+ "the schweikher house": {
+  "events": [
+   {
+    "date": "2026-12-16",
+    "title": "Guided tours at The Schweikher House"
+   }
+  ],
+  "name": "The Schweikher House",
+  "town": "Elk Grove Village"
  }
 }

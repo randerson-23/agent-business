@@ -32,12 +32,11 @@
     11,
     11,
     11,
-    11,
+    10,
     10
   ],
   "arlington-heights-60005:Forest Preserves of Cook County \u2014 north": [
     195,
-    195,
     201,
     201,
     201,
@@ -45,7 +44,11 @@
     201,
     201,
     201,
+    207,
     207
+  ],
+  "arlington-heights-60005:Meet Chicago Northwest \u2014 events": [
+    22
   ],
   "arlington-heights-60005:Metropolis Performing Arts Centre \u2014 Shows": [
     16,
@@ -56,7 +59,7 @@
     16,
     16,
     16,
-    16,
+    15,
     15
   ],
   "arlington-heights-60005:RunSignup \u2014 races in Arlington Heights": [
@@ -132,7 +135,6 @@
     21
   ],
   "des-plaines-60016:Des Plaines Public Library \u2014 Events": [
-    431,
     436,
     431,
     431,
@@ -141,6 +143,7 @@
     431,
     431,
     454,
+    456,
     456
   ],
   "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
@@ -152,12 +155,11 @@
     48,
     48,
     48,
-    48,
+    47,
     47
   ],
   "des-plaines-60016:Forest Preserves of Cook County \u2014 north": [
     195,
-    195,
     201,
     201,
     201,
@@ -165,7 +167,11 @@
     201,
     201,
     201,
+    207,
     207
+  ],
+  "des-plaines-60016:Meet Chicago Northwest \u2014 events": [
+    22
   ],
   "des-plaines-60016:RunSignup \u2014 races in Des Plaines": [
     0,
@@ -193,7 +199,6 @@
   ],
   "elk-grove-village-60007:Forest Preserves of Cook County \u2014 north": [
     195,
-    195,
     201,
     201,
     201,
@@ -201,7 +206,11 @@
     201,
     201,
     201,
+    207,
     207
+  ],
+  "elk-grove-village-60007:Meet Chicago Northwest \u2014 events": [
+    22
   ],
   "elk-grove-village-60007:RunSignup \u2014 races in Elk Grove Village": [
     1,
@@ -236,7 +245,6 @@
   ],
   "mount-prospect-60056:Forest Preserves of Cook County \u2014 north": [
     195,
-    195,
     201,
     201,
     201,
@@ -244,7 +252,11 @@
     201,
     201,
     201,
+    207,
     207
+  ],
+  "mount-prospect-60056:Meet Chicago Northwest \u2014 events": [
+    22
   ],
   "mount-prospect-60056:Mount Prospect Historical Society \u2014 Events": [
     0,
@@ -272,7 +284,6 @@
   ],
   "mount-prospect-60056:Mount Prospect Public Library \u2014 Events": [
     146,
-    146,
     142,
     142,
     143,
@@ -280,6 +291,7 @@
     143,
     143,
     144,
+    139,
     139
   ],
   "mount-prospect-60056:Mount Prospect School District 57 \u2014 Calendar": [
@@ -291,7 +303,7 @@
     48,
     48,
     48,
-    48,
+    47,
     47
   ],
   "mount-prospect-60056:Randhurst Village \u2014 Events": [
@@ -333,7 +345,7 @@
     50,
     50,
     50,
-    50,
+    49,
     49,
     49
   ],
@@ -346,12 +358,11 @@
     29,
     29,
     29,
-    29,
+    27,
     27
   ],
   "palatine-60067:Forest Preserves of Cook County \u2014 north": [
     195,
-    195,
     201,
     201,
     201,
@@ -359,6 +370,7 @@
     201,
     201,
     201,
+    207,
     207
   ],
   "palatine-60067:Harper College \u2014 Public Events": [
@@ -372,6 +384,9 @@
     1,
     1,
     1
+  ],
+  "palatine-60067:Meet Chicago Northwest \u2014 events": [
+    22
   ],
   "palatine-60067:Palatine Park District \u2014 Events": [
     12,
@@ -390,11 +405,11 @@
     19,
     19,
     19,
-    19,
     18,
     23,
     11,
     23,
+    11,
     11
   ],
   "palatine-60067:RunSignup \u2014 races in Palatine": [
@@ -434,7 +449,7 @@
     20
   ],
   "palatine-60067:Village of Palatine \u2014 Calendar": [
-    17,
+    16,
     16,
     16,
     16,
@@ -451,7 +466,7 @@
     4,
     4,
     4,
-    4,
+    3,
     3,
     3,
     3,
@@ -459,7 +474,6 @@
   ],
   "wheeling-60090:Forest Preserves of Cook County \u2014 north": [
     195,
-    195,
     201,
     201,
     201,
@@ -467,11 +481,11 @@
     201,
     201,
     201,
+    207,
     207
   ],
   "wheeling-60090:Indian Trails Public Library \u2014 Events": [
     411,
-    411,
     409,
     409,
     409,
@@ -479,7 +493,11 @@
     409,
     409,
     411,
+    410,
     410
+  ],
+  "wheeling-60090:Meet Chicago Northwest \u2014 events": [
+    22
   ],
   "wheeling-60090:RunSignup \u2014 races in Wheeling": [
     0,
@@ -494,7 +512,7 @@
     0
   ],
   "wheeling-60090:Village of Wheeling \u2014 Calendar": [
-    132,
+    156,
     156,
     156,
     156,

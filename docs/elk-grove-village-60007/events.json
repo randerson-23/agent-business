@@ -2,12 +2,254 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Elk Grove Village — Within Ten",
-  "dateModified": "2026-12-16T02:28:32+00:00",
-  "numberOfItems": 48,
+  "dateModified": "2026-12-16T06:10:14+00:00",
+  "numberOfItems": 64,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "Free Pictures with Santa",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-free-pictures-with-santa-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/free-pictures-with-santa/26690/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Itasca Park District Recreation & Fitness Center · ≈ 3 mi from Elk Grove Village. 12/08/2024 to 12/16/2026 - Get a free photo with Santa at the New Usher Park…",
+        "isAccessibleForFree": true
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Event",
+        "name": "Guided tours at The Schweikher House",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-guided-tours-at-the-schweikher-house-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26476/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "The Schweikher House (Schaumburg) · ≈ 4 mi from Elk Grove Village. Guests will be led through the House & Studio by an expert docent and learn about the…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "Hitmix Bingo at Local Bar and Grille",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-hitmix-bingo-at-local-bar-and-grille-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/hitmix-bingo-at-local-bar-and-grille/25693/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Local Bar and Grille (Wood Dale) · ≈ 3 mi from Elk Grove Village. Hitmix is a new and exciting musical spin on the traditional game of Bingo. Instead of…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "Itasca Holiday Trolley Lights Tour",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-itasca-holiday-trolley-lights-tour-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/itasca-holiday-trolley-lights-tour/24394/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Itasca Park District Recreation & Fitness Center · ≈ 5 mi from Elk Grove Village. 12/13/2023 to 12/17/2026 - All aboard! While on the Trolley, you will enjoy…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Event",
+        "name": "Jersey Girls Live @ Rosario's",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-jersey-girls-live-rosario-s-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/jersey-girls-live-%40-rosarios/27460/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Rosario's Ristorante & Pizzeria (Roselle) · ≈ 6 mi from Elk Grove Village. 12/16/2026 to 12/16/2026 - The Jersey Girls LIVE at Rosario's! Get ready for a…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "Event",
+        "name": "Jingle Bell Swing",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-jingle-bell-swing-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/jingle-bell-swing/27695/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Al Larson Cultural Center (Schaumburg) · ≈ 5 mi from Elk Grove Village. 12/16/2026 to 12/16/2026 - Join the Schaumburg Youth Jazz Orchestra for an evening…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "Event",
+        "name": "Music Bingo at Pollyanna",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-music-bingo-at-pollyanna-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/music-bingo-at-pollyanna/27646/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Pollyanna Brewing Company - Roselare (Roselle) · ≈ 6 mi from Elk Grove Village. 10/21/2026 to 12/16/2026 - Music Bingo! Listen to music, win prizes, enjoy…",
+        "isAccessibleForFree": true
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "Event",
+        "name": "Trivia Night at At Work Sports Bar",
+        "startDate": "2026-12-16",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-trivia-night-at-at-work-sports-bar-2026-12-16",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/trivia-night-at-at-work-sports-bar/25684/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "At Work Sports Bar (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. Join us every Wednesday at 7pm for trivia night! Presented by Pub Trivia USA."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -37,7 +279,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -67,7 +309,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -97,7 +339,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Art Class: Alpaca Planter",
@@ -127,7 +369,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Cartooning with Mark Anderson - Wacky Winter Sports -",
@@ -157,7 +399,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Test Fest!",
@@ -187,7 +429,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Bring the Joy to the Holiday Season Through Meditation",
@@ -217,7 +459,67 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 16,
+      "item": {
+        "@type": "Event",
+        "name": "Karaoke at Local Bar and Grille",
+        "startDate": "2026-12-17",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-karaoke-at-local-bar-and-grille-2026-12-17",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/karaoke-at-local-bar-and-grille/25694/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Local Bar and Grille (Wood Dale) · ≈ 3 mi from Elk Grove Village. Grab the mic and join us every Thursday night for KARAOKE! Whether you're a seasoned…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "Event",
+        "name": "Karoake Night at At Work Sports Bar",
+        "startDate": "2026-12-17",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-karoake-night-at-at-work-sports-bar-2026-12-17",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/27090/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "At Work Sports Bar (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. Ready to grab the mic and show off your favorite songs? Join us for an unforgettable…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -247,7 +549,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -277,7 +579,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -307,7 +609,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Workshop Nights",
@@ -337,7 +639,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Tech Help",
@@ -367,7 +669,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Winter Weaving",
@@ -397,7 +699,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -427,7 +729,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -457,7 +759,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -487,7 +789,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Youth Services Registration for January Programs",
@@ -517,7 +819,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -547,7 +849,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -577,7 +879,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -607,7 +909,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -637,7 +939,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -667,7 +969,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -697,7 +999,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -727,7 +1029,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -757,7 +1059,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -787,7 +1089,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -817,7 +1119,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Winter Wonder Workshop",
@@ -847,7 +1149,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -877,7 +1179,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -907,7 +1209,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -937,7 +1239,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Movie: Emmet Otter's Jug Band Christmas (rated G)",
@@ -967,7 +1269,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -997,7 +1299,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "S.T.E.M. Stations",
@@ -1027,7 +1329,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1057,7 +1359,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1087,7 +1389,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1117,7 +1419,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1147,7 +1449,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1177,7 +1479,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -1207,7 +1509,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1237,7 +1539,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1267,7 +1569,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland)",
@@ -1297,7 +1599,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1327,7 +1629,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1357,7 +1659,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1387,7 +1689,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Little Miss Ann",
@@ -1417,7 +1719,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Magician Trent James",
@@ -1443,6 +1745,186 @@
         },
         "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
         "description": "Monday, December 28 2026 2:00pm - 3:00pm \n If youre looking for a fast paced, mindboggling magic show thats filled with humor, youve found it! Join us and…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 59,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17354468",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Tuesday, December 29 2026 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 60,
+      "item": {
+        "@type": "Event",
+        "name": "Winter Wonderland Seek and Find",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17575398",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Tuesday, December 29 2026 12:00am - 11:59pm \n Search for hidden items in our wintry display case."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 61,
+      "item": {
+        "@type": "Event",
+        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17586494",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Tuesday, December 29 2026 12:00am - 11:59pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 62,
+      "item": {
+        "@type": "Event",
+        "name": "Coffee, Cake & Coloring",
+        "startDate": "2026-12-29T10:30:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-coffee-cake-coloring-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/16167280",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Tuesday, December 29 2026 10:30am - 11:30am \n Join us for adult coloring while enjoying a cup of coffee or tea, and coffee cake!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 63,
+      "item": {
+        "@type": "Event",
+        "name": "Tuesday Tech Help",
+        "startDate": "2026-12-29T11:00:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17955205",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Tuesday, December 29 2026 11:00am - 1:00pm \n Got a technology question? Were here to help! Bring your device and question."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 64,
+      "item": {
+        "@type": "Event",
+        "name": "Winter Craft",
+        "startDate": "2026-12-29T18:30:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-winter-craft-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17731623",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Tuesday, December 29 2026 6:30pm - 7:30pm \n Make a frosty winter craft with the help of art designer Krystyna Jaro?. Family members are welcome to attend, but…"
       }
     }
   ]
