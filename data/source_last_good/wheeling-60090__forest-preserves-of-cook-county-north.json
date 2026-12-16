@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-15T22:02:37+00:00",
+ "fetched_at": "2026-12-16T02:28:32+00:00",
  "items": [
-  {
-   "date": "20261215T103000",
-   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
-   "end_date": "20261215T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Wildlife Connections",
-   "url": "https://fpdcc.com/event/wildlife-connections/2026-12-15/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261216T093000",
    "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
@@ -154,17 +143,6 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-02/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270102T170000",
-   "detail": "Join a naturalist as we look for local birds. A limited supply of binoculars available for loan at select events. 2 miles.",
-   "end_date": "20270102T170000",
-   "lat": 41.72661602,
-   "lon": -87.85297377,
-   "title": "Evening Owl Prowl",
-   "url": "https://fpdcc.com/event/evening-owl-prowl-3/",
-   "venue_city": "",
-   "venue_name": "Spears Woods"
   },
   {
    "date": "20270103",
@@ -657,6 +635,28 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves-4/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270113T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20270113T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves-4/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270113T140000",
+   "detail": "Join us for a hike. Ages 18 & up.",
+   "end_date": "20270113T140000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "2 miles at 2",
+   "url": "https://fpdcc.com/event/2-miles-at-2-2/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

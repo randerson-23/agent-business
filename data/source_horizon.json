@@ -30,7 +30,7 @@
   },
   {
    "count": 142,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -74,13 +74,6 @@
  "arlington-heights-60005:Arlington Heights Park District \u2014 Events": [
   {
    "count": 9,
-   "date": "2026-12-13",
-   "horizon_days": 70,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 9,
    "date": "2026-12-14",
    "horizon_days": 69,
    "route": "month_ics",
@@ -111,6 +104,13 @@
    "count": 9,
    "date": "2026-12-14",
    "horizon_days": 69,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 9,
+   "date": "2026-12-15",
+   "horizon_days": 68,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -174,13 +174,6 @@
   },
   {
    "count": 11,
-   "date": "2026-12-14",
-   "horizon_days": 64,
-   "route": "rest",
-   "type": "tribe_events"
-  },
-  {
-   "count": 11,
    "date": "2026-12-15",
    "horizon_days": 63,
    "route": "rest",
@@ -209,6 +202,13 @@
   },
   {
    "count": 11,
+   "date": "2026-12-15",
+   "horizon_days": 63,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 10,
    "date": "2026-12-15",
    "horizon_days": 63,
    "route": "rest",
@@ -231,13 +231,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 195,
-   "date": "2026-12-14",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 201,
    "date": "2026-12-14",
    "horizon_days": 61,
@@ -283,6 +276,13 @@
    "count": 201,
    "date": "2026-12-15",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 207,
+   "date": "2026-12-15",
+   "horizon_days": 61,
    "route": "tribe_venues",
    "type": "tribe_venues"
   }
@@ -318,13 +318,6 @@
   },
   {
    "count": 16,
-   "date": "2026-12-14",
-   "horizon_days": 161,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 16,
    "date": "2026-12-15",
    "horizon_days": 160,
    "route": "ics",
@@ -353,6 +346,13 @@
   },
   {
    "count": 16,
+   "date": "2026-12-15",
+   "horizon_days": 160,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 15,
    "date": "2026-12-15",
    "horizon_days": 160,
    "route": "ics",
@@ -390,7 +390,7 @@
   },
   {
    "count": 0,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -462,7 +462,7 @@
   },
   {
    "count": 10,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -534,7 +534,7 @@
   },
   {
    "count": 10,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -678,8 +678,8 @@
   },
   {
    "count": 3,
-   "date": "2026-12-14",
-   "horizon_days": 37,
+   "date": "2026-12-15",
+   "horizon_days": 36,
    "route": "squarespace_events",
    "type": "squarespace_events"
   },
@@ -750,7 +750,7 @@
   },
   {
    "count": 21,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -792,13 +792,6 @@
   }
  ],
  "des-plaines-60016:Des Plaines Public Library \u2014 Events": [
-  {
-   "count": 431,
-   "date": "2026-12-14",
-   "horizon_days": 383,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 431,
    "date": "2026-12-14",
@@ -861,6 +854,13 @@
    "horizon_days": 382,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 456,
+   "date": "2026-12-15",
+   "horizon_days": 382,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
@@ -894,13 +894,6 @@
   },
   {
    "count": 48,
-   "date": "2026-12-14",
-   "horizon_days": 76,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 48,
    "date": "2026-12-15",
    "horizon_days": 75,
    "route": "month_ics",
@@ -929,6 +922,13 @@
   },
   {
    "count": 48,
+   "date": "2026-12-15",
+   "horizon_days": 75,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 47,
    "date": "2026-12-15",
    "horizon_days": 75,
    "route": "month_ics",
@@ -951,13 +951,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 195,
-   "date": "2026-12-14",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 201,
    "date": "2026-12-14",
    "horizon_days": 61,
@@ -1003,6 +996,13 @@
    "count": 201,
    "date": "2026-12-15",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 207,
+   "date": "2026-12-15",
+   "horizon_days": 61,
    "route": "tribe_venues",
    "type": "tribe_venues"
   }
@@ -1038,7 +1038,7 @@
   },
   {
    "count": 0,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -1080,13 +1080,6 @@
   }
  ],
  "elk-grove-village-60007:Elk Grove Village Public Library - Events": [
-  {
-   "count": 500,
-   "date": "2026-12-14",
-   "horizon_days": 86,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 500,
    "date": "2026-12-14",
@@ -1149,6 +1142,13 @@
    "horizon_days": 85,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 500,
+   "date": "2026-12-15",
+   "horizon_days": 88,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "elk-grove-village-60007:Forest Preserves of Cook County \u2014 north": [
@@ -1167,13 +1167,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 195,
-   "date": "2026-12-14",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 201,
    "date": "2026-12-14",
    "horizon_days": 61,
@@ -1219,6 +1212,13 @@
    "count": 201,
    "date": "2026-12-15",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 207,
+   "date": "2026-12-15",
+   "horizon_days": 61,
    "route": "tribe_venues",
    "type": "tribe_venues"
   }
@@ -1254,8 +1254,8 @@
   },
   {
    "count": 1,
-   "date": "2026-12-14",
-   "horizon_days": 13,
+   "date": "2026-12-15",
+   "horizon_days": 12,
    "route": "runsignup",
    "type": "runsignup"
   },
@@ -1327,13 +1327,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 195,
-   "date": "2026-12-14",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 201,
    "date": "2026-12-14",
    "horizon_days": 61,
@@ -1379,6 +1372,13 @@
    "count": 201,
    "date": "2026-12-15",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 207,
+   "date": "2026-12-15",
+   "horizon_days": 61,
    "route": "tribe_venues",
    "type": "tribe_venues"
   }
@@ -1414,7 +1414,7 @@
   },
   {
    "count": 0,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "rest",
    "type": "tribe_events"
@@ -1486,8 +1486,8 @@
   },
   {
    "count": 23,
-   "date": "2026-12-14",
-   "horizon_days": 72,
+   "date": "2026-12-15",
+   "horizon_days": 71,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -1528,13 +1528,6 @@
   }
  ],
  "mount-prospect-60056:Mount Prospect Public Library \u2014 Events": [
-  {
-   "count": 146,
-   "date": "2026-12-14",
-   "horizon_days": 382,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 146,
    "date": "2026-12-14",
@@ -1597,6 +1590,13 @@
    "horizon_days": 381,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 139,
+   "date": "2026-12-15",
+   "horizon_days": 381,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "mount-prospect-60056:Mount Prospect School District 57 \u2014 Calendar": [
@@ -1630,13 +1630,6 @@
   },
   {
    "count": 48,
-   "date": "2026-12-14",
-   "horizon_days": 185,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 48,
    "date": "2026-12-15",
    "horizon_days": 184,
    "route": "ics",
@@ -1665,6 +1658,13 @@
   },
   {
    "count": 48,
+   "date": "2026-12-15",
+   "horizon_days": 184,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 47,
    "date": "2026-12-15",
    "horizon_days": 184,
    "route": "ics",
@@ -1702,7 +1702,7 @@
   },
   {
    "count": 2,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -1774,7 +1774,7 @@
   },
   {
    "count": 0,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -1846,13 +1846,6 @@
   },
   {
    "count": 50,
-   "date": "2026-12-14",
-   "horizon_days": -4,
-   "route": "revize_news_json",
-   "type": "revize_news_json"
-  },
-  {
-   "count": 50,
    "date": "2026-12-15",
    "horizon_days": -5,
    "route": "revize_news_json",
@@ -1874,6 +1867,13 @@
   },
   {
    "count": 50,
+   "date": "2026-12-15",
+   "horizon_days": -5,
+   "route": "revize_news_json",
+   "type": "revize_news_json"
+  },
+  {
+   "count": 49,
    "date": "2026-12-15",
    "horizon_days": -5,
    "route": "revize_news_json",
@@ -1918,13 +1918,6 @@
   },
   {
    "count": 29,
-   "date": "2026-12-14",
-   "horizon_days": 177,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 29,
    "date": "2026-12-15",
    "horizon_days": 176,
    "route": "ics",
@@ -1953,6 +1946,13 @@
   },
   {
    "count": 29,
+   "date": "2026-12-15",
+   "horizon_days": 176,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 27,
    "date": "2026-12-15",
    "horizon_days": 176,
    "route": "ics",
@@ -1975,13 +1975,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 195,
-   "date": "2026-12-14",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 201,
    "date": "2026-12-14",
    "horizon_days": 61,
@@ -2027,6 +2020,13 @@
    "count": 201,
    "date": "2026-12-15",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 207,
+   "date": "2026-12-15",
+   "horizon_days": 61,
    "route": "tribe_venues",
    "type": "tribe_venues"
   }
@@ -2062,8 +2062,8 @@
   },
   {
    "count": 1,
-   "date": "2026-12-14",
-   "horizon_days": 43,
+   "date": "2026-12-15",
+   "horizon_days": 42,
    "route": "localist",
    "type": "localist"
   },
@@ -2134,7 +2134,7 @@
   },
   {
    "count": 12,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -2278,7 +2278,7 @@
   },
   {
    "count": 0,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -2350,8 +2350,8 @@
   },
   {
    "count": 9,
-   "date": "2026-12-14",
-   "horizon_days": 74,
+   "date": "2026-12-15",
+   "horizon_days": 73,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -2422,8 +2422,8 @@
   },
   {
    "count": 20,
-   "date": "2026-12-14",
-   "horizon_days": 281,
+   "date": "2026-12-15",
+   "horizon_days": 280,
    "route": "ics",
    "type": "ics"
   },
@@ -2472,13 +2472,6 @@
    "type": "ics"
   },
   {
-   "count": 17,
-   "date": "2026-12-14",
-   "horizon_days": 124,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
    "count": 16,
    "date": "2026-12-14",
    "horizon_days": 124,
@@ -2496,6 +2489,13 @@
    "count": 16,
    "date": "2026-12-14",
    "horizon_days": 124,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 16,
+   "date": "2026-12-15",
+   "horizon_days": 123,
    "route": "ics",
    "type": "ics"
   },
@@ -2546,13 +2546,6 @@
   {
    "count": 4,
    "date": "2026-12-14",
-   "horizon_days": -3,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
-   "count": 4,
-   "date": "2026-12-14",
    "horizon_days": 0,
    "route": "rss",
    "type": "rss"
@@ -2596,6 +2589,13 @@
    "count": 3,
    "date": "2026-12-15",
    "horizon_days": -13,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 3,
+   "date": "2026-12-15",
+   "horizon_days": 0,
    "route": "rss",
    "type": "rss"
   },
@@ -2623,13 +2623,6 @@
    "type": "tribe_venues"
   },
   {
-   "count": 195,
-   "date": "2026-12-14",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
    "count": 201,
    "date": "2026-12-14",
    "horizon_days": 61,
@@ -2675,6 +2668,13 @@
    "count": 201,
    "date": "2026-12-15",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 207,
+   "date": "2026-12-15",
+   "horizon_days": 61,
    "route": "tribe_venues",
    "type": "tribe_venues"
   }
@@ -2695,13 +2695,6 @@
    "type": "rss"
   },
   {
-   "count": 411,
-   "date": "2026-12-14",
-   "horizon_days": 765,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
    "count": 409,
    "date": "2026-12-14",
    "horizon_days": 765,
@@ -2745,6 +2738,13 @@
   },
   {
    "count": 411,
+   "date": "2026-12-15",
+   "horizon_days": 764,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 410,
    "date": "2026-12-15",
    "horizon_days": 764,
    "route": "rss",
@@ -2782,7 +2782,7 @@
   },
   {
    "count": 0,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -2832,13 +2832,6 @@
    "type": "ics"
   },
   {
-   "count": 132,
-   "date": "2026-12-14",
-   "horizon_days": 1120,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
    "count": 156,
    "date": "2026-12-14",
    "horizon_days": 1120,
@@ -2856,6 +2849,13 @@
    "count": 156,
    "date": "2026-12-14",
    "horizon_days": 1120,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 156,
+   "date": "2026-12-15",
+   "horizon_days": 1119,
    "route": "ics",
    "type": "ics"
   },
@@ -2998,7 +2998,7 @@
   },
   {
    "count": 0,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "horizon_days": null,
    "route": "ics",
    "type": "ics"
