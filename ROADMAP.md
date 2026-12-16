@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **682 first** (Palatine's Noon Year's party silently dropped from the Dec 23 issue, 22 → 16 ideas; **before Tue Dec 22**), **683** (previews list what they left out and why), **684**, then **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**652**~~ **DONE** (2026-12-16: the bureau's RSS is a source, placed by each event page's venue), **675**, **676** (by Feb 15), then **679** (Fit4Mom: source, prospect, partner), **680** (partner list), **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. **652** (**PROBING** 2026-12-15: three probes out for a feed and the weekend page; the sandbox can't reach the site), **675**, then **676** (spring-break edition, Mar 22–26 shared by the districts; by Feb 15), ~~**677**~~ **DONE in part** (2026-12-15: sign-ups already carry them, now tested; the Featured camp copy waits on 575, never built), **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**674**~~ **DONE** (2026-12-15) (kid-friendly from ages, read properly; winter-break pages thin without it), then **652** (re-ranked up), **675**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25393,6 +25394,59 @@ built for, and checks whether any of them already run a list here.
 
      Test: a fixture with a storytime (ages 2–5) and a teen club yields a
      block with only the storytime.
+
+
+#### Research pass 2026-12-16 (two-hundred-and-seventh pass)
+
+The build loop shipped 652: Meet Chicago Northwest's RSS is now a source,
+placed by each event page's venue. The Dec 17 issue has been refreshed
+again (`refreshed_at` on Dec 15 and 16). This pass reads the Dec 23
+winter-break preview from Dec 16's build, after the latest merges (item
+673), and it has lost something.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The Dec 23 preview shrank and lost its best pick (design/UX)** (`docs/previews/2026-12-23/`, built Dec 16; the Dec 11 build for comparison; `data/source_last_good/palatine-60067__salt-creek-rural-park-district-events.json`) | The subject went from *"22 ideas"* (Dec 11) to ***"16 ideas"***. **Palatine's *"Noon Year's Eve Party"*** (Thu Dec 31, 10:45 AM, Salt Creek Sports Center) led Don't miss on Dec 11. Now it's **gone**: not in Don't miss, not in Palatine's *"Next week"*, where Palatine shows only the farmers' market and a Crabtree photography walk. It's still in the source feed and on `/new-years-eve/`. Nothing in the preview says why. Candidates are the changes merged since Dec 11: 655 (sold out), 665 (recurring by title history: the party's title repeats every year), 668 (NYE events routed to the Dec 30 issue) and 670 (holiday-named events far from the holiday). | The winter-break edition is the season's biggest issue. Losing its top kids' event, silently, is the failure the previews exist to catch. This time a person had to notice. |
+| **The two big New Year's parties, re-checked** (Salt Creek PD: Daily Herald's *"Balloon drop highlights Noon Year's celebration in Palatine"*, its 2025–26 program guide: Sports Center, 10 AM–noon, **ages 10 and under**, registration required, $12–15 in 2024; AHML: *"Families fill the library to welcome 2026 at Noon Year Party"*, 400+ people, and its December 2025 newsletter: Wed Dec 31, 11 AM–noon, Hendrickson Room) | Salt Creek's party is a long-running, paid, registration-required event with a balloon drop. Its 2026 listing is first-party in the feed. AHML's 2026 party isn't posted yet; its feed has the *"Not-Quite New Year's Dance Party"* on Dec 31. | Both are worth leading with. One is in the data and being dropped; the other will arrive late and must not be dropped the same way. |
+
+#### P1 (new)
+
+682. **Restore the Noon Year's party to the winter-break issue, and find
+     the rule that dropped it.** Build loop: trace why the Salt Creek party
+     leaves the Dec 23 preview (likely 665's title history treating an
+     annual title as weekly, or 668 reserving NYE events for Dec 30). Fix
+     the rule, not the event:
+     - Recurrence by history counts only dates within the last six weeks
+       (an annual event is never weekly).
+     - Events in both a special edition's window and the next issue's
+       appear in both.
+
+     Tests: the Dec 23 preview has the Palatine party in Don't miss and
+     Palatine's *"Next week"*; the Dec 30 preview still leads with it; a
+     title seen each Dec 31 for three years is not *"recurring"*.
+
+#### P2 (new)
+
+683. **Every preview says what it left out, and why.** In
+     `build_preview.py`: add a preview-only *"Left out of this issue"*
+     appendix, below the email and never in the send, listing each
+     in-window event the build excluded, with the rule (*sold out*,
+     *recurring*, *placeholder*, *closed day*, *venue status*, *far
+     holiday*, *outside ten miles*, *date conflict*). Show counts per rule
+     at the top.
+
+     Tests: a fixture event excluded as sold out appears in the appendix
+     with that reason; the send HTML has no appendix.
+
+#### P3 (new)
+
+684. **Alarm when a preview shrinks without a data change.** The send
+     watchdog (573) compares each special-edition preview's idea count
+     with its previous build. If it drops by more than 20% while the
+     sources' item counts for the window didn't, fail with both counts
+     and a link to 683's appendix.
+
+     Test: the 22 → 16 drop with unchanged source counts fails the check.
 
 
 ## Working agreements for autonomous iteration
