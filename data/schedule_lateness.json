@@ -12,10 +12,11 @@
     "probe-urls.yml",
     "send-newsletter.yml",
     "send-watchdog.yml",
+    "test-send.yml",
     "tot-watch.yml",
     "workflow-watchdog.yml"
   ],
-  "measured_at": "2026-12-16T02:59:52Z",
+  "measured_at": "2026-12-16T18:06:57Z",
   "window_days": 7,
   "workflows": {
     "audience-snapshot.yml": {
@@ -32,7 +33,7 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 21.4,
-      "median_hours_late": 16.5,
+      "median_hours_late": 17.2,
       "missing": 0,
       "ran": 6
     },
@@ -50,16 +51,16 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 19.1,
-      "median_hours_late": 13.6,
+      "median_hours_late": 13.3,
       "missing": 0,
-      "ran": 6
+      "ran": 7
     },
     "event-form-ingest.yml": {
       "expected": 7,
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 21.7,
-      "median_hours_late": 16.8,
+      "median_hours_late": 17.5,
       "missing": 0,
       "ran": 6
     },
@@ -95,7 +96,7 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 20.7,
-      "median_hours_late": 15.5,
+      "median_hours_late": 16.2,
       "missing": 0,
       "ran": 6
     },
@@ -104,7 +105,7 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 21.2,
-      "median_hours_late": 16.1,
+      "median_hours_late": 16.7,
       "missing": 0,
       "ran": 6
     },
@@ -113,36 +114,36 @@
       "flag_hours": 12.0,
       "flagged": true,
       "max_hours_late": 17.6,
-      "median_hours_late": 14.9,
+      "median_hours_late": 12.2,
       "missing": 0,
-      "ran": 2
+      "ran": 3
     },
     "send-watchdog.yml": {
       "expected": 10,
       "flag_hours": 2.5,
       "flagged": true,
       "max_hours_late": 21.4,
-      "median_hours_late": 13.0,
-      "missing": 3,
-      "ran": 6
+      "median_hours_late": 15.9,
+      "missing": 2,
+      "ran": 7
     },
     "test-send.yml": {
       "expected": 1,
       "flag_hours": 12.0,
-      "flagged": false,
-      "max_hours_late": null,
-      "median_hours_late": null,
+      "flagged": true,
+      "max_hours_late": 15.4,
+      "median_hours_late": 15.4,
       "missing": 0,
-      "ran": 0
+      "ran": 1
     },
     "tot-watch.yml": {
       "expected": 14,
       "flag_hours": 5.0,
       "flagged": true,
       "max_hours_late": 11.3,
-      "median_hours_late": 6.4,
+      "median_hours_late": 7.0,
       "missing": 6,
-      "ran": 6
+      "ran": 7
     },
     "workflow-watchdog.yml": {
       "expected": 7,
