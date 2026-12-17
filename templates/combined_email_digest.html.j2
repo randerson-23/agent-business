@@ -488,7 +488,7 @@ Nothing dated yet in {{ empty_regions_summary.names }} — worth knowing about:
 {% for entry in empty_regions_summary.entries %}
 <tr>
 <td style="padding:6px 0; font-family:{{ sans }}; font-size:14px;">
-<a href="{{ entry.region_url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ entry.region_name }}</a>{% if entry.highlight %} — <a href="{{ entry.highlight[0].url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none;">{{ entry.highlight[0].title }}</a>{% endif %}
+<a href="{{ entry.region_url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ entry.region_name }}</a>{% if entry.highlight %} — <a href="{{ entry.highlight[0].url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none;">{{ entry.highlight[0].title }}</a>{% endif %}{% if entry.open_links %}<div class="wt-muted" style="color:{{ muted }}; font-size:13px; padding-top:3px;">Open over the break: {% for l in entry.open_links %}<a href="{{ l.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ l.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
 </td>
 </tr>
 {% endfor %}

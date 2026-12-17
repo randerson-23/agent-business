@@ -72,3 +72,44 @@ def test_a_page_without_coordinates_drops_its_item(monkeypatch, tmp_path):
     monkeypatch.setattr(fetchers, "SIMPLEVIEW_PAGES_PATH", tmp_path / "pages.json")
     fetchers._SIMPLEVIEW_CACHE.clear()
     assert fetchers.fetch_simpleview_rss("https://www.chicagonorthwest.com/event/rss/", today=date(2026, 12, 16)) == []
+
+
+def test_a_fixed_run_is_listed_once_through_its_end(monkeypatch, tmp_path):
+    """ROADMAP.md item 686: the bureau's RSS dates items by occurrence day, but a
+    run's text carries its real dates, so a Dec 21 window still sees it."""
+    rss = """<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>Happy Holidays from Nintendo!</title><link>https://www.chicagonorthwest.com/event/nintendo/9/</link>
+<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate><description><![CDATA[ 11/25/2026 to 12/23/2026 - <p>Play the newest games.</p> ]]></description></item>
+<item><title>Happy Holidays from Nintendo!</title><link>https://www.chicagonorthwest.com/event/nintendo/9/</link>
+<pubDate>Thu, 17 Dec 2026 23:59:59 -0600</pubDate><description><![CDATA[ 11/25/2026 to 12/23/2026 - <p>Play the newest games.</p> ]]></description></item>
+<item><title>Old Standing Listing</title><link>https://www.chicagonorthwest.com/event/old/8/</link>
+<pubDate>Wed, 16 Dec 2026 23:59:59 -0600</pubDate><description><![CDATA[ 12/08/2024 to 12/16/2026 - <p>Always on.</p> ]]></description></item>
+<item><title>Story Walk</title><link>https://www.chicagonorthwest.com/event/walk/7/</link>
+<pubDate>Thu, 17 Dec 2026 23:59:59 -0600</pubDate><description><![CDATA[ Starting 12/17/2026 - <p>A walk.</p> ]]></description></item>
+</channel></rss>"""
+    page = _page("Woodfield Mall", "Schaumburg", 42.047, -88.037)
+    monkeypatch.setattr(fetchers, "_get", lambda url: _Resp(rss if url.endswith("/event/rss/") else page, url))
+    monkeypatch.setattr(fetchers, "SIMPLEVIEW_PAGES_PATH", tmp_path / "pages.json")
+    fetchers._SIMPLEVIEW_CACHE.clear()
+    items = fetchers.fetch_simpleview_rss("https://www.chicagonorthwest.com/event/rss/", today=date(2026, 12, 16))
+    by = {i["title"]: i for i in items}
+    assert [i["title"] for i in items].count("Happy Holidays from Nintendo!") == 1
+    assert by["Happy Holidays from Nintendo!"]["date"] == "2026-12-16" and by["Happy Holidays from Nintendo!"]["end_date"] == "2026-12-23"
+    assert by["Happy Holidays from Nintendo!"]["detail"] == "Play the newest games."
+    assert "Old Standing Listing" not in by
+    assert by["Story Walk"]["date"] == "2026-12-17" and "end_date" not in by["Story Walk"]
+    ev_day = build_digest.parse_event_date_iso(by["Happy Holidays from Nintendo!"]["end_date"])
+    assert ev_day.startswith("2026-12-23")
+
+
+def test_a_run_appears_in_each_window_it_covers():
+    """Item 686: a run dated from today still fills a later week it covers."""
+    run = {"title": "Happy Holidays from Nintendo!", "date_iso": "2026-12-17T00:00:00", "run_end": "2026-12-23", "url": "https://x/n",
+           "attendable": True, "tags": ["kid_friendly"]}
+    one_day = {"title": "Story Walk", "date_iso": "2026-12-17T00:00:00", "url": "https://x/w", "attendable": True}
+    blocks = [{"events": [run, one_day]}]
+    assert [e["title"] for e in build_digest.filter_events_by_dates(blocks, {date(2026, 12, 19), date(2026, 12, 20)})] == ["Happy Holidays from Nintendo!"]
+    assert build_digest.filter_events_by_dates(blocks, {date(2026, 12, 26)}) == []
+    weeks = [{"label": "This week", "start": date(2026, 12, 21), "end": date(2026, 12, 27)}]
+    groups = build_digest.winter_break_week_groups([run, one_day], weeks)
+    assert [e["title"] for e in groups[0]["events"]] == ["Happy Holidays from Nintendo!"]
