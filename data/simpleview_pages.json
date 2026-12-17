@@ -13,6 +13,13 @@
   "venue_city": "Rolling Meadows",
   "venue_name": "Opera In Focus"
  },
+ "https://www.chicagonorthwest.com/event/a-holly-jolly-christmas/27324/": {
+  "lat": 42.0259373,
+  "lon": -88.0669001,
+  "read": "2026-12-17",
+  "venue_city": "Schaumburg",
+  "venue_name": "Al Larson Cultural Center"
+ },
  "https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/": {
   "lat": 42.0628563,
   "lon": -88.033026,
@@ -26,6 +33,20 @@
   "read": "2026-12-16",
   "venue_city": "Elk Grove Village",
   "venue_name": "Carousel Grove"
+ },
+ "https://www.chicagonorthwest.com/event/cosmic-skate/26911/": {
+  "lat": 42.093366,
+  "lon": -88.030818,
+  "read": "2026-12-17",
+  "venue_city": "Rolling Meadows",
+  "venue_name": "West Meadows Ice Arena"
+ },
+ "https://www.chicagonorthwest.com/event/dj-night-at-arlington-ale-house/25650/": {
+  "lat": 42.0827359,
+  "lon": -87.984773,
+  "read": "2026-12-17",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Arlington Ale House"
  },
  "https://www.chicagonorthwest.com/event/dog-photos-with-the-grinch/26691/": {
   "lat": 41.9629869,
@@ -41,6 +62,13 @@
   "venue_city": "Itasca",
   "venue_name": "Itasca Park District Recreation & Fitness Center"
  },
+ "https://www.chicagonorthwest.com/event/friday-night-singo-bingo-%26-karaoke-at-the-chicago-loop/25682/": {
+  "lat": 42.021855,
+  "lon": -88.182514,
+  "read": "2026-12-17",
+  "venue_city": "Streamwood",
+  "venue_name": "Chicago Loop"
+ },
  "https://www.chicagonorthwest.com/event/great-moments-in-vinyl-plays-the-hits-of-the-holidays/27577/": {
   "lat": 42.0828339,
   "lon": -87.9840392,
@@ -52,6 +80,13 @@
   "lat": 42.0169846,
   "lon": -88.0434534,
   "read": "2026-12-16",
+  "venue_city": "Schaumburg",
+  "venue_name": "The Schweikher House"
+ },
+ "https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26477/": {
+  "lat": 42.0169846,
+  "lon": -88.0434534,
+  "read": "2026-12-17",
   "venue_city": "Schaumburg",
   "venue_name": "The Schweikher House"
  },
@@ -104,6 +139,13 @@
   "venue_city": "Wood Dale",
   "venue_name": "Local Bar and Grille"
  },
+ "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/25685/": {
+  "lat": 42.026131,
+  "lon": -87.968047,
+  "read": "2026-12-17",
+  "venue_city": "Elk Grove Village",
+  "venue_name": "At Work Sports Bar"
+ },
  "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/27090/": {
   "lat": 42.026131,
   "lon": -87.968047,
@@ -117,6 +159,13 @@
   "read": "2026-12-16",
   "venue_city": "Schaumburg",
   "venue_name": "Drink Nightclub"
+ },
+ "https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/": {
+  "lat": 42.0552837,
+  "lon": -88.0806558,
+  "read": "2026-12-17",
+  "venue_city": "Schaumburg",
+  "venue_name": "Bella Napoli Woodfired Pizza & Bar"
  },
  "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/": {
   "lat": 42.0457591,
@@ -167,11 +216,32 @@
   "venue_city": "Arlington Heights",
   "venue_name": "North School Park"
  },
+ "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/": {
+  "lat": 42.0828339,
+  "lon": -87.9840392,
+  "read": "2026-12-17",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Metropolis Performing Arts Centre"
+ },
+ "https://www.chicagonorthwest.com/event/thursday-night-laughs/27332/": {
+  "lat": 42.0259373,
+  "lon": -88.0669001,
+  "read": "2026-12-17",
+  "venue_city": "Schaumburg",
+  "venue_name": "Al Larson Cultural Center"
+ },
  "https://www.chicagonorthwest.com/event/trivia-night-at-at-work-sports-bar/25684/": {
   "lat": 42.026131,
   "lon": -87.968047,
   "read": "2026-12-16",
   "venue_city": "Elk Grove Village",
   "venue_name": "At Work Sports Bar"
+ },
+ "https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/": {
+  "lat": 42.0829,
+  "lon": -87.984152,
+  "read": "2026-12-17",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Peggy Kinnane's Irish Restaurant & Pub"
  }
 }

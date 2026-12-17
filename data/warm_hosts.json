@@ -4,6 +4,10 @@
    {
     "date": "2026-12-17",
     "title": "Open Mic Night at Arlington Ale House"
+   },
+   {
+    "date": "2026-12-18",
+    "title": "DJ Night at Arlington Ale House"
    }
   ],
   "name": "Arlington Ale House",
@@ -22,6 +26,16 @@
   ],
   "name": "At Work Sports Bar",
   "town": "Elk Grove Village"
+ },
+ "bella napoli": {
+  "events": [
+   {
+    "date": "2026-12-18",
+    "title": "Live Bands at Bella Napoli"
+   }
+  ],
+  "name": "Bella Napoli",
+  "town": "Palatine"
  },
  "des plaines history center": {
   "events": [
@@ -1058,10 +1072,20 @@
   "name": "Palatine High School Boosters",
   "town": "Palatine"
  },
+ "peggy kinnane": {
+  "events": [
+   {
+    "date": "2026-12-17",
+    "title": "Trivia Night at Peggy Kinnane's"
+   }
+  ],
+  "name": "Peggy Kinnane's",
+  "town": "Arlington Heights"
+ },
  "peppa pig world of play": {
   "events": [
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "title": "Meet Baby Evie at Peppa Pig World of Play!"
    }
   ],
@@ -1091,7 +1115,7 @@
  "the schweikher house": {
   "events": [
    {
-    "date": "2026-12-16",
+    "date": "2026-12-18",
     "title": "Guided tours at The Schweikher House"
    }
   ],

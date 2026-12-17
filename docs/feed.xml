@@ -3,15 +3,15 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 41 of 51 configured sources. 4 sources are shown from their last update, up to 8 hours ago.</description>
-  <lastBuildDate>Thu, 17 Dec 2026 06:04:03 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 47 of 51 configured sources.</description>
+  <lastBuildDate>Thu, 17 Dec 2026 13:27:11 +0000</lastBuildDate>
   <item>
-    <title>Arlington Heights: A Christmas Offering at Opera In Focus</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-offering-at-opera-in-focus-2026-12-17</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-offering-at-opera-in-focus-2026-12-17</guid>
-    <description>Opera In Focus (Rolling Meadows) · ≈ 2 mi from Arlington Heights. Experience the magic of opera in miniature with Opera in Focus, where beautifully… Official listing: https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/</description>
+    <title>Arlington Heights: Bar Bingo at Moretti's</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-17</guid>
+    <description>Moretti's Ristorante &amp; Pizzeria (Schaumburg) · ≈ 3 mi from Arlington Heights. Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot… Official listing: https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/">Meet Chicago Northwest — events</source>
+    <source url="https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Arlington Heights: Happy Holidays from Nintendo!</title>
@@ -20,6 +20,30 @@
     <description>Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. The Nintendo Switch™ 2 Holiday Experience offers hands-on play with Nintendo’s most powerful… Official listing: https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Holiday Candle Making &amp; Movie Night</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-holiday-candle-making-movie-night-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-holiday-candle-making-movie-night-2026-12-17</guid>
+    <description>Seleta Scents (Arlington Heights) · ≈ 1 mi from Arlington Heights. Holiday Candle Making &amp; Movie Night Get into the holiday spirit with a cozy, creative… Official listing: https://www.chicagonorthwest.com/event/holiday-candle-making-%26-movie-night/27702/</description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/holiday-candle-making-%26-movie-night/27702/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Meet Baby Evie at Peppa Pig World of Play!</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-17</guid>
+    <description>Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,… Official listing: https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/</description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Open Mic Night at Arlington Ale House</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-open-mic-night-at-arlington-ale-house-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-open-mic-night-at-arlington-ale-house-2026-12-17</guid>
+    <description>Arlington Ale House (Arlington Heights) · ≈ 0 mi from Arlington Heights. All talent levels welcome. Official listing: https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/</description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Arlington Heights: Santa Photo Experience at Woodfield Mall</title>
@@ -38,28 +62,20 @@
     <source url="https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/">Meet Chicago Northwest — events</source>
   </item>
   <item>
-    <title>Arlington Heights: Bar Bingo at Moretti's</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-17</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-17</guid>
-    <description>Moretti's Ristorante &amp; Pizzeria (Schaumburg) · ≈ 3 mi from Arlington Heights. Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot… Official listing: https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/</description>
+    <title>Arlington Heights: The Christmas Schooner</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-the-christmas-schooner-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-the-christmas-schooner-2026-12-17</guid>
+    <description>Metropolis Performing Arts Centre (Arlington Heights) · ≈ 0 mi from Arlington Heights. It is Christmastime in Manistique, Michigan, in the late 1880’s, and a… Official listing: https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/">Meet Chicago Northwest — events</source>
+    <source url="https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/">Meet Chicago Northwest — events</source>
   </item>
   <item>
-    <title>Arlington Heights: Holiday Candle Making &amp; Movie Night</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-holiday-candle-making-movie-night-2026-12-17</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-holiday-candle-making-movie-night-2026-12-17</guid>
-    <description>Seleta Scents (Arlington Heights) · ≈ 1 mi from Arlington Heights. Holiday Candle Making &amp; Movie Night Get into the holiday spirit with a cozy, creative… Official listing: https://www.chicagonorthwest.com/event/holiday-candle-making-%26-movie-night/27702/</description>
+    <title>Arlington Heights: Trivia Night at Peggy Kinnane's</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-trivia-night-at-peggy-kinnane-s-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-trivia-night-at-peggy-kinnane-s-2026-12-17</guid>
+    <description>Peggy Kinnane's Irish Restaurant &amp; Pub (Arlington Heights) · ≈ 0 mi from Arlington Heights. Every Thursday. General knowledge trivia. Free to play.… Official listing: https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/holiday-candle-making-%26-movie-night/27702/">Meet Chicago Northwest — events</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Open Mic Night at Arlington Ale House</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-open-mic-night-at-arlington-ale-house-2026-12-17</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-open-mic-night-at-arlington-ale-house-2026-12-17</guid>
-    <description>Arlington Ale House (Arlington Heights) · ≈ 0 mi from Arlington Heights. All talent levels welcome. Official listing: https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/</description>
-    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/">Meet Chicago Northwest — events</source>
+    <source url="https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
@@ -78,6 +94,14 @@
  For kids of all ages. Come by the Youth Services desk to pick up a kit with a fun New Year's craft and supplies! Official listing: https://desplaines.libnet.info/event/18140431</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/18140431">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Carousel Rides at the Pavilion</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-17</guid>
+    <description>Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy… Official listing: https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Karaoke at Local Bar and Grille</title>
@@ -102,6 +126,14 @@
     <description>Fox &amp; Turtle (Itasca) · ≈ 3 mi from Elk Grove Village. Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting.… Official listing: https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Thursday Night Laughs</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-thursday-night-laughs-2026-12-17</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-thursday-night-laughs-2026-12-17</guid>
+    <description>Al Larson Cultural Center (Schaumburg) · ≈ 5 mi from Elk Grove Village. Schaumburg's stand-up comedy series features a fresh lineup of some of the hottest… Official listing: https://www.chicagonorthwest.com/event/thursday-night-laughs/27332/</description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/thursday-night-laughs/27332/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
@@ -281,6 +313,14 @@
     <source url="https://desplaines.libnet.info/event/17932609">Des Plaines Public Library — Events</source>
   </item>
   <item>
+    <title>Arlington Heights: DJ Night at Arlington Ale House</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-dj-night-at-arlington-ale-house-2026-12-18</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-dj-night-at-arlington-ale-house-2026-12-18</guid>
+    <description>Arlington Ale House (Arlington Heights) · ≈ 0 mi from Arlington Heights. Featuring DJ Don Carlo Official listing: https://www.chicagonorthwest.com/event/dj-night-at-arlington-ale-house/25650/</description>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/dj-night-at-arlington-ale-house/25650/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-18</link>
     <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-18</guid>
@@ -288,6 +328,22 @@
  Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway… Official listing: https://desplaines.libnet.info/event/18036394</description>
     <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/18036394">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: A Holly Jolly Christmas</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-a-holly-jolly-christmas-2026-12-18</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-a-holly-jolly-christmas-2026-12-18</guid>
+    <description>Al Larson Cultural Center (Schaumburg) · ≈ 5 mi from Elk Grove Village. Back by popular demand! Zachary Stevenson returns with his hit holiday spectacular,… Official listing: https://www.chicagonorthwest.com/event/a-holly-jolly-christmas/27324/</description>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/a-holly-jolly-christmas/27324/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Guided tours at The Schweikher House</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-guided-tours-at-the-schweikher-house-2026-12-18</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-guided-tours-at-the-schweikher-house-2026-12-18</guid>
+    <description>The Schweikher House (Schaumburg) · ≈ 4 mi from Elk Grove Village. Guests will be led through the House &amp; Studio by an expert docent and learn about the… Official listing: https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26477/</description>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26477/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
@@ -315,6 +371,22 @@
  Calling all Santas Helpers! Need a secret spot to wrap a special gift? Visit our Wrapping Station in Adult… Official listing: https://egvpl.libnet.info/event/17731408</description>
     <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17731408">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Palatine: Cosmic Skate</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-18</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-18</guid>
+    <description>West Meadows Ice Arena (Rolling Meadows) · ≈ 1 mi from Palatine. As the lights go off the excitement level goes up! Our Cosmic Skate is every Friday Night… Official listing: https://www.chicagonorthwest.com/event/cosmic-skate/26911/</description>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/cosmic-skate/26911/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Palatine: Live Bands at Bella Napoli</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-live-bands-at-bella-napoli-2026-12-18</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-live-bands-at-bella-napoli-2026-12-18</guid>
+    <description>Bella Napoli Woodfired Pizza &amp; Bar (Schaumburg) · ≈ 4 mi from Palatine. Kick off the weekend with live music at Bella Napoli every Friday and Saturday night!… Official listing: https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/</description>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Youth Services Registration for January Programs</title>
@@ -358,83 +430,6 @@
     <description>Join us and compete in a jigsaw competition! Grab your team and get ready to compete against other teams to see who can complete the same jigsaw puzzle the… Official listing: https://www.saltcreekpd.com/event/holiday-puzzle-palooza/</description>
     <pubDate>Fri, 18 Dec 2026 17:45:00 +0000</pubDate>
     <source url="https://www.saltcreekpd.com/event/holiday-puzzle-palooza/">Salt Creek Rural Park District — Events</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Family Gingerbread House Decorating</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-family-gingerbread-house-decorating-2026-12-18</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-family-gingerbread-house-decorating-2026-12-18</guid>
-    <description>Helping to continue a well-loved tradition, families will receive all of the materials to build their very own gingerbread house! Hopefully you use more candy… Official listing: https://www.ahpd.org/event/family-gingerbread-house-decorating-2026/</description>
-    <pubDate>Fri, 18 Dec 2026 18:00:00 +0000</pubDate>
-    <source url="https://www.ahpd.org/event/family-gingerbread-house-decorating-2026/">Arlington Heights Park District — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Friday Night Films</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-friday-night-films-2026-12-18</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-friday-night-films-2026-12-18</guid>
-    <description>Friday, December 18 2026 6:30pm - 8:10pm 
- A free screening of the independent film East of Wall. Official listing: https://desplaines.libnet.info/event/16020598</description>
-    <pubDate>Fri, 18 Dec 2026 18:30:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/16020598">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Pandora's Box - Ultimate Aerosmith Tribute</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-pandora-s-box-ultimate-aerosmith-tribute-2026-12-18</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-pandora-s-box-ultimate-aerosmith-tribute-2026-12-18</guid>
-    <description>Come get a dose of some hard driving, melodic Rock and Roll with Pandora’s Box: “The Ultimate Aerosmith Tribute”. It would be hard to find a more qualified… Official listing: https://desplainestheatre.com/event/pandoras-box-ultimate-aerosmith-tribute-2/</description>
-    <pubDate>Fri, 18 Dec 2026 20:00:00 +0000</pubDate>
-    <source url="https://desplainestheatre.com/event/pandoras-box-ultimate-aerosmith-tribute-2/">Des Plaines Theatre — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Bourbon 'N Brass Speakeasy: LIVE JAZZ with THE BOOTLEGGERS playing 20s &amp; 30s DANCE FAVORITES</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-speakeasy-live-jazz-with-the-bootleggers-pla-2026-12-18</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-speakeasy-live-jazz-with-the-bootleggers-pla-2026-12-18</guid>
-    <description>Join us in our intimate Bourbon ‘N Brass Speakeasy, located on the 2nd floor of the Des Plaines Theatre, for an evening of Jazz with The Bootleggers playing… Official listing: https://desplainestheatre.com/event/bourbon-n-brass-speakeasy-live-jazz-with-the-bootleggers-playing-20s-30s-dance-favorites/</description>
-    <pubDate>Fri, 18 Dec 2026 20:30:00 +0000</pubDate>
-    <source url="https://desplainestheatre.com/event/bourbon-n-brass-speakeasy-live-jazz-with-the-bootleggers-playing-20s-30s-dance-favorites/">Des Plaines Theatre — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-19</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-19</guid>
-    <description>Saturday, December 19 2026 12:00am - 11:59pm 
- Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway… Official listing: https://desplaines.libnet.info/event/18036395</description>
-    <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/18036395">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Word of the Week</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-19</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-19</guid>
-    <description>Saturday, December 19 2026 12:00am - 11:59pm 
- Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it… Official listing: https://egvpl.libnet.info/event/17354460</description>
-    <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17354460">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Winter Wonderland Seek and Find</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-19</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-19</guid>
-    <description>Saturday, December 19 2026 12:00am - 11:59pm 
- Search for hidden items in our wintry display case. Official listing: https://egvpl.libnet.info/event/17575390</description>
-    <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17575390">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Gift-Wrapping Station</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-gift-wrapping-station-2026-12-19</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-gift-wrapping-station-2026-12-19</guid>
-    <description>Saturday, December 19 2026 12:00am - 11:59pm 
- Calling all Santas Helpers! Need a secret spot to wrap a special gift? Visit our Wrapping Station in Adult… Official listing: https://egvpl.libnet.info/event/17731409</description>
-    <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17731409">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Winter Express Storytime Train</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-winter-express-storytime-train-2026-12-19</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-winter-express-storytime-train-2026-12-19</guid>
-    <description>All aboard our Storytime Train! On the train to and from Harvard, our conductor will read the Polar Express storybook, and we’ll enjoy music, a snack, and a… Official listing: https://www.ahpd.org/event/winter-express-storytime-train-am/</description>
-    <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
-    <source url="https://www.ahpd.org/event/winter-express-storytime-train-am/">Arlington Heights Park District — Events</source>
   </item>
 </channel>
 </rss>
