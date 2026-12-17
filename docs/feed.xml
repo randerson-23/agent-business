@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 47 of 51 configured sources.</description>
-  <lastBuildDate>Thu, 17 Dec 2026 13:27:11 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 41 of 51 configured sources. 4 sources are shown from their last update, up to 1 hour ago.</description>
+  <lastBuildDate>Thu, 17 Dec 2026 14:12:33 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Bar Bingo at Moretti's</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-17</link>
@@ -12,14 +12,6 @@
     <description>Moretti's Ristorante &amp; Pizzeria (Schaumburg) · ≈ 3 mi from Arlington Heights. Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot… Official listing: https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/</description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/">Meet Chicago Northwest — events</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Happy Holidays from Nintendo!</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-happy-holidays-from-nintendo-2026-12-17</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-happy-holidays-from-nintendo-2026-12-17</guid>
-    <description>Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. The Nintendo Switch™ 2 Holiday Experience offers hands-on play with Nintendo’s most powerful… Official listing: https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/</description>
-    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Arlington Heights: Holiday Candle Making &amp; Movie Night</title>
@@ -430,6 +422,14 @@
     <description>Join us and compete in a jigsaw competition! Grab your team and get ready to compete against other teams to see who can complete the same jigsaw puzzle the… Official listing: https://www.saltcreekpd.com/event/holiday-puzzle-palooza/</description>
     <pubDate>Fri, 18 Dec 2026 17:45:00 +0000</pubDate>
     <source url="https://www.saltcreekpd.com/event/holiday-puzzle-palooza/">Salt Creek Rural Park District — Events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Family Gingerbread House Decorating</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-family-gingerbread-house-decorating-2026-12-18</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-family-gingerbread-house-decorating-2026-12-18</guid>
+    <description>Helping to continue a well-loved tradition, families will receive all of the materials to build their very own gingerbread house! Hopefully you use more candy… Official listing: https://www.ahpd.org/event/family-gingerbread-house-decorating-2026/</description>
+    <pubDate>Fri, 18 Dec 2026 18:00:00 +0000</pubDate>
+    <source url="https://www.ahpd.org/event/family-gingerbread-house-decorating-2026/">Arlington Heights Park District — Events</source>
   </item>
 </channel>
 </rss>
