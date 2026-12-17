@@ -26,3 +26,14 @@ company_owned:
   - name: "CorePower Yoga"
   - name: "LA Fitness"
   - name: "Life Time"
+# ROADMAP.md item 690: national brands whose store promotions (a mall's "Nintendo
+# Switch holiday experience") are advertising, not local events. A bureau item naming
+# one is left out (and listed in the preview's left-out appendix); a local group's event
+# at a mall stays.
+promo_brands:
+  - "Nintendo"
+  - "Apple"
+  - "LEGO Store"
+  - "Simon Property"
+  - "Samsung"
+  - "Microsoft"

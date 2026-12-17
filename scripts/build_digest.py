@@ -1133,6 +1133,7 @@ EXCLUSION_LABELS = {
     "venue_status": "Venue status notice",
     "sold_out": "Sold out",
     "date_conflict": "Date conflict (text vs. stored date)",
+    "brand_promo": "Brand promotion",
 }
 
 
@@ -1155,6 +1156,21 @@ def exclusion_summary(rows: list[dict] | None = None) -> dict | None:
     order = sorted(counts, key=lambda k: (priority.index(k) if k in priority else len(priority), -counts[k], k))
     return {"counts": [{"label": EXCLUSION_LABELS.get(k, k), "n": counts[k]} for k in order],
             "rows": [dict(r, label=EXCLUSION_LABELS.get(r["rule"], r["rule"])) for k in order for r in rows if r["rule"] == k]}
+
+
+def load_promo_brands(path: Path | None = None) -> list[str]:
+    """Item 690: config/franchise_brands.yaml's `promo_brands`."""
+    path = path or CONFIG_DIR / "franchise_brands.yaml"
+    data = (load_yaml(path) if path.exists() else {}) or {}
+    return [str(b).strip() for b in data.get("promo_brands") or [] if str(b).strip()]
+
+
+def is_brand_promotion(item: dict, brands: list[str] | None = None) -> bool:
+    """Item 690: a regional item whose title or text names a national brand's
+    store promotion. A local group's event at a mall names no such brand."""
+    brands = load_promo_brands() if brands is None else brands
+    text = f"{item.get('title') or ''} {item.get('detail') or ''}"
+    return any(re.search(r"(?<![\w])" + re.escape(b) + r"(?![\w])", text, re.IGNORECASE) for b in brands)
 
 
 def copy_clock(now: datetime) -> datetime:
@@ -1463,6 +1479,14 @@ def fetch_region_sections(
 
         if source.get("nearest_town_only"):  # item 520: a regional source, placed by venue
             raw_items = keep_nearest_town(raw_items, region_cfg["region"]["name"], TOWN_CENTRES)
+        if source.get("type") == "simpleview_rss":  # item 690: no free slots for national brands' store promotions
+            kept = []
+            for it in raw_items:
+                if is_brand_promotion(it):
+                    note_exclusion("brand_promo", it.get("title"), region_name, source["name"], str(it.get("date") or ""))
+                else:
+                    kept.append(it)
+            raw_items = kept
         if source.get("multi_location"):  # item 646: one organiser, events at venues across the region
             raw_items = keep_nearby_venues(raw_items, source["name"], [t["name"] for t in TOWN_CENTRES] or [region_name], TOWN_CENTRES)
         events = []
@@ -1502,6 +1526,8 @@ def fetch_region_sections(
                 "date_iso": parse_event_date_iso(item.get("date")),
                 "end_iso": parse_event_date_iso(item.get("end_date")) if item.get("end_date") else None,  # item 463
                 "run_end": item.get("run_end"),  # item 686: a bureau run, shown in every window it covers
+                # Item 689: shown by its span ("through Thu Dec 24"), never by a date before the window.
+                **({"run_label": f"through {date.fromisoformat(str(item['run_end'])[:10]).strftime('%a %b %-d')}"} if item.get("run_end") else {}),
                 "event_status": detect_event_status(item),  # item 504
                 "tags": tags,
                 "tag_badges": [{"id": t, **tag_display(t)} for t in tags],
@@ -3648,7 +3674,7 @@ def build_santa_email_line(sections: list[dict], now: datetime, outside: list[di
     visits = 0
     for sec in sections:
         for e in sec.get("weekend_events") or []:
-            if e.get("attendable", True) and not e.get("event_status") and not e.get("online") and santa_reason(e):
+            if e.get("attendable", True) and not e.get("event_status") and not e.get("online") and not e.get("run_end") and santa_reason(e):
                 visits += 1
     outside = load_just_outside(delivery, TOWN_CENTRES) if outside is None else outside
     # A run counts from delivery day: the Wed Dec 23 issue still has Woodfield on Dec 23 - 24.
@@ -7894,7 +7920,7 @@ def _pick_preheader_titles(attendable_events: list[dict], limit: int = 2) -> lis
     "what is actually distinctive about this issue" question, just
     feeding the preheader instead.
     """
-    candidates = [e for e in attendable_events if not e.get("recurring") and not occasion_far(e)]  # item 670
+    candidates = [e for e in attendable_events if not e.get("recurring") and not occasion_far(e) and not e.get("run_end")]  # items 670, 689
     picked: list[str] = []
     for e in candidates:
         title = e["title"]
@@ -8670,6 +8696,9 @@ def text_date_conflict(text: str, date_iso: str | None, end_iso: str | None = No
     return None if start <= named <= max(start, end) else named.isoformat()
 
 
+_NOT_AN_OUTING = re.compile(r"\b(?:donation drive|food drive|toy drive|coat drive|collection|drop[- ]off)\b", re.IGNORECASE)
+
+
 def is_pick_worthy(event: dict) -> bool:
     """ROADMAP.md item 380: only an event that reaches the minimum family
     score and is not a class, service or pick-up kit may be a "pick". Weak
@@ -8677,6 +8706,10 @@ def is_pick_worthy(event: dict) -> bool:
     if (event.get("sold_out") or _SOLD_OUT.search(f"{event.get('title') or ''} {event.get('detail') or ''}")):  # item 500
         return False
     if occasion_far(event):  # item 670
+        return False
+    if event.get("run_end"):  # item 689: a bureau run fills a town list, never leads
+        return False
+    if _NOT_AN_OUTING.search(event.get("title") or ""):  # item 691: a collection bin is not an outing
         return False
     if event.get("event_status"):  # item 504: never pick what isn't happening as listed
         return False
@@ -9303,6 +9336,8 @@ def is_headliner(event: dict, today: date | None = None) -> bool:
     lighting, a Santa visit, a holiday market, a confirmed seasonal event) lead
     "Don't miss". Never one that is sold out, cancelled or recurring weekly."""
     title = event.get("title") or ""
+    if event.get("run_end"):  # item 689: a bureau run never headlines
+        return False
     occasion = winter_break_occasion(event, today)  # item 644
     if today is not None and not occasion and not (date(today.year, 11, 15) <= today <= date(today.year, 12, 24)):
         return False
@@ -9633,6 +9668,10 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
                 note_exclusion("sold_out", e.get("title"), sec.get("region_name") or "", e.get("source") or "", e.get("date_iso") or "")
     sections = [dict(s, weekend_events=[e for e in s.get("weekend_events") or [] if not is_sold_out(e)]) for s in sections]
     sections = mark_history_recurring(sections)  # item 665: weekly by history, not only by feed
+    if build_santa_email_line(sections, now):  # item 689: the Santa line already names it; no second card
+        sections = [dict(sec, weekend_events=[e for e in sec.get("weekend_events") or [] if not (e.get("run_end") and SANTA_TITLE.search(e.get("title") or ""))],
+                         upcoming_events=[e for e in sec.get("upcoming_events") or [] if not (e.get("run_end") and SANTA_TITLE.search(e.get("title") or ""))])
+                    for sec in sections]
     env = get_template_env()
     template = env.get_template("combined_email_digest.html.j2")
     all_blocks = []
@@ -9713,9 +9752,13 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     skate_line = build_skate_line(sections, email_delivery_time(now).date(), skate_outdoor)  # item 547
     santa_line = build_santa_email_line(sections, now)  # item 654
     christmas_week = last_weekend_before_christmas(now, santa_line, special_edition)  # item 666
-    top_picks = pick_email_top_picks(region_blocks, min_towns=1 if special_edition else 2, prefer_holiday=christmas_week)
     tonight = select_tonight(sections, now)  # item 497
     new_years_eve = select_new_years_eve(sections, now)  # item 538
+    # Item 691: an event already under a holiday-day header ("Thursday: New Year's Eve") isn't offered to Don't miss.
+    shown_above = {((e.get("title") or "").strip().lower(), e.get("url")) for blk in (tonight, new_years_eve) if blk for e in blk.get("events") or []}
+    pick_blocks = [dict(b, pick_pool=[e for e in (b.get("pick_pool") or b.get("attendable_events") or []) if ((e.get("title") or "").strip().lower(), e.get("url")) not in shown_above])
+                   for b in region_blocks] if shown_above else region_blocks
+    top_picks = pick_email_top_picks(pick_blocks, min_towns=1 if special_edition else 2, prefer_holiday=christmas_week)
     thanksgiving = thanksgiving_morning(sections, now)  # items 510, 512
     lights_line = build_lights_email_line(load_light_displays(email_delivery_time(now).date(), TOWN_CENTRES), now)  # item 527
     event_total = sum(len([e for e in s["weekend_events"] if e.get("attendable", True)]) for s in sections)
@@ -10592,7 +10635,7 @@ def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None) -> dic
     best = None
     for block in blocks:
         for e in block.get("attendable_events") or []:
-            if e.get("sponsored_by") or "art_culture" not in (e.get("tags") or []) or not e.get("date_iso") or (e.get("title"), e.get("url")) in skip:
+            if e.get("sponsored_by") or e.get("run_end") or "art_culture" not in (e.get("tags") or []) or not e.get("date_iso") or (e.get("title"), e.get("url")) in skip:
                 continue
             if set(e.get("tags") or []) & NIGHT_OUT_KID_TAGS or _NIGHT_OUT_KIDS.search(f"{e.get('title') or ''} {e.get('detail') or ''}"):
                 continue  # item 619: Night out is for grown-ups

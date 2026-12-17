@@ -9554,3 +9554,50 @@ def test_a_town_empty_for_both_break_weeks_folds_with_whats_open(monkeypatch):
     assert "Nothing dated yet in Mount Prospect" in text and "Open over the break:" in text and "Sledding hills and outdoor rinks" in text
     # Wheeling has events only in week one: its card stays, with the empty week saying so.
     assert "Nothing dated yet; the town guide has more." in html and "Snow Globe Crafts" in html
+
+
+def test_bureau_runs_never_lead_and_show_their_span():
+    """ROADMAP.md item 689, from the Dec 17 send (subject: the Woodfield Santa run)."""
+    santa_run = {"title": "Santa Photo Experience at Woodfield Mall", "date_iso": "2026-12-17T00:00:00", "run_end": "2026-12-24",
+                 "run_label": "through Thu Dec 24", "url": "https://x/santa", "attendable": True, "tags": ["kid_friendly"], "regional": True}
+    walk = {"title": "Snowflake Walk", "date_iso": "2026-12-19T13:00:00", "url": "https://x/w", "attendable": True, "tags": ["kid_friendly", "outdoor"]}
+    party = {"title": "Cocoa and Crafts", "date_iso": "2026-12-19T11:00:00", "url": "https://x/c", "attendable": True, "tags": ["kid_friendly"]}
+    assert not build_digest.is_pick_worthy(santa_run) and not build_digest.is_headliner(santa_run, date(2026, 12, 19))
+    secs = [{"region_name": "Arlington Heights", "region_url": "https://x/arlington-heights-60005/", "weekend_events": [santa_run, walk], "upcoming_events": [santa_run, walk], "evergreen": [], "sponsor": None},
+            {"region_name": "Palatine", "region_url": "https://x/palatine-60067/", "weekend_events": [party], "upcoming_events": [party], "evergreen": [], "sponsor": None}]
+    now = datetime(2026, 12, 17, 2, tzinfo=timezone.utc)
+    html = build_digest.render_combined_email_digest(secs, "Dec 18–20", now)
+    subject = re.search(r"<title>(.*?)</title>", html).group(1)
+    assert "Woodfield" not in subject
+    dont_miss = html.split("DON'T MISS")[1][:5000] if "DON'T MISS" in html else ""
+    assert "Woodfield" not in dont_miss and "Thu Dec 17" not in dont_miss
+    picks = build_digest.pick_email_top_picks([{"region_name": "Arlington Heights", "pick_pool": [santa_run, walk], "series": set()}], min_towns=1)
+    assert [p["title"] for p in picks] == ["Snowflake Walk"]
+
+
+def test_national_brand_store_promotions_get_no_free_slot():
+    """ROADMAP.md item 690."""
+    brands = build_digest.load_promo_brands()
+    assert "Nintendo" in brands
+    nintendo = {"title": "Happy Holidays from Nintendo!", "detail": "The Nintendo Switch 2 Holiday Experience offers hands-on play."}
+    opera = {"title": "A Christmas Offering at Opera In Focus", "detail": "Puppet opera in Rolling Meadows."}
+    choir = {"title": "School Choir Concert at Woodfield Mall", "detail": "Local students sing carols."}
+    assert build_digest.is_brand_promotion(nintendo, brands)
+    assert not build_digest.is_brand_promotion(opera, brands) and not build_digest.is_brand_promotion(choir, brands)
+    assert build_digest.EXCLUSION_LABELS["brand_promo"] == "Brand promotion"
+
+
+def test_new_years_lead_is_not_repeated_and_donation_drives_are_not_picks(monkeypatch):
+    """ROADMAP.md item 691, from the Dec 30 preview."""
+    noon = {"title": "Noon Year's Eve Party", "date_iso": "2026-12-31T10:45:00", "url": "https://x/n", "attendable": True, "tags": ["kid_friendly"]}
+    drive = {"title": "Personal Hygiene Items Donation Drive", "date_iso": "2027-01-02T10:00:00", "url": "https://x/d", "attendable": True, "tags": ["kid_friendly"]}
+    walk = {"title": "First Day Hike at River Trail", "date_iso": "2027-01-01T10:00:00", "url": "https://x/h", "attendable": True, "tags": ["outdoor", "kid_friendly"]}
+    assert not build_digest.is_pick_worthy(drive)
+    picked = []
+    real = build_digest.pick_email_top_picks
+    monkeypatch.setattr(build_digest, "pick_email_top_picks", lambda *a, **k: picked.extend(real(*a, **k)) or picked)
+    secs = [{"region_name": "Palatine", "region_url": "https://x/palatine-60067/", "weekend_events": [noon, walk], "upcoming_events": [noon, walk], "evergreen": [], "sponsor": None},
+            {"region_name": "Wheeling", "region_url": "https://x/wheeling-60090/", "weekend_events": [drive], "upcoming_events": [drive], "evergreen": [], "sponsor": None}]
+    html = build_digest.render_combined_email_digest(secs, "Dec 31 – Jan 3", datetime(2026, 12, 30, 1, tzinfo=timezone.utc))
+    assert "NEW YEAR&#39;S EVE" in html or "NEW YEAR'S EVE" in html  # the holiday-day header lists the party
+    assert [p["title"] for p in picked] == ["First Day Hike at River Trail"]  # not repeated, and no donation bin
