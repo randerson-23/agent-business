@@ -9601,3 +9601,11 @@ def test_new_years_lead_is_not_repeated_and_donation_drives_are_not_picks(monkey
     html = build_digest.render_combined_email_digest(secs, "Dec 31 – Jan 3", datetime(2026, 12, 30, 1, tzinfo=timezone.utc))
     assert "NEW YEAR&#39;S EVE" in html or "NEW YEAR'S EVE" in html  # the holiday-day header lists the party
     assert [p["title"] for p in picked] == ["First Day Hike at River Trail"]  # not repeated, and no donation bin
+
+
+def test_night_out_names_the_date_in_a_two_week_issue():
+    """ROADMAP.md item 688."""
+    show = {"title": "Holiday Pops Concert", "date_iso": "2026-12-26T20:00:00", "url": "https://x/s", "attendable": True, "tags": ["art_culture"], "venue": "Des Plaines Theatre"}
+    blocks = [{"region_name": "Des Plaines", "attendable_events": [show]}]
+    picked = build_digest.pick_night_out(blocks, [])
+    assert picked and picked["when"].startswith("Saturday") and picked["date_when"].startswith("Sat Dec 26, 8")

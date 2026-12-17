@@ -32,14 +32,18 @@ def stale_previews(today: date, overrides: dict, previews_dir: Path = PREVIEWS_D
             deliveries.add(datetime.fromisoformat(str(moved)).date())
         except ValueError:
             continue
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_preview import delivered, delivery_moment, next_regular_delivery
     if include_regular:
-        sys.path.insert(0, str(ROOT / "scripts"))
-        from build_preview import next_regular_delivery
-        # Item 651: judged by the delivery moment, a grace period ago.
-        deliveries.add(next_regular_delivery(today, overrides, now - NEXT_PREVIEW_GRACE if now else None))
+        # Item 651: the next undelivered Thursday, but only once the previous
+        # delivery is NEXT_PREVIEW_GRACE old, so the preview job has had time.
+        nxt = next_regular_delivery(today, overrides, now)
+        prev = nxt - timedelta(days=7)
+        if now is None or now - delivery_moment(prev, overrides) >= NEXT_PREVIEW_GRACE:
+            deliveries.add(nxt)
     for delivery in sorted(deliveries):
-        if delivery < today:
-            continue
+        if delivery < today or delivered(delivery, overrides, now):
+            continue  # an issue already out needs no preview (the builder drops its folder that day)
         page = previews_dir / delivery.isoformat() / "combined-email-preview.html"
         if not page.exists():
             problems.append(f"{delivery}: no preview")
