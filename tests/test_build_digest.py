@@ -9537,3 +9537,20 @@ def test_previews_say_what_was_left_out_and_why(monkeypatch):
     assert "LEFT OUT OF THIS ISSUE" not in send and "Gingerbread" not in send
     summary = build_digest.exclusion_summary()
     assert summary["counts"][0]["n"] == 1 and len(summary["rows"]) == 2
+
+
+def test_a_town_empty_for_both_break_weeks_folds_with_whats_open(monkeypatch):
+    """ROADMAP.md item 685."""
+    monkeypatch.setattr(build_digest, "winter_open_links", lambda town, now, limit=3: [{"text": "Sledding hills and outdoor rinks", "url": "https://x/wo/"}] if town == "Mount Prospect" else [])
+    now = datetime(2026, 12, 23, 1, tzinfo=timezone.utc)
+    closed = {"title": "Library Closed", "date_iso": "2026-12-24T00:00:00", "url": "https://x/c", "attendable": False}
+    party = {"title": "Noon Year's Eve Party", "date_iso": "2026-12-31T10:45:00", "url": "https://x/n", "attendable": True, "tags": ["kid_friendly"]}
+    craft = {"title": "Snow Globe Crafts", "date_iso": "2026-12-26T11:00:00", "url": "https://x/s", "attendable": True, "tags": ["kid_friendly"]}
+    sec = lambda name, evs, wk=None: {"region_name": name, "region_url": f"https://x/{name.lower().replace(' ', '-')}/", "weekend_events": wk or [],  # noqa: E731
+                                      "upcoming_events": evs, "evergreen": [], "sponsor": None}
+    secs = [sec("Mount Prospect", [closed], [closed]), sec("Palatine", [party]), sec("Wheeling", [craft])]
+    html = build_digest.render_combined_email_digest(secs, "Dec 24 – Jan 3", now)
+    text = re.sub(r"<[^>]+>", " ", html)
+    assert "Nothing dated yet in Mount Prospect" in text and "Open over the break:" in text and "Sledding hills and outdoor rinks" in text
+    # Wheeling has events only in week one: its card stays, with the empty week saying so.
+    assert "Nothing dated yet; the town guide has more." in html and "Snow Globe Crafts" in html

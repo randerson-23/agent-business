@@ -1501,6 +1501,7 @@ def fetch_region_sections(
                 "date": format_event_date(item.get("date")),
                 "date_iso": parse_event_date_iso(item.get("date")),
                 "end_iso": parse_event_date_iso(item.get("end_date")) if item.get("end_date") else None,  # item 463
+                "run_end": item.get("run_end"),  # item 686: a bureau run, shown in every window it covers
                 "event_status": detect_event_status(item),  # item 504
                 "tags": tags,
                 "tag_badges": [{"id": t, **tag_display(t)} for t in tags],
@@ -9397,6 +9398,18 @@ def select_new_programs(sections: list[dict], now: datetime, limit: int = 6, per
     return rows[:limit]
 
 
+def winter_open_links(town: str, now: datetime, limit: int = 3) -> list[dict]:
+    """ROADMAP.md item 685: what's open over the break in a town with nothing
+    dated, from links the site already holds (first-party only, nothing new):
+    its sledding-and-rinks page, an indoor public skate, its light displays."""
+    links = [{"text": "Sledding hills and outdoor rinks", "url": l["url"]} for l in winter_outdoors_email_links(now) if l["name"] == town]
+    regions = load_regions()
+    links += [{"text": l["text"], "url": l["url"]} for l in indoor_skate_links(regions) if l["town"] == town]
+    delivery = email_delivery_time(now).date()
+    links += [{"text": f"{d['name']} (lights)", "url": d["url"]} for d in load_light_displays(delivery, TOWN_CENTRES) if d.get("town") == town]
+    return links[:limit]
+
+
 def winter_outdoors_email_links(now: datetime) -> list[dict]:
     """ROADMAP.md item 634: in the winter-break and New Year's issues, one line
     linking each town's sledding-and-rinks page (item 311) while it's live."""
@@ -9650,7 +9663,10 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
             block["pick_pool"] = [e for g in winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], 50) for e in g["events"]]
         all_blocks.append(block)
         has_break_events = any(g["events"] for g in block.get("week_groups") or [])
-        if not attendable_events and not informational_events and not is_sponsored and not has_break_events:
+        if winter_break:  # item 685: two empty break weeks fold, whatever the first weekend's notices
+            if not has_break_events and not is_sponsored:
+                empty_candidates.append(block)
+        elif not attendable_events and not informational_events and not is_sponsored and not has_break_events:
             empty_candidates.append(block)
         # ROADMAP.md item 169: house ads are inventory notices and
         # appear at most once per artifact, not once per region - a
@@ -9665,7 +9681,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
 
     for i, block in enumerate(all_blocks):
         block["color"], block["tint"] = EMAIL_TOWN_COLORS[i % len(EMAIL_TOWN_COLORS)]
-    collapse = len(empty_candidates) >= 2
+    collapse = len(empty_candidates) >= (1 if winter_break else 2)  # item 685: never a card with two empty weeks
     region_blocks = [b for b in all_blocks if not (collapse and b in empty_candidates)]
     region_blocks.sort(key=lambda b: -town_strength(b))  # item 418: the strongest town first (stable; colours were fixed above)
     # ROADMAP.md item 481: a reader's own town in full at the top (up to six
@@ -9717,6 +9733,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
                     "region_name": b["region_name"],
                     "region_url": b["region_url"],
                     "highlight": b["evergreen_highlights"][:1],
+                    "open_links": winter_open_links(b["region_name"], now) if winter_break else [],  # item 685
                 }
                 for b in empty_candidates
             ],
@@ -10700,7 +10717,8 @@ def winter_break_week_groups(events: list[dict], weeks: list[dict], per_week: in
                 day = datetime.fromisoformat(e.get("date_iso") or "").date()
             except ValueError:
                 continue
-            if week["start"] <= day <= week["end"] and e.get("attendable", True) and not e.get("registration_notice") and not e.get("online") and not e.get("date_conflict") and family_relevance(e) >= 0:
+            on = week["start"] <= day <= week["end"] or run_covers(e, [week["start"] + timedelta(days=i) for i in range((week["end"] - week["start"]).days + 1)])  # item 686
+            if on and e.get("attendable", True) and not e.get("registration_notice") and not e.get("online") and not e.get("date_conflict") and family_relevance(e) >= 0:
                 picked.append(dict(e))
         groups.append({"label": week["label"], "events": prepare_email_events(picked, limit=per_week)})
     return groups
@@ -10869,9 +10887,22 @@ def filter_events_by_dates(blocks: list[dict], target_dates: set[date]) -> list[
                 event_date = datetime.fromisoformat(iso).date()
             except ValueError:
                 continue
-            if event_date in target_dates:
+            if event_date in target_dates or run_covers(event, target_dates):
                 matched.append(event)
     return matched
+
+
+def run_covers(event: dict, days) -> bool:
+    """Item 686: a marked run (Meet Chicago Northwest's "11/25 to 12/23") that is
+    on during any of `days`. Only runs carry `run_end`; other multi-day
+    listings keep their start-date placement."""
+    if not event.get("run_end") or not days:
+        return False
+    try:
+        start, end = datetime.fromisoformat(event["date_iso"]).date(), date.fromisoformat(str(event["run_end"])[:10])
+    except (KeyError, ValueError):
+        return False
+    return any(start <= d <= end for d in days)
 
 
 def filter_past_events(blocks: list[dict], today: date) -> list[dict]:

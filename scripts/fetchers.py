@@ -1230,6 +1230,9 @@ SIMPLEVIEW_PAGES_PATH = __import__("pathlib").Path(__file__).resolve().parents[1
 SIMPLEVIEW_PAGE_DAYS = 30  # re-read a page's venue after this long
 SIMPLEVIEW_NEW_PAGES_PER_BUILD = 40
 _SIMPLEVIEW_ADULT = re.compile(r"\b(?:wine/beer|nightlife|bars?|21\+|breweries)\b", re.IGNORECASE)
+# Item 686: an item's text opens with its run: "Starting 01/13/2026 -" (open-ended,
+# one item per occurrence) or "11/25/2026 to 12/23/2026 -" (a fixed run).
+_SIMPLEVIEW_RUN = re.compile(r"^(?:Starting\s+)?(\d{1,2}/\d{1,2}/\d{4})(?:\s+to\s+(\d{1,2}/\d{1,2}/\d{4}))?\s*-?\s*", re.IGNORECASE)
 _LD_JSON = re.compile(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', re.IGNORECASE | re.DOTALL)
 
 
@@ -1287,7 +1290,7 @@ def fetch_simpleview_rss(url: str, limit: int = MAX_ITEMS_PER_SOURCE, *, failure
         _SIMPLEVIEW_CACHE[url] = None
         return None
     pages = _load_simpleview_pages()
-    new_pages, items = 0, []
+    new_pages, items, seen_runs = 0, [], set()
     for item in root.findall("./channel/item")[:limit]:
         title = (item.findtext("title") or "").strip()
         link = _resolve_url(resp.url, (item.findtext("link") or "").strip())
@@ -1312,10 +1315,22 @@ def fetch_simpleview_rss(url: str, limit: int = MAX_ITEMS_PER_SOURCE, *, failure
         if not cached or cached.get("lat") is None:
             continue
         raw = unescape(item.findtext("description") or "")
-        text = re.sub(r"<[^>]+>", " ", raw)
-        text = re.sub(r"^\s*Starting\s+\d{1,2}/\d{1,2}/\d{4}\s*-?\s*", "", re.sub(r"\s+", " ", text).strip())
-        items.append({"title": title, "url": link, "date": day.isoformat(), "detail": text, "lat": cached["lat"], "lon": cached["lon"],
-                      "venue_name": cached.get("venue_name") or "", "venue_city": cached.get("venue_city") or ""})
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip()
+        run = _SIMPLEVIEW_RUN.match(text)
+        text = _SIMPLEVIEW_RUN.sub("", text, count=1).strip()
+        entry = {"title": title, "url": link, "date": day.isoformat(), "detail": text, "lat": cached["lat"], "lon": cached["lon"],
+                 "venue_name": cached.get("venue_name") or "", "venue_city": cached.get("venue_city") or ""}
+        if run and run.group(2):  # item 686: "11/25/2026 to 12/23/2026" is the real run; list it once, through its end
+            try:
+                start, end = (datetime.strptime(run.group(i), "%m/%d/%Y").date() for i in (1, 2))
+            except ValueError:
+                start = end = None
+            if start and end:
+                if (today - start).days > 365 or end < today or link in seen_runs:
+                    continue  # a standing listing a year old is not news; one card per run
+                seen_runs.add(link)
+                entry.update(date=max(start, today).isoformat(), end_date=end.isoformat(), run_end=end.isoformat())
+        items.append(entry)
     if new_pages:
         try:
             SIMPLEVIEW_PAGES_PATH.parent.mkdir(parents=True, exist_ok=True)
