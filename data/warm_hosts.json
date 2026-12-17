@@ -846,6 +846,18 @@
     "time": "20:30",
     "title": "Bourbon 'N Brass Speakeasy: Live Jazz with Nick Pontarelli Trio",
     "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-16",
+    "time": "20:00",
+    "title": "Heart by Heart Featuring Steve Fossen and Michael Derosier of Heart",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-16",
+    "time": "20:30",
+    "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with DONNY DeMARCO & TUNE TOWN",
+    "venue": "Des Plaines Theatre"
    }
   ],
   "name": "Des Plaines Theatre",
@@ -1029,7 +1041,7 @@
  "opera in focus": {
   "events": [
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "title": "A Christmas Offering at Opera In Focus"
    }
   ],
@@ -1086,10 +1098,21 @@
   "name": "The Schweikher House",
   "town": "Elk Grove Village"
  },
+ "twin lakes": {
+  "events": [
+   {
+    "date": "2027-01-16",
+    "time": "12:00",
+    "title": "Winterfest at Twin Lakes"
+   }
+  ],
+  "name": "Twin Lakes",
+  "town": "Palatine"
+ },
  "woodfield mall": {
   "events": [
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "title": "Santa Photo Experience at Woodfield Mall"
    }
   ],

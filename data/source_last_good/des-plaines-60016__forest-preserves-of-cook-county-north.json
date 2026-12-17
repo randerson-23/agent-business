@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-16T22:01:52+00:00",
+ "fetched_at": "2026-12-17T06:04:03+00:00",
  "items": [
-  {
-   "date": "20261216T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20261216T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-16/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
   {
    "date": "20261219T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
@@ -143,38 +132,6 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-02/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270103",
-   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Beginner Cross-Country Ski Lessons",
-   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-03/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
-   "date": "20270103T083000",
-   "detail": "Drop in to join the Crabtree Nature Photographers’ Meetup Group to explore the grounds and capture nature. Meet in the parking lot.",
-   "end_date": "20270103T083000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Crabtree Photography Meetups",
-   "url": "https://fpdcc.com/event/crabtree-photography-meetups-2/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20270103T130000",
-   "detail": "Enjoy a self-guided scavenger hunt and look for signs of animals and plant life. Followed by snacks around a campfire.",
-   "end_date": "20270103T143000",
-   "lat": 41.89324535,
-   "lon": -87.82630546,
-   "title": "Family Winter Scavenger Hunt & Campfire",
-   "url": "https://fpdcc.com/event/family-winter-scavenger-hunt-campfire/",
-   "venue_city": "River Forest",
-   "venue_name": "Trailside Museum of Natural History"
   },
   {
    "date": "20270103T130000",
@@ -657,6 +614,50 @@
    "url": "https://fpdcc.com/event/2-miles-at-2-2/",
    "venue_city": "Barrington Hills",
    "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270113T170000",
+   "detail": "Learn safe practices for fire building and containment, make a fire starter, help build a fire, and roast marshmallows.",
+   "end_date": "20270113T190000",
+   "lat": 41.89585788,
+   "lon": -87.83089023,
+   "title": "Fire Building Basics",
+   "url": "https://fpdcc.com/event/fire-building-basics/",
+   "venue_city": "River Forest",
+   "venue_name": "Thatcher Woods Pavilion"
+  },
+  {
+   "date": "20270114T100000",
+   "detail": "Discover the natural world with a themed activity. Ages 55 & up.",
+   "end_date": "20270114T100000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Senior Nature Club",
+   "url": "https://fpdcc.com/event/senior-nature-club-5/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270114T100000",
+   "detail": "S eniors E njoying N ature I nside/ O utside R ain or S hine! Seniors can deepen their connection to the outdoors with fresh, engaging nature programs offered each month. Ages 55 & up.",
+   "end_date": "20270114T100000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "S.E.N.I.O.R.S.",
+   "url": "https://fpdcc.com/event/s-e-n-i-o-r-s-2/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20270114T110000",
+   "detail": "Try your hand at different crafts suitable for people of all abilities. Building is ADA accessible.",
+   "end_date": "20270114T140000",
+   "lat": 41.73766183,
+   "lon": -87.68113707,
+   "title": "Crafternoon: Snow Inspired Art",
+   "url": "https://fpdcc.com/event/crafternoon-snow-inspired-art/",
+   "venue_city": "",
+   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

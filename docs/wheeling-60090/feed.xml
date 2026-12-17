@@ -3,16 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Wheeling</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 46 of 51 configured sources.</description>
-  <lastBuildDate>Wed, 16 Dec 2026 22:01:52 +0000</lastBuildDate>
-  <item>
-    <title>Wheeling: Plan Commission Meeting</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-plan-commission-meeting-2026-12-16</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-plan-commission-meeting-2026-12-16</guid>
-    <description>https://www.wheelingil.gov/calendar.aspx?EID=1973 Official listing: https://www.wheelingil.gov/calendar.aspx?CID=14</description>
-    <pubDate>Wed, 16 Dec 2026 18:30:00 +0000</pubDate>
-    <source url="https://www.wheelingil.gov/calendar.aspx?CID=14">Village of Wheeling — Calendar</source>
-  </item>
+  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 41 of 51 configured sources. 4 sources are shown from their last update, up to 8 hours ago.</description>
+  <lastBuildDate>Thu, 17 Dec 2026 06:04:03 +0000</lastBuildDate>
   <item>
     <title>Wheeling: Office Hours with Congressman Brad Schneider's Office</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-office-hours-with-congressman-brad-schneider-s-office-2026-12-17</link>
@@ -449,6 +441,15 @@ Hoopla or another library app? Talk… Official listing: https://indiantrails.li
  Join intercultural consultant and educator Yvonne Wolf to explore Chinese tea traditions, tea handling and proper… Official listing: https://indiantrails.libnet.info/event/17631251</description>
     <pubDate>Mon, 11 Jan 2027 13:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/17631251">Indian Trails Public Library — Events</source>
+  </item>
+  <item>
+    <title>Wheeling: K9 Reading Buddies</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-k9-reading-buddies-2027-01-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-k9-reading-buddies-2027-01-11</guid>
+    <description>Monday, January 11 2027 4:00pm - 4:15pm 
+ Read a story to a licensed therapy dog in the library. A signed waiver is required to participate. Official listing: https://indiantrails.libnet.info/event/17795881</description>
+    <pubDate>Mon, 11 Jan 2027 16:00:00 +0000</pubDate>
+    <source url="https://indiantrails.libnet.info/event/17795881">Indian Trails Public Library — Events</source>
   </item>
 </channel>
 </rss>
