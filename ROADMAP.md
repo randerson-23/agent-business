@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **693 first** (CCSD 21's break from its own post, plus one try at its WordPress feed; **before Mon Dec 21**), **687** (back-to-school line; 693 gives it Wheeling), **694** (a folded Mount Prospect stays in the break issue's header), then **695**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**689**~~, ~~**690**~~, ~~**691**~~ **DONE** (2026-12-17; the Dec 17 issue had already gone out with the Woodfield subject) (today's send led with a Schaumburg mall Santa dated Thursday, three times over; bureau runs never lead and show their span; **before Mon Dec 21**, when 641 schedules the Dec 23 issue), **690** (no free slots for brand promotions), **691** (the New Year's issue repeats its lead), then **687**, ~~**688**~~ **DONE** (2026-12-17), **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**685**~~, ~~**686**~~ **DONE** (2026-12-17) (Mount Prospect reads as blank for both weeks of the winter-break issue; fold empty towns and show what's open; **before Tue Dec 22**), **686** (Meet Chicago Northwest's date ranges, so it can fill weeks more than two days out), then **687** (back-to-school dates in the break issue), **688**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**682**~~ **DONE** (2026-12-16; cause: the preview aged last-good copies by its fake clock, so Salt Creek's timeout dropped the whole source) (Palatine's Noon Year's party silently dropped from the Dec 23 issue, 22 → 16 ideas; **before Tue Dec 22**), ~~**683**~~ **DONE** (2026-12-16) (previews list what they left out and why), **684**, then **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25622,6 +25623,81 @@ issue, which item 641 schedules on Mon Dec 21.
 
      Test: a fixture refresh whose new lead is a `run_end` event keeps
      the old subject and records both.
+
+#### Research pass 2026-12-17, evening (two-hundred-and-tenth pass)
+
+The build loop shipped 689, 690 and 691 (#572), then 688 and a watchdog
+follow-up (#573, merged 22:00). The Dec 23 and Dec 30 previews were rebuilt
+at 22:05, after that merge, so they can be quoted (item 673). The Jan 7
+preview dates from 19:48 and is not quoted here.
+
+Both rebuilt previews now read right. The Dec 23 issue leads with Palatine's
+Noon Year's party, and Night out reads *"Sat Dec 26, 8:00 PM"*. The Dec 30
+issue shows the party once, under *"Thursday: New Year's Eve"*. The Nintendo
+promotion appears only in the left-out appendix, as *"Brand promotion"*.
+
+Today's send went out as predicted in pass 209: subject *"Santa Photo
+Experience at Woodfield Mall"*, 1 recipient, 1 open, 0 clicks.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **School calendars: a third district is failing** (`data/source_failure_window.json`; the Dec 23 preview's left-out appendix; search: *"Wheeling CCSD 21 district calendar 2026-27"*) | The appendix now lists **5** failed sources with no saved copy. The new one is **Wheeling CCSD 21**: its calendar page (an `html_events` source, marked broken since Sep 21) returned 403 on 19 of the last 24 builds and produced 0 events on the other 5. That makes three of the region's elementary districts with no feed (D25, D62, CCSD 21). The district's own news post, *"Calendar for 2026-27 academic year now available"* (ccsd21.org), gives the board-approved winter break as **Dec 21, 2026 – Jan 4, 2027**. That is first-party text found by search, which item 554 accepts. ccsd21.org is a WordPress site (`/wp-content/uploads/…/2025-2026-Calendar.pdf`). Searches for D62 and D25 turned up only aggregators again, plus board-packet PDFs on `meetings.boardbook.org` with no district name in the result. | Item 687 (back-to-school dates in the break issue) needs a first-party date for each district. CCSD 21's is now in hand. Wheeling families are the largest group in the issue's lead town strip, and they currently get no school line at all. |
+| **How local newsletters grow in 2026** (beehiiv's *"State of Newsletters 2026"* and local playbook; Nieman Lab's 2026 prediction *"The growth hackers come to your town"*; Inbox Collective; Northwestern Local News Initiative, Nov 2025) | Every source puts **word of mouth** first, and says local growth is *"slower, but stickier"*. Nieman Lab puts Meta subscriber acquisition at **$0.08–$0.20** per subscriber for local publishers. Inbox Collective says to track where loyal readers come from before spending. | This changes no ranking. The cheapest proven lever is still item 276's bounded $50 Meta test. It's an owner step, so it waits on #529, which is still untouched (5 steps left). The send has had 1 recipient for six weeks. Nothing on the build side can substitute for that step, so no new build-loop item is added for it. |
+| **The winter-break header drops Mount Prospect (design/UX)** (`docs/previews/2026-12-23/combined-email-preview.html`, built 22:05) | Since 685 folds empty towns, the header reads *"17 things to do in **4 towns**"*, and the town strip lists Wheeling, Arlington Heights, Des Plaines and Palatine. **Mount Prospect is missing from the strip**, even though the fold line below it gives Mount Prospect's open-over-break row and the sledding line names it. | Mount Prospect is the town in the site's name, search term and business plan. A Mount Prospect reader scanning the strip for their town won't find it, so the fold is now hiding the town it was meant to help. |
+
+#### P1 (new)
+
+693. **CCSD 21's break comes from its own post, and its feed gets one more
+     route (before Mon Dec 21).** Build loop:
+     - **Record the break.** Add a `days_off:` entry to
+       `config/regions/wheeling-60090.yaml` (item 300's format): Dec 21,
+       2026 – Jan 4, 2027, district *"CCSD 21"*, with `source_url` set to
+       the district's *"Calendar for 2026-27 academic year now available"*
+       post. Add that post to `url_probes.yaml` under item 300, so a
+       change to it is noticed. Item 687 then gets *"CCSD 21 Tue Jan 5"*,
+       the first weekday after a break that ends on a Monday.
+     - **Try the WordPress routes.** Spend one probe each on ccsd21.org's
+       `?post_type=tribe_events&ical=1` export and
+       `/wp-json/tribe/events/v1/events`. This is the pattern that worked
+       for Des Plaines Theatre and Metropolis (item 287). If one returns
+       `BEGIN:VCALENDAR` or JSON events, switch the source to it. If both
+       return 403 like the page, record that in the source's comment and
+       rely on `days_off:`.
+
+     Tests: the Wheeling fixture with the new `days_off:` entry yields
+     *"CCSD 21"* in the break issue's school line, and 687's back-to-school
+     line gives Tue Jan 5. A rebuilt Dec 23 preview names CCSD 21.
+
+#### P2 (new)
+
+694. **A folded town stays in the header.** In the combined template's
+     town strip and count line:
+     - The strip always lists every town the issue covers. A town folded
+       by 685 links to its fold line (`#town-<slug>`) rather than to a
+       card.
+     - The count line names the fold, for example *"17 things to do in 4
+       towns, plus what's open in Mount Prospect"*. The idea count stays
+       honest: folded links aren't counted as ideas.
+
+     Tests: the Dec 23 preview's strip contains *"Mount Prospect"*,
+     linking to the fold. A weekly fixture with no folded town keeps
+     today's wording.
+
+695. **Probe the D62 and D25 board-packet calendars.** The searches above
+     return board-packet PDFs on `meetings.boardbook.org` (for example
+     `…/DownloadPDF/c84b7f51-…?org=1675`), with no district named in the
+     result. Board-approved calendars in a district's own board packet
+     are first-party. In `url_probes.yaml`, add each `org=` packet that
+     search ties to D62 or D25, with patterns for the district name and
+     *"winter break"*.
+     - If a probe's text names the district and the break dates, those
+       dates go into `days_off:` (item 554).
+     - Otherwise the item records which `org=` belongs to which body,
+       and those districts stay out of 687's line.
+
+     Owner time: none. Dependency: whether BoardBook serves the PDFs to
+     the runner. Its other hosted packets have not 403'd before (no record
+     in `source_transport_failure_details.json`).
 
 ## Working agreements for autonomous iteration
 
