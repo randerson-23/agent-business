@@ -9785,6 +9785,8 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     edition_block = build_email_edition_block(edition, halloween, holiday, now, halloween_extras)
     weather_line = build_email_weather_line(weather)
     night_out = pick_night_out(region_blocks, top_picks)  # item 355: Don't miss, then Night out, then Rain plan, then Sign-ups
+    if night_out and (winter_break or is_moved_delivery(now)):  # item 688: "Saturday" is ambiguous across two weeks
+        night_out = dict(night_out, when=night_out["date_when"])
     days_off_line = build_days_off_email_line(sections, now)
     closures_line = build_closures_email_line(sections, now)
     rain_plan = pick_rain_plan(region_blocks, top_picks + ([night_out] if night_out else [])) if weather_line and weather_line["rain"] else []
@@ -10658,6 +10660,7 @@ def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None) -> dic
         "url": e["url"],
         "venue": venue,
         "when": f"{start.strftime('%A')} {event_time_label(e['date_iso']) or ''}".strip(),
+        "date_when": f"{start.strftime('%a %b')} {start.day}, {event_time_label(e['date_iso']) or ''}".strip(" ,"),  # item 688
         "town": block["region_name"],
     }
 

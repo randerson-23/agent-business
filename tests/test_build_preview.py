@@ -148,3 +148,16 @@ def test_the_watchdog_waits_a_little_after_delivery_for_next_weeks_preview(tmp_p
     assert c.stale_previews(date(2026, 12, 10), {}, tmp_path, include_regular=True, now=soon) == []
     later = datetime(2026, 12, 11, 2, 53, tzinfo=timezone.utc)
     assert c.stale_previews(date(2026, 12, 10), {}, tmp_path, include_regular=True, now=later) == ["2026-12-17: no preview"]
+
+
+def test_the_watchdog_never_asks_for_the_preview_of_an_issue_already_sent(tmp_path):
+    """Item 651 follow-up: the Dec 17 16:03 UTC alarm asked for the Dec 17
+    preview three hours after that issue went out (and its folder was dropped)."""
+    from datetime import datetime, timezone
+    import check_preview_freshness as c
+    after_send = datetime(2026, 12, 17, 16, 3, tzinfo=timezone.utc)
+    assert c.stale_previews(date(2026, 12, 17), {}, tmp_path, include_regular=True, now=after_send) == []
+    next_morning = datetime(2026, 12, 18, 6, 0, tzinfo=timezone.utc)  # 17 h after the send
+    assert c.stale_previews(date(2026, 12, 18), {}, tmp_path, include_regular=True, now=next_morning) == ["2026-12-24: no preview"]
+    before_send = datetime(2026, 12, 17, 10, 0, tzinfo=timezone.utc)
+    assert c.stale_previews(date(2026, 12, 17), {}, tmp_path, include_regular=True, now=before_send) == ["2026-12-17: no preview"]
