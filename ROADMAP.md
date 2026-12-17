@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **689 first** (today's send led with a Schaumburg mall Santa dated Thursday, three times over; bureau runs never lead and show their span; **before Mon Dec 21**, when 641 schedules the Dec 23 issue), **690** (no free slots for brand promotions), **691** (the New Year's issue repeats its lead), then **687**, **688**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**685**~~, ~~**686**~~ **DONE** (2026-12-17) (Mount Prospect reads as blank for both weeks of the winter-break issue; fold empty towns and show what's open; **before Tue Dec 22**), **686** (Meet Chicago Northwest's date ranges, so it can fill weeks more than two days out), then **687** (back-to-school dates in the break issue), **688**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**682**~~ **DONE** (2026-12-16; cause: the preview aged last-good copies by its fake clock, so Salt Creek's timeout dropped the whole source) (Palatine's Noon Year's party silently dropped from the Dec 23 issue, 22 → 16 ideas; **before Tue Dec 22**), ~~**683**~~ **DONE** (2026-12-16) (previews list what they left out and why), **684**, then **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**652**~~ **DONE** (2026-12-16: the bureau's RSS is a source, placed by each event page's venue), **675**, **676** (by Feb 15), then **679** (Fit4Mom: source, prospect, partner), **680** (partner list), **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25538,6 +25539,89 @@ shows the next problem: the site's own flagship town is empty.
      8:00 PM"*. Weekly issues keep the bare weekday.
 
      Test: the Dec 23 preview's Night out line contains *"Dec 26"*.
+
+#### Research pass 2026-12-17 (two-hundred-and-ninth pass)
+
+The build loop shipped 685 and 686 overnight (#571, merged 06:03). The
+previews were rebuilt at 06:17, after that merge (item 673), so they can be
+quoted. Mount Prospect now folds into one line with *"Open over the
+break"*, as 685 intended. But 686 changed today's issue, which goes out at
+13:00 UTC. The subject used to be *"Last weekend before Christmas: Santa,
+lights & 21 things"*. As of the 06:15 refresh it is ***"Santa Photo
+Experience at Woodfield Mall"***. The next build loop runs after delivery,
+so this issue goes out as it stands. The items below are for the Dec 23
+issue, which item 641 schedules on Mon Dec 21.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Today's send leads with a Schaumburg mall Santa (design/UX)** (`docs/previews/2026-12-17/combined-email-preview.html`, built Dec 17 06:17; `data/send_history.json`, refreshed 06:15) | The Woodfield Santa run (Simon's own listing: Nov 5 – Dec 24, booking advised) is a bureau run that 686 dated *"from max(start, today)"*. It shows up in three places: the header line *"Santa this weekend: 1 visit, plus Woodfield through Thu Dec 24"*, **first in "Don't miss this weekend" as "Arlington Heights · Thu Dec 17"**, and again in Arlington Heights' list. So a Fri–Sun guide's top pick is dated Thursday and placed in a town it isn't in, the subject lost its count, and one Santa takes three slots. | The subject and top pick are what readers see first, and the subject is what decides whether a forward gets opened. A Schaumburg mall leading a guide to *"within ten miles"* local events works against the site's whole pitch. |
+| **Arlington Heights is now padded with retail promos** (same preview, Arlington Heights card) | The three Arlington Heights items after the town's own events are all bureau runs from neighboring towns: *"A Christmas Offering at Opera In Focus"* (Rolling Meadows), *"Happy Holidays from Nintendo!"* (Woodfield Mall: *"The Nintendo Switch™ 2 Holiday Experience offers hands-on play"*) and the Woodfield Santa again. | The business plan's money is $20–$175 local sponsor slots. Giving a national brand's store promotion a free editorial slot next to the *"Sponsor this spot"* card undercuts the product the site is selling. Opera in Focus, a local nonprofit, is exactly the kind of fill 652 was for. |
+| **The New Year's issue repeats its lead (design/UX)** (`docs/previews/2026-12-30/combined-email-preview.html`) | *"Thursday: New Year's Eve"* lists Palatine's Noon Year's Eve Party, and *"Don't miss this weekend"* lists it again straight after. The third Don't miss pick is *"Personal Hygiene Items Donation Drive"* (Wheeling), which is a collection bin, not an outing. | The 11-idea issue spends 2 of its 4 headline slots on a repeat and a donation bin. |
+| **Head term, re-checked** (search: *"things to do in Mount Prospect IL this weekend"*) | Eventbrite fills the results, under a dozen country domains (.co.uk, .ca, .at, .cl, .se), mostly stale spring and summer listing pages. Patch's Mount Prospect calendar is the only other site. Within Ten does not appear. | No change since the last check. The ranking problem is still authority and links, not features. Items 676 and 679–681 are still the route. |
+| **Google event markup, re-checked** (Search Central *"Latest documentation updates"*; SER and SEJ coverage) | Google's December 2026 doc updates cover UGC Fresh Data (Dec 11) and favorites buttons (Dec 4), with nothing on events. The last event changes are still 2025's: physical, publicly bookable events only; online-event properties removed. | No action needed. The site's Event JSON-LD already meets those rules. |
+
+#### P1 (new)
+
+689. **Bureau runs never lead, and show their real span (before Mon Dec 21).**
+     Build loop, in `build_digest.py`:
+     - **Not a pick.** An event with `run_end` (item 686) is never a Don't
+       miss pick, the subject lead, or Night out. It stays in its town
+       list, where it fills a thin week.
+     - **Show the span.** A run that began before the issue's window
+       shows *"through Thu Dec 24"* in place of a start date. It is
+       never dated earlier than the window, so a weekend guide shows no
+       Thursday.
+     - **No repeats.** A run whose title or URL a header line already
+       names (the Santa line, lights, skating) is left out of the town
+       list.
+
+     Tests:
+     - Re-run the Dec 17 fixture. The subject goes back to the seasonal
+       or count form.
+     - Woodfield appears once, in the Santa line.
+     - Don't miss holds no `run_end` event and no date outside Dec 18–20.
+
+#### P2 (new)
+
+690. **No free slots for national brands' store promotions.** In the
+     bureau fetcher, drop items whose venue is a mall or chain store and
+     whose title or text names a brand promotion. Extend
+     `config/franchise_brands.yaml` with a short `promo_brands:` list
+     (Nintendo, Apple, LEGO Store, Simon) and match those names. Keep
+     mall events run by local groups, such as a school choir at Woodfield.
+
+     Owner time: none. Business-plan fit: the editorial slot stays worth
+     paying for, and chain promotions are what the *"local businesses
+     only"* sponsor rule already turns away.
+
+     Tests: the Nintendo fixture is dropped and listed in the preview's
+     left-out appendix as *"brand promotion"*; Opera in Focus stays.
+
+691. **A holiday-day section's event isn't repeated in Don't miss, and
+     donation drives aren't picks.**
+     - In special editions, an event shown under a holiday-day header
+       (*"Thursday: New Year's Eve"*) is not offered to Don't miss, and
+       the next pick moves up.
+     - Titles matching *donation drive*, *collection*, *drop-off* or
+       *food drive* are never picks, but stay in town lists.
+
+     Tests: the Dec 30 preview has the Noon Year's party once above the
+     town lists; the Wheeling donation drive is not in Don't miss.
+
+#### P3 (new)
+
+692. **The send's refresh records subject changes, and holds back a bad
+     one.** Item 641's refresh loop PATCHes the scheduled email until 60
+     minutes before delivery. Each refresh writes `subject_history`
+     (time, old, new) to the issue's `send_history.json` entry.
+     - When a refresh would change the subject's lead to an event
+       outside the issue's window, a `run_end` event, or an event outside
+       the six towns, it keeps the earlier subject and logs why.
+     - This pairs with 684's shrink alarm: both catch the case where a
+       late code change reshapes an already-scheduled issue.
+
+     Test: a fixture refresh whose new lead is a `run_end` event keeps
+     the old subject and records both.
 
 ## Working agreements for autonomous iteration
 
