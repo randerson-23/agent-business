@@ -10,6 +10,10 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import build_digest  # noqa: E402
 
+# ROADMAP.md item 696: render tests that aren't about a season use a fixed ordinary
+# week, so the winter-break, holiday and New Year's editions never change them.
+ORDINARY_WEEK = datetime(2026, 9, 17, 2, tzinfo=timezone.utc)
+
 def test_get_template_env_is_a_cached_singleton():
     # A code-review pass found 8 render_* functions each building their
     # own Environment(loader=FileSystemLoader(...)) with identical
@@ -3676,7 +3680,7 @@ def test_render_combined_email_digest_shows_every_region():
             "sponsor": None,
         },
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "Mount Prospect" in html
     assert "Oktoberfest" in html
     assert "Arlington Heights" in html
@@ -3697,7 +3701,7 @@ def test_render_combined_email_digest_asks_for_a_reply_in_the_footer():
             "sponsor": None,
         }
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "Hit reply" in html
 
 
@@ -3715,7 +3719,7 @@ def test_render_combined_email_digest_shows_subscribe_link_when_newsletter_confi
     ]
     newsletter = {"configured": True, "buttondown_username": "withinten"}
     html = build_digest.render_combined_email_digest(
-        sections, "Sep 18–20", datetime.now(timezone.utc), newsletter
+        sections, "Sep 18–20", ORDINARY_WEEK, newsletter
     )
     assert "https://buttondown.com/withinten" in html
     assert "Forwarded this?" in html
@@ -3731,7 +3735,7 @@ def test_render_combined_email_digest_omits_subscribe_link_when_newsletter_uncon
             "sponsor": None,
         }
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "Forwarded this?" not in html
     assert "buttondown.com" not in html
 
@@ -3749,7 +3753,7 @@ def test_render_combined_email_digest_groups_informational_events_per_region():
             "sponsor": None,
         }
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "ALSO THIS WEEK" in html
     assert "Half-Day Student Attendance" in html
 
@@ -3764,7 +3768,7 @@ def test_render_combined_email_digest_shows_active_sponsor_per_region():
             "sponsor": {"title": "Acme Dentistry", "url": "https://x/3", "is_active_sponsor": True},
         }
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "Acme Dentistry" in html
     assert "LOCAL RECOMMENDATION" in html
 
@@ -3785,7 +3789,7 @@ def test_render_combined_email_digest_shows_house_ad_for_inactive_sponsor():
             "sponsor": {"title": "Sponsor this spot", "detail": "Reach local families.", "url": "https://x/sponsor/", "is_active_sponsor": False},
         }
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "LOCAL RECOMMENDATION" not in html
     assert "SPONSOR THIS SPOT" in html
     assert "Reach local families." in html
@@ -3808,7 +3812,7 @@ def test_render_combined_email_digest_shows_house_ad_once_not_per_region():
         }
         for name in ["Mount Prospect", "Arlington Heights", "Des Plaines", "Palatine", "Wheeling"]
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert html.count("SPONSOR THIS SPOT") == 1
 
 
@@ -3832,7 +3836,7 @@ def test_render_combined_email_digest_shows_active_sponsor_and_house_ad_together
             "sponsor": {"title": "Sponsor this spot", "detail": "Reach local families.", "url": "https://x/sponsor/", "is_active_sponsor": False},
         },
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert html.count("LOCAL RECOMMENDATION") == 1
     assert html.count("SPONSOR THIS SPOT") == 1
     assert "Acme Dentistry" in html
@@ -3848,7 +3852,7 @@ def test_render_combined_email_digest_omits_sponsor_block_when_sponsor_is_none()
             "sponsor": None,
         }
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "LOCAL RECOMMENDATION" not in html
     assert "SPONSOR THIS SPOT" not in html
 
@@ -3869,7 +3873,7 @@ def test_render_combined_email_digest_shows_informational_events_with_no_attenda
             "sponsor": None,
         }
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "ALSO THIS WEEK" in html
     assert "Half-Day Student Attendance" in html
     # Not the honest-empty-state message too - that would read as a
@@ -3889,7 +3893,7 @@ def test_render_combined_email_digest_shows_informational_events_alongside_everg
             "sponsor": None,
         }
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "ALSO THIS WEEK" in html
     assert "Half-Day Student Attendance" in html
     assert "Library Passes" in html
@@ -3897,8 +3901,8 @@ def test_render_combined_email_digest_shows_informational_events_alongside_everg
 
 def test_render_combined_email_digest_preview_shows_annotation():
     sections = [{"region_name": "Mount Prospect", "region_url": "https://x/", "weekend_events": [], "evergreen": [], "sponsor": None}]
-    preview_html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc), preview=True)
-    send_html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    preview_html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK, preview=True)
+    send_html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "PREVIEW ONLY" in preview_html
     assert "PREVIEW ONLY" not in send_html
 
@@ -3955,7 +3959,7 @@ def test_render_combined_email_digest_collapses_two_or_more_empty_regions():
         }
         for name in ["Arlington Heights", "Des Plaines", "Palatine", "Wheeling"]
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     # The identical per-region sentence never repeats...
     assert "Nothing new dated for this weekend yet, but worth knowing about:" not in html
     # ...replaced by one shared line naming every empty region...
@@ -3985,7 +3989,7 @@ def test_render_combined_email_digest_does_not_collapse_a_single_empty_region():
             "sponsor": None,
         },
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "Nothing new dated for this weekend yet, but worth knowing about:" in html
     assert "Nothing dated yet in" not in html
 
@@ -4012,7 +4016,7 @@ def test_render_combined_email_digest_excludes_sponsored_region_from_collapse():
         }
         for name in ["Arlington Heights", "Des Plaines"]
     ]
-    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))
+    html = build_digest.render_combined_email_digest(sections, "Sep 18–20", ORDINARY_WEEK)
     assert "LOCAL RECOMMENDATION" in html
     assert "Acme Dentistry" in html
     assert "Nothing dated yet in Arlington Heights or Des Plaines" in html
