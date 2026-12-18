@@ -9609,3 +9609,18 @@ def test_night_out_names_the_date_in_a_two_week_issue():
     blocks = [{"region_name": "Des Plaines", "attendable_events": [show]}]
     picked = build_digest.pick_night_out(blocks, [])
     assert picked and picked["when"].startswith("Saturday") and picked["date_when"].startswith("Sat Dec 26, 8")
+
+
+def test_the_break_issue_says_when_school_starts_again():
+    """ROADMAP.md items 687 and 693."""
+    def run(start, end, district):
+        return {"date": start, "end": end, "reasons": [{"district": district, "reason": "Winter Break"}]}
+    secs = [{"region_name": "Wheeling", "region_url": "https://x/wheeling-60090/",
+             "days_off": [run(date(2026, 12, 21), date(2026, 12, 31), "D57"), run(date(2027, 1, 1), date(2027, 1, 1), "D57"),
+                          run(date(2026, 12, 21), date(2027, 1, 4), "CCSD 21")]}]
+    line = build_digest.build_back_to_school_line(secs, date(2026, 12, 23), date(2027, 1, 3))
+    assert line["text"] == "\U0001F3EB Back to school: D57 Mon Jan 4 \u00b7 CCSD 21 Tue Jan 5"
+    assert build_digest.build_back_to_school_line([{"region_name": "X", "region_url": "https://x/", "days_off": []}], date(2026, 12, 23), date(2027, 1, 3)) is None
+    cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "wheeling-60090.yaml")
+    ccsd = [d for d in cfg["days_off"] if d["district"] == "CCSD 21"]
+    assert len(ccsd) == 11 and ccsd[-1]["date"] == "2027-01-04" and all(d["source_url"].startswith("https://ccsd21.org/") for d in ccsd)

@@ -563,3 +563,24 @@ probes:
   # lists the next few days' occurrences (pubDate = the day) with no venue and ignores date
   # parameters; each event page's JSON-LD has the venue, town and geo. Now a source
   # (type simpleview_rss). The this-weekend page is script-rendered (675 uses the RSS).
+  # Item 693: CCSD 21 (Wheeling) - its calendar page 403s; does the WordPress site expose
+  # The Events Calendar's iCal export or REST route (the item 287 pattern)? And keep an
+  # eye on the 2026-27 calendar post that its days_off: entries come from (item 300).
+  - url: https://ccsd21.org/?post_type=tribe_events&ical=1
+    item: 693
+    purpose: CCSD 21 - The Events Calendar iCal export?
+    patterns:
+      - 'BEGIN:VCALENDAR'
+      - '(?i)SUMMARY:[^\r\n]{0,80}'
+  - url: https://ccsd21.org/wp-json/tribe/events/v1/events
+    item: 693
+    purpose: CCSD 21 - The Events Calendar REST route?
+    patterns:
+      - '"events"\s*:\s*\['
+      - '"title"\s*:\s*"[^"]{0,80}"'
+  - url: https://ccsd21.org/news/calendar-for-2026-27-academic-year-now-available
+    item: 300
+    purpose: CCSD 21's own 2026-27 calendar post - still says winter break Dec 21 - Jan 4?
+    patterns:
+      - '(?i)winter break[^<]{0,80}'
+      - '(?i)spring break[^<]{0,80}'

@@ -9788,6 +9788,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     if night_out and (winter_break or is_moved_delivery(now)):  # item 688: "Saturday" is ambiguous across two weeks
         night_out = dict(night_out, when=night_out["date_when"])
     days_off_line = build_days_off_email_line(sections, now)
+    if winter_break:  # item 687: the break issue goes to families whose kids are home; say when school starts
+        bw = winter_break["weeks"]
+        days_off_line = build_back_to_school_line(sections, bw[0]["start"], bw[-1]["end"]) or days_off_line
     closures_line = build_closures_email_line(sections, now)
     rain_plan = pick_rain_plan(region_blocks, top_picks + ([night_out] if night_out else [])) if weather_line and weather_line["rain"] else []
     # ROADMAP.md item 327: up to four events whose registration opens this week.
@@ -10570,6 +10573,37 @@ def build_days_off_email_line(sections: list[dict], now: datetime) -> dict | Non
     first = f"📚 No school {parts[0][0]}: {parts[0][1]}"
     rest = f" · {parts[1][0]}: {parts[1][1]}" if len(parts) > 1 else ""
     return {"text": first + rest, "url": first_url}
+
+
+def build_back_to_school_line(sections: list[dict], break_start: date, break_end: date) -> dict | None:
+    """ROADMAP.md item 687: in the winter-break issue, when school starts again:
+    "🏫 Back to school: D57 Mon Jan 4 · CCSD 21 Tue Jan 5". For each district
+    with days off in the break, the first weekday after its last one. Only
+    districts the site has first-party days for (feeds or item 300's
+    `days_off:`); none is guessed."""
+    by_district: dict[str, set] = {}
+    url = None
+    for s in sections:
+        for row in s.get("days_off") or []:
+            day = row["date"]
+            while day <= row.get("end", row["date"]):
+                if break_start <= day <= break_end + timedelta(days=7):
+                    for r in row["reasons"]:
+                        by_district.setdefault(r["district"], set()).add(day)
+                        url = url or s["region_url"] + "#days-off"
+                day += timedelta(days=1)
+    returns = []
+    for district, days in by_district.items():
+        if not any(d <= break_end for d in days):
+            continue
+        back = max(days) + timedelta(days=1)
+        while back.weekday() >= 5 or back in days:
+            back += timedelta(days=1)
+        returns.append((back, district))
+    if not returns:
+        return None
+    parts = [f"{d} {b.strftime('%a %b')} {b.day}" for b, d in sorted(returns)[:5]]
+    return {"text": "\U0001F3EB Back to school: " + " \u00b7 ".join(parts), "url": url}
 
 
 THIN_WEEK_THRESHOLD = 4
