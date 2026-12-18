@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **696 first** (main has been red since 06:00 UTC Dec 18: six render tests read the wall clock and broke when Chicago's date entered the winter-break window; **must be green before Mon Dec 21**, when 641 schedules the Dec 23 issue), then **694** (a folded Mount Prospect stays in the break issue's header), **695**, **697** (real-estate offices on the outreach list), **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**693**~~, ~~**687**~~ **DONE** (2026-12-18; the WordPress feed probes are out) (CCSD 21's break from its own post, plus one try at its WordPress feed; **before Mon Dec 21**; back-to-school line), **694** (a folded Mount Prospect stays in the break issue's header), then **695**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**689**~~, ~~**690**~~, ~~**691**~~ **DONE** (2026-12-17; the Dec 17 issue had already gone out with the Woodfield subject) (today's send led with a Schaumburg mall Santa dated Thursday, three times over; bureau runs never lead and show their span; **before Mon Dec 21**, when 641 schedules the Dec 23 issue), **690** (no free slots for brand promotions), **691** (the New Year's issue repeats its lead), then **687**, ~~**688**~~ **DONE** (2026-12-17), **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**685**~~, ~~**686**~~ **DONE** (2026-12-17) (Mount Prospect reads as blank for both weeks of the winter-break issue; fold empty towns and show what's open; **before Tue Dec 22**), **686** (Meet Chicago Northwest's date ranges, so it can fill weeks more than two days out), then **687** (back-to-school dates in the break issue), **688**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25698,6 +25699,73 @@ Experience at Woodfield Mall"*, 1 recipient, 1 open, 0 clicks.
      Owner time: none. Dependency: whether BoardBook serves the PDFs to
      the runner. Its other hosted packets have not 403'd before (no record
      in `source_transport_failure_details.json`).
+
+#### Research pass 2026-12-18 (two-hundred-and-eleventh pass)
+
+The build loop shipped 693 and 687 (#575, merged 06:00). The Dec 23 preview
+now reads *"Back to school: CCSD 21 Tue Jan 5 · D211 Tue Jan 5 · D57 Tue Jan
+5"*. All three previews were rebuilt at 06:36, after that merge (item 673),
+so the Jan 7 preview can be quoted for the first time. The merge also turned
+main red, and nothing has rebuilt the site since.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The site build has been red since midnight Chicago time** (Actions: *"Build region digests"* run 50236559925, 06:00 UTC, step *"Run test suite"*; *"Tests"* on the PR branch passed at 05:54, six minutes earlier, on the same code) | Six tests in `tests/test_build_digest.py` fail. They are the `test_render_combined_email_digest_*` group: *shows_every_region*, *groups_informational_events_per_region*, *shows_informational_events_with_no_attendable_events*, *shows_informational_events_alongside_evergreen*, *collapses_two_or_more_empty_regions* and *does_not_collapse_a_single_empty_region*. Each calls `render_combined_email_digest(sections, "Sep 18–20", datetime.now(timezone.utc))`. At 06:00 UTC on Dec 18, Chicago's date turned to Friday the 18th, and the real clock now puts the render in the winter-break edition. That edition has no *"Also this week"* block and folds towns differently, so fixtures written for a September weekly issue fail. The last green site build was Dec 17 22:02. | A red build means no fresh site. The scheduled 13:26 build will fail the same way, and so will every build until the edition window ends. The send workflow runs after the build, and it was already *"skipped"* at 06:01. Item 641 schedules the Dec 23 issue from Monday's build. If the tests are still red on Monday, the season's biggest issue is never scheduled. |
+| **A brokerage already writes this newsletter's content** (search: *"winter break 2026 things to do northwest suburbs"*; bairdwarner.com blog, *"Five Things To Do in the Northern Suburbs: Jan 2–4, 2026"*) | Baird & Warner, the Chicago-area brokerage, publishes a weekly *"Five things to do"* post for the suburbs. It is the only brokerage in the results, alongside mykidlist, Mommy Poppins, Patch, Groupon and Daily Herald. Item 248 (done) sells realtors an open-house Event Promo. Yet `scripts/osm_prospects.py` has no `estate_agent` tag, and `OUTREACH_PROSPECTS.md` lists **zero** real-estate offices. | Agents are already paying, in staff time, for exactly this content. For an agent, a $20–$175 slot beside the week's local picks costs less than writing the post. They are the one sponsor category the outreach list can't reach today. |
+| **The Jan 7 subject names a teen event the email doesn't lead with (design/UX)** (`docs/previews/2027-01-07/combined-email-preview.html`, built 06:36; `_occasion_score` in `build_digest.py`; Attentive's 7.5-billion-subject-line analysis via Tuts+; Mailjet on preheaders) | The subject is *"Teen Book Café and 19 more this weekend"*. The first Don't miss pick is *"Build and Watch: The Lorax"* (Mount Prospect, Fri 5 PM, kid-friendly). Teen Book Café appears only further down, in a town list. The subject is ranked by `_occasion_score` and the picks by family relevance, so the two disagree. Practitioner research all says the same: 47% decide to open on the subject alone, and a subject that promises something the email doesn't lead with *"teaches that reader not to trust you"*. | It's the first regular issue of the year, sent to families with small children (the business plan's audience). Leading with a teen event, which then isn't the lead, wastes the one line most readers decide on. |
+
+#### P1 (new)
+
+696. **Fix the six clock-dependent render tests (today; must be green
+     before Mon Dec 21).** Build loop, in `tests/test_build_digest.py`:
+     - **Pin the clock.** Replace `datetime.now(timezone.utc)` in the six
+       `test_render_combined_email_digest_*` tests with a fixed instant
+       outside any `delivery_overrides` or edition window, such as
+       `datetime(2026, 9, 17, 18, tzinfo=timezone.utc)`, matching their
+       *"Sep 18–20"* fixtures. No assertion changes.
+     - **Find the rest.** Grep `tests/` for other `datetime.now(` passed
+       into render or build functions, and pin those the same way.
+     - **Prove it holds.** Add one guard test that runs the six renders
+       with the clock set inside the winter-break window (Dec 23). It
+       asserts the edition switch reads the `now` it was given, never
+       the wall clock.
+
+     Never skip or `xfail` a test to get green. Once merged, confirm one
+     *"Build region digests"* run passes on main, and that the previews
+     rebuild after it.
+
+#### P2 (new)
+
+697. **Real-estate offices on the outreach list.** In
+     `scripts/osm_prospects.py`:
+     - Add OSM `office=estate_agent` (and `shop=estate_agent`, which some
+       mappers use) to the prospect tags. Pitch them with item 248's
+       open-house Event Promo.
+     - Filter through `config/franchise_brands.yaml` as for other
+       categories. A brokerage's local office counts as local, because
+       agents buy their own marketing.
+     - Put at most two into the *"Send these ten this month"* shortlist,
+       so January's restaurant and fitness buyers keep their places.
+
+     Owner time: none until outreach, then the same per-email time as any
+     prospect (item 400's cap). Tests: an OSM fixture with an
+     `estate_agent` node in Mount Prospect appears in the generated list
+     with the open-house pitch; a franchise-listed name is filtered.
+
+#### P3 (new)
+
+698. **The subject leads with the email's own first pick.** In
+     `_fit_subject`'s caller, take the subject's first title from the
+     first Don't miss pick. Use `_occasion_score` only to choose a second
+     title, or to break ties when there are no picks.
+     - Item 364 already leads the preheader with the first pick, so
+       subject, preheader and lead then agree.
+     - Item 689's rule still applies: a `run_end` event is never a pick,
+       so it never becomes the subject.
+
+     Test: a fixture whose highest-scoring event is not a pick gets a
+     subject starting with the first pick. The Jan 7 preview's subject
+     starts *"Build and Watch: The Lorax"*.
 
 ## Working agreements for autonomous iteration
 
