@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-17T22:01:00+00:00",
+ "fetched_at": "2026-12-18T22:01:59+00:00",
  "items": [
   {
    "date": "20261219T150000",
@@ -134,17 +134,6 @@
    "venue_name": "River Trail Nature Center"
   },
   {
-   "date": "20270103T130000",
-   "detail": "Enjoy a fresh start to the new year by practicing mindfulness with journal writing.",
-   "end_date": "20270103T130000",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "New Year Nature Journaling",
-   "url": "https://fpdcc.com/event/new-year-nature-journaling/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
    "date": "20270103T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
    "end_date": "20270103T150000",
@@ -152,28 +141,6 @@
    "lon": -87.88484528,
    "title": "What’s On The Menu?",
    "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-03/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270103T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20270103T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-03/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270105T100000",
-   "detail": "Nature stories, crafts, and activities. Children ages 3-6 w/ adult.",
-   "end_date": "20270105T100000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Small Serendipity",
-   "url": "https://fpdcc.com/event/small-serendipity-2/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
   },
@@ -198,28 +165,6 @@
    "url": "https://fpdcc.com/event/wildlife-connections/2027-01-05/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270105T103000",
-   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
-   "end_date": "20270105T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Wildlife Connections",
-   "url": "https://fpdcc.com/event/wildlife-connections/2027-01-05/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270105T180000",
-   "detail": "Enjoy a short, guided walk through the world’s largest Urban Night Sky Place. Look for stars, planets and other celestial sights overhead.",
-   "end_date": "20270105T180000",
-   "lat": 41.70896743,
-   "lon": -87.87715272,
-   "title": "Celestial Stroll",
-   "url": "https://fpdcc.com/event/celestial-stroll/",
-   "venue_city": "Willow Springs",
-   "venue_name": "Little Red Schoolhouse Nature Center"
   },
   {
    "date": "20270106T090000",
@@ -658,6 +603,60 @@
    "url": "https://fpdcc.com/event/crafternoon-snow-inspired-art/",
    "venue_city": "",
    "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
+  },
+  {
+   "date": "20270114T173000",
+   "detail": "Learn this age-old winter pastime and take home a beginner carving project (weather permitting)! Materials provided. Ages 12 & up.",
+   "end_date": "20270114T193000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Whittling 101",
+   "url": "https://fpdcc.com/event/whittling-101/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270114T173000",
+   "detail": "Learn this age-old winter pastime and take home a beginner carving project (weather permitting)! Materials provided. Ages 12 & up.",
+   "end_date": "20270114T193000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Whittling 101",
+   "url": "https://fpdcc.com/event/whittling-101/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270115T100000",
+   "detail": "Drop-in and discover something new in nature with University of Illinois Extension volunteers.",
+   "end_date": "20270115T120000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Friday in the Field",
+   "url": "https://fpdcc.com/event/friday-in-the-field/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270115T100000",
+   "detail": "Drop-in and discover something new in nature with University of Illinois Extension volunteers.",
+   "end_date": "20270115T120000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Friday in the Field",
+   "url": "https://fpdcc.com/event/friday-in-the-field/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270116",
+   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Beginner Cross-Country Ski Lessons",
+   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-16/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

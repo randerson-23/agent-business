@@ -27,6 +27,20 @@
   "venue_city": "Schaumburg",
   "venue_name": "Moretti's Ristorante & Pizzeria"
  },
+ "https://www.chicagonorthwest.com/event/brunch-with-santa-at-scratchboard-kitchen/26803/": {
+  "lat": 42.0825715,
+  "lon": -87.9832444,
+  "read": "2026-12-18",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Scratchboard Kitchen"
+ },
+ "https://www.chicagonorthwest.com/event/brunch-with-santa/27726/": {
+  "lat": 42.082558,
+  "lon": -87.983255,
+  "read": "2026-12-18",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Passero"
+ },
  "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/": {
   "lat": 42.0018819,
   "lon": -88.0108918,
@@ -167,12 +181,26 @@
   "venue_city": "Schaumburg",
   "venue_name": "Bella Napoli Woodfired Pizza & Bar"
  },
+ "https://www.chicagonorthwest.com/event/live-music-at-jamesons/26654/": {
+  "lat": 42.1384147,
+  "lon": -87.9989232,
+  "read": "2026-12-18",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Jameson's Original Charhouse"
+ },
  "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/": {
   "lat": 42.0457591,
   "lon": -88.0373778,
   "read": "2026-12-16",
   "venue_city": "Schaumburg",
   "venue_name": "Peppa Pig World of Play Chicago"
+ },
+ "https://www.chicagonorthwest.com/event/murder-mystery-co-dinner-theater-show-at-palm-court-restaurant/26893/": {
+  "lat": 42.1104497,
+  "lon": -87.9815857,
+  "read": "2026-12-18",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Palm Court"
  },
  "https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/": {
   "lat": 41.971977,
@@ -201,6 +229,20 @@
   "read": "2026-12-16",
   "venue_city": "Arlington Heights",
   "venue_name": "Arlington Ale House"
+ },
+ "https://www.chicagonorthwest.com/event/pizza-%26-pjs-with-santa/24227/": {
+  "lat": 42.0357472,
+  "lon": -88.1170943,
+  "read": "2026-12-18",
+  "venue_city": "Schaumburg",
+  "venue_name": "Schaumburg Community Recreation Center"
+ },
+ "https://www.chicagonorthwest.com/event/rick-saucedo-christmas-show/25620/": {
+  "lat": 41.968388,
+  "lon": -88.111539,
+  "read": "2026-12-18",
+  "venue_city": "Roselle",
+  "venue_name": "Villaggio Ristorante"
  },
  "https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/": {
   "lat": 42.045435,
@@ -243,5 +285,26 @@
   "read": "2026-12-17",
   "venue_city": "Arlington Heights",
   "venue_name": "Peggy Kinnane's Irish Restaurant & Pub"
+ },
+ "https://www.chicagonorthwest.com/event/tween-holiday-night/27662/": {
+  "lat": 42.002121,
+  "lon": -88.008737,
+  "read": "2026-12-18",
+  "venue_city": "Elk Grove Village",
+  "venue_name": "Elk Grove Park District Pavilion"
+ },
+ "https://www.chicagonorthwest.com/event/vip-friday-nights-at-drink/26824/": {
+  "lat": 42.072155,
+  "lon": -88.0575485,
+  "read": "2026-12-18",
+  "venue_city": "Schaumburg",
+  "venue_name": "Drink Nightclub"
+ },
+ "https://www.chicagonorthwest.com/event/whoville-holiday-extravaganza/26747/": {
+  "lat": 41.971096,
+  "lon": -87.977205,
+  "read": "2026-12-18",
+  "venue_city": "Wood Dale",
+  "venue_name": "Wood Dale Park District"
  }
 }

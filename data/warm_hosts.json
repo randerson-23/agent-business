@@ -20,7 +20,7 @@
     "title": "Trivia Night at At Work Sports Bar"
    },
    {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "title": "Karoake Night at At Work Sports Bar"
    }
   ],
@@ -882,6 +882,10 @@
    {
     "date": "2026-12-16",
     "title": "Latin Wednesdays at Drink"
+   },
+   {
+    "date": "2026-12-18",
+    "title": "VIP Friday Nights at Drink"
    }
   ],
   "name": "Drink",
@@ -917,6 +921,16 @@
   ],
   "name": "IMPROV Chicago",
   "town": "Arlington Heights"
+ },
+ "jameson": {
+  "events": [
+   {
+    "date": "2026-12-18",
+    "title": "Live Music at Jameson's"
+   }
+  ],
+  "name": "Jameson's",
+  "town": "Palatine"
  },
  "local bar and grille": {
   "events": [
@@ -1007,6 +1021,11 @@
     "date": "2026-12-30",
     "title": "Winter Camp Showcase",
     "venue": "Metropolis Performing Arts Centre"
+   },
+   {
+    "date": "2027-01-17",
+    "title": "Hello Again: Eric Gutman Sings Neil Diamond",
+    "venue": "Metropolis Performing Arts Centre"
    }
   ],
   "name": "Metropolis Performing Arts Centre",
@@ -1055,7 +1074,7 @@
  "opera in focus": {
   "events": [
    {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "title": "A Christmas Offering at Opera In Focus"
    }
   ],
@@ -1072,6 +1091,16 @@
   "name": "Palatine High School Boosters",
   "town": "Palatine"
  },
+ "palm court restaurant": {
+  "events": [
+   {
+    "date": "2026-12-18",
+    "title": "Murder Mystery Co. Dinner Theater Show at Palm Court Restaurant"
+   }
+  ],
+  "name": "Palm Court Restaurant",
+  "town": "Arlington Heights"
+ },
  "peggy kinnane": {
   "events": [
    {
@@ -1085,7 +1114,7 @@
  "peppa pig world of play": {
   "events": [
    {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "title": "Meet Baby Evie at Peppa Pig World of Play!"
    }
   ],
@@ -1136,7 +1165,7 @@
  "woodfield mall": {
   "events": [
    {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "title": "Santa Photo Experience at Woodfield Mall"
    }
   ],
