@@ -91,13 +91,13 @@ PREVIEW ONLY, NOT PART OF THE EMAIL — SUBJECT LINE: {{ subject_line }}
 </tr>
 <tr>
 <td class="wt-muted" style="font-family:{{ sans }}; font-size:15px; line-height:1.5; color:{{ muted }};">
-<strong class="wt-ink" style="color:{{ ink }};">{{ winter_break.span if winter_break else weekend_date_range }}</strong>{% if event_total %} &nbsp;·&nbsp; {{ event_total }} thing{{ 's' if event_total != 1 else '' }} to do{% if town_total > 1 %} in {{ town_total }} towns{% endif %}{% endif %}
+<strong class="wt-ink" style="color:{{ ink }};">{{ winter_break.span if winter_break else weekend_date_range }}</strong>{% if event_total %} &nbsp;·&nbsp; {{ event_total }} thing{{ 's' if event_total != 1 else '' }} to do{% if town_total > 1 %} in {{ town_total }} towns{% endif %}{% set open_folded = folded_towns|selectattr("open")|map(attribute="name")|list %}{% if open_folded %}, plus what's open in {{ open_folded|join(" and ") }}{% endif %}{% endif %}
 <div class="wt-muted" style="font-size:13px; padding-top:2px;">A __WT_READ_MINUTES__-minute read: the picks are up top, then your town.</div>
 </td>
 </tr>
 <tr>
 <td style="padding-top:14px; border-top:1px solid {{ rule }}; font-family:{{ sans }}; font-size:13px; line-height:1.8;">
-{% for block in region_blocks %}<a href="{{ block.region_url }}" class="wt-ink" style="color:{{ body_ink }}; text-decoration:none; white-space:nowrap;">{{ block.region_name }}</a>{% if not loop.last %}<span class="wt-muted" style="color:#c9c4bf;"> &nbsp;·&nbsp; </span>{% endif %}{% endfor %}
+{% for block in region_blocks %}<a href="{{ block.region_url }}" class="wt-ink" style="color:{{ body_ink }}; text-decoration:none; white-space:nowrap;">{{ block.region_name }}</a>{% if not loop.last or folded_towns %}<span class="wt-muted" style="color:#c9c4bf;"> &nbsp;·&nbsp; </span>{% endif %}{% endfor %}{% for f in folded_towns %}<a href="#{{ f.anchor }}" class="wt-ink" style="color:{{ body_ink }}; text-decoration:none; white-space:nowrap;">{{ f.name }}</a>{% if not loop.last %}<span class="wt-muted" style="color:#c9c4bf;"> &nbsp;·&nbsp; </span>{% endif %}{% endfor %}
 </td>
 </tr>
 </table>
@@ -488,7 +488,7 @@ Nothing dated yet in {{ empty_regions_summary.names }} — worth knowing about:
 {% for entry in empty_regions_summary.entries %}
 <tr>
 <td style="padding:6px 0; font-family:{{ sans }}; font-size:14px;">
-<a href="{{ entry.region_url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ entry.region_name }}</a>{% if entry.highlight %} — <a href="{{ entry.highlight[0].url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none;">{{ entry.highlight[0].title }}</a>{% endif %}{% if entry.open_links %}<div class="wt-muted" style="color:{{ muted }}; font-size:13px; padding-top:3px;">Open over the break: {% for l in entry.open_links %}<a href="{{ l.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ l.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+<a id="town-{{ entry.region_name|lower|replace(' ', '-')|replace('.', '') }}" href="{{ entry.region_url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ entry.region_name }}</a>{% if entry.highlight %} — <a href="{{ entry.highlight[0].url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none;">{{ entry.highlight[0].title }}</a>{% endif %}{% if entry.open_links %}<div class="wt-muted" style="color:{{ muted }}; font-size:13px; padding-top:3px;">Open over the break: {% for l in entry.open_links %}<a href="{{ l.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ l.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
 </td>
 </tr>
 {% endfor %}

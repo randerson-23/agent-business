@@ -9628,3 +9628,19 @@ def test_the_break_issue_says_when_school_starts_again():
     cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "wheeling-60090.yaml")
     ccsd = [d for d in cfg["days_off"] if d["district"] == "CCSD 21"]
     assert len(ccsd) == 11 and ccsd[-1]["date"] == "2027-01-04" and all(d["source_url"].startswith("https://ccsd21.org/") for d in ccsd)
+
+
+def test_a_folded_town_stays_in_the_break_issue_header(monkeypatch):
+    """ROADMAP.md item 694."""
+    monkeypatch.setattr(build_digest, "winter_open_links", lambda town, now, limit=3: [{"text": "Sledding hills and outdoor rinks", "url": "https://x/wo/"}] if town == "Mount Prospect" else [])
+    closed = {"title": "Library Closed", "date_iso": "2026-12-24T00:00:00", "url": "https://x/c", "attendable": False}
+    party = {"title": "Noon Year's Eve Party", "date_iso": "2026-12-31T10:45:00", "url": "https://x/n", "attendable": True, "tags": ["kid_friendly"]}
+    craft = {"title": "Snow Globe Crafts", "date_iso": "2026-12-26T11:00:00", "url": "https://x/s", "attendable": True, "tags": ["kid_friendly"]}
+    sec = lambda name, evs, wk=None: {"region_name": name, "region_url": f"https://x/{name.lower().replace(' ', '-')}/", "weekend_events": wk or [],  # noqa: E731
+                                      "upcoming_events": evs, "evergreen": [], "sponsor": None}
+    secs = [sec("Mount Prospect", [closed], [closed]), sec("Palatine", [party]), sec("Wheeling", [craft])]
+    html = build_digest.render_combined_email_digest(secs, "Dec 24 – Jan 3", datetime(2026, 12, 23, 1, tzinfo=timezone.utc))
+    assert 'href="#town-mount-prospect"' in html and 'id="town-mount-prospect"' in html
+    assert "plus what&#39;s open in Mount Prospect" in html or "plus what's open in Mount Prospect" in html
+    weekly = build_digest.render_combined_email_digest(secs, "Sep 18–20", ORDINARY_WEEK)
+    assert "plus what" not in weekly and 'href="#town-' not in weekly
