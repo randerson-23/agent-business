@@ -9813,6 +9813,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         event_total=event_total,
         town_total=town_total,
         empty_regions_summary=empty_regions_summary,
+        # Item 694: in the break issue a folded town stays in the header strip, linked to its fold line.
+        folded_towns=[{"name": e["region_name"], "anchor": "town-" + re.sub(r"[^a-z0-9]+", "-", e["region_name"].lower()).strip("-"),
+                       "open": bool(e.get("open_links"))} for e in (empty_regions_summary or {}).get("entries", [])] if winter_break else [],
         house_ad=house_ad,
         weekend_date_range=weekend_date_range,
         left_out=exclusion_summary() if preview else None,  # item 683: preview only, never the send
