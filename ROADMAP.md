@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **699 first** (AHML's events have had no dates since Dec 15, so Arlington Heights' biggest family source is missing from every issue; **before Mon Dec 21**), **700** (Palatine's library source lists its own menu), **702** (probe the Mount Prospect merchants' New Year's page, before Dec 21 if it can confirm), then **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**696**~~ **DONE** (2026-12-18; 17 email tests pinned to an ordinary week) (main has been red since 06:00 UTC Dec 18: six render tests read the wall clock and broke when Chicago's date entered the winter-break window; **must be green before Mon Dec 21**, when 641 schedules the Dec 23 issue), then ~~**694**~~ **DONE** (2026-12-18) (a folded Mount Prospect stays in the break issue's header), **695**, **697** (real-estate offices on the outreach list), **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**693**~~, ~~**687**~~ **DONE** (2026-12-18; the WordPress feed probes are out) (CCSD 21's break from its own post, plus one try at its WordPress feed; **before Mon Dec 21**; back-to-school line), **694** (a folded Mount Prospect stays in the break issue's header), then **695**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**689**~~, ~~**690**~~, ~~**691**~~ **DONE** (2026-12-17; the Dec 17 issue had already gone out with the Woodfield subject) (today's send led with a Schaumburg mall Santa dated Thursday, three times over; bureau runs never lead and show their span; **before Mon Dec 21**, when 641 schedules the Dec 23 issue), **690** (no free slots for brand promotions), **691** (the New Year's issue repeats its lead), then **687**, ~~**688**~~ **DONE** (2026-12-17), **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25766,6 +25767,88 @@ main red, and nothing has rebuilt the site since.
      Test: a fixture whose highest-scoring event is not a pick gets a
      subject starting with the first pick. The Jan 7 preview's subject
      starts *"Build and Watch: The Lorax"*.
+
+#### Research pass 2026-12-18, evening (two-hundred-and-twelfth pass)
+
+The build loop shipped 696 (#576) and 694 (#578, merged 22:01). Main is
+green again: *"Build region digests"* passed at 22:01, after failing at 06:00
+and on the 12:59 schedule. The previews were rebuilt at 22:05, after that
+merge (item 673). The Dec 23 header now reads *"17 things to do in 4 towns,
+plus what's open in Mount Prospect"*, with Mount Prospect back in the town
+strip.
+
+This pass looked at why Arlington Heights and Palatine stay thin, and found
+two library sources that are broken while their health counts look normal.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Arlington Heights' library has had no dates since Dec 15** (`data/source_last_good/arlington-heights-60005__arlington-heights-memorial-library-events.json` across its git history; `docs/arlington-heights-60005/index.html`; `data/source_health.json`) | Out of 60 saved AHML items, the number carrying a date went **25 (Dec 2), 23, 22, 20, 19, 17, 15, 14 (Dec 13), then 0 (Dec 15 and Dec 17)**. No item has a `detail`. The town page lists all 60 under *"Library Events"* with `"date": null`, for example *"Tween LitCrate Sign Up"* and *"HYBRID: ESL One Book, One Village Discussion"*. Neither the Dec 23 nor the Jan 7 preview contains a single `ahml.info/scheduling/reservation/` link. Meanwhile `source_health.json` records **142** items on every build, so nothing flagged the loss. Item 611 (Dec 4) fixed date parsing from each event's reservation page. That enrichment has stopped reaching the saved items. | AHML is the biggest family source in the largest town covered. Its Noon Year party drew 400+ people last year (pass 207). With no dates, it can't appear in the winter-break issue at all, and Arlington Heights is filled with bureau runs and Metropolis shows instead. |
+| **Palatine's library source is scraping its own menu** (`…palatine-60067__palatine-public-library-district-events.json` history; `docs/palatine-60067/index.html`) | Since about Nov 25, the source's first items are site navigation: *"Books, Movies, More"*, *"eBooks and Downloads"*, *"The Workshop"*, *"Classes and Workshops"*, *"Storytimes"*. None has a date. The count fell from 26–30 to **10**. The last real event title in the saved copy was *"Pop Art Pet Prints"* (Nov 23). Four of the menu links show on Palatine's town page. Health again records 10, a normal number. | Palatine's library is a main source for the business plan's family audience. Since late November its events have been replaced by its own menu, and the page reads as if the scraper is broken, because it is. |
+| **Mount Prospect's New Year's party has a first-party page to check** (search: *"Mount Prospect Downtown Merchants New Year's Eve-Eve"*; Daily Herald's Dec 22, 2025 listing; Mommy Poppins) | `config/seasonal_candidates.yaml` (item 669) holds the Downtown Merchants Association's family *"New Year's Eve-Eve"* party, with `organiser_url: null`, *"never guessed"*. Last year it was at Station 34: two seatings, music, pizza and a midday balloon drop. The Daily Herald's listing points readers to **`mpdowntown.com/new-years-eve-eve`**, on the association's own domain, which `mount-prospect-60056.yaml` already uses as a source. No search result yet confirms a 2026 date. If it runs on Dec 30 again, that's a Wednesday. | Mount Prospect is folded as empty in the Dec 23 issue. A confirmed date would put a Mount Prospect event in both the winter-break and New Year's issues, in the town the site is named for. |
+| **Findability, re-checked** (search: *"withintenmiles" Mount Prospect*) | Still no result for the name or domain. All 22 results match only *"Mount Prospect"*. | Unchanged. It still waits on the owner's Search Console and Bing steps (#529). Recorded so the next pass doesn't redo it. |
+
+#### P1 (new)
+
+699. **Get AHML's dates back (before Mon Dec 21).** Build loop:
+     - **Find where the dates are lost.** Item 611 parses dates from each
+       event's `/scheduling/reservation/<id>` page. Trace whether that step
+       still runs and still writes into the saved items. Possible causes
+       are a page cache that expired and isn't refilled, a per-build fetch
+       cap reached by older ids, or changed markup on the reservation
+       page. Fix the cause, and re-check the parser against one live page.
+     - **Don't save what can't be listed.** A source item with no date
+       isn't written to `source_last_good` or listed on the town page. It
+       goes to the preview's left-out appendix as *"no date"*.
+
+     Tests: an AHML fixture with reservation pages yields dated items
+     with times. A source whose enrichment fails leaves no undated cards
+     on the town page. A rebuilt Dec 23 preview has at least one
+     `ahml.info` link, or the appendix says why not.
+
+700. **Palatine's library source stops listing its menu.** In the
+     `html_events` config for *"Palatine Public Library District — Events"*:
+     - Tighten `detail_link_pattern` to event detail URLs only, and drop
+       items with no date.
+     - If nothing is left, the build records the source as failed, so the
+       left-out appendix and watchdog see it. It no longer looks like
+       10 healthy events.
+     - Spend one probe on what the events page now serves (item 471 saw
+       403 on `/events` and `/events/feed`), and record the platform in
+       the source's comment.
+
+     Tests: a fixture page containing the five menu titles and two real
+     events yields only the two events. A fixture with only menu links
+     yields a failed source.
+
+#### P2 (new)
+
+701. **Source health counts dated items, not just items.** In
+     `source_health.json`, record `dated` alongside the total for each
+     build. The build watchdog flags a source whose dated share falls
+     below half its four-week median, or to zero.
+     - AHML (142 total, 0 dated) and Palatine's library (10 items, 0
+       dated) would both have been flagged weeks ago.
+     - It pairs with 684's shrink alarm: 684 watches what an issue loses,
+       this watches what a source loses.
+
+     Tests: a history of 25 dated then 0 trips the flag. A source that
+     is steady at 0 dated by design (news feeds marked informational) is
+     exempt.
+
+702. **Probe the Downtown Merchants' New Year's page.** In
+     `url_probes.yaml`, under item 669, add `https://mpdowntown.com/new-years-eve-eve`
+     with patterns for *"2026"*, *"Dec(ember)? 30"*, *"Wednesday"* and
+     *"tickets"*. Set the candidate's `organiser_url` to `https://mpdowntown.com/`:
+     the association's own domain, already a configured source, so
+     nothing is guessed.
+     - If the probe finds a 2026 date in the page text, fill `confirmed:`
+       (item 554). The party then goes into Mount Prospect's fold line in
+       the Dec 23 issue and into the Dec 30 issue.
+     - Otherwise the candidate stays unconfirmed, and the probe result is
+       recorded.
+
+     Owner time: none. Dependency: whether that page is server-rendered.
+     The association's `/events/` page is JS-only and returns 0 items.
 
 ## Working agreements for autonomous iteration
 
