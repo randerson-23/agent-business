@@ -8967,6 +8967,68 @@ def test_ahml_page_start_text_forms():
     assert build_digest.page_start_iso("Date TBD") == ""
 
 
+def test_ahml_page_start_reads_single_meridiem_ranges_and_bare_dates():
+    # ROADMAP.md item 699: "10–11 a.m." left 15 of 18 cached AHML pages with no start.
+    assert build_digest.page_start_iso("Monday, Dec. 14, 2026, 10&ndash;11 a.m.") == "2026-12-14T10:00:00"
+    assert build_digest.page_start_iso("Monday, Dec. 14, 2026, 11–1 p.m.") == "2026-12-14T11:00:00"
+    assert build_digest.page_start_iso("Monday, Dec. 14, 2026, 1–2:30 p.m.") == "2026-12-14T13:00:00"
+    assert build_digest.page_start_iso("Monday, Dec. 14, 2026") == "2026-12-14"
+    assert build_digest.page_start_iso("Monday, Dec. 14, 2026, <span>10 a.m.</span> &ndash; <span>noon</span>") == "2026-12-14T10:00:00"
+
+
+_AHML_PAGE = ('<div class="field field--name-field-start-end-date-range field--type-daterange field--label-inline">\n    <div class="field-title">Date/Time</div>\n'
+              '              <div class="field-item">{when}</div>\n          </div>'
+              '<div class="field field--name-field-description field--type-text-long field--label-above">\n    <div class="field-title">Event Description</div>\n'
+              '              <div class="field-item"><p>{blurb}</p>\n</div>\n          </div>')
+
+
+def test_undated_ahml_items_take_their_dates_from_their_own_pages(monkeypatch):
+    # ROADMAP.md item 699: the listing lost its dates on Dec 14; the reservation pages still have them.
+    monkeypatch.setattr(build_digest, "DATE_CHECKS", {})
+    pages = {"https://www.ahml.info/scheduling/reservation/1": _AHML_PAGE.format(when="Monday, Dec. 21, 2026, 10&ndash;11 a.m.", blurb="Make incredible models using LEGO bricks. Ages 4 and up."),
+             "https://www.ahml.info/scheduling/reservation/2": _AHML_PAGE.format(when="Thursday, Dec. 31, 2026, 11 a.m.&ndash;noon", blurb="Dance into the new year a little early with music and bubbles."),
+             "https://www.ahml.info/scheduling/reservation/3": "<html>Page moved</html>"}
+    calls = []
+    fetch = lambda u: calls.append(u) or pages[u]  # noqa: E731
+    items = [{"title": "LEGO Club", "url": "https://www.ahml.info/scheduling/reservation/1", "date": None, "detail": ""},
+             {"title": "Not-Quite New Year's Dance Party", "url": "https://www.ahml.info/scheduling/reservation/2", "date": None, "detail": ""},
+             {"title": "Mystery", "url": "https://www.ahml.info/scheduling/reservation/3", "date": None, "detail": ""},
+             {"title": "Already dated", "url": "https://www.ahml.info/scheduling/reservation/4", "date": "2026-12-22", "detail": ""}]
+    kept = build_digest.date_from_event_pages(items, date(2026, 12, 19), fetch, budget=[10])
+    assert [k["title"] for k in kept] == ["LEGO Club", "Not-Quite New Year's Dance Party", "Already dated"]
+    assert kept[0]["date"] == "2026-12-21T10:00:00" and kept[1]["date"] == "2026-12-31T11:00:00"
+    assert kept[0]["detail"].startswith("Make incredible models")
+    assert len(calls) == 3  # the dated item's page isn't read
+    # The next day a found date is reused without a read; the page that gave none is tried again.
+    again = [{"title": "LEGO Club", "url": "https://www.ahml.info/scheduling/reservation/1", "date": None},
+             {"title": "Mystery", "url": "https://www.ahml.info/scheduling/reservation/3", "date": None}]
+    assert [k["title"] for k in build_digest.date_from_event_pages(again, date(2026, 12, 20), fetch, budget=[10])] == ["LEGO Club"]
+    assert calls[3:] == ["https://www.ahml.info/scheduling/reservation/3"]
+    # A spent budget reads nothing new.
+    monkeypatch.setattr(build_digest, "DATE_CHECKS", {})
+    assert build_digest.date_from_event_pages([dict(items[0], date=None)], date(2026, 12, 19), fetch, budget=[0]) == [] and len(calls) == 4
+
+
+def test_a_read_event_pages_source_lists_no_undated_cards(monkeypatch, tmp_path):
+    # ROADMAP.md item 699: what can't be dated isn't saved or listed; the preview says why.
+    monkeypatch.setattr(build_digest, "DATE_CHECKS", {})
+    monkeypatch.setattr(build_digest, "BUILD_EXCLUSIONS", [])
+    monkeypatch.setattr(build_digest, "_PAGE_READS_LEFT", [10])
+    monkeypatch.setattr(build_digest, "read_event_page", lambda url, today, fetch=None: {"checked": today.isoformat(), "start": "2099-01-05T10:00:00" if url.endswith("/1") else "", "blurb": ""})
+    monkeypatch.setitem(build_digest.FETCHERS, "html_events", lambda url, **kw: [
+        {"title": "Story Time", "url": "https://www.ahml.info/scheduling/reservation/1", "date": None, "detail": ""},
+        {"title": "Tween LitCrate Sign Up", "url": "https://www.ahml.info/scheduling/reservation/2", "date": None, "detail": ""}])
+    region_cfg = {"region": REGION, "sources": [{"name": "Library", "type": "html_events", "url": "https://www.ahml.info/attend/events",
+                                                 "section": "Library Events", "read_event_pages": True, "enabled": True}]}
+    blocks = build_digest.fetch_region_sections(region_cfg, last_good_dir=tmp_path, now=datetime(2026, 12, 19, 12, tzinfo=timezone.utc))
+    events = [e for b in blocks for e in b["events"]]
+    assert [e["title"] for e in events] == ["Story Time"] and all(e["date_iso"] for e in events)
+    saved = json.loads(next(tmp_path.glob("*.json")).read_text())
+    assert [i["title"] for i in saved["items"]] == ["Story Time"]
+    summary = build_digest.exclusion_summary()
+    assert summary["rows"][0]["title"] == "Tween LitCrate Sign Up" and summary["rows"][0]["label"].startswith("No date")
+
+
 def test_share_note_names_this_weeks_picks_and_promises_no_email_outside_it():
     # ROADMAP.md item 616.
     picks = {"Des Plaines": ["Des Plaines tree lighting", "the Rotary Santa Run", "Family Photos with Santa"], "Elk Grove Village": ["Winter Market"]}
