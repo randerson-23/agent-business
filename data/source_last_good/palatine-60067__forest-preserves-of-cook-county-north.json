@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T22:01:59+00:00",
+ "fetched_at": "2026-12-19T06:05:42+00:00",
  "items": [
   {
    "date": "20261219T150000",
@@ -165,17 +165,6 @@
    "url": "https://fpdcc.com/event/wildlife-connections/2027-01-05/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270106T090000",
-   "detail": "Fitness Hikes are for those looking to get some exercise outdoors. Fitness hikes will be faster paced with little to no stopping or interpretation. 1 mile. Led by University of Illinois Master Naturalist Roberta Jannsen. Ages 55 & up.",
-   "end_date": "20270106T090000",
-   "lat": 41.89585788,
-   "lon": -87.83089023,
-   "title": "Senior Fitness Walk",
-   "url": "https://fpdcc.com/event/fitness-hike-4/",
-   "venue_city": "",
-   "venue_name": "Thatcher Woods"
   },
   {
    "date": "20270106T093000",
@@ -657,6 +646,17 @@
    "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-16/",
    "venue_city": "Lemont",
    "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270116T100000",
+   "detail": "Help us work to make River Trail even better. Ages 10 & up. Children under 15 w/ adult.",
+   "end_date": "20270116T120000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Volunteer Workday",
+   "url": "https://fpdcc.com/event/volunteer-workday-4/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

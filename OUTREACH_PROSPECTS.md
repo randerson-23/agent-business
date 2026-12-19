@@ -174,7 +174,7 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 | Palm Court Restaurant | Arlington Heights | Murder Mystery Co. Dinner Theater Show at Palm Court Restaurant (2026-12-18) |
 | Peggy Kinnane's | Arlington Heights | Trivia Night at Peggy Kinnane's (2026-12-17) |
 | Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-18) |
-| Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-18) |
+| Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-19) |
 | At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Karoake Night at At Work Sports Bar (2026-12-18) |
 | Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17) |
 | Local Bar and Grille | Elk Grove Village | Hitmix Bingo at Local Bar and Grille (2026-12-16); Karaoke at Local Bar and Grille (2026-12-17) |

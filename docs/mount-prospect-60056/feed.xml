@@ -3,17 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Mount Prospect</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Mount Prospect, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 28 of 33 configured sources. 1 source is shown from its last update, up to 24 hours ago.</description>
-  <lastBuildDate>Fri, 18 Dec 2026 22:01:59 +0000</lastBuildDate>
-  <item>
-    <title>Mount Prospect: Teen Volunteering</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-teen-volunteering-2026-12-18</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-teen-volunteering-2026-12-18</guid>
-    <description>Friday, December 18 2026 5:00pm - 6:00pm 
- Give back to the community and earn volunteer hours at the same time. Official listing: https://mppl.libnet.info/event/14039788</description>
-    <pubDate>Fri, 18 Dec 2026 17:00:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/14039788">Mount Prospect Public Library — Events</source>
-  </item>
+  <description>Upcoming events in Mount Prospect, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 28 of 33 configured sources. 1 source is shown from its last update, up to 32 hours ago.</description>
+  <lastBuildDate>Sat, 19 Dec 2026 06:05:42 +0000</lastBuildDate>
   <item>
     <title>Mount Prospect: Holiday Hunt</title>
     <link>https://withintenmiles.com/mount-prospect-60056/#ev-holiday-hunt-2026-12-21</link>
@@ -447,6 +438,15 @@
  Learn how to create objects using Tinkercad, a digital-design computer software. Official listing: https://mppl.libnet.info/event/17092668</description>
     <pubDate>Thu, 14 Jan 2027 18:00:00 +0000</pubDate>
     <source url="https://mppl.libnet.info/event/17092668">Mount Prospect Public Library — Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Time, Truth, and Yesteryear With Caro Claire Burke</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-time-truth-and-yesteryear-with-caro-claire-burke-2027-01-14</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-time-truth-and-yesteryear-with-caro-claire-burke-2027-01-14</guid>
+    <description>Thursday, January 14 2027 6:00pm - 7:00pm 
+ Join us for a provocative and darkly humorous conversation with author Caro Claire Burke as we dive into the debut… Official listing: https://mppl.libnet.info/event/17788407</description>
+    <pubDate>Thu, 14 Jan 2027 18:00:00 +0000</pubDate>
+    <source url="https://mppl.libnet.info/event/17788407">Mount Prospect Public Library — Events</source>
   </item>
 </channel>
 </rss>
