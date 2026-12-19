@@ -879,9 +879,48 @@ def detect_source_regressions(health: dict) -> list[str]:
 
 
 SOURCE_ITEM_CAPS: dict[str, int] = {}  # item 480: per-source `max_items`, filled while fetching
+# Item 703: for a source that reached its cap, the days from today to its
+# latest kept dated item. A cap that only cuts a far-off tail is a warning.
+SOURCE_CAP_REACH: dict[str, int | None] = {}
+FAR_ITEM_DAYS = 180  # item 703: items further out are dropped before the cap, when the cap would bite
+TRUNCATION_NEAR_DAYS = 60  # item 703: a cap is an error only when it cuts inside this
+FEED_FETCH_HEADROOM = 3  # item 703: feeds are read past the cap so the date cut comes first
+FEED_TYPES_WITH_HEADROOM = {"rss", "ics"}
 
 
-def detect_truncated_sources(health: dict, cap: int = MAX_ITEMS_PER_SOURCE, caps: dict[str, int] | None = None) -> list[str]:
+def cap_by_date(items: list[dict], cap: int, today: date, far_days: int = FAR_ITEM_DAYS) -> tuple[list[dict], int, int | None]:
+    """ROADMAP.md item 703: Des Plaines' library feed reaches ~300 days out, so
+    its far-off tail filled the 500-item cap and failed every build. When a
+    fetch exceeds `cap`, items more than `far_days` out are dropped first, then
+    the earliest `cap` are kept (feed order otherwise). Returns (items, how
+    many far items were dropped, days to the latest kept dated item, or None
+    when the cap wasn't reached)."""
+    def day(it):
+        iso = parse_event_date_iso(it.get("date"))
+        try:
+            return date.fromisoformat(iso[:10]) if iso else None
+        except ValueError:
+            return None
+    if len(items) < cap:
+        return items, 0, None
+    days = [day(it) for it in items]
+    dropped = 0
+    if len(items) > cap:
+        limit = today + timedelta(days=far_days)
+        keep = [i for i, d in enumerate(days) if d is None or d <= limit]
+        dropped = len(items) - len(keep)
+        if len(keep) > cap:
+            keep = sorted(sorted(keep, key=lambda i: (days[i] is None, days[i] or date.max))[:cap])
+        items, days = [items[i] for i in keep], [days[i] for i in keep]
+    if len(items) < cap:
+        return items, dropped, None
+    dated = [d for d in days if d is not None]
+    return items, dropped, ((max(dated) - today).days if dated else None)
+
+
+
+def detect_truncated_sources(health: dict, cap: int = MAX_ITEMS_PER_SOURCE, caps: dict[str, int] | None = None,
+                             reach: dict[str, int | None] | None = None) -> list[str]:
     """Source keys whose last three counts all land exactly on
     MAX_ITEMS_PER_SOURCE - ROADMAP.md item 180 (forty-second research
     pass): a source pinned at exactly the cap three builds running is
@@ -895,6 +934,10 @@ def detect_truncated_sources(health: dict, cap: int = MAX_ITEMS_PER_SOURCE, caps
     for key, history in sorted(health.items()):
         own = (caps or {}).get(key, cap)  # a source with its own `max_items` is judged against that
         if len(history) >= 3 and history[-3:] == [own] * 3:
+            days = (reach or {}).get(key)
+            if days is not None and days >= TRUNCATION_NEAR_DAYS:  # item 703: only a far-off tail is cut
+                logger.warning("Source at its cap: %s keeps items %d days out; the cap cuts only beyond that.", key, days)
+                continue
             truncated.append(key)
     return truncated
 
@@ -1424,7 +1467,7 @@ def fetch_region_sections(
                 SOURCE_ITEM_CAPS[f"{region_id}:{source['name']}"] = item_cap
             raw_items = fetcher(
                 source["url"],
-                limit=item_cap,
+                limit=item_cap * (FEED_FETCH_HEADROOM if source["type"] in FEED_TYPES_WITH_HEADROOM else 1),  # item 703
                 keywords=source.get("keywords"),
                 detail_link_pattern=source.get("detail_link_pattern"),
                 failure_info=failure_info,
@@ -1443,6 +1486,10 @@ def fetch_region_sections(
             # scraper.
             transport_failed = raw_items is None
             raw_items = raw_items or []
+            raw_items, far_dropped, reach = cap_by_date(raw_items, item_cap, (copy_clock(now) if now else datetime.now(timezone.utc)).astimezone(LOCAL_TZ).date())  # item 703
+            if far_dropped:
+                logger.info("%s: %d item(s) more than %d days out dropped before the %d-item cap.", source["name"], far_dropped, FAR_ITEM_DAYS, item_cap)
+            SOURCE_CAP_REACH[f"{region_id}:{source['name']}"] = reach
             if source.get("read_event_pages") or source.get("require_dates"):  # items 699/700: an undated item is dated from its page, or left out
                 fetched = len(raw_items)
                 raw_items = keep_dated_items(raw_items, source["name"], region_name, now, read=bool(source.get("read_event_pages")))
@@ -12717,7 +12764,7 @@ def main() -> None:
     # races within 60 days, empty all winter) is never a regression for reaching 0.
     may_be_empty = {f"{c['region']['id']}:{src['name']}" for c in regions for src in c.get("sources") or [] if src.get("may_be_empty")}
     regressions = [k for k in detect_source_regressions(source_health) if k not in may_be_empty]
-    truncated = detect_truncated_sources(source_health, caps=SOURCE_ITEM_CAPS)
+    truncated = detect_truncated_sources(source_health, caps=SOURCE_ITEM_CAPS, reach=SOURCE_CAP_REACH)
     newly_broken = [k for k in detect_newly_broken_sources(source_health) if k not in may_be_empty]
     if regressions or truncated or newly_broken:
         # Deliberately fails the build *after* every other file above is

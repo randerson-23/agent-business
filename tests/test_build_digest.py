@@ -9752,3 +9752,36 @@ def test_a_folded_town_stays_in_the_break_issue_header(monkeypatch):
     assert "plus what&#39;s open in Mount Prospect" in html or "plus what's open in Mount Prospect" in html
     weekly = build_digest.render_combined_email_digest(secs, "Sep 18–20", ORDINARY_WEEK)
     assert "plus what" not in weekly and 'href="#town-' not in weekly
+
+
+def test_a_far_off_tail_is_cut_before_the_cap_and_never_fails_the_build():
+    # ROADMAP.md item 703: Des Plaines' feed reaches ~300 days out; 600 items over a year.
+    today = date(2026, 12, 19)
+    items = [{"title": f"E{i}", "date": (today + timedelta(days=i * 365 // 600)).isoformat()} for i in range(600)]
+    kept, dropped, reach = build_digest.cap_by_date(items, 500, today)
+    assert all(date.fromisoformat(k["date"]) <= today + timedelta(days=180) for k in kept)
+    assert dropped == 600 - len(kept) and len(kept) < 500 and reach is None
+    health = {"r:Library": [len(kept)] * 3}
+    assert build_digest.detect_truncated_sources(health, reach={"r:Library": reach}) == []
+
+
+def test_a_cap_cutting_near_items_still_fails_the_build():
+    # ROADMAP.md item 703: 500 items whose latest is 30 days out: readers lose real events.
+    today = date(2026, 12, 19)
+    items = [{"title": f"E{i}", "date": (today + timedelta(days=i * 30 // 700)).isoformat()} for i in range(700)]
+    kept, dropped, reach = build_digest.cap_by_date(items, 500, today)
+    assert len(kept) == 500 and dropped == 0 and reach is not None and reach < 60
+    assert build_digest.detect_truncated_sources({"r:Library": [500] * 3}, reach={"r:Library": reach}) == ["r:Library"]
+    # Pinned at the cap but reaching 90 days out: a warning only.
+    assert build_digest.detect_truncated_sources({"r:Library": [500] * 3}, reach={"r:Library": 90}) == []
+    # Unknown reach (an older history) still fails, as before.
+    assert build_digest.detect_truncated_sources({"r:Library": [500] * 3}) == ["r:Library"]
+
+
+def test_cap_keeps_the_nearest_items_in_feed_order():
+    # ROADMAP.md item 703: over the cap after the cut, the earliest dated items stay.
+    today = date(2026, 12, 19)
+    items = [{"title": "late", "date": "2027-03-01"}, {"title": "soon", "date": "2026-12-20"},
+             {"title": "mid", "date": "2027-01-10"}, {"title": "far", "date": "2027-12-01"}]
+    kept, dropped, reach = build_digest.cap_by_date(items, 2, today)
+    assert [k["title"] for k in kept] == ["soon", "mid"] and dropped == 1 and reach == 22
