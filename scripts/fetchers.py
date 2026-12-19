@@ -745,6 +745,29 @@ _DATA_DATE_ATTR = re.compile(r'data-date="(\d{4}-\d{2}-\d{2})"')
 _ARIA_LABEL_DATE = re.compile(r'aria-label="Scheduled events, [A-Za-z]+, ([A-Za-z]+ \d{1,2}, \d{4})"')
 
 
+# ROADMAP.md item 700 follow-up (probe 2026-12-19): Palatine library's
+# LibraryCalendar listing puts each event's start in the link tag itself, just
+# before its href: aria-label="View more about &quot;...&quot; on Saturday,
+# December 19, 2026 @ 9:00am - Rand Road Branch". Read only from the same tag.
+_LC_LINK_WHEN = re.compile(r"\bon [A-Za-z]+, ([A-Za-z]+ \d{1,2}, \d{4}) @ (\d{1,2}):(\d{2})\s*([ap])m\b", re.IGNORECASE)
+
+
+def _same_tag_start(preceding: str) -> str | None:
+    tag = preceding[preceding.rfind("<") + 1:]
+    found = _LC_LINK_WHEN.findall(tag)
+    if not found:
+        return None
+    day, h, mi, ap = found[-1]
+    try:
+        d = datetime.strptime(day, "%B %d, %Y")
+    except ValueError:
+        return None
+    hour = int(h) % 12 + (12 if ap.lower() == "p" else 0)
+    if not (0 <= hour < 24 and 0 <= int(mi) < 60):
+        return None
+    return d.replace(hour=hour, minute=int(mi)).isoformat(timespec="seconds")
+
+
 def _nearby_date_hint(html: str, href: str, window: int = 800) -> str | None:
     """Best-effort: find a date signal shortly before a link's href in the
     raw HTML, trying known calendar-grid patterns in order of confidence.
@@ -763,7 +786,9 @@ def _nearby_date_hint(html: str, href: str, window: int = 800) -> str | None:
     if data_date_matches:
         return data_date_matches[-1]
     aria_matches = _ARIA_LABEL_DATE.findall(preceding)
-    return aria_matches[-1] if aria_matches else None
+    if aria_matches:
+        return aria_matches[-1]
+    return _same_tag_start(preceding)  # item 700 follow-up
 
 
 def _resolve_url(base_url: str, href: str) -> str:
