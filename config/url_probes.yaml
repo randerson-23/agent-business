@@ -584,27 +584,8 @@ probes:
     patterns:
       - '(?i)winter break[^<]{0,80}'
       - '(?i)spring break[^<]{0,80}'
-  # Item 700 (2026-12-19): Palatine library's LibraryCalendar listing. Its /event/<slug>-<id>
-  # links carry no data-date or aria-label date nearby, so every item reached the site undated.
-  # Where does the listing keep each event's date, and does a detail page carry a machine date?
-  - url: https://www.palatinelibrary.org/events/upcoming
-    item: 700
-    purpose: Palatine library events listing - the markup around each /event/ link's date and time
-    patterns:
-      - '(?i)href="[^"]{0,40}/event/[a-z0-9-]{1,100}-\d+"[^<]{0,80}'
-      - '(?i)class="[^"]{0,80}(?:date|time)[^"]{0,40}"[^>]{0,120}>[^<]{0,80}'
-      - '(?i)datetime="[^"]{1,40}"'
-      - '(?i)data-(?:date|start)[a-z-]{0,20}="[^"]{1,40}"'
-      - '"startDate"\s*:\s*"[^"]{1,40}"'
-    follow: '/event/[a-z0-9-]+-\d+'
-  # Item 702 (2026-12-19): the Downtown Merchants' family New Year's party (seasonal_candidates.yaml,
-  # item 669). The Daily Herald's 2025 listing points to this page on the association's own domain.
-  # A 2026 date in the page text fills `confirmed:` (item 554); otherwise the candidate stays unconfirmed.
-  - url: https://mpdowntown.com/new-years-eve-eve
-    item: 702
-    purpose: Mount Prospect Downtown Merchants New Year's Eve-Eve - server-rendered, and a 2026 date?
-    patterns:
-      - '(?i)[^<]{0,80}2026[^<]{0,80}'
-      - '(?i)[^<]{0,80}Dec(?:ember)?\.? 30[^<]{0,80}'
-      - '(?i)[^<]{0,80}Wednesday[^<]{0,80}'
-      - '(?i)[^<]{0,80}tickets?[^<]{0,80}'
+  # Round 2026-12-19 (items 700, 702) answered and removed: Palatine library's LibraryCalendar
+  # listing names each event's start in its link's aria-label ("on Saturday, December 19, 2026 @
+  # 9:00am - Rand Road Branch"), now read by fetchers._same_tag_start; mpdowntown.com/new-years-eve-eve
+  # answered 200 with a 12 KB "One moment, please..." loader (a bot-check page, no event text), so
+  # the Downtown Merchants' party stays unconfirmed.

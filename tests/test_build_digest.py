@@ -9785,3 +9785,17 @@ def test_cap_keeps_the_nearest_items_in_feed_order():
              {"title": "mid", "date": "2027-01-10"}, {"title": "far", "date": "2027-12-01"}]
     kept, dropped, reach = build_digest.cap_by_date(items, 2, today)
     assert [k["title"] for k in kept] == ["soon", "mid"] and dropped == 1 and reach == 22
+
+
+def test_palatine_librarycalendar_link_carries_its_own_start(monkeypatch, tmp_path):
+    # ROADMAP.md item 700 follow-up: the probe's markup; the date sits in the link tag before its href.
+    page = (_PALATINE_MENU
+            + '<h3 class="lc-event__title"><a aria-label="View more about &quot;Winter Break Brain Busters&quot; on Saturday, December 19, 2099 @ 9:00am - Rand Road Branch" '
+              'href="/event/winter-break-brain-busters-245262" title="View more about this event" class="lc-event__link"> Winter Break Brain Busters </a></h3>'
+            + '<h3 class="lc-event__title"><a aria-label="View more about &quot;New Parent Meetup&quot; on Monday, December 21, 2099 @ 1:30pm - Story Room B @ Main Library" '
+              'href="/event/new-parent-meetup-245429" title="View more about this event" class="lc-event__link"> New Parent Meetup </a></h3>'
+            + '<h3><a href="/event/no-date-here-1">No Date Here</a></h3>')
+    blocks, details = _palatine_blocks(monkeypatch, page, tmp_path)
+    events = [e for b in blocks for e in b["events"]]
+    assert [(e["title"], e["date_iso"]) for e in events] == [("Winter Break Brain Busters", "2099-12-19T09:00:00"), ("New Parent Meetup", "2099-12-21T13:30:00")]
+    assert not details

@@ -91,7 +91,8 @@ candidates:
     category: nye
     # Item 702 (2026-12-19): the association's own domain, already a configured source
     # (mount-prospect-60056.yaml); the Daily Herald's 2025 listing pointed readers to
-    # mpdowntown.com/new-years-eve-eve, probed in config/url_probes.yaml for a 2026 date.
+    # mpdowntown.com/new-years-eve-eve. Probed 2026-12-19: a bot-check loader page with no
+    # event text, so no 2026 date can be read; stays unconfirmed (never guessed).
     organiser_url: "https://mpdowntown.com/"
     found_in: "https://www.dailyherald.com/20251222/entertainment/things-to-do-dec-26-to-jan-1-trans-siberian-orchestra-holiday-concerts-new-years-eve-events-an/"
     warm_reason: business_association

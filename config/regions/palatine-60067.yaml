@@ -180,8 +180,8 @@ sources:
     # no detail_link_pattern the keyword fallback had been listing the site menu since
     # late November ("Books, Movies, More", "Storytimes"...), none of it dated. Only
     # event detail links count now, and an undated item is never listed: a listing that
-    # yields no dated event is recorded as a failed source (config/url_probes.yaml,
-    # item 700, asks where the listing keeps its dates).
+    # yields no dated event is recorded as a failed source. The probe (2026-12-19) found
+    # each event's start in its link's aria-label, which fetchers.py now reads.
     detail_link_pattern: "/event/[a-z0-9-]+-\\d+(?:$|[?#])"
     require_dates: true
     keywords: ["event", "class", "program", "story", "camp", "concert", "workshop", "book"]
