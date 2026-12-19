@@ -175,6 +175,15 @@ sources:
     # page itself on that evidence, still no detail_link_pattern until a
     # real per-event URL shape is confirmed.
     url: "https://www.palatinelibrary.org/events/upcoming"
+    # ROADMAP.md item 700 (2026-12-19): the platform is LibraryMarket's LibraryCalendar
+    # (/events/upcoming, program_types[N] filters, /event/<slug>-<id> detail pages). With
+    # no detail_link_pattern the keyword fallback had been listing the site menu since
+    # late November ("Books, Movies, More", "Storytimes"...), none of it dated. Only
+    # event detail links count now, and an undated item is never listed: a listing that
+    # yields no dated event is recorded as a failed source (config/url_probes.yaml,
+    # item 700, asks where the listing keeps its dates).
+    detail_link_pattern: "/event/[a-z0-9-]+-\\d+(?:$|[?#])"
+    require_dates: true
     keywords: ["event", "class", "program", "story", "camp", "concert", "workshop", "book"]
     # ROADMAP.md item 471 (2026-11-08): 12 events from the first page against 238-412 for the other
     # libraries; the listing paginates (?page=N). Its export paths answered 403 to the probe workflow.

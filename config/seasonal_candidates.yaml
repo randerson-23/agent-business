@@ -89,7 +89,10 @@ candidates:
     organiser: "Mount Prospect Downtown Merchants Association"
     town: mount-prospect-60056
     category: nye
-    organiser_url: null  # the association's own site is not confirmed yet; never guessed
+    # Item 702 (2026-12-19): the association's own domain, already a configured source
+    # (mount-prospect-60056.yaml); the Daily Herald's 2025 listing pointed readers to
+    # mpdowntown.com/new-years-eve-eve, probed in config/url_probes.yaml for a 2026 date.
+    organiser_url: "https://mpdowntown.com/"
     found_in: "https://www.dailyherald.com/20251222/entertainment/things-to-do-dec-26-to-jan-1-trans-siberian-orchestra-holiday-concerts-new-years-eve-events-an/"
     warm_reason: business_association
     confirmed: null

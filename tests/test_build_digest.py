@@ -9029,6 +9029,52 @@ def test_a_read_event_pages_source_lists_no_undated_cards(monkeypatch, tmp_path)
     assert summary["rows"][0]["title"] == "Tween LitCrate Sign Up" and summary["rows"][0]["label"].startswith("No date")
 
 
+def _palatine_library_source():
+    cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "palatine-60067.yaml")
+    return next(dict(s) for s in cfg["sources"] if s["name"] == "Palatine Public Library District — Events")
+
+
+_PALATINE_MENU = ''.join(f'<a href="{h}">{t}</a>' for h, t in [
+    ("/books-movies-more", "Books, Movies, More"), ("/books-movies-more/ebooks-downloads", "eBooks and Downloads"),
+    ("/workshop", "The Workshop"), ("/events/upcoming?program_types%5B66%5D=66", "Classes and Workshops"),
+    ("/events/upcoming?program_types%5B65%5D=65", "Storytimes")])
+
+
+def _palatine_blocks(monkeypatch, page, tmp_path):
+    import fetchers
+
+    class Resp:
+        text = page
+        url = "https://www.palatinelibrary.org/events/upcoming"
+    monkeypatch.setattr(fetchers, "_get", lambda url, **k: Resp())
+    monkeypatch.setattr(build_digest, "BUILD_EXCLUSIONS", [])
+    details: dict = {}
+    region_cfg = {"region": REGION, "sources": [_palatine_library_source()]}
+    blocks = build_digest.fetch_region_sections(region_cfg, health={}, transport_failure_details=details,
+                                                last_good_dir=tmp_path, now=datetime(2026, 12, 19, 12, tzinfo=timezone.utc))
+    return blocks, details
+
+
+def test_palatine_library_lists_events_not_its_menu(monkeypatch, tmp_path):
+    # ROADMAP.md item 700: five menu links and two real events -> only the two events.
+    page = (_PALATINE_MENU
+            + '<td data-date="2099-01-09"><a href="/event/bilingual-japanese-storytime-244059">Bilingual Japanese Storytime</a></td>'
+            + '<td data-date="2099-01-10"><a href="/event/yts-program-234603">Winter Reading Concert with Jim Gill</a></td>')
+    blocks, details = _palatine_blocks(monkeypatch, page, tmp_path)
+    assert [e["title"] for b in blocks for e in b["events"]] == ["Bilingual Japanese Storytime", "Winter Reading Concert with Jim Gill"]
+    assert not details
+
+
+def test_palatine_library_with_only_menu_links_is_a_failed_source(monkeypatch, tmp_path):
+    # ROADMAP.md item 700: no dated event is a failure the watchdog sees, not N healthy items.
+    page = _PALATINE_MENU + '<a href="/event/yts-program-234603">Winter Reading Concert with Jim Gill</a>'
+    blocks, details = _palatine_blocks(monkeypatch, page, tmp_path)
+    assert [e for b in blocks for e in b["events"]] == []
+    assert any(v.get("exception_class") == "NoDatedItems" for v in details.values())
+    rules = {r["rule"] for r in build_digest.BUILD_EXCLUSIONS}
+    assert {"no_date", "source_failed"} <= rules and not list(tmp_path.glob("*.json"))
+
+
 def test_share_note_names_this_weeks_picks_and_promises_no_email_outside_it():
     # ROADMAP.md item 616.
     picks = {"Des Plaines": ["Des Plaines tree lighting", "the Rotary Santa Run", "Family Photos with Santa"], "Elk Grove Village": ["Winter Market"]}

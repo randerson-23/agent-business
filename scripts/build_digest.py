@@ -1373,9 +1373,9 @@ def event_location_text(event: dict) -> str:
 
 
 def keep_dated_items(raw_items: list[dict], source_name: str, region_name: str, now: datetime | None, *, read: bool = True) -> list[dict]:
-    """ROADMAP.md item 699: a `read_event_pages` source's items, dated from
-    their own pages where the listing gave none (with `read` False, from pages
-    already cached: the source just failed); the rest go to the preview's
+    """ROADMAP.md item 699: a `read_event_pages` (or item 700's `require_dates`)
+    source's items, dated from their own pages where the listing gave none
+    (with `read` False, only from pages already cached); the rest go to the preview's
     left-out appendix as "no date" and are neither saved nor listed."""
     if not raw_items:
         return raw_items
@@ -1443,8 +1443,13 @@ def fetch_region_sections(
             # scraper.
             transport_failed = raw_items is None
             raw_items = raw_items or []
-            if source.get("read_event_pages"):  # item 699: an undated item is dated from its page, or left out
-                raw_items = keep_dated_items(raw_items, source["name"], region_name, now)
+            if source.get("read_event_pages") or source.get("require_dates"):  # items 699/700: an undated item is dated from its page, or left out
+                fetched = len(raw_items)
+                raw_items = keep_dated_items(raw_items, source["name"], region_name, now, read=bool(source.get("read_event_pages")))
+                if fetched and not raw_items and not transport_failed:  # item 700: nothing listable is a failure, not N healthy items
+                    transport_failed = True
+                    failure_info.update(exception_class="NoDatedItems", status_code=None)
+                    logger.warning("%s: none of its %d item(s) has a date; recorded as failed.", source["name"], fetched)
             if last_good_dir is not None and now is not None:
                 if not transport_failed:
                     try:
@@ -1453,11 +1458,12 @@ def fetch_region_sections(
                         logger.warning("Could not save last-good copy for %s: %s", source["name"], exc)
                 else:
                     saved = load_last_good(last_good_dir, region_id, source["name"], copy_clock(now))  # item 682: real time, even in a preview
+                    if saved is not None and (source.get("read_event_pages") or source.get("require_dates")):  # item 699: an older copy's undated items too
+                        saved = (keep_dated_items(saved[0], source["name"], region_name, now, read=False), saved[1])
+                        saved = saved if saved[0] else None
                     note_exclusion("source_copy" if saved is not None else "source_failed", source["name"], region_name, source["name"])  # item 683
                     if saved is not None:
                         raw_items, age = saved
-                        if source.get("read_event_pages"):  # item 699: an older copy's undated items too
-                            raw_items = keep_dated_items(raw_items, source["name"], region_name, now, read=False)
                         logger.warning(
                             "%s failed; using its last good copy from %.1f hours ago (%d item(s))",
                             source["name"], age.total_seconds() / 3600, len(raw_items),
