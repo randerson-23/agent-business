@@ -1,137 +1,365 @@
 {
- "fetched_at": "2026-12-19T06:05:42+00:00",
+ "fetched_at": "2026-12-19T14:11:06+00:00",
  "items": [
   {
-   "date": null,
+   "date": "2026-12-19T09:00:00",
    "detail": "",
-   "title": "Books, Movies, More",
-   "url": "https://www.palatinelibrary.org/books-movies-more"
+   "title": "Winter Break Brain Busters",
+   "url": "https://www.palatinelibrary.org/event/winter-break-brain-busters-245262"
   },
   {
-   "date": null,
+   "date": "2026-12-19T10:00:00",
    "detail": "",
-   "title": "eBooks and Downloads",
-   "url": "https://www.palatinelibrary.org/books-movies-more/ebooks-downloads"
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-206944"
   },
   {
-   "date": null,
+   "date": "2026-12-19T10:00:00",
    "detail": "",
-   "title": "The Workshop",
-   "url": "https://www.palatinelibrary.org/workshop"
+   "title": "New Parent Meetup",
+   "url": "https://www.palatinelibrary.org/event/new-parent-meetup-245429"
   },
   {
-   "date": null,
-   "detail": "",
-   "title": "Classes and Workshops",
-   "url": "https://www.palatinelibrary.org/events/upcoming?program_types%5B66%5D=66"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "Storytimes",
-   "url": "https://www.palatinelibrary.org/events/upcoming?program_types%5B65%5D=65"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "1000 Books Before Kindergarten",
-   "url": "https://www.palatinelibrary.org/1000books"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "Library History",
-   "url": "https://www.palatinelibrary.org/about/history-library"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "Upcoming Events",
-   "url": "https://www.palatinelibrary.org/events/upcoming"
-  },
-  {
-   "date": null,
+   "date": "2026-12-19T11:00:00",
    "detail": "",
    "title": "Bilingual Japanese Storytime",
    "url": "https://www.palatinelibrary.org/event/bilingual-japanese-storytime-244059"
   },
   {
-   "date": null,
+   "date": "2026-12-19T15:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-207123"
+  },
+  {
+   "date": "2026-12-21T09:00:00",
+   "detail": "",
+   "title": "Teen Craft Kit: Llama Snowflakes",
+   "url": "https://www.palatinelibrary.org/event/teen-craft-kit-llama-snowflakes-238419"
+  },
+  {
+   "date": "2026-12-21T10:00:00",
    "detail": "",
    "title": "Winter Reading Concert with Jim Gill",
    "url": "https://www.palatinelibrary.org/event/yts-program-234603"
   },
   {
-   "date": null,
+   "date": "2026-12-21T13:00:00",
+   "detail": "",
+   "title": "Laser Cut Ornament Sessions",
+   "url": "https://www.palatinelibrary.org/event/laser-cut-ornament-sessions-242810"
+  },
+  {
+   "date": "2026-12-21T13:30:00",
+   "detail": "",
+   "title": "Winter Escape / Escape de Invierno",
+   "url": "https://www.palatinelibrary.org/event/winter-escape-244999"
+  },
+  {
+   "date": "2026-12-22T10:00:00",
+   "detail": "",
+   "title": "The Floor is Lava",
+   "url": "https://www.palatinelibrary.org/event/floor-lava-236246"
+  },
+  {
+   "date": "2026-12-22T10:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-206945"
+  },
+  {
+   "date": "2026-12-22T10:30:00",
+   "detail": "",
+   "title": "The Floor is Lava",
+   "url": "https://www.palatinelibrary.org/event/floor-lava-244997"
+  },
+  {
+   "date": "2026-12-22T11:00:00",
+   "detail": "",
+   "title": "Tech Assistance Drop-In",
+   "url": "https://www.palatinelibrary.org/event/tech-assistance-drop-239050"
+  },
+  {
+   "date": "2026-12-22T13:00:00",
+   "detail": "",
+   "title": "Wizard Winter Wonderland",
+   "url": "https://www.palatinelibrary.org/event/wizard-winter-wonderland-245260"
+  },
+  {
+   "date": "2026-12-22T14:00:00",
+   "detail": "",
+   "title": "The Floor is Lava",
+   "url": "https://www.palatinelibrary.org/event/floor-lava-236247"
+  },
+  {
+   "date": "2026-12-22T14:30:00",
+   "detail": "",
+   "title": "The Floor is Lava",
+   "url": "https://www.palatinelibrary.org/event/floor-lava-244996"
+  },
+  {
+   "date": "2026-12-22T15:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-207124"
+  },
+  {
+   "date": "2026-12-23T14:00:00",
+   "detail": "",
+   "title": "Harry Potter Party",
+   "url": "https://www.palatinelibrary.org/event/harry-potter-event-236797"
+  },
+  {
+   "date": "2026-12-23T18:30:00",
+   "detail": "",
+   "title": "Stitch ‘N Sew",
+   "url": "https://www.palatinelibrary.org/event/stitch-n-sew-239886"
+  },
+  {
+   "date": "2026-12-24T00:00:00",
+   "detail": "",
+   "title": "Christmas Eve",
+   "url": "https://www.palatinelibrary.org/event/christmas-eve-228023"
+  },
+  {
+   "date": "2026-12-25T00:00:00",
+   "detail": "",
+   "title": "Christmas Day",
+   "url": "https://www.palatinelibrary.org/event/christmas-day-228024"
+  },
+  {
+   "date": "2026-12-26T00:00:00",
+   "detail": "",
+   "title": "Crafty Kids",
+   "url": "https://www.palatinelibrary.org/event/crafty-kits-239261"
+  },
+  {
+   "date": "2026-12-26T10:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-206946"
+  },
+  {
+   "date": "2026-12-26T15:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-207125"
+  },
+  {
+   "date": "2026-12-28T11:00:00",
+   "detail": "",
+   "title": "Referral Services Drop-In Hours-Rand Rd",
+   "url": "https://www.palatinelibrary.org/event/referral-services-drop-hours-rand-rd-222443"
+  },
+  {
+   "date": "2026-12-28T13:00:00",
+   "detail": "",
+   "title": "Let's Play S'more Bingo!",
+   "url": "https://www.palatinelibrary.org/event/lets-play-smore-bingo-238530"
+  },
+  {
+   "date": "2026-12-28T15:00:00",
+   "detail": "",
+   "title": "Branching Out: Calling All Crafty Teens!",
+   "url": "https://www.palatinelibrary.org/event/branching-out-calling-all-crafty-teens-245016"
+  },
+  {
+   "date": "2026-12-29T10:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-206947"
+  },
+  {
+   "date": "2026-12-29T15:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-207126"
+  },
+  {
+   "date": "2026-12-30T13:00:00",
+   "detail": "",
+   "title": "Referral Services Drop-In Hours-North Hoffman",
+   "url": "https://www.palatinelibrary.org/event/referral-services-drop-hours-154629"
+  },
+  {
+   "date": "2026-12-31T10:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-206948"
+  },
+  {
+   "date": "2026-12-31T11:30:00",
+   "detail": "",
+   "title": "Noon Year's Eve Party",
+   "url": "https://www.palatinelibrary.org/event/noon-years-eve-party-235524"
+  },
+  {
+   "date": "2026-12-31T15:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-207127"
+  },
+  {
+   "date": "2026-12-31T17:00:00",
+   "detail": "",
+   "title": "New Year's Eve",
+   "url": "https://www.palatinelibrary.org/event/new-years-eve-228025"
+  },
+  {
+   "date": "2027-01-01T00:00:00",
+   "detail": "",
+   "title": "New Year's Day",
+   "url": "https://www.palatinelibrary.org/event/new-years-day-228026"
+  },
+  {
+   "date": "2027-01-02T00:00:00",
+   "detail": "",
+   "title": "Crafty Kids",
+   "url": "https://www.palatinelibrary.org/event/copy-crafty-kids-247291"
+  },
+  {
+   "date": "2027-01-02T00:00:00",
+   "detail": "",
+   "title": "Donate to the Community Toy Closet - through 1/10",
+   "url": "https://www.palatinelibrary.org/event/donate-community-toy-closet-through-110-238931"
+  },
+  {
+   "date": "2027-01-02T00:00:00",
+   "detail": "",
+   "title": "Monthly Scavenger Hunt - Winter Fun Hunt",
+   "url": "https://www.palatinelibrary.org/event/monthly-scavenger-hunt-winter-fun-hunt-245325"
+  },
+  {
+   "date": "2027-01-02T10:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-247816"
+  },
+  {
+   "date": "2027-01-02T15:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-247972"
+  },
+  {
+   "date": "2027-01-04T10:00:00",
    "detail": "",
    "title": "Toddler Storytime",
    "url": "https://www.palatinelibrary.org/event/toddler-storytime-241017"
   },
   {
-   "date": null,
+   "date": "2027-01-05T10:00:00",
    "detail": "",
    "title": "Preschool Storytime",
    "url": "https://www.palatinelibrary.org/event/preschool-storytime-240995"
   },
   {
-   "date": null,
+   "date": "2027-01-05T10:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-247817"
+  },
+  {
+   "date": "2027-01-05T11:00:00",
+   "detail": "",
+   "title": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
+   "url": "https://www.palatinelibrary.org/event/cricut-activity-winter-candles-actividad-con-cricut-vela-de-invierno-244767"
+  },
+  {
+   "date": "2027-01-05T11:45:00",
+   "detail": "",
+   "title": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
+   "url": "https://www.palatinelibrary.org/event/cricut-activity-winter-candles-actividad-con-cricut-vela-de-invierno-244768"
+  },
+  {
+   "date": "2027-01-05T12:30:00",
+   "detail": "",
+   "title": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
+   "url": "https://www.palatinelibrary.org/event/copy-cricut-activity-winter-candles-actividad-con-cricut-vela-de-invierno-244769"
+  },
+  {
+   "date": "2027-01-05T15:00:00",
+   "detail": "",
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-247973"
+  },
+  {
+   "date": "2027-01-05T18:00:00",
+   "detail": "",
+   "title": "Interview Clinic",
+   "url": "https://www.palatinelibrary.org/event/interview-clinic-240658"
+  },
+  {
+   "date": "2027-01-05T18:30:00",
+   "detail": "",
+   "title": "ESL Conversation Club-Virtual",
+   "url": "https://www.palatinelibrary.org/event/esl-conversation-club-virtual-224283"
+  },
+  {
+   "date": "2027-01-06T10:00:00",
    "detail": "",
    "title": "Toddler Storytime",
    "url": "https://www.palatinelibrary.org/event/toddler-storytime-241018"
   },
   {
-   "date": null,
+   "date": "2027-01-06T11:00:00",
+   "detail": "",
+   "title": "Chair Yoga",
+   "url": "https://www.palatinelibrary.org/event/chair-yoga-233536"
+  },
+  {
+   "date": "2027-01-06T13:00:00",
+   "detail": "",
+   "title": "Referral Services Drop-In Hours-North Hoffman",
+   "url": "https://www.palatinelibrary.org/event/referral-services-drop-hours-154630"
+  },
+  {
+   "date": "2027-01-06T15:00:00",
+   "detail": "",
+   "title": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
+   "url": "https://www.palatinelibrary.org/event/cricut-activity-winter-candles-actividad-con-cricut-vela-de-invierno-244776"
+  },
+  {
+   "date": "2027-01-06T15:45:00",
+   "detail": "",
+   "title": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
+   "url": "https://www.palatinelibrary.org/event/cricut-activity-winter-candles-actividad-con-cricut-vela-de-invierno-244777"
+  },
+  {
+   "date": "2027-01-06T16:00:00",
+   "detail": "",
+   "title": "STEAM Playground: Slope Sleds",
+   "url": "https://www.palatinelibrary.org/event/steam-playground-slope-sleds-239118"
+  },
+  {
+   "date": "2027-01-06T16:30:00",
+   "detail": "",
+   "title": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
+   "url": "https://www.palatinelibrary.org/event/cricut-activity-winter-candles-actividad-con-cricut-vela-de-invierno-244778"
+  },
+  {
+   "date": "2027-01-07T10:00:00",
    "detail": "",
    "title": "Baby Storytime",
    "url": "https://www.palatinelibrary.org/event/baby-storytime-241006"
   },
   {
-   "date": null,
+   "date": "2027-01-07T10:00:00",
    "detail": "",
-   "title": "Toddler Storytime",
-   "url": "https://www.palatinelibrary.org/event/toddler-storytime-241019"
+   "title": "Curbside Pickup",
+   "url": "https://www.palatinelibrary.org/event/curbside-pickup-247818"
   },
   {
-   "date": null,
+   "date": "2027-01-07T10:00:00",
    "detail": "",
-   "title": "Resin Bookmarks",
-   "url": "https://www.palatinelibrary.org/event/resin-bookmarks-242837"
+   "title": "Crafty Kids/Manualidades Para Niños - Rand Road",
+   "url": "https://www.palatinelibrary.org/event/crafty-kidsmanualidades-para-ninos-rand-road-247219"
   },
   {
-   "date": null,
+   "date": "2027-01-07T11:00:00",
    "detail": "",
-   "title": "80's Babies Singalong",
-   "url": "https://www.palatinelibrary.org/event/80s-babies-singalong-236251"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "80's Babies Singalong",
-   "url": "https://www.palatinelibrary.org/event/80s-babies-singalong-236252"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "Baby Storytime",
-   "url": "https://www.palatinelibrary.org/event/baby-storytime-241007"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "North Hoffman Book Discussion",
-   "url": "https://www.palatinelibrary.org/event/north-hoffman-book-discussion-245318"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "Toddler Storytime",
-   "url": "https://www.palatinelibrary.org/event/toddler-storytime-241022"
-  },
-  {
-   "date": null,
-   "detail": "",
-   "title": "Preschool Storytime",
-   "url": "https://www.palatinelibrary.org/event/preschool-storytime-240998"
+   "title": "Crafty Kids- North Hoffman",
+   "url": "https://www.palatinelibrary.org/event/crafty-kids-north-hoffman-247283"
   }
  ],
  "source": "Palatine Public Library District — Events"

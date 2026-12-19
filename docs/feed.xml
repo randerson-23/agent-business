@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 44 of 51 configured sources.</description>
-  <lastBuildDate>Sat, 19 Dec 2026 14:01:51 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 51 configured sources. 4 sources are shown from their last update, up to 2 hours ago.</description>
+  <lastBuildDate>Sat, 19 Dec 2026 14:11:06 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Brunch with Santa</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-brunch-with-santa-2026-12-19</link>
@@ -170,6 +170,14 @@
     <source url="https://www.palatine.il.us/217/Farmers-Market">Palatine</source>
   </item>
   <item>
+    <title>Palatine: Winter Break Brain Busters</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-winter-break-brain-busters-2026-12-19</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winter-break-brain-busters-2026-12-19</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/winter-break-brain-busters-245262</description>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/winter-break-brain-busters-245262">Palatine Public Library District — Events</source>
+  </item>
+  <item>
     <title>Elk Grove Village: Fun Factory Saturday</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-fun-factory-saturday-2026-12-19</link>
     <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-fun-factory-saturday-2026-12-19</guid>
@@ -177,6 +185,30 @@
  Drop by the library to make a simple craft on your own or with the help of a parent/caregiver. The craft will be… Official listing: https://egvpl.libnet.info/event/15584331</description>
     <pubDate>Sat, 19 Dec 2026 09:30:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/15584331">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Palatine: Curbside Pickup</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-19</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-19</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/curbside-pickup-206944</description>
+    <pubDate>Sat, 19 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/curbside-pickup-206944">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: New Parent Meetup</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-new-parent-meetup-2026-12-19</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-new-parent-meetup-2026-12-19</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/new-parent-meetup-245429</description>
+    <pubDate>Sat, 19 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/new-parent-meetup-245429">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Bilingual Japanese Storytime</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-bilingual-japanese-storytime-2026-12-19</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-bilingual-japanese-storytime-2026-12-19</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/bilingual-japanese-storytime-244059</description>
+    <pubDate>Sat, 19 Dec 2026 11:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/bilingual-japanese-storytime-244059">Palatine Public Library District — Events</source>
   </item>
   <item>
     <title>Wheeling: Super Saturday: Magician Bill Cook</title>
@@ -341,6 +373,14 @@
     <source url="https://egvpl.libnet.info/event/17731411">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
+    <title>Palatine: Teen Craft Kit: Llama Snowflakes</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-teen-craft-kit-llama-snowflakes-2026-12-21</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-teen-craft-kit-llama-snowflakes-2026-12-21</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/teen-craft-kit-llama-snowflakes-238419</description>
+    <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/teen-craft-kit-llama-snowflakes-238419">Palatine Public Library District — Events</source>
+  </item>
+  <item>
     <title>Elk Grove Village: Winter Wonder Workshop</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonder-workshop-2026-12-21</link>
     <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonder-workshop-2026-12-21</guid>
@@ -348,6 +388,14 @@
  Drop in to create wintry crafts to keep or give as gifts. Official listing: https://egvpl.libnet.info/event/17579667</description>
     <pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17579667">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Palatine: Winter Reading Concert with Jim Gill</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-winter-reading-concert-with-jim-gill-2026-12-21</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winter-reading-concert-with-jim-gill-2026-12-21</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/yts-program-234603</description>
+    <pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/yts-program-234603">Palatine Public Library District — Events</source>
   </item>
   <item>
     <title>Wheeling: My Grown Up And Me: Little Chefs</title>
@@ -359,73 +407,20 @@
     <source url="https://indiantrails.libnet.info/event/17045831">Indian Trails Public Library — Events</source>
   </item>
   <item>
-    <title>Mount Prospect: Holiday Hunt</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-holiday-hunt-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-holiday-hunt-2026-12-21</guid>
-    <description>Holiday Hunt (Ages 3-12) Sixth annual holiday hunt! Start your holiday break by plunging into RecPlex Pool for three dive sessions per time slot. Prizes will… Official listing: https://www.mppd.org/event/holiday-hunt-4/</description>
-    <pubDate>Mon, 21 Dec 2026 16:30:00 +0000</pubDate>
-    <source url="https://www.mppd.org/event/holiday-hunt-4/">Mount Prospect Park District — Events</source>
+    <title>Palatine: Laser Cut Ornament Sessions</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-laser-cut-ornament-sessions-2026-12-21</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-laser-cut-ornament-sessions-2026-12-21</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/laser-cut-ornament-sessions-242810</description>
+    <pubDate>Mon, 21 Dec 2026 13:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/laser-cut-ornament-sessions-242810">Palatine Public Library District — Events</source>
   </item>
   <item>
-    <title>Des Plaines: Book a Teen Librarian</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-12-21</guid>
-    <description>Monday, December 21 2026 5:00pm - 6:00pm 
- Want some career, college, or scholarship advice? Need some book recommendations? Maybe sit back, relax, and play… Official listing: https://desplaines.libnet.info/event/15509805</description>
-    <pubDate>Mon, 21 Dec 2026 17:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/15509805">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: Sugar Cookie Decorating</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-sugar-cookie-decorating-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-sugar-cookie-decorating-2026-12-21</guid>
-    <description>Monday, December 21 2026 5:00pm - 6:00pm 
- Drop in to South Branch to decorate and eat some sweet sugar cookies. Official listing: https://mppl.libnet.info/event/17200313</description>
-    <pubDate>Mon, 21 Dec 2026 17:00:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/17200313">Mount Prospect Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Des Plaines Toastmasters</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-toastmasters-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-toastmasters-2026-12-21</guid>
-    <description>Monday, December 21 2026 6:15pm - 8:45pm 
- James 847-804-2241 Official listing: https://desplaines.libnet.info/event/17213128</description>
-    <pubDate>Mon, 21 Dec 2026 18:15:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17213128">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Des Plaines Shambhala Meditation Group</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2026-12-21</guid>
-    <description>Monday, December 21 2026 6:30pm - 8:30pm 
- For more information, please call 773-743-8147. Official listing: https://desplaines.libnet.info/event/17253048</description>
-    <pubDate>Mon, 21 Dec 2026 18:30:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17253048">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Wheeling: Village Board Regular Meeting</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-village-board-regular-meeting-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-village-board-regular-meeting-2026-12-21</guid>
-    <description>https://www.wheelingil.gov/calendar.aspx?EID=2161 Official listing: https://www.wheelingil.gov/calendar.aspx?CID=14</description>
-    <pubDate>Mon, 21 Dec 2026 18:30:00 +0000</pubDate>
-    <source url="https://www.wheelingil.gov/calendar.aspx?CID=14">Village of Wheeling — Calendar</source>
-  </item>
-  <item>
-    <title>Des Plaines: $10 CLASSIC FILM - "It's A Wonderful Life"</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-10-classic-film-it-s-a-wonderful-life-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-10-classic-film-it-s-a-wonderful-life-2026-12-21</guid>
-    <description>$10 ADULT TICKETS // KIDS 12 &amp; UNDER FREE! PAY AT THE DOOR George Bailey has so many problems he is thinking about ending it all – and it’s Christmas! As the… Official listing: https://desplainestheatre.com/event/10-classic-film-its-a-wonderful-life-5/</description>
-    <pubDate>Mon, 21 Dec 2026 19:00:00 +0000</pubDate>
-    <source url="https://desplainestheatre.com/event/10-classic-film-its-a-wonderful-life-5/">Des Plaines Theatre — Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: MPPL Writers Group</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-mppl-writers-group-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-mppl-writers-group-2026-12-21</guid>
-    <description>Monday, December 21 2026 7:00pm - 8:30pm 
- Bring your current writing projects for thoughtful support and constructive critique from a group of fellow writers. Official listing: https://mppl.libnet.info/event/14049854</description>
-    <pubDate>Mon, 21 Dec 2026 19:00:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/14049854">Mount Prospect Public Library — Events</source>
+    <title>Palatine: Winter Escape / Escape de Invierno</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-winter-escape-escape-de-invierno-2026-12-21</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winter-escape-escape-de-invierno-2026-12-21</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/winter-escape-244999</description>
+    <pubDate>Mon, 21 Dec 2026 13:30:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/winter-escape-244999">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>

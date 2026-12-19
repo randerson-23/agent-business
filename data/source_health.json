@@ -29,14 +29,13 @@
     10,
     10,
     10,
-    10,
+    11,
     11,
     11,
     11,
     11
   ],
   "arlington-heights-60005:Forest Preserves of Cook County \u2014 north": [
-    207,
     204,
     204,
     204,
@@ -45,10 +44,10 @@
     206,
     206,
     206,
+    206,
     206
   ],
   "arlington-heights-60005:Meet Chicago Northwest \u2014 events": [
-    23,
     16,
     21,
     21,
@@ -56,6 +55,7 @@
     22,
     17,
     17,
+    20,
     20,
     20
   ],
@@ -144,11 +144,11 @@
     21
   ],
   "des-plaines-60016:Des Plaines Public Library \u2014 Events": [
-    461,
     457,
     457,
     457,
     457,
+    500,
     500,
     500,
     500,
@@ -156,7 +156,6 @@
     500
   ],
   "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
-    47,
     45,
     45,
     45,
@@ -165,10 +164,10 @@
     42,
     42,
     42,
+    42,
     42
   ],
   "des-plaines-60016:Forest Preserves of Cook County \u2014 north": [
-    207,
     204,
     204,
     204,
@@ -177,10 +176,10 @@
     206,
     206,
     206,
+    206,
     206
   ],
   "des-plaines-60016:Meet Chicago Northwest \u2014 events": [
-    23,
     16,
     21,
     21,
@@ -188,6 +187,7 @@
     22,
     17,
     17,
+    20,
     20,
     20
   ],
@@ -197,7 +197,7 @@
     0,
     0,
     0,
-    0,
+    1,
     1,
     1,
     1,
@@ -216,7 +216,6 @@
     500
   ],
   "elk-grove-village-60007:Forest Preserves of Cook County \u2014 north": [
-    207,
     204,
     204,
     204,
@@ -225,10 +224,10 @@
     206,
     206,
     206,
+    206,
     206
   ],
   "elk-grove-village-60007:Meet Chicago Northwest \u2014 events": [
-    23,
     16,
     21,
     21,
@@ -236,6 +235,7 @@
     22,
     17,
     17,
+    20,
     20,
     20
   ],
@@ -271,7 +271,6 @@
     0
   ],
   "mount-prospect-60056:Forest Preserves of Cook County \u2014 north": [
-    207,
     204,
     204,
     204,
@@ -280,10 +279,10 @@
     206,
     206,
     206,
+    206,
     206
   ],
   "mount-prospect-60056:Meet Chicago Northwest \u2014 events": [
-    23,
     16,
     21,
     21,
@@ -291,6 +290,7 @@
     22,
     17,
     17,
+    20,
     20,
     20
   ],
@@ -319,12 +319,12 @@
     21
   ],
   "mount-prospect-60056:Mount Prospect Public Library \u2014 Events": [
-    139,
     138,
     138,
     138,
     138,
     133,
+    132,
     132,
     132,
     132,
@@ -386,7 +386,7 @@
     50
   ],
   "palatine-60067:Community Consolidated School District 15 \u2014 Calendar": [
-    27,
+    25,
     25,
     25,
     25,
@@ -398,12 +398,12 @@
     25
   ],
   "palatine-60067:Forest Preserves of Cook County \u2014 north": [
-    207,
     204,
     204,
     204,
     204,
     202,
+    206,
     206,
     206,
     206,
@@ -422,7 +422,6 @@
     1
   ],
   "palatine-60067:Meet Chicago Northwest \u2014 events": [
-    23,
     16,
     21,
     21,
@@ -430,6 +429,7 @@
     22,
     17,
     17,
+    20,
     20,
     20
   ],
@@ -448,14 +448,14 @@
   "palatine-60067:Palatine Public Library District \u2014 Events": [
     11,
     11,
-    11,
     10,
     10,
     10,
     10,
     10,
     10,
-    22
+    22,
+    141
   ],
   "palatine-60067:RunSignup \u2014 races in Palatine": [
     0,
@@ -482,7 +482,7 @@
     8
   ],
   "palatine-60067:Township High School District 211 \u2014 Calendar": [
-    20,
+    19,
     19,
     19,
     19,
@@ -498,7 +498,7 @@
     16,
     16,
     16,
-    16,
+    14,
     14,
     14,
     14,
@@ -510,7 +510,7 @@
     3,
     3,
     3,
-    3,
+    2,
     2,
     2,
     2,
@@ -518,12 +518,12 @@
     2
   ],
   "wheeling-60090:Forest Preserves of Cook County \u2014 north": [
-    207,
     204,
     204,
     204,
     204,
     202,
+    206,
     206,
     206,
     206,
@@ -533,16 +533,15 @@
     409,
     409,
     409,
-    409,
     421,
     420,
+    419,
     419,
     419,
     419,
     419
   ],
   "wheeling-60090:Meet Chicago Northwest \u2014 events": [
-    23,
     16,
     21,
     21,
@@ -550,6 +549,7 @@
     22,
     17,
     17,
+    20,
     20,
     20
   ],
@@ -566,7 +566,7 @@
     0
   ],
   "wheeling-60090:Village of Wheeling \u2014 Calendar": [
-    156,
+    155,
     155,
     155,
     155,
