@@ -8663,6 +8663,24 @@ def page_start_iso(text: str) -> str:
 EVENT_PAGE_DAYS = 14
 
 
+PAGE_READ_GAP_SECONDS = 1.0  # item 704
+_LAST_PAGE_READ = [0.0]
+
+
+def pace_page_read(sleep=None, clock=None) -> float:
+    """ROADMAP.md item 704: AHML began answering the runner with 403 after a
+    build sent it dozens of page reads back to back. Waits until at least
+    PAGE_READ_GAP_SECONDS have passed since the last live page read; returns
+    the seconds waited."""
+    import time as _time
+    sleep, clock = sleep or _time.sleep, clock or _time.monotonic
+    wait = max(0.0, _LAST_PAGE_READ[0] + PAGE_READ_GAP_SECONDS - clock())
+    if wait:
+        sleep(wait)
+    _LAST_PAGE_READ[0] = clock()
+    return wait
+
+
 def read_event_page(url: str, today: date, fetch=None) -> dict | None:
     """ROADMAP.md item 611: an event's own detail page (AHML's
     /scheduling/reservation/<id>), read at most once a day and cached with item
@@ -8674,6 +8692,7 @@ def read_event_page(url: str, today: date, fetch=None) -> dict | None:
     try:
         if fetch is None:
             import fetchers
+            pace_page_read()  # item 704: at least a second between a site's page reads
             fetch = lambda u: fetchers._get(u).text  # noqa: E731
         html = fetch(url) or ""
     except Exception as exc:  # noqa: BLE001
@@ -8722,7 +8741,7 @@ def enrich_from_event_page(event: dict, today: date, fetch=None) -> bool:
     return True
 
 
-EVENT_PAGE_DATE_READS = 80  # item 699: new page reads per build for undated items
+EVENT_PAGE_DATE_READS = 20  # item 699, lowered by item 704: new page reads per build for undated items
 EVENT_PAGE_DATE_REUSE_DAYS = 7  # a reservation page's date is reused this long
 _PAGE_READS_LEFT = [EVENT_PAGE_DATE_READS]
 
