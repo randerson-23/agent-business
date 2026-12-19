@@ -6137,7 +6137,7 @@ def test_venue_veto_tags_remove_outdoor_for_indoor_sources():
             if src.get("veto_tags"):
                 vetoed.append(src["name"])
                 assert "outdoor" in src["veto_tags"] and "indoor" in (src.get("default_tags") or [])
-    assert any("Theatre" in n for n in vetoed) and sum("Library" in n for n in vetoed) == 6
+    assert any("Theatre" in n for n in vetoed) and sum("Library" in n for n in vetoed) == 7  # item 704: AHML Meetup
 
 
 def test_no_event_appears_twice_across_the_emails_top_blocks():
@@ -9799,3 +9799,46 @@ def test_palatine_librarycalendar_link_carries_its_own_start(monkeypatch, tmp_pa
     events = [e for b in blocks for e in b["events"]]
     assert [(e["title"], e["date_iso"]) for e in events] == [("Winter Break Brain Busters", "2099-12-19T09:00:00"), ("New Parent Meetup", "2099-12-21T13:30:00")]
     assert not details
+
+
+def test_ahml_meetup_ical_gives_dated_adult_library_items(monkeypatch):
+    # ROADMAP.md item 704: the library's own Meetup iCal, a second route while ahml.info 403s the runner.
+    import fetchers
+    cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "arlington-heights-60005.yaml")
+    src = next(dict(s) for s in cfg["sources"] if s["name"] == "Arlington Heights Memorial Library — Meetup")
+    assert src["type"] == "ics" and "kid_friendly" in src["veto_tags"]
+    ical = ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:1@meetup.com\r\nSUMMARY:Family Story Night and Book Talk\r\n"
+            "DTSTART;TZID=America/Chicago:20991219T190000\r\nDTEND;TZID=America/Chicago:20991219T200000\r\n"
+            "DESCRIPTION:A book discussion for kids and families.\r\nURL:https://www.meetup.com/x/events/1/\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
+
+    class Resp:
+        text = ical
+        content = ical.encode()
+        url = src["url"]
+        status_code = 200
+        headers = {"content-type": "text/calendar"}
+
+        def raise_for_status(self):
+            return None
+    monkeypatch.setattr(fetchers, "_get", lambda url, **k: Resp())
+    blocks = build_digest.fetch_region_sections({"region": REGION, "sources": [src]})
+    events = [e for b in blocks for e in b["events"]]
+    assert [e["title"] for e in events] == ["Family Story Night and Book Talk"]
+    assert events[0]["date_iso"].startswith("2099-12-19T19:00") and "kid_friendly" not in events[0]["tags"]
+
+
+def test_page_reads_are_paced_and_capped_at_twenty(monkeypatch):
+    # ROADMAP.md item 704: at most 20 new reads a build, at least a second apart.
+    assert build_digest.EVENT_PAGE_DATE_READS == 20
+    t = [100.0]
+    slept = []
+    monkeypatch.setattr(build_digest, "_LAST_PAGE_READ", [0.0])
+    build_digest.pace_page_read(sleep=slept.append, clock=lambda: t[0])
+    t[0] += 0.25
+    build_digest.pace_page_read(sleep=lambda s: (slept.append(s), t.__setitem__(0, t[0] + s)), clock=lambda: t[0])
+    assert slept == [0.75]
+    monkeypatch.setattr(build_digest, "DATE_CHECKS", {})
+    calls = []
+    items = [{"title": f"E{i}", "url": f"https://www.ahml.info/scheduling/reservation/{i}", "date": None} for i in range(30)]
+    build_digest.date_from_event_pages(items, date(2026, 12, 19), lambda u: calls.append(u) or "", budget=[build_digest.EVENT_PAGE_DATE_READS])
+    assert len(calls) == 20

@@ -144,6 +144,21 @@ sources:
     venue_name: "Arlington Heights Memorial Library"
     enabled: true
 
+  # ROADMAP.md item 704 (2026-12-19): AHML's site has answered the GitHub runner with
+  # HTTP 403 on every build since Dec 17 (like D62 and CCSD 21; the probe in
+  # config/url_probes.yaml records what the 403 page is). The library's own Meetup
+  # group's iCal is a second first-party route, dated and timed by the feed. Its
+  # programmes are adult ones, so kid_friendly is vetoed (there is no "adult" tag).
+  - name: "Arlington Heights Memorial Library — Meetup"
+    type: ics
+    url: "https://www.meetup.com/arlington-heights-memorial-library-programs-events/events/ical/"
+    default_tags: ["indoor"]
+    veto_tags: ["kid_friendly", "outdoor"]
+    section: "Library Events"
+    venue_name: "Arlington Heights Memorial Library"
+    may_be_empty: true
+    enabled: true
+
   - name: "Arlington Heights Park District — Events"
     type: tribe_events  # item 465: REST by date range, then month exports, then this URL
     url: "webcal://www.ahpd.org/events/?post_type=tribe_events&ical=1&eventDisplay=list"
