@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **703 first** (every build is now red on Des Plaines library's 500-item truncation error, and a red build skips the send; **must be green before Mon Dec 21**, when 641 schedules the Dec 23 issue), **704** (AHML 403s the runner; add its own Meetup iCal, gentler page reads), **705** (holiday issues state the schedule), then **706**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**699**~~ **DONE** (2026-12-19; cause: the listing lost its dates on Dec 14, and the page parser missed "10–11 a.m." ranges) (AHML's events have had no dates since Dec 15, so Arlington Heights' biggest family source is missing from every issue; **before Mon Dec 21**), ~~**700**~~ **DONE** (2026-12-19; probe out for where the listing keeps its dates) (Palatine's library source lists its own menu), ~~**702**~~ **PROBING** (2026-12-19) (probe the Mount Prospect merchants' New Year's page, before Dec 21 if it can confirm), then **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**696**~~ **DONE** (2026-12-18; 17 email tests pinned to an ordinary week) (main has been red since 06:00 UTC Dec 18: six render tests read the wall clock and broke when Chicago's date entered the winter-break window; **must be green before Mon Dec 21**, when 641 schedules the Dec 23 issue), then ~~**694**~~ **DONE** (2026-12-18) (a folded Mount Prospect stays in the break issue's header), **695**, **697** (real-estate offices on the outreach list), **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**693**~~, ~~**687**~~ **DONE** (2026-12-18; the WordPress feed probes are out) (CCSD 21's break from its own post, plus one try at its WordPress feed; **before Mon Dec 21**; back-to-school line), **694** (a folded Mount Prospect stays in the break issue's header), then **695**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25849,6 +25850,84 @@ two library sources that are broken while their health counts look normal.
 
      Owner time: none. Dependency: whether that page is server-rendered.
      The association's `/events/` page is JS-only and returns 0 items.
+
+#### Research pass 2026-12-19 (two-hundred-and-thirteenth pass)
+
+The build loop shipped 699 (#579, 06:04) and 700 and 702 (#580, 06:13).
+*"Build region digests"* passed at 06:04 and **failed at 06:13**. The
+generated site was still pushed, but the send workflow that follows the
+build was *"skipped"*, as it was after both failures on Dec 18. The
+previews (06:23) are later than both merges, so they can be quoted (item
+673).
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The build is red by design now, and that skips the send** (run 50453077724, step *"Build digest"*; `MAX_ITEMS_PER_SOURCE = 500` in `fetchers.py`; Send weekly newsletter runs on Dec 18–19) | The tests passed (1190). The step then ended with *"ERROR build_digest: Source truncation: des-plaines-60016:Des Plaines Public Library — Events has returned exactly the 500-item cap on its last 3 builds"* and exit code 1. The library's RSS reached 456 items with a horizon of about 382 days on Dec 15–16. It has now grown past the cap, so every build from here on will hit the same error. The send workflow skipped after the 06:00 and 12:59 failures on Dec 18 and the 06:13 failure today, and ran only after the green builds. | Item 641 schedules the Dec 23 issue from Monday's build, and Dec 23 is the season's biggest issue. As things stand, that build will be red and the send skipped. The truncated items are the ones furthest out, about a year ahead, so the alarm is right that items are cut but wrong to fail the build over it. |
+| **Arlington Heights' library now refuses the runner** (same run: *"HTML events fetch failed for https://www.ahml.info/attend/events: 403"*; `source_failure_window.json` ends `…111`; search: *"Arlington Heights Memorial Library events calendar RSS iCal"*) | AHML's listing returned 403 on the last three builds. The first was Dec 18 22:01, before 699's page reads went live, so 699 didn't cause it. But 699 can't be checked, and after its change no undated copy is saved, so AHML is now entirely absent. This joins D25, D62, CCSD 21, Experience Mount Prospect and Palatine's library (flapping: 7 of 24 builds), all with the same 403. Search finds no AHML iCal or RSS. It does find the library's own Meetup group for adult programs (*"Arlington Heights Memorial Library Programs & Events"*), and Meetup groups publish an iCal feed. | Arlington Heights is the largest town covered, and AHML is its biggest family source. Six local institutions now return 403 to GitHub's runners, so trying again changes nothing. Each one needs a second route that's still first-party. |
+| **The holiday issues don't say they're on a different day (design/UX)** (Dec 23 and Dec 30 previews; Braze's *"pre-holiday email playbook"*; Buttondown's *"How to return from a newsletter hiatus"*; Salesforce on cadence and unsubscribes) | Both special editions arrive on a **Wednesday**, and each footer says *"Get your own every Thursday"*. Neither tells the reader that the next issue is Wed Dec 30, or that Thursdays resume Jan 7. The guidance is consistent: send the holiday schedule ahead of time, and a predictable cadence is one of the biggest factors in unsubscribes. The Dec 30 issue also still lists mid-break days (*"No school this week: CCSD 21 Wed Dec 30 – Fri Jan 1 … next week: CCSD 21 Mon Jan 4"*), where the Dec 23 issue now says *"Back to school: … Tue Jan 5"* (687). | One line in each holiday issue sets expectations for the only two off-schedule sends of the year. It costs nothing and protects the habit the business depends on. |
+
+#### P1 (new)
+
+703. **The truncation alarm stops failing the build over a far-off tail
+     (today; must be green before Mon Dec 21).** Build loop:
+     - **Cut by date before counting.** Before the 500-item cap is
+       applied, drop source items more than 180 days out. Do this per
+       source, and record how many were dropped. Des Plaines' library
+       then sits well under the cap.
+     - **Fail only on a near cut-off.** The truncation check raises an
+       error only when a capped source's latest kept item is within 60
+       days, meaning items readers could act on are being lost.
+       Otherwise it logs a warning.
+     - **Prove the send isn't skipped.** After merging, confirm one green
+       *"Build region digests"* run on main, followed by a *"Send weekly
+       newsletter"* run that isn't *"skipped"*.
+
+     Never raise the cap without the date cut, and never remove the
+     check. Tests: a fixture source with 600 items spread over a year
+     keeps the next 180 days and gives no error. A fixture capped at 500
+     with its latest item 30 days out still raises the error.
+
+704. **A second, first-party route for AHML, and gentler page reads.**
+     Build loop:
+     - **Record the block.** Spend one probe on what the 403 body is (a
+       Cloudflare or Akamai challenge page, or the site's own). Record it
+       in the source's comment beside D62 and CCSD 21.
+     - **Add the library's Meetup feed.** Add the library's own Meetup
+       group iCal (`https://www.meetup.com/arlington-heights-memorial-library-programs-events/events/ical/`)
+       as a second AHML source: type `ics`, default tag `adult`, dated and
+       timed by the feed. It is run by the library, so it's first-party.
+       If the probe shows the feed is empty or 404, record that, and AHML
+       stays dark until the listing unblocks.
+     - **Gentler page reads.** Cap 699's reservation-page reads at 20 a
+       build, at least one second apart, so the site isn't sent 80
+       requests per build once it lets the runner in again.
+
+     Tests: a Meetup iCal fixture yields dated Arlington Heights items
+     tagged `adult`. The page-read budget stops at 20.
+
+#### P2 (new)
+
+705. **Each holiday issue states the schedule.** In special editions
+     (`delivery_overrides`), add one line under the header, built from
+     `delivery_overrides` and the regular send day:
+     - Dec 23 issue: *"This one's a Wednesday. Next: the New Year's issue,
+       Wed Dec 30, then Thursdays again from Jan 7."*
+     - Dec 30 issue: *"Back to Thursdays from Jan 7."*
+
+     The footer's *"every Thursday"* stays. Tests: the Dec 23 preview
+     contains *"Wed Dec 30"* and *"Jan 7"*, and an ordinary week has no
+     schedule line.
+
+#### P3 (new)
+
+706. **The New Year's issue uses the back-to-school line too.** Extend
+     687's `build_back_to_school_line` to any special edition whose
+     window ends inside a district break. The Dec 30 issue then reads
+     *"Back to school: CCSD 21 Tue Jan 5 · D211 Tue Jan 5 · D57 Tue Jan
+     5"* rather than listing Dec 30 – Jan 4 as days off.
+
+     Test: the Dec 30 preview has *"Back to school"* and no *"No school
+     this week"*.
 
 ## Working agreements for autonomous iteration
 
