@@ -1134,6 +1134,7 @@ EXCLUSION_LABELS = {
     "sold_out": "Sold out",
     "date_conflict": "Date conflict (text vs. stored date)",
     "brand_promo": "Brand promotion",
+    "no_date": "No date (its own page gave none)",
 }
 
 
@@ -1371,6 +1372,24 @@ def event_location_text(event: dict) -> str:
     return ", ".join(p for p in (event.get("venue"), event.get("street_address"), event.get("town")) if p)
 
 
+def keep_dated_items(raw_items: list[dict], source_name: str, region_name: str, now: datetime | None, *, read: bool = True) -> list[dict]:
+    """ROADMAP.md item 699: a `read_event_pages` source's items, dated from
+    their own pages where the listing gave none (with `read` False, from pages
+    already cached: the source just failed); the rest go to the preview's
+    left-out appendix as "no date" and are neither saved nor listed."""
+    if not raw_items:
+        return raw_items
+    kept = date_from_event_pages(raw_items, (copy_clock(now) if now else datetime.now(timezone.utc)).astimezone(LOCAL_TZ).date(),
+                                 budget=None if read else [0])
+    for it in raw_items:
+        if it not in kept:
+            note_exclusion("no_date", it.get("title"), region_name, source_name)
+    if len(kept) < len(raw_items):
+        logger.warning("%s: %d of %d item(s) had no date, even from their own pages; left out.",
+                       source_name, len(raw_items) - len(kept), len(raw_items))
+    return kept
+
+
 def fetch_region_sections(
     region_cfg: dict,
     health: dict | None = None,
@@ -1424,6 +1443,8 @@ def fetch_region_sections(
             # scraper.
             transport_failed = raw_items is None
             raw_items = raw_items or []
+            if source.get("read_event_pages"):  # item 699: an undated item is dated from its page, or left out
+                raw_items = keep_dated_items(raw_items, source["name"], region_name, now)
             if last_good_dir is not None and now is not None:
                 if not transport_failed:
                     try:
@@ -1435,6 +1456,8 @@ def fetch_region_sections(
                     note_exclusion("source_copy" if saved is not None else "source_failed", source["name"], region_name, source["name"])  # item 683
                     if saved is not None:
                         raw_items, age = saved
+                        if source.get("read_event_pages"):  # item 699: an older copy's undated items too
+                            raw_items = keep_dated_items(raw_items, source["name"], region_name, now, read=False)
                         logger.warning(
                             "%s failed; using its last good copy from %.1f hours ago (%d item(s))",
                             source["name"], age.total_seconds() / 3600, len(raw_items),
@@ -8538,24 +8561,47 @@ def _page_dates(url: str, today: date, fetch=None) -> list[str] | None:
 # Item 611, from the live markup (probe, 2026-12-04): the date range is text,
 # "Saturday, Dec. 5, 2026, 9 a.m.&ndash;4 p.m.", and the description follows its
 # "Event Description" label in the next field-item.
-_PAGE_START = re.compile(r'field--name-field-start-end-date-range.{0,300}?class="field-item">([^<]+)</div>', re.S)
+# Item 699: the field's whole text, tags stripped, so nested <time> or <span>
+# markup inside the field-item still gives its date.
+_PAGE_START = re.compile(r'field--name-field-start-end-date-range.{0,300}?class="field-item">(.{0,600}?)</div>', re.S)
+_PAGE_DATETIME = re.compile(r'datetime="(20\d\d-\d\d-\d\dT\d\d:\d\d(?::\d\d)?(?:Z|[+-]\d\d:?\d\d)?)"')
 _PAGE_BODY = re.compile(r'>\s*Event Description\s*</div>\s*<div class="field-item">(.{0,3000}?)</div>', re.S)
-_PAGE_WHEN = re.compile(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(20\d\d),?\s+(?:(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?|(noon))", re.IGNORECASE)
+# Item 699: a range with one meridiem ("10–11 a.m.", "11–1 p.m.") takes it from
+# the range's end; a page with no readable time still gives its date.
+_PAGE_WHEN = re.compile(r"([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(20\d\d)"
+                        r"(?:,?\s+(?:(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?\s*m\.?|[–—-]\s*(\d{1,2})(?::\d{2})?\s*([ap])\.?\s*m\.?)|(noon)))?",
+                        re.IGNORECASE)
 
 
 def page_start_iso(text: str) -> str:
-    """"Saturday, Dec. 5, 2026, 9 a.m.–4 p.m." -> "2026-12-05T09:00:00"; "" if unreadable."""
-    m = _PAGE_WHEN.search(unescape(text or ""))
-    if not m:
-        return ""
-    try:
-        day = datetime.strptime(f"{m.group(1)[:3]} {m.group(2)} {m.group(3)}", "%b %d %Y").date()
-    except ValueError:
-        return ""
-    if m.group(7):
-        h, mi = 12, 0
+    """"Saturday, Dec. 5, 2026, 9 a.m.–4 p.m." -> "2026-12-05T09:00:00";
+    "Monday, Dec. 14, 2026, 10–11 a.m." -> "2026-12-14T10:00:00" (item 699);
+    a date with no readable time -> "2026-12-14"; "" if unreadable."""
+    dt = _PAGE_DATETIME.search(text or "")
+    if dt:  # a machine-readable start beats the display text
+        try:
+            return datetime.fromisoformat(dt.group(1).replace("Z", "+00:00")).isoformat(timespec="seconds")
+        except ValueError:
+            pass
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    for m in _PAGE_WHEN.finditer(re.sub(r"\s+", " ", unescape(text)).replace(" –", "–").replace("– ", "–")):
+        try:
+            day = datetime.strptime(f"{m.group(1)[:3]} {m.group(2)} {m.group(3)}", "%b %d %Y").date()
+        except ValueError:
+            continue
+        break
     else:
+        return ""
+    if m.group(9):
+        h, mi = 12, 0
+    elif m.group(4) and m.group(6):
         h, mi = int(m.group(4)) % 12 + (12 if m.group(6).lower() == "p" else 0), int(m.group(5) or 0)
+    elif m.group(4) and m.group(8):  # "10–11 a.m.": the end's meridiem; "11–1 p.m." starts in the morning
+        start12, end12 = int(m.group(4)), int(m.group(7))
+        pm = m.group(8).lower() == "p" and not (start12 > end12 and start12 != 12)
+        h, mi = start12 % 12 + (12 if pm else 0), int(m.group(5) or 0)
+    else:
+        return day.isoformat()
     if not (0 <= h < 24 and 0 <= mi < 60):
         return ""
     return datetime.combine(day, time(h, mi)).isoformat(timespec="seconds")
@@ -8621,6 +8667,41 @@ def enrich_from_event_page(event: dict, today: date, fetch=None) -> bool:
         return False
     event["date_iso"] = local.replace(tzinfo=None).isoformat(timespec="seconds")
     return True
+
+
+EVENT_PAGE_DATE_READS = 80  # item 699: new page reads per build for undated items
+EVENT_PAGE_DATE_REUSE_DAYS = 7  # a reservation page's date is reused this long
+_PAGE_READS_LEFT = [EVENT_PAGE_DATE_READS]
+
+
+def date_from_event_pages(items: list[dict], today: date, fetch=None, budget: list[int] | None = None) -> list[dict]:
+    """ROADMAP.md item 699: AHML's calendar listing stopped carrying dates on
+    Dec 14, so its items reached the site undated. For a `read_event_pages`
+    source, an item with no date takes the start its own page gives (item
+    611's cache: reused for a week once found, read at most once a day, and
+    at most `budget` new reads per build), and an empty blurb from the page.
+    Returns the items that end up with a date; the rest can't be listed."""
+    budget = _PAGE_READS_LEFT if budget is None else budget
+    dated = []
+    for item in items:
+        if not item.get("date") and item.get("url"):
+            entry = DATE_CHECKS.get(item["url"]) or {}
+            fresh = entry.get("checked") == today.isoformat() and "start" in entry
+            try:
+                recent = bool(entry.get("start")) and (today - date.fromisoformat(entry.get("checked", ""))).days <= EVENT_PAGE_DATE_REUSE_DAYS
+            except ValueError:
+                recent = False
+            page = entry if (fresh or recent) else None
+            if page is None and budget[0] > 0:
+                budget[0] -= 1
+                page = read_event_page(item["url"], today, fetch)
+            if page and page.get("start"):
+                item["date"] = page["start"]
+                if not item.get("detail") and usable_page_blurb(page.get("blurb")):
+                    item["detail"] = page["blurb"]
+        if item.get("date"):
+            dated.append(item)
+    return dated
 
 
 def resolve_date_conflict(event: dict, conflict: str, today: date, calendar_page: str | None = None, fetch=None) -> bool:
