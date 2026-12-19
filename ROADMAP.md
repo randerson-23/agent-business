@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **707 first** (the winter-break issue's top slot is an adult sewing circle while a Harry Potter party sits below; "Today" with family picks only; **before Tue Dec 22**), **708** ("Christmas Eve" listed as a Palatine event), **705** (holiday issues state the schedule), **706**, then **709**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**703**~~ **DONE** (2026-12-19; the send-not-skipped check waits on the next scheduled build) (every build is now red on Des Plaines library's 500-item truncation error, and a red build skips the send; **must be green before Mon Dec 21**, when 641 schedules the Dec 23 issue), ~~**704**~~ **DONE** (2026-12-19; probes out for the 403 page and the Meetup feed) (AHML 403s the runner; add its own Meetup iCal, gentler page reads), **705** (holiday issues state the schedule), then **706**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**699**~~ **DONE** (2026-12-19; cause: the listing lost its dates on Dec 14, and the page parser missed "10–11 a.m." ranges) (AHML's events have had no dates since Dec 15, so Arlington Heights' biggest family source is missing from every issue; **before Mon Dec 21**), ~~**700**~~ **DONE** (2026-12-19; probe out for where the listing keeps its dates) (Palatine's library source lists its own menu), ~~**702**~~ **ANSWERED** (2026-12-19: the page is a bot-check loader; the party stays unconfirmed) (probe the Mount Prospect merchants' New Year's page, before Dec 21 if it can confirm), then **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**696**~~ **DONE** (2026-12-18; 17 email tests pinned to an ordinary week) (main has been red since 06:00 UTC Dec 18: six render tests read the wall clock and broke when Chicago's date entered the winter-break window; **must be green before Mon Dec 21**, when 641 schedules the Dec 23 issue), then ~~**694**~~ **DONE** (2026-12-18) (a folded Mount Prospect stays in the break issue's header), **695**, **697** (real-estate offices on the outreach list), **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25928,6 +25929,72 @@ previews (06:23) are later than both merges, so they can be quoted (item
 
      Test: the Dec 30 preview has *"Back to school"* and no *"No school
      this week"*.
+
+#### Research pass 2026-12-19, evening (two-hundred-and-fourteenth pass)
+
+The build loop shipped 703 (#581), a 700 follow-up (#582) and 704 (#583,
+merged 22:09). Every build since 14:01 is green, and the send workflow has
+run after each one (14:03, 14:21, 22:12), so Monday's build can schedule
+the Dec 23 issue. The previews (22:19) are later than the last merge (item
+673).
+
+Palatine's library is back, dated from its own links. The winter-break
+issue went from 17 to **23 ideas**, and the New Year's issue from 11 to
+**18**. AHML is still out: its listing returns 403 and its pages give no
+dates. The left-out appendix lists 43 AHML items as *"No date (its own page
+gave none)"*.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The winter-break issue's "Tonight" box picks a sewing circle (design/UX)** (`docs/previews/2026-12-23/combined-email-preview.html`, built 22:19; `TONIGHT_FROM = time(15, 0)` and the block from item 491 in `build_digest.py`) | Above Don't miss, the issue now has *"TONIGHT (WED DEC 23): Stitch ‘N Sew, Palatine · 6:30 PM"*, an adult sewing group. Further down, Palatine lists a **"Harry Potter Party"** at 2:00 PM that same day. The block only takes events from 3 PM onward, which made sense for a Thanksgiving Wednesday evening (item 491). Then it falls back to whatever evening event is left, however low its family relevance. | On a school-break Wednesday, kids are home all day. The first event the issue shows should be the Harry Potter party, not an adult craft circle. Right now the box spends the issue's most visible slot on the weakest pick. |
+| **A library calendar's holiday marker shows as an event** (same preview, Palatine's *"This week"*) | *"THU 24 · Christmas Eve · Palatine Public Library District"* is listed as a thing to do, with no time and no description. It's the library's calendar marking the day it closes early. *"Closures"* already names three venues for Thu–Fri, but not this one. | A reader sees *"Christmas Eve"* as one of Palatine's 23 ideas. It's a closure notice listed as an event, and it costs the issue credibility in the one town that just got its library back. |
+| **AHML's Meetup group: what 704's second route can add** (search: *"meetup Arlington Heights Memorial Library Programs & Events"*) | The group is the library's **adult** programs page: author conversations, trivia nights, and *"One Book, One Gala: After-Hours at the Library"* (16+). Search shows no family programs there. | 704's route can bring back AHML's adult events at most. Its storytimes, family events and the Noon Year party come only from the listing, which still 403s. So Arlington Heights' family coverage stays dark until the block lifts, or until another first-party route turns up. That's recorded here so the next pass doesn't count the Meetup feed as covering families. |
+| **AI citations for local searches, re-checked** (Search Engine Land on AI Mode citing google.com **8.4×** more in two months, now its No. 2 domain, most of all for local and product searches; BrightLocal: Google Business Profile **28.5%** of local AI citations; SE Ranking: sites with 1.16M+ visitors average 6.4 citations against 2.4 under 2.7K) | Nothing event-specific, and no December policy change. AI Mode is leaning further on Google's own properties and on high-traffic sites. | No ranking changes. A GBP was ruled out (item 143: online-only businesses aren't eligible). Traffic, and so citations, still waits on the owner's indexing steps in #529. |
+
+#### P1 (new)
+
+707. **In a break edition, "Tonight" becomes "Today", and it only takes a
+     family pick (before Tue Dec 22).** In the `TONIGHT_FROM` block:
+     - **Break editions show the whole day.** When the edition is a school
+       break (`winter-break`, `new-years`), label the block *"Today (Wed Dec
+       23)"* and take events from noon. Ordinary Wednesday specials keep
+       *"Tonight"* from 3 PM.
+     - **Family picks only.** An event enters only with
+       `family_relevance > 0` (a kid tag, a family keyword, or an occasion
+       word). If none qualifies, the block is left out rather than filled
+       with whatever is left.
+
+     Tests: the Dec 23 preview's block reads *"Today"* and leads with
+     *"Harry Potter Party"*; *"Stitch ‘N Sew"* isn't in it. A fixture day
+     with only adult evening events renders no block.
+
+#### P2 (new)
+
+708. **A bare holiday name from a venue calendar is a closure, not an
+     event.** Extend `is_venue_status_title` (item 629):
+     - An untimed title that is only a holiday name (*Christmas Eve*,
+       *Christmas Day*, *New Year's Eve*, *New Year's Day*,
+       *Thanksgiving*, *Memorial Day* …), from a library or park-district
+       source, goes into the closures line as *"Palatine library: Christmas
+       Eve (check hours)"* and is removed from the lists.
+     - Timed or described events with a holiday name, such as *"Noon
+       Year's Eve Party"* or *"Christmas Eve Candlelight Service"*, are
+       unaffected.
+
+     Tests: the fixture *"Christmas Eve"* with no time goes into the
+     closures line; *"Noon Year's Eve Party"* at 10:45 AM stays a card. The
+     Dec 23 preview has no *"Christmas Eve"* card under Palatine.
+
+#### P3 (new)
+
+709. **The left-out appendix groups each source's undated items.** When
+     more than five items from one source are left out for the same reason,
+     the appendix shows one line, for example *"No date (its own page gave
+     none): Arlington Heights Memorial Library, 43 items (its pages return
+     403)"*, with the titles behind a `<details>`. This is preview-only.
+
+     Test: a fixture with 43 undated AHML items renders one summary line,
+     and the counts at the top are unchanged.
 
 ## Working agreements for autonomous iteration
 
