@@ -173,17 +173,18 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 | Opera In Focus | Arlington Heights | A Christmas Offering at Opera In Focus (2026-12-18) |
 | Palm Court Restaurant | Arlington Heights | Murder Mystery Co. Dinner Theater Show at Palm Court Restaurant (2026-12-18) |
 | Peggy Kinnane's | Arlington Heights | Trivia Night at Peggy Kinnane's (2026-12-17) |
-| Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-18) |
+| Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-19) |
 | Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-19) |
 | At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Karoake Night at At Work Sports Bar (2026-12-18) |
 | Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17) |
+| Local Bar & Grille | Elk Grove Village | Live Music at Local Bar & Grille (2026-12-19) |
 | Local Bar and Grille | Elk Grove Village | Hitmix Bingo at Local Bar and Grille (2026-12-16); Karaoke at Local Bar and Grille (2026-12-17) |
 | Pollyanna | Elk Grove Village | Music Bingo at Pollyanna (2026-12-16) |
 | The Schweikher House | Elk Grove Village | Guided tours at The Schweikher House (2026-12-18) |
-| Bella Napoli | Palatine | Live Bands at Bella Napoli (2026-12-18) |
-| Drink | Palatine | Latin Wednesdays at Drink (2026-12-16); VIP Friday Nights at Drink (2026-12-18) |
+| Bella Napoli | Palatine | Live Bands at Bella Napoli (2026-12-19) |
+| Drink | Palatine | Latin Wednesdays at Drink (2026-12-16); VIP Friday Nights at Drink (2026-12-18); Saturday Night DJs at Drink (2026-12-19) |
 | Immanuel Palatine | Palatine | Kindergarten Spotlight at Immanuel Palatine (2026-12-09) |
-| Jameson's | Palatine | Live Music at Jameson's (2026-12-18) |
+| Jameson's | Palatine | Live Music at Jameson's (2026-12-19) |
 | Napleton Palatine Hyundai | Palatine | FREE Trunk or Treat at Napleton Palatine Hyundai (2026-10-24) |
 | Napleton's Palatine Mazda | Palatine | FREE Trunk or Treat at Napleton's Palatine Mazda (2026-10-24) |
 | Napleton's Palatine Subaru | Palatine | FREE Trunk or Treat at Napleton's Palatine Subaru (2026-10-24) |

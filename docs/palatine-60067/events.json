@@ -2,12 +2,102 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-19T06:14:15+00:00",
-  "numberOfItems": 5,
+  "dateModified": "2026-12-19T12:30:25+00:00",
+  "numberOfItems": 8,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "Live Bands at Bella Napoli",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-live-bands-at-bella-napoli-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Bella Napoli Woodfired Pizza & Bar (Schaumburg) · ≈ 4 mi from Palatine. Kick off the weekend with live music at Bella Napoli every Friday and Saturday night!…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Event",
+        "name": "Live Music at Jameson's",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-live-music-at-jameson-s-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-jamesons/26654/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Jameson's Original Charhouse (Arlington Heights) · ≈ 3 mi from Palatine. Live music sets the mood at Jameson’s Charhouse—pair your favorite steak or seafood…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "Saturday Night DJs at Drink",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-saturday-night-djs-at-drink-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/saturday-night-djs-at-drink/26825/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. Every Saturday, our resident DJs turn up the energy with expertly crafted sets that blend top hits,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -37,7 +127,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "St. Thomas of Villanova Fun, Free Family Christmas Event",
@@ -68,7 +158,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "St. Paul United Church Christmas Pageant",
@@ -98,7 +188,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Service of Remembrance and Hope",
@@ -128,7 +218,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",

@@ -30,7 +30,7 @@
  "bella napoli": {
   "events": [
    {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "title": "Live Bands at Bella Napoli"
    }
   ],
@@ -886,6 +886,10 @@
    {
     "date": "2026-12-18",
     "title": "VIP Friday Nights at Drink"
+   },
+   {
+    "date": "2026-12-19",
+    "title": "Saturday Night DJs at Drink"
    }
   ],
   "name": "Drink",
@@ -925,7 +929,7 @@
  "jameson": {
   "events": [
    {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "title": "Live Music at Jameson's"
    }
   ],
@@ -944,6 +948,16 @@
    }
   ],
   "name": "Local Bar and Grille",
+  "town": "Elk Grove Village"
+ },
+ "local bar grille": {
+  "events": [
+   {
+    "date": "2026-12-19",
+    "title": "Live Music at Local Bar & Grille"
+   }
+  ],
+  "name": "Local Bar & Grille",
   "town": "Elk Grove Village"
  },
  "metropolis performing arts centre": {
@@ -1114,7 +1128,7 @@
  "peppa pig world of play": {
   "events": [
    {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "title": "Meet Baby Evie at Peppa Pig World of Play!"
    }
   ],

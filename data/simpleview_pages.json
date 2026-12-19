@@ -6,6 +6,13 @@
   "venue_city": "Arlington Heights",
   "venue_name": "Hey Nonny"
  },
+ "https://www.chicagonorthwest.com/event/a-christmas-carol/25413/": {
+  "lat": 42.082833,
+  "lon": -87.984272,
+  "read": "2026-12-19",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Metropolis Performing Arts Centre"
+ },
  "https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/": {
   "lat": 42.066719,
   "lon": -88.017401,
@@ -34,6 +41,13 @@
   "venue_city": "Arlington Heights",
   "venue_name": "Scratchboard Kitchen"
  },
+ "https://www.chicagonorthwest.com/event/brunch-with-santa/26718/": {
+  "lat": 42.1104317,
+  "lon": -87.981575,
+  "read": "2026-12-19",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Palm Court"
+ },
  "https://www.chicagonorthwest.com/event/brunch-with-santa/27726/": {
   "lat": 42.082558,
   "lon": -87.983255,
@@ -47,6 +61,13 @@
   "read": "2026-12-16",
   "venue_city": "Elk Grove Village",
   "venue_name": "Carousel Grove"
+ },
+ "https://www.chicagonorthwest.com/event/christmas-opera-dinner-with-diva-montell-%26-jeorge-holmes/23152/": {
+  "lat": 41.968388,
+  "lon": -88.111539,
+  "read": "2026-12-19",
+  "venue_city": "Roselle",
+  "venue_name": "Villaggio Ristorante"
  },
  "https://www.chicagonorthwest.com/event/cosmic-skate/26911/": {
   "lat": 42.093366,
@@ -132,6 +153,13 @@
   "venue_city": "Itasca",
   "venue_name": "Itasca Park District Recreation & Fitness Center"
  },
+ "https://www.chicagonorthwest.com/event/jeff-dewbray/24196/": {
+  "lat": 41.968388,
+  "lon": -88.111539,
+  "read": "2026-12-19",
+  "venue_city": "Roselle",
+  "venue_name": "Villaggio Ristorante"
+ },
  "https://www.chicagonorthwest.com/event/jersey-girls-live-%40-rosarios/27460/": {
   "lat": 41.9976238,
   "lon": -88.0796182,
@@ -188,6 +216,27 @@
   "venue_city": "Arlington Heights",
   "venue_name": "Jameson's Original Charhouse"
  },
+ "https://www.chicagonorthwest.com/event/live-music-at-local-bar-%26-grille/26624/": {
+  "lat": 41.9653521,
+  "lon": -87.9925495,
+  "read": "2026-12-19",
+  "venue_city": "Wood Dale",
+  "venue_name": "Local Bar and Grille"
+ },
+ "https://www.chicagonorthwest.com/event/lunch-with-santa/22016/": {
+  "lat": 42.0791619,
+  "lon": -88.019068,
+  "read": "2026-12-19",
+  "venue_city": "Rolling Meadows",
+  "venue_name": "Rep's Place"
+ },
+ "https://www.chicagonorthwest.com/event/m%c3%a9nwidokwek-(good-friend)-round-dance-and-market/26889/": {
+  "lat": 42.0253496,
+  "lon": -88.0805299,
+  "read": "2026-12-19",
+  "venue_city": "Schaumburg",
+  "venue_name": "Trickster Cultural Center"
+ },
  "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/": {
   "lat": 42.0457591,
   "lon": -88.0373778,
@@ -237,12 +286,26 @@
   "venue_city": "Schaumburg",
   "venue_name": "Schaumburg Community Recreation Center"
  },
+ "https://www.chicagonorthwest.com/event/presto!-holiday-concert/27331/": {
+  "lat": 42.0259373,
+  "lon": -88.0669001,
+  "read": "2026-12-19",
+  "venue_city": "Schaumburg",
+  "venue_name": "Al Larson Cultural Center"
+ },
  "https://www.chicagonorthwest.com/event/rick-saucedo-christmas-show/25620/": {
   "lat": 41.968388,
   "lon": -88.111539,
   "read": "2026-12-18",
   "venue_city": "Roselle",
   "venue_name": "Villaggio Ristorante"
+ },
+ "https://www.chicagonorthwest.com/event/santa-in-sicily/27727/": {
+  "lat": 41.9938216,
+  "lon": -88.0307363,
+  "read": "2026-12-19",
+  "venue_city": "Elk Grove Village",
+  "venue_name": "Cefal\u00f9 Seaside Sicilian"
  },
  "https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/": {
   "lat": 42.045435,
@@ -251,6 +314,13 @@
   "venue_city": "Schaumburg",
   "venue_name": "Woodfield Mall"
  },
+ "https://www.chicagonorthwest.com/event/saturday-night-djs-at-drink/26825/": {
+  "lat": 42.072155,
+  "lon": -88.0575485,
+  "read": "2026-12-19",
+  "venue_city": "Schaumburg",
+  "venue_name": "Drink Nightclub"
+ },
  "https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/": {
   "lat": 42.0855644,
   "lon": -87.9816746,
@@ -258,12 +328,33 @@
   "venue_city": "Arlington Heights",
   "venue_name": "North School Park"
  },
+ "https://www.chicagonorthwest.com/event/storytime-with-black-santa/26793/": {
+  "lat": 42.0774648,
+  "lon": -87.9797297,
+  "read": "2026-12-19",
+  "venue_city": "Arlington Heights",
+  "venue_name": "The Empty Corner"
+ },
  "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/": {
   "lat": 42.0828339,
   "lon": -87.9840392,
   "read": "2026-12-17",
   "venue_city": "Arlington Heights",
   "venue_name": "Metropolis Performing Arts Centre"
+ },
+ "https://www.chicagonorthwest.com/event/the-jingle-bell-workshop/27620/": {
+  "lat": 41.9880852,
+  "lon": -88.1522205,
+  "read": "2026-12-19",
+  "venue_city": "Roselle",
+  "venue_name": "Turner Park"
+ },
+ "https://www.chicagonorthwest.com/event/the-winter-express-story-time-train-%5bsold-out%5d/12033/": {
+  "lat": 42.0842868,
+  "lon": -87.9836759,
+  "read": "2026-12-19",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Arlington Heights Park District"
  },
  "https://www.chicagonorthwest.com/event/thursday-night-laughs/27332/": {
   "lat": 42.0259373,

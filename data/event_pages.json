@@ -1715,6 +1715,26 @@
   "url": "https://www.chicagonorthwest.com/event/brunch-with-santa/27726/",
   "venue": null
  },
+ "e/2026-12-19-santa-in-sicily/": {
+  "date_iso": "2026-12-19T00:00:00",
+  "detail": "Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Join Santa in Sicily on Saturday, December 19th from 11am-2pm. The fee for the…",
+  "detail_long": "Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Join Santa in Sicily on Saturday, December 19th from 11am-2pm. The fee for the experience includes a full Sicilian Buffet with pizza, pasta, salad, dessert and more! DJ Tony O and Photos with Santa!",
+  "first_seen": "2026-12-19",
+  "ics_href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//Within%20Ten//EN%0D%0ABEGIN%3AVEVENT%0D%0ADTSTART%3BVALUE%3DDATE%3A20261219%0D%0ADTEND%3BVALUE%3DDATE%3A20261220%0D%0ASUMMARY%3ASanta%20in%20Sicily%0D%0ADESCRIPTION%3ACefal%C3%B9%20Seaside%20Sicilian%20%28Elk%20Grove%20Village%29%20%C2%B7%20%E2%89%88%203%20mi%20from%20Elk%20Grove%20Village.%20Join%20Santa%20in%20Sicily%20on%20Saturday%5C%2C%20December%2019th%20from%2011am-2pm.%20The%20fee%20for%20the%E2%80%A6%0D%0AURL%3Ahttps%3A//www.chicagonorthwest.com/event/santa-in-sicily/27727/%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
+  "path": "e/2026-12-19-santa-in-sicily/",
+  "postal_code": null,
+  "region_id": "elk-grove-village-60007",
+  "region_url": "https://withintenmiles.com/elk-grove-village-60007/",
+  "source": "Meet Chicago Northwest — events",
+  "sponsored_by": null,
+  "state": "IL",
+  "street_address": null,
+  "tags": [],
+  "title": "Santa in Sicily",
+  "town": "Elk Grove Village",
+  "url": "https://www.chicagonorthwest.com/event/santa-in-sicily/27727/",
+  "venue": null
+ },
  "e/2026-12-19-santa-photo-experience-at-woodfield-mall/": {
   "date_iso": "2026-12-19T00:00:00",
   "detail": "Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and…",
@@ -1756,6 +1776,28 @@
   "title": "St. Thomas of Villanova Fun, Free Family Christmas Event",
   "town": "Palatine",
   "url": "https://www.palatine.il.us/calendar.aspx?CID=14",
+  "venue": null
+ },
+ "e/2026-12-19-storytime-with-black-santa/": {
+  "date_iso": "2026-12-19T00:00:00",
+  "detail": "The Empty Corner (Arlington Heights) · ≈ 1 mi from Arlington Heights. Come in your holiday best, Christmas jammies, or just as you are, and get ready for a…",
+  "detail_long": "The Empty Corner (Arlington Heights) · ≈ 1 mi from Arlington Heights. Come in your holiday best, Christmas jammies, or just as you are, and get ready for a magical day with Santa! Santa will share a special story and take pictures with the children. After storytime,",
+  "first_seen": "2026-12-19",
+  "ics_href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//Within%20Ten//EN%0D%0ABEGIN%3AVEVENT%0D%0ADTSTART%3BVALUE%3DDATE%3A20261219%0D%0ADTEND%3BVALUE%3DDATE%3A20261220%0D%0ASUMMARY%3AStorytime%20with%20Black%20Santa%0D%0ADESCRIPTION%3AThe%20Empty%20Corner%20%28Arlington%20Heights%29%20%C2%B7%20%E2%89%88%201%20mi%20from%20Arlington%20Heights.%20Come%20in%20your%20holiday%20best%5C%2C%20Christmas%20jammies%5C%2C%20or%20just%20as%20you%20are%5C%2C%20and%20get%20ready%20for%20a%E2%80%A6%0D%0AURL%3Ahttps%3A//www.chicagonorthwest.com/event/storytime-with-black-santa/26793/%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
+  "path": "e/2026-12-19-storytime-with-black-santa/",
+  "postal_code": null,
+  "region_id": "arlington-heights-60005",
+  "region_url": "https://withintenmiles.com/arlington-heights-60005/",
+  "source": "Meet Chicago Northwest — events",
+  "sponsored_by": null,
+  "state": "IL",
+  "street_address": null,
+  "tags": [
+   "kid_friendly"
+  ],
+  "title": "Storytime with Black Santa",
+  "town": "Arlington Heights",
+  "url": "https://www.chicagonorthwest.com/event/storytime-with-black-santa/26793/",
   "venue": null
  },
  "e/2026-12-19-super-saturday-magician-bill-cook/": {

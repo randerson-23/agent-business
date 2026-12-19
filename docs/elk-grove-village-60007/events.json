@@ -2,12 +2,162 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Elk Grove Village — Within Ten",
-  "dateModified": "2026-12-19T06:14:15+00:00",
-  "numberOfItems": 44,
+  "dateModified": "2026-12-19T12:30:25+00:00",
+  "numberOfItems": 50,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "Jeff Dewbray",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-jeff-dewbray-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/jeff-dewbray/24196/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Villaggio Ristorante (Roselle) · ≈ 8 mi from Elk Grove Village. Covering 250+ songs from 135+ artists ranging from Frank Sinatra, Steely Dan, Stevie Wonder,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Event",
+        "name": "Live Music at Local Bar & Grille",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-local-bar-grille-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-local-bar-%26-grille/26624/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Local Bar and Grille (Wood Dale) · ≈ 3 mi from Elk Grove Village. Enjoy your Saturday night at Local Bar & Grille with live music! Stop in for great food,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "Ménwidokwek (Good Friend) Round Dance and Market",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-m-nwidokwek-good-friend-round-dance-and-market-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/m%c3%a9nwidokwek-(good-friend)-round-dance-and-market/26889/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Trickster Cultural Center (Schaumburg) · ≈ 6 mi from Elk Grove Village. Celebrate the new year with a winter gathering of good friends, dance & art market!…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "Presto! Holiday Concert",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-presto-holiday-concert-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/presto!-holiday-concert/27331/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Al Larson Cultural Center (Schaumburg) · ≈ 5 mi from Elk Grove Village. The Al Larson Cultural Center is filled with holiday spirit when Schaumburg’s…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Event",
+        "name": "Santa in Sicily",
+        "startDate": "2026-12-19",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-santa-in-sicily-2026-12-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/santa-in-sicily/27727/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Join Santa in Sicily on Saturday, December 19th from 11am-2pm. The fee for the…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -37,7 +187,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -67,7 +217,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -97,7 +247,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -127,7 +277,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 10,
+      "item": {
+        "@type": "Event",
+        "name": "Christmas Opera Dinner with Diva Montell & Jeorge Holmes",
+        "startDate": "2026-12-20",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-christmas-opera-dinner-with-diva-montell-jeorge-holmes-2026-12-20",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/christmas-opera-dinner-with-diva-montell-%26-jeorge-holmes/23152/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Villaggio Ristorante (Roselle) · ≈ 8 mi from Elk Grove Village. Celebrate the beauty and magic of the holiday season with an elegant evening of incredible…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -157,7 +337,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -187,7 +367,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -217,7 +397,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -247,7 +427,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -277,7 +457,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -307,7 +487,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Winter Wonder Workshop",
@@ -337,7 +517,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -367,7 +547,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -397,7 +577,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -427,7 +607,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Movie: Emmet Otter's Jug Band Christmas (rated G)",
@@ -457,7 +637,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -487,7 +667,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "S.T.E.M. Stations",
@@ -517,7 +697,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -547,7 +727,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -577,7 +757,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -607,7 +787,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -637,7 +817,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -667,7 +847,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -697,7 +877,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -727,7 +907,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -757,7 +937,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland)",
@@ -787,7 +967,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -817,7 +997,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -847,7 +1027,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -877,7 +1057,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Little Miss Ann",
@@ -907,7 +1087,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Magician Trent James",
@@ -937,7 +1117,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -967,7 +1147,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -997,7 +1177,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1027,7 +1207,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Coffee, Cake & Coloring",
@@ -1057,7 +1237,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -1087,7 +1267,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Winter Craft",
@@ -1117,7 +1297,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1147,7 +1327,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1177,7 +1357,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1207,7 +1387,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve",
@@ -1237,7 +1417,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "6-7 Escape Room",
@@ -1267,7 +1447,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1297,7 +1477,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
