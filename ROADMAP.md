@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **710 first** (four events left the already-scheduled winter-break issue with no appendix entry; preview 18 ideas, send 22; **before the Dec 23 refresh, about 12:00 UTC Wed**), **684** (shrink alarm; this is the case it was written for), **705** (holiday issues state the schedule), **706**, then **711**, **712**, **709**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**707**~~, ~~**708**~~ **DONE** (2026-12-19/20) (the winter-break issue's top slot is an adult sewing circle while a Harry Potter party sits below; "Today" with family picks only; **before Tue Dec 22**), **708** ("Christmas Eve" listed as a Palatine event), **705** (holiday issues state the schedule), **706**, then **709**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**703**~~ **DONE** (2026-12-19; the send-not-skipped check waits on the next scheduled build) (every build is now red on Des Plaines library's 500-item truncation error, and a red build skips the send; **must be green before Mon Dec 21**, when 641 schedules the Dec 23 issue), ~~**704**~~ **DONE** (2026-12-19; probes out for the 403 page and the Meetup feed) (AHML 403s the runner; add its own Meetup iCal, gentler page reads), **705** (holiday issues state the schedule), then **706**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**699**~~ **DONE** (2026-12-19; cause: the listing lost its dates on Dec 14, and the page parser missed "10–11 a.m." ranges) (AHML's events have had no dates since Dec 15, so Arlington Heights' biggest family source is missing from every issue; **before Mon Dec 21**), ~~**700**~~ **DONE** (2026-12-19; probe out for where the listing keeps its dates) (Palatine's library source lists its own menu), ~~**702**~~ **ANSWERED** (2026-12-19: the page is a bot-check loader; the party stays unconfirmed) (probe the Mount Prospect merchants' New Year's page, before Dec 21 if it can confirm), then **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -25995,6 +25996,70 @@ gave none)"*.
 
      Test: a fixture with 43 undated AHML items renders one summary line,
      and the counts at the top are unchanged.
+
+#### Research pass 2026-12-20 (two-hundred-and-fifteenth pass)
+
+The build loop shipped 707 and 708 (#584, merged 06:03), and main is green.
+The send workflow **scheduled the Dec 23 issue at 06:16**: subject *"Winter
+break: two weeks of things to do · 22 ideas"*, `publish_date` Dec 23 13:00
+UTC. Item 641 keeps refreshing it until 60 minutes before delivery.
+
+The previews (06:45) are later than the merge (item 673). The new box works
+as intended: *"TODAY (WED DEC 23): Build Your Own Holiday Cookie Box, Des
+Plaines · 2:00 PM; Harry Potter Party, Palatine · 2:00 PM"*. But the same
+preview's count fell from **23 ideas** (Dec 19, 22:19) to **18**, while the
+scheduled email says 22.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Four events left the winter-break issue without a trace** (the Dec 23 preview at commits `a7a0ea58` and `c748e74e`, compared by the event titles in their *"Add to Google Calendar"* links; the preview workflow's log from 06:18–06:39) | Five titles disappeared between the two builds. One is intended: *"Christmas Eve"* (708). The other four aren't listed in the left-out appendix, and the log has no *"Dropped …"* line for them: **"Palatine Winter Farmers' Market"** (Sat Jan 2, a config `recurrence` with `nth: [1, 3]`), **"Bourbon 'N Brass Speakeasy: LIVE JAZZ…"** (Des Plaines Theatre, Sat Dec 26), **"Book a Teen Librarian"** (Des Plaines library, Mon Dec 28) and **"Personal Hygiene Items Donation Drive"** (Indian Trails, Sat Jan 2). None of their sources is listed as failed. All four are non-family items, so a family filter reaching the town lists is the first thing to rule out. #584's diff applies `is_family_pick` only inside `select_tonight`, but the Today box's events are deduplicated out of the lists, so how the lists are rebuilt in break editions is the place to look. | 683 promised that every in-window event a preview leaves out is listed, with its reason. Four weren't, in the issue that's already scheduled and goes out in three days. The scheduled email's *"22 ideas"* against the preview's *"18"* means the send build and the preview build no longer agree on the issue's contents either. |
+| **Does the Palatine market even run on Jan 2?** (search: *"Palatine Winter Farmers Market 2026-2027"*; the Village's *Farmers' Market* page; Patch, 2020 winter season) | The Village's page still shows last season: *"1st and 3rd Saturdays at the Palatine Train Station parking lot, November through April, 9 a.m. to Noon."* A 2020 Patch article on the same market says *"first and third Saturday … (**except on Jan. 2**)"*, a holiday-weekend skip. Both name the organiser's own page, `palatinesistercities.org/winter-farmers-market`, which no search result shows for 2026–27. | If the market skips Jan 2 again this year, dropping it is right, but for no stated reason. If it runs, the issue lost Palatine's only outdoor item. Either way the config can't say so, because `recurrence` has no skip dates. |
+| **"A 8-minute read" (design/UX)** (`templates/combined_email_digest.html.j2:95`; the Dec 23 preview) | The template hard-codes *"A __WT_READ_MINUTES__-minute read"*. The winter-break issue, now longer, reads ***"A 8-minute read"***, and 11 and 18 will do the same. | A grammar slip in the header of the year's biggest issue. It's a one-line fix, and it's the first line under the title. |
+
+#### P1 (new)
+
+710. **Account for every event the winter-break issue drops (before the
+     Dec 23 refresh, about 12:00 UTC Wed).** Build loop:
+     - **Find the four.** Build the Dec 23 issue at commit `a7a0ea58`
+       and at main, and compare. For each of the farmers' market (Jan 2),
+       Bourbon 'N Brass (Dec 26), Book a Teen Librarian (Dec 28) and the
+       hygiene drive (Jan 2), find the rule or step that removes it.
+       Check first the break edition's list rebuild after #584's
+       Today-box deduplication, and the per-week list cap.
+     - **Fix or explain.** If a rule removed an event it shouldn't have,
+       fix the rule. If the removal was right, the rule must record a
+       reason, so the event shows in the left-out appendix.
+     - **Guard 683's contract.** Add a test: every in-window event from
+       the input that is missing from the email appears in the appendix.
+
+     Tests: the contract test fails on main as it stands and passes after
+     the fix. The rebuilt Dec 23 preview's count matches the send
+     build's.
+
+#### P2 (new)
+
+711. **Recurring config events can skip dates, and the Palatine market's
+     season is checked.**
+     - **Support skip dates.** Add `skip_dates: [YYYY-MM-DD, …]` to
+       `recurrence:` in region configs. A skipped date is left out and
+       recorded in the appendix as *"skipped by organiser"*.
+     - **Check the season.** Add `palatinesistercities.org/winter-farmers-market`
+       and the Village's *Farmers' Market* page to `url_probes.yaml`, with
+       patterns for *"2026"*, *"2027"*, *"Jan(uary)? 2"* and *"except"*.
+       If either page names this season's dates or a Jan 2 skip in its own
+       text (item 554), set `skip_dates` or confirm the Jan 2 date.
+
+     Owner time: none. Tests: a recurrence with `skip_dates: [2027-01-02]`
+     yields no Jan 2 card, and the appendix shows the reason.
+
+#### P3 (new)
+
+712. **"An 8-minute read".** Choose the article by how the number is
+     spoken: *"an"* for 8, 11 and 18, and for 80–89; *"a"* otherwise. Put it
+     in a small `indefinite_article(n)` helper and use it everywhere a
+     number follows *"a"* in a template.
+
+     Test: 8, 11 and 18 give *"An"*; 5, 9 and 12 give *"A"*.
 
 ## Working agreements for autonomous iteration
 
