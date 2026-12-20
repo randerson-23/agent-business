@@ -9664,6 +9664,34 @@ def is_moved_delivery(now: datetime) -> bool:
     return any(moved == delivery for moved in load_delivery_overrides().values())
 
 
+def build_schedule_line(now: datetime, overrides: dict[date, datetime] | None = None) -> str | None:
+    """ROADMAP.md item 705: a moved (holiday) issue says when the next ones
+    come, from config/newsletter.yaml's delivery_overrides and the regular
+    Thursday: "This one's a Wednesday. Next: the New Year's issue, Wed Dec 30,
+    then Thursdays again from Jan 7." The last of a run of moved issues says
+    "Back to Thursdays from Jan 7." None for a regular Thursday issue."""
+    overrides = load_delivery_overrides() if overrides is None else overrides
+    delivery = email_delivery_time(now, overrides)
+    thursday = next((thu for thu, moved in overrides.items() if moved == delivery), None)
+    if thursday is None:
+        return None
+    upcoming = []
+    nxt = thursday + timedelta(days=7)
+    while nxt in overrides:
+        upcoming.append((nxt, overrides[nxt]))
+        nxt += timedelta(days=7)
+    back = f"{nxt.strftime('%b')} {nxt.day}"
+    first_of_run = (thursday - timedelta(days=7)) not in overrides
+    if not upcoming:
+        return (f"This one's a {delivery.strftime('%A')}. " if first_of_run else "") + f"Back to Thursdays from {back}."
+    names = []
+    for thu, moved in upcoming:
+        label = f"{moved.strftime('%a %b')} {moved.day}"
+        names.append(f"the New Year's issue, {label}" if (thu.month, thu.day) >= (12, 28) or (thu.month, thu.day) <= (1, 3) else label)
+    lead = f"This one's a {delivery.strftime('%A')}. " if first_of_run else ""
+    return f"{lead}Next: {', '.join(names)}, then Thursdays again from {back}."
+
+
 def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2, prefer_holiday: bool = False) -> list[dict]:
     """Up to `limit` "Don't miss" events for the top of the combined email,
     at most one per town: the most family-relevant attendable event in each
@@ -10008,6 +10036,10 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     if winter_break:  # item 687: the break issue goes to families whose kids are home; say when school starts
         bw = winter_break["weeks"]
         days_off_line = build_back_to_school_line(sections, bw[0]["start"], bw[-1]["end"]) or days_off_line
+    elif is_moved_delivery(now):  # item 706: the New Year's issue's window ends inside the break too
+        delivery_day = email_delivery_time(now).date()
+        window = weekend_window(*weekend_dates(delivery_day))
+        days_off_line = build_back_to_school_line(sections, delivery_day, window[-1], ends_inside=True) or days_off_line
     closures_line = build_closures_email_line(sections, now)
     rain_plan = pick_rain_plan(region_blocks, top_picks + ([night_out] if night_out else [])) if weather_line and weather_line["rain"] else []
     # ROADMAP.md item 327: up to four events whose registration opens this week.
@@ -10035,6 +10067,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
                        "open": bool(e.get("open_links"))} for e in (empty_regions_summary or {}).get("entries", [])] if winter_break else [],
         house_ad=house_ad,
         weekend_date_range=weekend_date_range,
+        schedule_line=build_schedule_line(now),  # item 705
         left_out=exclusion_summary(shown_elsewhere(BUILD_EXCLUSIONS, top_picks, tonight, new_years_eve)) if preview else None,  # items 683/710: preview only
         subject_line=winter_break_subject(region_blocks) if winter_break else new_years_subject(event_total) if new_years_eve else christmas_week_subject(event_total, lights_line) if christmas_week else build_combined_email_subject_line(sections, now, top_picks, on_sale),
         winter_break=winter_break,
@@ -10822,7 +10855,7 @@ def build_days_off_email_line(sections: list[dict], now: datetime) -> dict | Non
     return {"text": first + rest, "url": first_url}
 
 
-def build_back_to_school_line(sections: list[dict], break_start: date, break_end: date) -> dict | None:
+def build_back_to_school_line(sections: list[dict], break_start: date, break_end: date, ends_inside: bool = False) -> dict | None:
     """ROADMAP.md item 687: in the winter-break issue, when school starts again:
     "🏫 Back to school: D57 Mon Jan 4 · CCSD 21 Tue Jan 5". For each district
     with days off in the break, the first weekday after its last one. Only
@@ -10846,6 +10879,8 @@ def build_back_to_school_line(sections: list[dict], break_start: date, break_end
         back = max(days) + timedelta(days=1)
         while back.weekday() >= 5 or back in days:
             back += timedelta(days=1)
+        if ends_inside and not any(d.weekday() < 5 and break_end - timedelta(days=4) <= d for d in days):
+            continue  # item 706: only a break still running when the window ends
         returns.append((back, district))
     if not returns:
         return None
