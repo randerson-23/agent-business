@@ -9842,3 +9842,38 @@ def test_page_reads_are_paced_and_capped_at_twenty(monkeypatch):
     items = [{"title": f"E{i}", "url": f"https://www.ahml.info/scheduling/reservation/{i}", "date": None} for i in range(30)]
     build_digest.date_from_event_pages(items, date(2026, 12, 19), lambda u: calls.append(u) or "", budget=[build_digest.EVENT_PAGE_DATE_READS])
     assert len(calls) == 20
+
+
+def test_break_edition_today_box_leads_with_a_family_pick(monkeypatch):
+    # ROADMAP.md item 707: the Dec 23 issue showed "Tonight: Stitch 'N Sew" above a 2 PM Harry Potter party.
+    def ev(title, iso, tags=("indoor", "free")):
+        return {"title": title, "url": "https://x/" + title.replace(" ", "-"), "date_iso": iso, "tags": list(tags), "detail": "d", "attendable": True}
+    sections = [{"region_name": "Palatine", "region_url": "https://x/p/", "weekend_events": [],
+                 "upcoming_events": [ev("Stitch \u2018N Sew", "2026-12-23T18:30:00"), ev("Harry Potter Party", "2026-12-23T14:00:00"),
+                                     ev("Morning Storytime", "2026-12-23T10:00:00")]}]
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {date(2026, 12, 24): datetime(2026, 12, 23, 7, 0)})
+    mon = datetime(2026, 12, 22, 22, 37, tzinfo=timezone.utc)
+    today = build_digest.select_tonight(sections, mon, school_break=True)
+    assert today["label"] == "TODAY (WED DEC 23)" and [e["title"] for e in today["events"]] == ["Harry Potter Party"]
+    # An ordinary moved Wednesday keeps "Tonight" from 3 PM, still family picks only.
+    assert build_digest.select_tonight(sections, mon) is None
+    # Only adult evening events: no block at all.
+    adults = [dict(sections[0], upcoming_events=[ev("Stitch \u2018N Sew", "2026-12-23T18:30:00"), ev("Adult Book Club", "2026-12-23T19:00:00")])]
+    assert build_digest.select_tonight(adults, mon, school_break=True) is None
+
+
+def test_a_bare_holiday_name_from_a_library_is_a_closure_not_an_event():
+    # ROADMAP.md item 708: "THU 24 · Christmas Eve · Palatine Public Library District" was listed as a thing to do.
+    lib = "Palatine Public Library District — Events"
+    marker = {"title": "Christmas Eve", "url": "https://www.palatinelibrary.org/event/christmas-eve-1", "date_iso": "2026-12-24T00:00:00", "source": lib}
+    party = {"title": "Noon Year's Eve Party", "url": "https://www.palatinelibrary.org/event/noon-2", "date_iso": "2026-12-31T10:45:00", "source": lib}
+    service = {"title": "Christmas Eve", "url": "https://church/x", "date_iso": "2026-12-24T00:00:00", "source": "First Church — Events"}
+    timed = dict(marker, date_iso="2026-12-24T16:00:00")
+    assert build_digest.is_holiday_marker(marker) and not build_digest.is_holiday_marker(party)
+    assert not build_digest.is_holiday_marker(service) and not build_digest.is_holiday_marker(timed)
+    blocks, removed = build_digest.split_closures([{"section": "Library Events", "events": [marker, party]}])
+    assert [e["title"] for e in blocks[0]["events"]] == ["Noon Year's Eve Party"]
+    closures = build_digest.build_closures(blocks, date(2026, 12, 22), removed)
+    sections = [{"region_name": "Palatine", "region_url": "https://x/palatine/", "closures": closures}]
+    line = build_digest.build_closures_email_line(sections, datetime(2026, 12, 22, 22, tzinfo=timezone.utc))
+    assert "Palatine library: Christmas Eve (check hours)" in line["text"]

@@ -589,19 +589,6 @@ probes:
   # 9:00am - Rand Road Branch"), now read by fetchers._same_tag_start; mpdowntown.com/new-years-eve-eve
   # answered 200 with a 12 KB "One moment, please..." loader (a bot-check page, no event text), so
   # the Downtown Merchants' party stays unconfirmed.
-  # Item 704 (2026-12-19): AHML answers the runner with 403 since Dec 17. What is the 403 page
-  # (a Cloudflare or Akamai challenge, or the site's own)? And is the library's Meetup iCal live?
-  - url: https://www.ahml.info/attend/events
-    item: 704
-    purpose: AHML events listing - who serves the 403 (cf-ray / Akamai reference / site page)?
-    patterns:
-      - '(?i)cloudflare|cf-ray|cf-chl|just a moment|attention required'
-      - '(?i)akamai|reference #[0-9a-f.]+|access denied'
-      - '(?i)<title>[^<]{0,120}</title>'
-  - url: https://www.meetup.com/arlington-heights-memorial-library-programs-events/events/ical/
-    item: 704
-    purpose: AHML's own Meetup group iCal - live, and how many upcoming events?
-    patterns:
-      - 'BEGIN:VEVENT'
-      - 'DTSTART[^\r\n]{0,40}'
-      - 'SUMMARY:[^\r\n]{0,80}'
+  # Item 704 answered and removed (probed 2026-12-19): ahml.info/attend/events is a Cloudflare
+  # challenge ("Just a moment...", 403, 5 KB); the library's Meetup iCal answers 200 with an empty
+  # calendar (424 bytes, no VEVENT).
