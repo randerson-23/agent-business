@@ -34,6 +34,27 @@
   "venue_city": "Schaumburg",
   "venue_name": "Moretti's Ristorante & Pizzeria"
  },
+ "https://www.chicagonorthwest.com/event/bitter-%26-sweet-mid-week-indoor-market/27586/": {
+  "lat": 42.0844134,
+  "lon": -87.981365,
+  "read": "2026-12-20",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Bitter & Sweet Cocktails Boutique"
+ },
+ "https://www.chicagonorthwest.com/event/breakfast-with-santa/27708/": {
+  "lat": 42.082558,
+  "lon": -87.983255,
+  "read": "2026-12-20",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Scratchboard Kitchen"
+ },
+ "https://www.chicagonorthwest.com/event/brendan-fitzgibbons-holiday-comedy-homecoming/27554/": {
+  "lat": 42.0824102,
+  "lon": -87.9843886,
+  "read": "2026-12-20",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Hey Nonny"
+ },
  "https://www.chicagonorthwest.com/event/brunch-with-santa-at-scratchboard-kitchen/26803/": {
   "lat": 42.0825715,
   "lon": -87.9832444,
@@ -89,6 +110,13 @@
   "read": "2026-12-16",
   "venue_city": "Itasca",
   "venue_name": "Itasca Softball Complex"
+ },
+ "https://www.chicagonorthwest.com/event/family-holiday-candle-making-%26-movie-night/27703/": {
+  "lat": 42.0827668,
+  "lon": -88.0044753,
+  "read": "2026-12-20",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Seleta Scents"
  },
  "https://www.chicagonorthwest.com/event/free-pictures-with-santa/26690/": {
   "lat": 41.96927060000001,
@@ -335,12 +363,26 @@
   "venue_city": "Arlington Heights",
   "venue_name": "The Empty Corner"
  },
+ "https://www.chicagonorthwest.com/event/thaddeus-tukes-a-solstice-concert/27658/": {
+  "lat": 42.0169846,
+  "lon": -88.0434534,
+  "read": "2026-12-20",
+  "venue_city": "Schaumburg",
+  "venue_name": "The Schweikher House"
+ },
  "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/": {
   "lat": 42.0828339,
   "lon": -87.9840392,
   "read": "2026-12-17",
   "venue_city": "Arlington Heights",
   "venue_name": "Metropolis Performing Arts Centre"
+ },
+ "https://www.chicagonorthwest.com/event/the-get-up-%26-hustle-tour-at-improv-chicago/27684/": {
+  "lat": 42.0462458,
+  "lon": -88.0374012,
+  "read": "2026-12-20",
+  "venue_city": "Schaumburg",
+  "venue_name": "IMPROV"
  },
  "https://www.chicagonorthwest.com/event/the-jingle-bell-workshop/27620/": {
   "lat": 41.9880852,

@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-20T06:04:26+00:00",
-  "numberOfItems": 27,
+  "dateModified": "2026-12-20T12:37:09+00:00",
+  "numberOfItems": 28,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -302,6 +302,36 @@
       "position": 11,
       "item": {
         "@type": "Event",
+        "name": "Latin Wednesdays at Drink",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-latin-wednesdays-at-drink-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. Join us for an unforgettable dance experience. Get ready to groove at Latin Wednesdays, the hottest dnace…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+        "@type": "Event",
         "name": "Harry Potter Party",
         "startDate": "2026-12-23T14:00:00-06:00",
         "url": "https://withintenmiles.com/palatine-60067/#ev-harry-potter-party-2026-12-23",
@@ -328,7 +358,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Stitch ‘N Sew",
@@ -357,7 +387,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -386,7 +416,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -415,7 +445,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Referral Services Drop-In Hours-Rand Rd",
@@ -444,7 +474,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Let's Play S'more Bingo!",
@@ -473,7 +503,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -502,7 +532,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -531,7 +561,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Referral Services Drop-In Hours-North Hoffman",
@@ -560,7 +590,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -589,7 +619,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -620,7 +650,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "New Year's Eve",
@@ -649,7 +679,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -678,7 +708,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -707,7 +737,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -736,7 +766,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -766,7 +796,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",

@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 36 of 45 configured sources. 4 sources are shown from their last update, up to 8 hours ago.</description>
-  <lastBuildDate>Sun, 20 Dec 2026 06:04:26 +0000</lastBuildDate>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 45 configured sources.</description>
+  <lastBuildDate>Sun, 20 Dec 2026 12:37:09 +0000</lastBuildDate>
   <item>
     <title>Palatine: St. Paul United Church Christmas Pageant</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-st-paul-united-church-christmas-pageant-2026-12-20</link>
@@ -84,6 +84,14 @@
     <description>Official listing: https://www.palatinelibrary.org/event/wizard-winter-wonderland-245260</description>
     <pubDate>Tue, 22 Dec 2026 13:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/wizard-winter-wonderland-245260">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Latin Wednesdays at Drink</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-latin-wednesdays-at-drink-2026-12-23</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-latin-wednesdays-at-drink-2026-12-23</guid>
+    <description>Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. Join us for an unforgettable dance experience. Get ready to groove at Latin Wednesdays, the hottest dnace… Official listing: https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/</description>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Palatine: Harry Potter Party</title>
@@ -396,14 +404,6 @@
     <description>Official listing: https://www.palatinelibrary.org/event/spice-club-244986</description>
     <pubDate>Mon, 11 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/spice-club-244986">Palatine Public Library District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Teen Mini Art Gallery</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-teen-mini-art-gallery-2027-01-11</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-teen-mini-art-gallery-2027-01-11</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421</description>
-    <pubDate>Mon, 11 Jan 2027 09:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>

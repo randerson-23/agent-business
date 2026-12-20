@@ -2,17 +2,17 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events across every region — Within Ten",
-  "dateModified": "2026-12-20T06:04:26+00:00",
-  "numberOfItems": 137,
+  "dateModified": "2026-12-20T12:37:09+00:00",
+  "numberOfItems": 145,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "item": {
         "@type": "Event",
-        "name": "A Christmas Offering at Opera In Focus",
+        "name": "Family Holiday Candle Making & Movie Night",
         "startDate": "2026-12-20",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-offering-at-opera-in-focus-2026-12-20",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-family-holiday-candle-making-movie-night-2026-12-20",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -25,14 +25,14 @@
             "addressRegion": "IL"
           }
         },
-        "sameAs": "https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/",
+        "sameAs": "https://www.chicagonorthwest.com/event/family-holiday-candle-making-%26-movie-night/27703/",
         "organizer": {
           "@type": "Organization",
           "name": "Meet Chicago Northwest",
           "url": "https://www.chicagonorthwest.com"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Opera In Focus (Rolling Meadows) · ≈ 2 mi from Arlington Heights. Experience the magic of opera in miniature with Opera in Focus, where beautifully…"
+        "description": "Seleta Scents (Arlington Heights) · ≈ 1 mi from Arlington Heights. Make a candle. Make a memory. Make the holidays special! Looking for a fun holiday activity…"
       }
     },
     {
@@ -40,9 +40,39 @@
       "position": 2,
       "item": {
         "@type": "Event",
+        "name": "Meet Baby Evie at Peppa Pig World of Play!",
+        "startDate": "2026-12-20",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-20",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
         "name": "Santa Photo Experience at Woodfield Mall",
         "startDate": "2026-12-20",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-santa-photo-experience-at-woodfield-mall-2026-12-20",
+        "url": "https://withintenmiles.com/e/2026-12-20-santa-photo-experience-at-woodfield-mall/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -61,13 +91,13 @@
           "name": "Meet Chicago Northwest",
           "url": "https://www.chicagonorthwest.com"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-20-santa-photo-experience-at-woodfield-mall.png",
         "description": "Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Skate on Eastman Ice Rink",
@@ -97,7 +127,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "The Christmas Schooner",
@@ -127,7 +157,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 6,
+      "item": {
+        "@type": "Event",
+        "name": "The Get Up & Hustle Tour at Improv Chicago",
+        "startDate": "2026-12-20",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-the-get-up-hustle-tour-at-improv-chicago-2026-12-20",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/the-get-up-%26-hustle-tour-at-improv-chicago/27684/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "IMPROV (Schaumburg) · ≈ 4 mi from Arlington Heights. The Performers: Alton Walker is a versatile comedian, speaker, and social media influencer, renowned for…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -159,7 +219,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Christmas Opera Dinner with Diva Montell & Jeorge Holmes",
@@ -189,7 +249,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 9,
+      "item": {
+        "@type": "Event",
+        "name": "Thaddeus Tukes - A Solstice Concert",
+        "startDate": "2026-12-20",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-thaddeus-tukes-a-solstice-concert-2026-12-20",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/thaddeus-tukes-a-solstice-concert/27658/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "The Schweikher House (Schaumburg) · ≈ 4 mi from Elk Grove Village. Named a 2025 Downbeat Magazine “Rising Star”, composer and percussionist Thaddeus Tukes is…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -219,12 +309,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
         "startDate": "2026-12-20",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-20",
+        "url": "https://withintenmiles.com/e/2026-12-20-winter-wonderland-seek-and-find/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -243,13 +333,13 @@
           "name": "Elk Grove Village Public Library - Events",
           "url": "https://egvpl.libnet.info"
         },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-20-winter-wonderland-seek-and-find.png",
         "description": "Sunday, December 20 2026 12:00am - 11:59pm \n Search for hidden items in our wintry display case."
       }
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -279,7 +369,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "St. Paul United Church Christmas Pageant",
@@ -309,12 +399,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Winter Wildlife Walk",
         "startDate": "2026-12-20T13:30:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-winter-wildlife-walk-2026-12-20",
+        "url": "https://withintenmiles.com/e/2026-12-20-winter-wildlife-walk/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -333,13 +423,13 @@
           "name": "Forest Preserves of Cook County",
           "url": "https://fpdcc.com"
         },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-20-winter-wildlife-walk.png",
         "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join a guided walk to learn about wildlife while looking for tracks and evidence of animals."
       }
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "The Ides of March Christmas Show with Special Guest Megon Mcdonough and Your Host: Dean Richards",
@@ -370,12 +460,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "What’s On The Menu?",
         "startDate": "2026-12-20T15:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-20",
+        "url": "https://withintenmiles.com/e/2026-12-20-what-s-on-the-menu/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -394,13 +484,13 @@
           "name": "Forest Preserves of Cook County",
           "url": "https://fpdcc.com"
         },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-20-what-s-on-the-menu.png",
         "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join us at feeding time to learn about our outdoor ambassador animals and their habits. Also…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Service of Remembrance and Hope",
@@ -430,7 +520,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -462,7 +552,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 19,
+      "item": {
+        "@type": "Event",
+        "name": "Carousel Rides at the Pavilion",
+        "startDate": "2026-12-21",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-21",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -492,7 +612,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -522,7 +642,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -552,7 +672,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Teen Craft Kit: Llama Snowflakes",
@@ -581,7 +701,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Winter Wonder Workshop",
@@ -611,7 +731,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Winter Reading Concert with Jim Gill",
@@ -640,7 +760,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "My Grown Up And Me: Little Chefs",
@@ -671,7 +791,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Laser Cut Ornament Sessions",
@@ -700,7 +820,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Winter Escape / Escape de Invierno",
@@ -729,7 +849,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Holiday Hunt",
@@ -759,7 +879,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -791,7 +911,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Sugar Cookie Decorating",
@@ -822,7 +942,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Toastmasters",
@@ -854,7 +974,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -886,7 +1006,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Village Board Regular Meeting",
@@ -916,7 +1036,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "$10 CLASSIC FILM - \"It's A Wonderful Life\"",
@@ -947,7 +1067,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "MPPL Writers Group",
@@ -978,7 +1098,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Scrooge Through the Years",
@@ -1009,7 +1129,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Genealogy Interest Group Meeting",
@@ -1040,7 +1160,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Let It Snow Wood Painting",
@@ -1071,7 +1191,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1103,7 +1223,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1133,7 +1253,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1163,7 +1283,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1193,7 +1313,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "The Floor is Lava",
@@ -1222,7 +1342,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -1251,7 +1371,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Small Serendipity",
@@ -1281,7 +1401,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Movies @ MPPL: The Devil Wears Prada",
@@ -1312,7 +1432,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Wildlife Connections",
@@ -1342,7 +1462,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Rise & Read Morning Book Discussion",
@@ -1373,7 +1493,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Movie: Emmet Otter's Jug Band Christmas (rated G)",
@@ -1403,7 +1523,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -1433,7 +1553,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance Drop-In",
@@ -1462,7 +1582,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Laugh-O-Lympics",
@@ -1494,7 +1614,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Holiday Wrap & Write Workshop",
@@ -1526,7 +1646,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Wizard Winter Wonderland",
@@ -1555,7 +1675,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "S.T.E.M. Stations",
@@ -1585,7 +1705,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Leslie Goddard presents Marshall Field's at Christmas",
@@ -1616,7 +1736,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Candy Construction Crew",
@@ -1647,7 +1767,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "Candy Architects",
@@ -1678,7 +1798,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1710,7 +1830,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Tech in the Forum",
@@ -1742,7 +1862,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "Spanish Conversation Practice | At the Branch",
@@ -1773,7 +1893,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Bridges of Meaning",
@@ -1805,7 +1925,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1837,7 +1957,97 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 65,
+      "item": {
+        "@type": "Event",
+        "name": "Guided tours at The Schweikher House",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-guided-tours-at-the-schweikher-house-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26476/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "The Schweikher House (Schaumburg) · ≈ 4 mi from Elk Grove Village. Guests will be led through the House & Studio by an expert docent and learn about the…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 66,
+      "item": {
+        "@type": "Event",
+        "name": "Hitmix Bingo at Local Bar and Grille",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-hitmix-bingo-at-local-bar-and-grille-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/hitmix-bingo-at-local-bar-and-grille/25693/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Local Bar and Grille (Wood Dale) · ≈ 3 mi from Elk Grove Village. Hitmix is a new and exciting musical spin on the traditional game of Bingo. Instead of…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 67,
+      "item": {
+        "@type": "Event",
+        "name": "Trivia Night at At Work Sports Bar",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-trivia-night-at-at-work-sports-bar-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/trivia-night-at-at-work-sports-bar/25684/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "At Work Sports Bar (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. Join us every Wednesday at 7pm for trivia night! Presented by Pub Trivia USA."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 68,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1867,7 +2077,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 69,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1897,7 +2107,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 70,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -1927,7 +2137,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 71,
+      "item": {
+        "@type": "Event",
+        "name": "Latin Wednesdays at Drink",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-latin-wednesdays-at-drink-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. Join us for an unforgettable dance experience. Get ready to groove at Latin Wednesdays, the hottest dnace…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 72,
       "item": {
         "@type": "Event",
         "name": "Build Your Own Holiday Cookie Box",
@@ -1959,7 +2199,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 73,
       "item": {
         "@type": "Event",
         "name": "Harry Potter Party",
@@ -1988,7 +2228,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 74,
       "item": {
         "@type": "Event",
         "name": "Stitch ‘N Sew",
@@ -2017,7 +2257,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 75,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2049,7 +2289,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 76,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2079,7 +2319,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 77,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -2109,7 +2349,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 78,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -2138,7 +2378,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 79,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -2168,7 +2408,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 80,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -2197,7 +2437,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 81,
       "item": {
         "@type": "Event",
         "name": "Night Moves: The Ultimate Bob Seger Tribute // Small Town: John Mellencamp Experience",
@@ -2228,7 +2468,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 82,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with DONNY DeMARCO & TUNE TOWN",
@@ -2259,7 +2499,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 83,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2291,7 +2531,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 84,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2321,7 +2561,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 85,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -2351,7 +2591,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 86,
       "item": {
         "@type": "Event",
         "name": "Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland)",
@@ -2381,7 +2621,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 79,
+      "position": 87,
       "item": {
         "@type": "Event",
         "name": "Winter Nature Day",
@@ -2411,7 +2651,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 80,
+      "position": 88,
       "item": {
         "@type": "Event",
         "name": "Tech en el Forum (Spanish)",
@@ -2443,7 +2683,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 81,
+      "position": 89,
       "item": {
         "@type": "Event",
         "name": "The Second City's Nut-Cracking Holiday Revue",
@@ -2474,7 +2714,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 82,
+      "position": 90,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2506,7 +2746,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 83,
+      "position": 91,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2536,7 +2776,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 84,
+      "position": 92,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -2566,7 +2806,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 85,
+      "position": 93,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2596,7 +2836,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 86,
+      "position": 94,
       "item": {
         "@type": "Event",
         "name": "Little Miss Ann",
@@ -2626,7 +2866,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 87,
+      "position": 95,
       "item": {
         "@type": "Event",
         "name": "Referral Services Drop-In Hours-Rand Rd",
@@ -2655,7 +2895,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 88,
+      "position": 96,
       "item": {
         "@type": "Event",
         "name": "Let's Play S'more Bingo!",
@@ -2684,7 +2924,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 89,
+      "position": 97,
       "item": {
         "@type": "Event",
         "name": "Magician Trent James",
@@ -2714,7 +2954,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 90,
+      "position": 98,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -2743,7 +2983,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 91,
+      "position": 99,
       "item": {
         "@type": "Event",
         "name": "Craftapalooza",
@@ -2774,7 +3014,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 92,
+      "position": 100,
       "item": {
         "@type": "Event",
         "name": "Happy Spinsters",
@@ -2806,7 +3046,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 93,
+      "position": 101,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -2838,7 +3078,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 94,
+      "position": 102,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -2870,7 +3110,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 95,
+      "position": 103,
       "item": {
         "@type": "Event",
         "name": "Horror Book Club",
@@ -2902,7 +3142,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 96,
+      "position": 104,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2934,7 +3174,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 97,
+      "position": 105,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2964,7 +3204,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 98,
+      "position": 106,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -2994,7 +3234,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 99,
+      "position": 107,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3024,7 +3264,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 100,
+      "position": 108,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -3053,7 +3293,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 101,
+      "position": 109,
       "item": {
         "@type": "Event",
         "name": "Dance Party!",
@@ -3084,7 +3324,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 102,
+      "position": 110,
       "item": {
         "@type": "Event",
         "name": "School's Out Drop-in Craft",
@@ -3116,7 +3356,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 103,
+      "position": 111,
       "item": {
         "@type": "Event",
         "name": "Coffee, Cake & Coloring",
@@ -3146,7 +3386,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 104,
+      "position": 112,
       "item": {
         "@type": "Event",
         "name": "$1 FILM SERIES - \"Toy Story 5\"",
@@ -3177,7 +3417,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 105,
+      "position": 113,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -3207,7 +3447,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 106,
+      "position": 114,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -3239,7 +3479,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 107,
+      "position": 115,
       "item": {
         "@type": "Event",
         "name": "Winter Craft",
@@ -3269,7 +3509,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 108,
+      "position": 116,
       "item": {
         "@type": "Event",
         "name": "Family LEGO® Club",
@@ -3300,7 +3540,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 109,
+      "position": 117,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -3332,7 +3572,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 110,
+      "position": 118,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -3362,7 +3602,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 111,
+      "position": 119,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -3392,7 +3632,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 112,
+      "position": 120,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3422,7 +3662,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 113,
+      "position": 121,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve",
@@ -3452,7 +3692,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 114,
+      "position": 122,
       "item": {
         "@type": "Event",
         "name": "Referral Services Drop-In Hours-North Hoffman",
@@ -3481,7 +3721,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 115,
+      "position": 123,
       "item": {
         "@type": "Event",
         "name": "6-7 Escape Room",
@@ -3511,7 +3751,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 116,
+      "position": 124,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -3541,7 +3781,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 117,
+      "position": 125,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3571,7 +3811,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 118,
+      "position": 126,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -3600,7 +3840,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 119,
+      "position": 127,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -3631,7 +3871,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 120,
+      "position": 128,
       "item": {
         "@type": "Event",
         "name": "New Year's Eve",
@@ -3660,7 +3900,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 121,
+      "position": 129,
       "item": {
         "@type": "Event",
         "name": "2027 New Year's Day Virtual 5K - Des Plaines",
@@ -3689,7 +3929,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 122,
+      "position": 130,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -3721,7 +3961,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 123,
+      "position": 131,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3751,7 +3991,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 124,
+      "position": 132,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -3780,7 +4020,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 125,
+      "position": 133,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -3809,7 +4049,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 126,
+      "position": 134,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -3838,7 +4078,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 127,
+      "position": 135,
       "item": {
         "@type": "Event",
         "name": "Personal Hygiene Items Donation Drive",
@@ -3869,7 +4109,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 128,
+      "position": 136,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -3899,7 +4139,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 129,
+      "position": 137,
       "item": {
         "@type": "Event",
         "name": "Adult Subscription Bag",
@@ -3930,7 +4170,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 130,
+      "position": 138,
       "item": {
         "@type": "Event",
         "name": "Polyglot Toastmasters (German Speaking Club)",
@@ -3962,7 +4202,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 131,
+      "position": 139,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -3992,7 +4232,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 132,
+      "position": 140,
       "item": {
         "@type": "Event",
         "name": "Sketchbook Saturdays",
@@ -4022,7 +4262,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 133,
+      "position": 141,
       "item": {
         "@type": "Event",
         "name": "Life Drawing at the Library 2026",
@@ -4054,7 +4294,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 134,
+      "position": 142,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -4084,7 +4324,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 135,
+      "position": 143,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -4113,7 +4353,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 136,
+      "position": 144,
       "item": {
         "@type": "Event",
         "name": "The Chain - Tribute to Fleetwood Mac",
@@ -4144,7 +4384,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 137,
+      "position": 145,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass: Live Jazz with the Bourbon 'N Brass Brian Patti Prohibition Dance Band - 20S & 30S Dance Hits",

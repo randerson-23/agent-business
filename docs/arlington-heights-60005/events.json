@@ -2,17 +2,17 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-20T06:04:26+00:00",
-  "numberOfItems": 5,
+  "dateModified": "2026-12-20T12:37:09+00:00",
+  "numberOfItems": 7,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "item": {
         "@type": "Event",
-        "name": "A Christmas Offering at Opera In Focus",
+        "name": "Family Holiday Candle Making & Movie Night",
         "startDate": "2026-12-20",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-offering-at-opera-in-focus-2026-12-20",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-family-holiday-candle-making-movie-night-2026-12-20",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -25,14 +25,14 @@
             "addressRegion": "IL"
           }
         },
-        "sameAs": "https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/",
+        "sameAs": "https://www.chicagonorthwest.com/event/family-holiday-candle-making-%26-movie-night/27703/",
         "organizer": {
           "@type": "Organization",
           "name": "Meet Chicago Northwest",
           "url": "https://www.chicagonorthwest.com"
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Opera In Focus (Rolling Meadows) · ≈ 2 mi from Arlington Heights. Experience the magic of opera in miniature with Opera in Focus, where beautifully…"
+        "description": "Seleta Scents (Arlington Heights) · ≈ 1 mi from Arlington Heights. Make a candle. Make a memory. Make the holidays special! Looking for a fun holiday activity…"
       }
     },
     {
@@ -40,9 +40,39 @@
       "position": 2,
       "item": {
         "@type": "Event",
+        "name": "Meet Baby Evie at Peppa Pig World of Play!",
+        "startDate": "2026-12-20",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-20",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
         "name": "Santa Photo Experience at Woodfield Mall",
         "startDate": "2026-12-20",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-santa-photo-experience-at-woodfield-mall-2026-12-20",
+        "url": "https://withintenmiles.com/e/2026-12-20-santa-photo-experience-at-woodfield-mall/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -61,13 +91,13 @@
           "name": "Meet Chicago Northwest",
           "url": "https://www.chicagonorthwest.com"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-20-santa-photo-experience-at-woodfield-mall.png",
         "description": "Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Skate on Eastman Ice Rink",
@@ -97,7 +127,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "The Christmas Schooner",
@@ -127,7 +157,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 6,
+      "item": {
+        "@type": "Event",
+        "name": "The Get Up & Hustle Tour at Improv Chicago",
+        "startDate": "2026-12-20",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-the-get-up-hustle-tour-at-improv-chicago-2026-12-20",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/the-get-up-%26-hustle-tour-at-improv-chicago/27684/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "IMPROV (Schaumburg) · ≈ 4 mi from Arlington Heights. The Performers: Alton Walker is a versatile comedian, speaker, and social media influencer, renowned for…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "The Second City's Nut-Cracking Holiday Revue",
