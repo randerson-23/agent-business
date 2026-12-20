@@ -1,19 +1,14 @@
 {
   "flagged": [
     "audience-snapshot.yml",
-    "backfill-send-metrics.yml",
     "build-digest.yml",
-    "build-watchdog.yml",
-    "event-form-ingest.yml",
     "link-health.yml",
     "osm-prospects.yml",
-    "preview-issue.yml",
-    "probe-urls.yml",
     "send-watchdog.yml",
     "test-send.yml",
     "tot-watch.yml"
   ],
-  "measured_at": "2026-12-19T13:23:01Z",
+  "measured_at": "2026-12-20T13:32:56Z",
   "window_days": 7,
   "workflows": {
     "audience-snapshot.yml": {
@@ -28,9 +23,9 @@
     "backfill-send-metrics.yml": {
       "expected": 7,
       "flag_hours": 12.0,
-      "flagged": true,
+      "flagged": false,
       "max_hours_late": 21.4,
-      "median_hours_late": 12.9,
+      "median_hours_late": 8.3,
       "missing": 0,
       "ran": 6
     },
@@ -39,25 +34,25 @@
       "flag_hours": 0.9,
       "flagged": true,
       "max_hours_late": 20.1,
-      "median_hours_late": 11.0,
+      "median_hours_late": 7.1,
       "missing": 1,
       "ran": 7
     },
     "build-watchdog.yml": {
       "expected": 7,
       "flag_hours": 12.0,
-      "flagged": true,
+      "flagged": false,
       "max_hours_late": 19.1,
-      "median_hours_late": 12.5,
+      "median_hours_late": 5.3,
       "missing": 0,
       "ran": 7
     },
     "event-form-ingest.yml": {
       "expected": 7,
       "flag_hours": 12.0,
-      "flagged": true,
+      "flagged": false,
       "max_hours_late": 21.7,
-      "median_hours_late": 12.1,
+      "median_hours_late": 7.2,
       "missing": 0,
       "ran": 6
     },
@@ -91,18 +86,18 @@
     "preview-issue.yml": {
       "expected": 7,
       "flag_hours": 12.0,
-      "flagged": true,
+      "flagged": false,
       "max_hours_late": 20.7,
-      "median_hours_late": 14.4,
+      "median_hours_late": 7.3,
       "missing": 0,
       "ran": 7
     },
     "probe-urls.yml": {
       "expected": 7,
       "flag_hours": 12.0,
-      "flagged": true,
+      "flagged": false,
       "max_hours_late": 21.2,
-      "median_hours_late": 14.8,
+      "median_hours_late": 7.9,
       "missing": 0,
       "ran": 7
     },
@@ -120,9 +115,9 @@
       "flag_hours": 2.5,
       "flagged": true,
       "max_hours_late": 21.4,
-      "median_hours_late": 6.4,
-      "missing": 2,
-      "ran": 7
+      "median_hours_late": 6.3,
+      "missing": 1,
+      "ran": 8
     },
     "test-send.yml": {
       "expected": 1,
@@ -138,16 +133,16 @@
       "flag_hours": 5.0,
       "flagged": true,
       "max_hours_late": 11.3,
-      "median_hours_late": 4.9,
-      "missing": 4,
-      "ran": 10
+      "median_hours_late": 4.7,
+      "missing": 3,
+      "ran": 11
     },
     "workflow-watchdog.yml": {
       "expected": 7,
       "flag_hours": 12.0,
       "flagged": false,
       "max_hours_late": 20.4,
-      "median_hours_late": 10.7,
+      "median_hours_late": 7.1,
       "missing": 0,
       "ran": 7
     }
