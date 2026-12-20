@@ -9919,3 +9919,34 @@ def test_reading_time_takes_an_before_eight_eleven_eighteen():
     html = f"<div>A {build_digest.READ_MIN_TOKEN}-minute read</div><p>{words}</p>"
     assert "An 8-minute read" in build_digest.add_reading_time(html)
     assert "A 3-minute read" in build_digest.add_reading_time(f"<div>A {build_digest.READ_MIN_TOKEN}-minute read</div><p>{' '.join(['w'] * 690)}</p>")
+
+
+def test_holiday_issues_state_the_schedule(monkeypatch):
+    # ROADMAP.md item 705.
+    overrides = {date(2026, 12, 24): datetime(2026, 12, 23, 7, 0), date(2026, 12, 31): datetime(2026, 12, 30, 7, 0)}
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: overrides)
+    dec23 = datetime(2026, 12, 22, 22, 0, tzinfo=timezone.utc)
+    assert build_digest.build_schedule_line(dec23) == "This one's a Wednesday. Next: the New Year's issue, Wed Dec 30, then Thursdays again from Jan 7."
+    assert build_digest.build_schedule_line(datetime(2026, 12, 29, 22, 0, tzinfo=timezone.utc)) == "Back to Thursdays from Jan 7."
+    assert build_digest.build_schedule_line(datetime(2027, 1, 5, 22, 0, tzinfo=timezone.utc)) is None  # an ordinary week
+    thanks = {date(2026, 11, 26): datetime(2026, 11, 25, 7, 0)}
+    assert build_digest.build_schedule_line(datetime(2026, 11, 24, 22, 0, tzinfo=timezone.utc), thanks) == "This one's a Wednesday. Back to Thursdays from Dec 3."
+    html = build_digest.render_combined_email_digest([], "Dec 23 – Jan 3", dec23)
+    assert "Wed Dec 30" in html and "Jan 7" in html
+    assert "Thursdays again" not in build_digest.render_combined_email_digest([], "Jan 8–10", datetime(2027, 1, 5, 22, 0, tzinfo=timezone.utc))
+
+
+def test_the_new_years_issue_says_when_school_starts_again(monkeypatch):
+    # ROADMAP.md item 706: the Dec 30 issue reads "Back to school", not "No school this week".
+    def run(start, end, district):
+        return {"date": start, "end": end, "reasons": [{"district": district, "reason": "Winter Break"}]}
+    secs = [{"region_name": "Wheeling", "region_url": "https://x/wheeling-60090/", "weekend_events": [], "upcoming_events": [],
+             "days_off": [run(date(2026, 12, 21), date(2027, 1, 4), "CCSD 21"), run(date(2026, 12, 21), date(2027, 1, 1), "D57")]}]
+    line = build_digest.build_back_to_school_line(secs, date(2026, 12, 30), date(2027, 1, 3), ends_inside=True)
+    assert line["text"] == "\U0001F3EB Back to school: D57 Mon Jan 4 \u00b7 CCSD 21 Tue Jan 5"
+    # A district whose days off end well before the window does not count.
+    early = [dict(secs[0], days_off=[run(date(2026, 12, 21), date(2026, 12, 23), "D99")])]
+    assert build_digest.build_back_to_school_line(early, date(2026, 12, 21), date(2027, 1, 3), ends_inside=True) is None
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {date(2026, 12, 24): datetime(2026, 12, 23, 7, 0), date(2026, 12, 31): datetime(2026, 12, 30, 7, 0)})
+    html = build_digest.render_combined_email_digest(secs, "Dec 31 – Jan 3", datetime(2026, 12, 29, 22, 0, tzinfo=timezone.utc))
+    assert "Back to school" in html and "No school this week" not in html
