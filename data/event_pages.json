@@ -1954,5 +1954,73 @@
   "town": "Elk Grove Village",
   "url": "https://egvpl.libnet.info/event/17575391",
   "venue": "Elk Grove Village Public Library"
+ },
+ "e/2026-12-26-crafty-kids/": {
+  "date_iso": "2026-12-26T00:00:00",
+  "detail": "",
+  "detail_long": "",
+  "first_seen": "2026-12-20",
+  "ics_href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//Within%20Ten//EN%0D%0ABEGIN%3AVEVENT%0D%0ADTSTART%3BVALUE%3DDATE%3A20261226%0D%0ADTEND%3BVALUE%3DDATE%3A20261227%0D%0ASUMMARY%3ACrafty%20Kids%0D%0AURL%3Ahttps%3A//www.palatinelibrary.org/event/crafty-kits-239261%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
+  "path": "e/2026-12-26-crafty-kids/",
+  "postal_code": null,
+  "region_id": "palatine-60067",
+  "region_url": "https://withintenmiles.com/palatine-60067/",
+  "source": "Palatine Public Library District — Events",
+  "sponsored_by": null,
+  "state": "IL",
+  "street_address": null,
+  "tags": [
+   "indoor",
+   "kid_friendly"
+  ],
+  "title": "Crafty Kids",
+  "town": "Palatine",
+  "url": "https://www.palatinelibrary.org/event/crafty-kits-239261",
+  "venue": "Palatine Public Library District"
+ },
+ "e/2026-12-27-warrior-rush-wrath-of-boreas-5k-10k-half-marathon-13-1-chica/": {
+  "date_iso": "2026-12-27T09:30:00",
+  "detail": "Races: 5K, 10K, Half Marathon, Virtual 5k, Virtual 10k, Virtual Half Marathon. Register on the race's page.",
+  "detail_long": "Races: 5K, 10K, Half Marathon, Virtual 5k, Virtual 10k, Virtual Half Marathon. Register on the race's page.",
+  "first_seen": "2026-12-20",
+  "ics_href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//Within%20Ten//EN%0D%0ABEGIN%3AVEVENT%0D%0ADTSTART%3A20261227T093000%0D%0ADTEND%3A20261227T103000%0D%0ASUMMARY%3AWarrior%20Rush%3A%20Wrath%20of%20Boreas%205K%20-%2010K%20-%20Half%20Marathon%2013.1%20%28Chicagoland%29%0D%0ADESCRIPTION%3ARaces%3A%205K%5C%2C%2010K%5C%2C%20Half%20Marathon%5C%2C%20Virtual%205k%5C%2C%20Virtual%2010k%5C%2C%20Virtual%20Half%20Marathon.%20Register%20on%20the%20race%27s%20page.%0D%0AURL%3Ahttps%3A//runsignup.com/Race/IL/ElkGroveVillage/WARRIORRUSH5K10KHalfMarathonChicagoland%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
+  "path": "e/2026-12-27-warrior-rush-wrath-of-boreas-5k-10k-half-marathon-13-1-chica/",
+  "postal_code": null,
+  "region_id": "elk-grove-village-60007",
+  "region_url": "https://withintenmiles.com/elk-grove-village-60007/",
+  "source": "RunSignup — races in Elk Grove Village",
+  "sponsored_by": null,
+  "state": "IL",
+  "street_address": null,
+  "tags": [
+   "outdoor"
+  ],
+  "title": "Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland)",
+  "town": "Elk Grove Village",
+  "url": "https://runsignup.com/Race/IL/ElkGroveVillage/WARRIORRUSH5K10KHalfMarathonChicagoland",
+  "venue": null
+ },
+ "e/2026-12-27-winter-nature-day/": {
+  "date_iso": "2026-12-27T11:00:00",
+  "detail": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Drop in for family fun nature activities including pinecone bird feeders, walking sticks and…",
+  "detail_long": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Drop in for family fun nature activities including pinecone bird feeders, walking sticks and more. Outdoor activities depend on conditions.",
+  "first_seen": "2026-12-20",
+  "ics_href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//Within%20Ten//EN%0D%0ABEGIN%3AVEVENT%0D%0ADTSTART%3A20261227T110000%0D%0ADTEND%3A20261227T140000%0D%0ASUMMARY%3AWinter%20Nature%20Day%0D%0ADESCRIPTION%3ARiver%20Trail%20Nature%20Center%20%28Northbrook%29%20%C2%B7%20%E2%89%88%203%20mi%20from%20Wheeling.%20Drop%20in%20for%20family%20fun%20nature%20activities%20including%20pinecone%20bird%20feeders%5C%2C%20walking%20sticks%20and%E2%80%A6%0D%0AURL%3Ahttps%3A//fpdcc.com/event/winter-nature-day/%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
+  "path": "e/2026-12-27-winter-nature-day/",
+  "postal_code": null,
+  "region_id": "wheeling-60090",
+  "region_url": "https://withintenmiles.com/wheeling-60090/",
+  "source": "Forest Preserves of Cook County — north",
+  "sponsored_by": null,
+  "state": "IL",
+  "street_address": null,
+  "tags": [
+   "kid_friendly",
+   "outdoor"
+  ],
+  "title": "Winter Nature Day",
+  "town": "Wheeling",
+  "url": "https://fpdcc.com/event/winter-nature-day/",
+  "venue": null
  }
 }
