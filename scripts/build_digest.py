@@ -9118,13 +9118,29 @@ def is_recurring_programme(event: dict, series: set[str] | None = None) -> bool:
 
 
 TONIGHT_FROM = time(15, 0)
+TODAY_FROM = time(12, 0)  # item 707: a school-break delivery day, from noon
+_KID_TAGS = {"kid_friendly", "toddler", "elementary"}
+_FAMILY_WORDS = re.compile(r"\b(?:famil(?:y|ies)|kids?|children|party|storytimes?|story time|tweens?|lego|puppets?|magic|movie|christkindl\w*)\b", re.IGNORECASE)
 
 
-def select_tonight(sections: list[dict], now: datetime, limit: int = 3) -> dict | None:
+def is_family_pick(event: dict) -> bool:
+    """ROADMAP.md item 707: the Tonight/Today box takes only a family pick: a
+    kid tag, a family word or an occasion word in the title, and no adult
+    programme words. An adult sewing circle at 6:30 is not one."""
+    title = event.get("title") or ""
+    if family_relevance(event) < 0:
+        return False
+    return bool(_KID_TAGS & set(event.get("tags") or []) or _FAMILY_WORDS.search(title) or _OCCASION_WORDS.search(title)
+                or event.get("celebration") or TREE_LIGHTING_TITLE.search(title))
+
+
+def select_tonight(sections: list[dict], now: datetime, limit: int = 3, school_break: bool = False) -> dict | None:
     """ROADMAP.md item 497: an issue delivered before its weekend window (the
     Wednesday Thanksgiving issue, item 491) gets a short "Tonight" block: up to
     `limit` family events that evening (from 3 PM) on the delivery day, tree
-    lightings first. None on a normal Thursday delivery."""
+    lightings first. None on a normal Thursday delivery. Item 707: in a school
+    break edition the kids are home all day, so it reads "Today" from noon;
+    either way only family picks enter, and with none the block is left out."""
     delivery = email_delivery_time(now)
     day = delivery.date()
     # Only an issue moved off its regular Thursday slot (item 491): a Thursday
@@ -9140,14 +9156,14 @@ def select_tonight(sections: list[dict], now: datetime, limit: int = 3) -> dict 
                 continue
             if start.tzinfo is not None:
                 start = start.astimezone(LOCAL_TZ).replace(tzinfo=None)
-            if start.date() != day or start.time() < TONIGHT_FROM or e.get("attendable") is False or e.get("sponsored_by") or e.get("event_status"):
+            if start.date() != day or start.time() < (TODAY_FROM if school_break else TONIGHT_FROM) or e.get("attendable") is False or e.get("sponsored_by") or e.get("event_status"):
                 continue
             if is_notice_title(e.get("title") or ""):  # item 553's first preview: "EARLY CLOSING - Thanksgiving Holiday" is not an outing
                 continue
             if is_ticketed_show(e) or e.get("online"):  # the CI preview: a cover-band concert at a theatre is not a family "Tonight"
                 continue
             tree = bool(TREE_LIGHTING_TITLE.search(e.get("title") or ""))
-            if not tree and family_relevance(e) < 0:
+            if not is_family_pick(e):  # item 707
                 continue
             key = (sec["region_name"], (e.get("title") or "").strip().lower())
             if key in seen:
@@ -9157,7 +9173,7 @@ def select_tonight(sections: list[dict], now: datetime, limit: int = 3) -> dict 
     if not found:
         return None
     found.sort(key=lambda f: f[:3])
-    return {"label": f"TONIGHT ({day.strftime('%a %b')} {day.day})".upper(), "events": [f[3] for f in found[:limit]]}
+    return {"label": f"{'TODAY' if school_break else 'TONIGHT'} ({day.strftime('%a %b')} {day.day})".upper(), "events": [f[3] for f in found[:limit]]}
 
 
 def select_new_years_eve(sections: list[dict], now: datetime, limit: int = 4) -> dict | None:
@@ -9905,7 +9921,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     skate_line = build_skate_line(sections, email_delivery_time(now).date(), skate_outdoor)  # item 547
     santa_line = build_santa_email_line(sections, now)  # item 654
     christmas_week = last_weekend_before_christmas(now, santa_line, special_edition)  # item 666
-    tonight = select_tonight(sections, now)  # item 497
+    tonight = select_tonight(sections, now, school_break=bool(winter_break) or new_years_eve_in_window(now) is not None)  # items 497/707
     new_years_eve = select_new_years_eve(sections, now)  # item 538
     # Item 691: an event already under a holiday-day header ("Thursday: New Year's Eve") isn't offered to Don't miss.
     shown_above = {((e.get("title") or "").strip().lower(), e.get("url")) for blk in (tonight, new_years_eve) if blk for e in blk.get("events") or []}
@@ -10533,6 +10549,28 @@ def drop_closed_day_events(blocks: list[dict], closures: list[dict]) -> list[dic
     return out
 
 
+_BARE_HOLIDAY = re.compile(
+    r"^\s*(?:christmas(?: eve| day)?|new year['\u2019]?s(?: eve| day)?|thanksgiving(?: day)?|memorial day|labor day|"
+    r"independence day|fourth of july|july 4(?:th)?|veterans day|presidents['\u2019]? day|juneteenth|good friday|easter|"
+    r"(?:dr\.? )?martin luther king,? jr\.? day|mlk day)(?:\s*\((?:observed|holiday)\))?\s*[.!]?\s*$",
+    re.IGNORECASE,
+)
+
+
+def is_holiday_marker(event: dict) -> bool:
+    """ROADMAP.md item 708: "Christmas Eve", untimed, from a library or park
+    district calendar, is the venue marking the day (it closes or changes
+    hours), not something to go to. Timed or described events with a holiday
+    name ("Noon Year's Eve Party", "Christmas Eve Candlelight Service") are not."""
+    if not _BARE_HOLIDAY.match(event.get("title") or ""):
+        return False
+    iso = event.get("date_iso") or ""
+    if len(iso) > 10 and not iso[10:].startswith("T00:00"):
+        return False
+    source = (event.get("source") or "").lower()
+    return "library" in source or "park district" in source
+
+
 def split_closures(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
     """Take closure notices out of every block (item 444) so they never reach the
     sections, picks, events.json, Event markup, feeds or /e/ pages. School-district
@@ -10545,7 +10583,10 @@ def split_closures(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
             continue
         keep = []
         for e in block.get("events", []):
-            if is_closure_title(e.get("title") or ""):
+            if is_holiday_marker(e):  # item 708
+                removed.append(dict(e, _section=block.get("section") or "", holiday_marker=True))
+                logger.info("Holiday marker moved to closures: %r (%s)", e.get("title"), e.get("source"))
+            elif is_closure_title(e.get("title") or ""):
                 removed.append(dict(e, _section=block.get("section") or ""))
                 logger.info("Closure moved out of the lists: %r (%s)", e.get("title"), block.get("section"))
             else:
@@ -10571,7 +10612,8 @@ def build_closures(blocks: list[dict], local_today: date, removed: list[dict] | 
             continue
         if local_today <= day <= local_today + timedelta(days=7) and (e["title"], day) not in seen:
             seen.add((e["title"], day))
-            found.append({"title": e["title"].strip(), "url": e["url"], "date": day, "label": day.strftime("%a %b ") + str(day.day), "source": e.get("source") or ""})
+            found.append({"title": e["title"].strip(), "url": e["url"], "date": day, "label": day.strftime("%a %b ") + str(day.day), "source": e.get("source") or "",
+                          **({"holiday_marker": True} if e.get("holiday_marker") else {})})
     if not window:
         found.sort(key=lambda c: c["date"])
         return merge_closures(found)[:CLOSURE_MAX_ITEMS]
@@ -10660,10 +10702,11 @@ def build_closures_email_line(sections: list[dict], now: datetime) -> dict | Non
             agency = closure_agency(c.get("source") or "", s["region_name"])  # item 612
             span = c.get("day_span") or c["date"].strftime("%a")
             early = _CLOSED_AT.match(c["title"]) if agency != s["region_name"] else None  # item 670: "Library Closed at 5 p.m."
-            what = ("closed" if agency != s["region_name"] and _PLAIN_CLOSED.search(c["title"])
+            what = (f"{display_title(c['title'])} (check hours)" if c.get("holiday_marker")  # item 708
+                    else "closed" if agency != s["region_name"] and _PLAIN_CLOSED.search(c["title"])
                     else f"{'closes' if early.group(1).lower() in ('at', 'early') else 'closed'} {early.group(1).lower()}{early.group(2)}".strip() if early
                     else display_title(c["title"])[:60])
-            part = f"{agency}: {what} {span}"  # items 557, 566, 612
+            part = f"{agency}: {what}" if c.get("holiday_marker") else f"{agency}: {what} {span}"  # items 557, 566, 612, 708
             if part not in parts:
                 parts.append(part)
             url = url or s["region_url"] + "#closures"

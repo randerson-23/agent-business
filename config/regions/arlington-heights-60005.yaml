@@ -145,10 +145,12 @@ sources:
     enabled: true
 
   # ROADMAP.md item 704 (2026-12-19): AHML's site has answered the GitHub runner with
-  # HTTP 403 on every build since Dec 17 (like D62 and CCSD 21; the probe in
-  # config/url_probes.yaml records what the 403 page is). The library's own Meetup
-  # group's iCal is a second first-party route, dated and timed by the feed. Its
-  # programmes are adult ones, so kid_friendly is vetoed (there is no "adult" tag).
+  # HTTP 403 on every build since Dec 17 (like D62 and CCSD 21). Probed 2026-12-19:
+  # a Cloudflare challenge page ("Just a moment..."), so it is not worked around.
+  # The library's own Meetup group's iCal is a second first-party route, dated and
+  # timed by the feed; the same probe found it live but empty (no events), and the
+  # group is adult programmes only (research pass 214), so it never covers families.
+  # kid_friendly is vetoed (there is no "adult" tag).
   - name: "Arlington Heights Memorial Library — Meetup"
     type: ics
     url: "https://www.meetup.com/arlington-heights-memorial-library-programs-events/events/ical/"
