@@ -2,138 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Des Plaines — Within Ten",
-  "dateModified": "2026-12-19T22:10:33+00:00",
-  "numberOfItems": 35,
+  "dateModified": "2026-12-20T06:04:26+00:00",
+  "numberOfItems": 36,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "D62 Winter Card Contest Exhibition",
-        "startDate": "2026-12-19",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/18036395",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Saturday, December 19 2026 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Family Movie",
-        "startDate": "2026-12-19T14:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-family-movie-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/17195694",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Saturday, December 19 2026 2:00pm - 4:00pm \n Bring the family for an afternoon movie."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Lou Gramm (the Original Voice & Founding Member of Foreigner) with Special Guest Voyage Rocks",
-        "startDate": "2026-12-19T20:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-lou-gramm-the-original-voice-founding-member-of-foreigner-wi-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Theatre",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1476 Miner Street"
-          }
-        },
-        "sameAs": "https://desplainestheatre.com/event/lou-gramm-the-original-voice-founding-member-of-foreigner-the-released-tour-2/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Theatre",
-          "url": "https://desplainestheatre.com"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Lou Gramm is best known as the original lead vocalist of the rock band Foreigner. With his powerful, soaring voice, he helped define the band’s arena-rock…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with THE BOOTLEGGERS featuring LAURA LOPARDO on VOCALS",
-        "startDate": "2026-12-19T20:30:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-speakeasy-live-jazz-with-the-bootleggers-fea-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Theatre",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1476 Miner Street"
-          }
-        },
-        "sameAs": "https://desplainestheatre.com/event/bourbon-n-brass-speakeasy-live-jazz-with-the-bootleggers-featuring-laura-lopardo-on-vocals-30/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Theatre",
-          "url": "https://desplainestheatre.com"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Join us in our intimate Bourbon ‘N Brass Speakeasy, located on the 2nd floor of the Des Plaines Theatre, for an evening of Jazz with The Bootleggers featuring…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -165,7 +39,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "The Ides of March Christmas Show with Special Guest Megon Mcdonough and Your Host: Dean Richards",
@@ -196,7 +70,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -228,7 +102,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -260,7 +134,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Toastmasters",
@@ -292,7 +166,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -324,7 +198,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "$10 CLASSIC FILM - \"It's A Wonderful Life\"",
@@ -355,7 +229,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -387,7 +261,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Laugh-O-Lympics",
@@ -419,7 +293,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Holiday Wrap & Write Workshop",
@@ -451,7 +325,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -483,7 +357,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Tech in the Forum",
@@ -515,7 +389,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Bridges of Meaning",
@@ -547,7 +421,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -579,7 +453,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Build Your Own Holiday Cookie Box",
@@ -611,7 +485,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -643,7 +517,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Night Moves: The Ultimate Bob Seger Tribute // Small Town: John Mellencamp Experience",
@@ -674,7 +548,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with DONNY DeMARCO & TUNE TOWN",
@@ -705,7 +579,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -737,7 +611,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Tech en el Forum (Spanish)",
@@ -769,7 +643,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -801,7 +675,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Happy Spinsters",
@@ -833,7 +707,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -865,7 +739,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -897,7 +771,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Horror Book Club",
@@ -929,7 +803,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -961,7 +835,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "School's Out Drop-in Craft",
@@ -993,7 +867,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "$1 FILM SERIES - \"Toy Story 5\"",
@@ -1024,7 +898,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1056,7 +930,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1088,7 +962,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "2027 New Year's Day Virtual 5K - Des Plaines",
@@ -1113,6 +987,164 @@
           "url": "https://runsignup.com"
         },
         "image": "https://withintenmiles.com/og/des-plaines-60016.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 32,
+      "item": {
+        "@type": "Event",
+        "name": "D62 Winter Card Contest Exhibition",
+        "startDate": "2027-01-02",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18036411",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Saturday, January 02 2027 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "item": {
+        "@type": "Event",
+        "name": "Polyglot Toastmasters (German Speaking Club)",
+        "startDate": "2027-01-02T09:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-polyglot-toastmasters-german-speaking-club-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18199882",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Saturday, January 02 2027 9:30am - 11:30am \n Barb 773-914-7405 or 847-566-5839"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "item": {
+        "@type": "Event",
+        "name": "Life Drawing at the Library 2026",
+        "startDate": "2027-01-02T10:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-life-drawing-at-the-library-2026-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/15980375",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Saturday, January 02 2027 10:00am - 12:00pm \n Learn to draw the human body with a clothed model, located in The Canvas on the 4th floor. Drop in with no…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "item": {
+        "@type": "Event",
+        "name": "The Chain - Tribute to Fleetwood Mac",
+        "startDate": "2027-01-02T20:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-the-chain-tribute-to-fleetwood-mac-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/the-chain-tribute-to-fleetwood-mac-3/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "The Chain pays tribute to the legendary and acclaimed music of Fleetwood Mac, performing their major hits such as “Dreams,” “Rhiannon”, “Go Your Own Way”,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 36,
+      "item": {
+        "@type": "Event",
+        "name": "Bourbon 'N Brass: Live Jazz with the Bourbon 'N Brass Brian Patti Prohibition Dance Band - 20S & 30S Dance Hits",
+        "startDate": "2027-01-02T20:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-live-jazz-with-the-bourbon-n-brass-brian-pat-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/bourbon-n-brass-live-jazz-with-the-bourbon-n-brass-brian-patti-prohibition-dance-band-20s-30s-dance-hits-3/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Join us in our intimate Bourbon ‘N Brass Speakeasy, located on the 2nd floor of the Des Plaines Theatre, for an evening of 1920s & 1930s Dance Hits with the…"
       }
     }
   ]

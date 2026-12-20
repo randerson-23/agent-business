@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-19T22:10:33+00:00",
+ "fetched_at": "2026-12-20T06:04:26+00:00",
  "items": [
-  {
-   "date": "20261219T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261219T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-19/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261220T133000",
    "detail": "Join a guided walk to learn about wildlife while looking for tracks and evidence of animals.",
@@ -174,61 +163,6 @@
    "lon": -87.785286183849,
    "title": "Yoga in the Preserves",
    "url": "https://fpdcc.com/event/yoga-in-the-preserves-3/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270106T093000",
-   "detail": "Listen to a nature-themed children’s book read aloud, followed by an activity.",
-   "end_date": "20270106T093000",
-   "lat": 41.89585788,
-   "lon": -87.83089023,
-   "title": "Children’s Storytime",
-   "url": "https://fpdcc.com/event/childrens-storytime-3/",
-   "venue_city": "River Forest",
-   "venue_name": "Thatcher Woods Pavilion"
-  },
-  {
-   "date": "20270106T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20270106T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves-3/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270106T100000",
-   "detail": "A special program for little naturalists. Ages 2-6 w/ caregiver. Tickets on a first-come, first-serve basis starting at 9:30 am.",
-   "end_date": "20270106T100000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Wee Wanderer Wednesday",
-   "url": "https://fpdcc.com/event/wee-wanderer-wednesday-2/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20270106T180000",
-   "detail": "Fitness Hikes are for those looking to get some exercise outdoors. Fitness hikes will be faster paced with little to no stopping or interpretation. 3.4 miles.",
-   "end_date": "20270106T200000",
-   "lat": 41.48722079,
-   "lon": -87.65304546,
-   "title": "Fitness Hike",
-   "url": "https://fpdcc.com/event/fitness-hike-9/",
-   "venue_city": "",
-   "venue_name": "Sauk Trail Woods-Central"
-  },
-  {
-   "date": "20270107T110000",
-   "detail": "Enjoy a guided walk and learn how to identify trees in the winter.",
-   "end_date": "20270107T110000",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Winter Tree ID",
-   "url": "https://fpdcc.com/event/winter-tree-id/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
   },
@@ -657,6 +591,72 @@
    "url": "https://fpdcc.com/event/volunteer-workday-4/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270116T100000",
+   "detail": "Commemorate MLK with a community litter cleanup and winter activities. Presented with Scouting America. Scouts must register with respective troops.",
+   "end_date": "20270116T120000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Winterpalooza",
+   "url": "https://fpdcc.com/event/winterpalooza/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270116T100000",
+   "detail": "Help us work to make River Trail even better. Ages 10 & up. Children under 15 w/ adult.",
+   "end_date": "20270116T120000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Volunteer Workday",
+   "url": "https://fpdcc.com/event/volunteer-workday-4/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270116T100000",
+   "detail": "Commemorate MLK with a community litter cleanup and winter activities. Presented with Scouting America. Scouts must register with respective troops.",
+   "end_date": "20270116T120000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Winterpalooza",
+   "url": "https://fpdcc.com/event/winterpalooza/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270116T100000",
+   "detail": "Listen to traditional winter stories and songs focusing on themes of survival, resilience and connection. Presented by American Indian Center.",
+   "end_date": "20270116T120000",
+   "lat": 41.89585788,
+   "lon": -87.83089023,
+   "title": "Indigenous Winter Stories & Songs",
+   "url": "https://fpdcc.com/event/indigenous-winter-stories-songs/",
+   "venue_city": "River Forest",
+   "venue_name": "Thatcher Woods Pavilion"
+  },
+  {
+   "date": "20270116T100000",
+   "detail": "Learn to recognize bark, buds and branch patterns for a new appreciation of nature.",
+   "end_date": "20270116T100000",
+   "lat": 41.89324535,
+   "lon": -87.82630546,
+   "title": "Winter Tree Identification Walk",
+   "url": "https://fpdcc.com/event/winter-tree-identification-walk/",
+   "venue_city": "River Forest",
+   "venue_name": "Trailside Museum of Natural History"
+  },
+  {
+   "date": "20270116T100000",
+   "detail": "Experience the health benefits of nature and art while making evergreen wreaths and frosted candle holders. In partnership with Illinois Extension serving Cook County.",
+   "end_date": "20270116T113000",
+   "lat": 41.73766183,
+   "lon": -87.68113707,
+   "title": "Winter Wellness Through Art",
+   "url": "https://fpdcc.com/event/winter-wellness-through-art/",
+   "venue_city": "",
+   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

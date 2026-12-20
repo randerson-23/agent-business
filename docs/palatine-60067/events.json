@@ -2,279 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-19T22:10:33+00:00",
-  "numberOfItems": 34,
+  "dateModified": "2026-12-20T06:04:26+00:00",
+  "numberOfItems": 27,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Live Bands at Bella Napoli",
-        "startDate": "2026-12-19",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-live-bands-at-bella-napoli-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Bella Napoli Woodfired Pizza & Bar (Schaumburg) · ≈ 4 mi from Palatine. Kick off the weekend with live music at Bella Napoli every Friday and Saturday night!…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Live Music at Jameson's",
-        "startDate": "2026-12-19",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-live-music-at-jameson-s-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-jamesons/26654/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Jameson's Original Charhouse (Arlington Heights) · ≈ 3 mi from Palatine. Live music sets the mood at Jameson’s Charhouse—pair your favorite steak or seafood…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Saturday Night DJs at Drink",
-        "startDate": "2026-12-19",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-saturday-night-djs-at-drink-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/saturday-night-djs-at-drink/26825/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. Every Saturday, our resident DJs turn up the energy with expertly crafted sets that blend top hits,…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Palatine Winter Farmers' Market",
-        "startDate": "2026-12-19T09:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Train Station parking lot",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/217/Farmers-Market",
-        "organizer": {
-          "@type": "Organization",
-          "name": "the organiser",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "Winter Break Brain Busters",
-        "startDate": "2026-12-19T09:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-winter-break-brain-busters-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/winter-break-brain-busters-245262",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2026-12-19T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-206944",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "New Parent Meetup",
-        "startDate": "2026-12-19T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-new-parent-meetup-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/new-parent-meetup-245429",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "item": {
-        "@type": "Event",
-        "name": "Bilingual Japanese Storytime",
-        "startDate": "2026-12-19T11:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-bilingual-japanese-storytime-2026-12-19",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/bilingual-japanese-storytime-244059",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 9,
-      "item": {
-        "@type": "Event",
-        "name": "St. Thomas of Villanova Fun, Free Family Christmas Event",
-        "startDate": "2026-12-19T18:00:00-06:00",
-        "url": "https://withintenmiles.com/e/2026-12-19-st-thomas-of-villanova-fun-free-family-christmas-event/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-19-st-thomas-of-villanova-fun-free-family-christmas-event.png",
-        "description": "A FREE FUN FAMILY Christmas Celebration Event for ALL AGES - in Palatine! https://www.palatine.il.us/calendar.aspx?EID=2411",
-        "isAccessibleForFree": true
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 10,
       "item": {
         "@type": "Event",
         "name": "St. Paul United Church Christmas Pageant",
@@ -304,7 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Service of Remembrance and Hope",
@@ -334,7 +67,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Teen Craft Kit: Llama Snowflakes",
@@ -363,7 +96,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Winter Reading Concert with Jim Gill",
@@ -392,7 +125,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Laser Cut Ornament Sessions",
@@ -421,7 +154,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Winter Escape / Escape de Invierno",
@@ -450,7 +183,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "The Floor is Lava",
@@ -479,7 +212,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -508,7 +241,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance Drop-In",
@@ -537,7 +270,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Wizard Winter Wonderland",
@@ -566,7 +299,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Harry Potter Party",
@@ -595,7 +328,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Stitch ‘N Sew",
@@ -624,65 +357,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
-      "item": {
-        "@type": "Event",
-        "name": "Christmas Eve",
-        "startDate": "2026-12-24",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-christmas-eve-2026-12-24",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/christmas-eve-228023",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 23,
-      "item": {
-        "@type": "Event",
-        "name": "Christmas Day",
-        "startDate": "2026-12-25",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-christmas-day-2026-12-25",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/christmas-day-228024",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 24,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -711,7 +386,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -740,7 +415,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Referral Services Drop-In Hours-Rand Rd",
@@ -769,7 +444,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Let's Play S'more Bingo!",
@@ -798,7 +473,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -827,7 +502,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -856,7 +531,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Referral Services Drop-In Hours-North Hoffman",
@@ -885,7 +560,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -914,7 +589,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -945,7 +620,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "New Year's Eve",
@@ -974,12 +649,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 23,
       "item": {
         "@type": "Event",
-        "name": "New Year's Day",
-        "startDate": "2027-01-01",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-new-year-s-day-2027-01-01",
+        "name": "Crafty Kids",
+        "startDate": "2027-01-02",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-crafty-kids-2027-01-02",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -992,7 +667,124 @@
             "addressRegion": "IL"
           }
         },
-        "sameAs": "https://www.palatinelibrary.org/event/new-years-day-228026",
+        "sameAs": "https://www.palatinelibrary.org/event/copy-crafty-kids-247291",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+        "@type": "Event",
+        "name": "Donate to the Community Toy Closet - through 1/10",
+        "startDate": "2027-01-02",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-donate-to-the-community-toy-closet-through-1-10-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/donate-community-toy-closet-through-110-238931",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 25,
+      "item": {
+        "@type": "Event",
+        "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
+        "startDate": "2027-01-02",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-monthly-scavenger-hunt-winter-fun-hunt-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/monthly-scavenger-hunt-winter-fun-hunt-245325",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 26,
+      "item": {
+        "@type": "Event",
+        "name": "Palatine Winter Farmers' Market",
+        "startDate": "2027-01-02T09:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-palatine-winter-farmers-market-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Train Station parking lot",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatine.il.us/217/Farmers-Market",
+        "organizer": {
+          "@type": "Organization",
+          "name": "the organiser",
+          "url": "https://www.palatine.il.us"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 27,
+      "item": {
+        "@type": "Event",
+        "name": "Curbside Pickup",
+        "startDate": "2027-01-02T10:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-247816",
         "organizer": {
           "@type": "Organization",
           "name": "Palatine Public Library District",
