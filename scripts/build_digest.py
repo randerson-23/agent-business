@@ -1177,6 +1177,8 @@ EXCLUSION_LABELS = {
     "sold_out": "Sold out",
     "date_conflict": "Date conflict (text vs. stored date)",
     "brand_promo": "Brand promotion",
+    "week_cap": "Over its town's per-week limit in the break issue (lower family relevance)",
+    "email_cap": "Over its town's limit in the email (lower family relevance)",
     "no_date": "No date (its own page gave none)",
 }
 
@@ -1186,6 +1188,21 @@ def note_exclusion(rule: str, title: str, town: str = "", source: str = "", date
     row = {"rule": rule, "title": str(title or ""), "town": town, "source": source, "date_iso": date_iso or ""}
     if row not in BUILD_EXCLUSIONS:
         BUILD_EXCLUSIONS.append(row)
+
+
+def shown_elsewhere(rows: list[dict], *blocks) -> list[dict]:
+    """ROADMAP.md item 710: a capped-out event that the email shows anyway (as a
+    Don't miss pick, or in the Today box) is not left out; drop its cap row."""
+    shown = set()
+    for blk in blocks:
+        events = blk if isinstance(blk, list) else (blk or {}).get("events") or []
+        for e in events:
+            if isinstance(e, dict) and e.get("title"):
+                shown.add(e["title"].strip().lower())
+    return [r for r in rows if not (r["rule"] in ("week_cap", "email_cap") and r["title"].strip().lower() in shown)]
+
+
+EXCLUSION_GROUP_OVER = 5  # item 709: more rows than this from one source for one reason fold into one line
 
 
 def exclusion_summary(rows: list[dict] | None = None) -> dict | None:
@@ -1198,8 +1215,24 @@ def exclusion_summary(rows: list[dict] | None = None) -> dict | None:
         counts[r["rule"]] = counts.get(r["rule"], 0) + 1
     priority = list(EXCLUSION_LABELS)  # a source with no copy first: it hides the most
     order = sorted(counts, key=lambda k: (priority.index(k) if k in priority else len(priority), -counts[k], k))
-    return {"counts": [{"label": EXCLUSION_LABELS.get(k, k), "n": counts[k]} for k in order],
-            "rows": [dict(r, label=EXCLUSION_LABELS.get(r["rule"], r["rule"])) for k in order for r in rows if r["rule"] == k]}
+    out_rows = []
+    for k in order:
+        mine = [r for r in rows if r["rule"] == k]
+        by_source: dict[str, list[dict]] = {}
+        for r in mine:
+            by_source.setdefault(r.get("source") or "", []).append(r)
+        done = set()
+        for r in mine:
+            src = r.get("source") or ""
+            group = by_source[src]
+            if src and len(group) > EXCLUSION_GROUP_OVER:  # item 709: one line per source, titles folded
+                if src not in done:
+                    done.add(src)
+                    out_rows.append({"rule": k, "label": EXCLUSION_LABELS.get(k, k), "title": f"{src}, {len(group)} items", "town": r.get("town") or "",
+                                     "date_iso": "", "titles": [g["title"] for g in group]})
+            else:
+                out_rows.append(dict(r, label=EXCLUSION_LABELS.get(k, k)))
+    return {"counts": [{"label": EXCLUSION_LABELS.get(k, k), "n": counts[k]} for k in order], "rows": out_rows}
 
 
 def load_promo_brands(path: Path | None = None) -> list[str]:
@@ -9675,12 +9708,13 @@ def town_strength(block: dict) -> int:
     return max([family_relevance(e) for e in block.get("attendable_events") or [] if is_pick_worthy(e)] or [-1])
 
 
-def prepare_email_events(events: list[dict], limit: int | None = None) -> list[dict]:
+def prepare_email_events(events: list[dict], limit: int | None = None, town: str | None = None, cap_rule: str = "email_cap") -> list[dict]:
     """Copies of `events` ready for an email (ROADMAP.md item 257): a paid
     Featured event first (item 245), then by date and start time, each with
     `email_when` ("Sat Oct 10 · 10:00 AM", or the date alone when untimed),
     `email_where` and `email_blurb`. Sorted before the per-town cap is
-    applied, so the entries shown are the soonest ones."""
+    applied, so the entries shown are the soonest ones. Item 710: with `town`,
+    each entry the cap leaves out is recorded for the preview's appendix."""
     merge_repeated_sessions(events)  # items 381/467: one entry per event in the email too
     prepared = []
     for e in events:
@@ -9727,6 +9761,10 @@ def prepare_email_events(events: list[dict], limit: int | None = None) -> list[d
         # then the soonest. They are then shown in date order like the rest.
         chosen = sorted(prepared, key=lambda e: (not e.get("sponsored_by"), -family_relevance(e), e.get("date_iso") or "9999"))[:limit]
         chosen_ids = {id(e) for e in chosen}
+        if town is not None:  # item 710: a capped-out event is accounted for
+            for e in prepared:
+                if id(e) not in chosen_ids:
+                    note_exclusion(cap_rule, e.get("title"), town, e.get("source") or "", e.get("date_iso") or "")
         prepared = [e for e in prepared if id(e) in chosen_ids]
     return sorted(prepared, key=weekend_display_key)
 
@@ -9786,7 +9824,17 @@ def add_reading_time(html: str) -> str:
     body = re.sub(r"<style.*?</style>|<head.*?</head>", " ", html, flags=re.S | re.I)
     text = re.sub(r"<[^>]+>", " ", body.replace(READ_MIN_TOKEN, ""))
     words = len(re.findall(r"[A-Za-z0-9][\w'’-]*", unescape(text)))
-    return html.replace(READ_MIN_TOKEN, str(max(2, round(words / WORDS_PER_MINUTE))))
+    n = max(2, round(words / WORDS_PER_MINUTE))
+    return html.replace("A " + READ_MIN_TOKEN, indefinite_article(n).capitalize() + " " + READ_MIN_TOKEN).replace(READ_MIN_TOKEN, str(n))  # item 712
+
+
+def indefinite_article(n: int) -> str:
+    """ROADMAP.md item 712: "an" when the number is spoken with a vowel sound
+    (8, 11, 18, 80-89, 800-899, 8,000...), "a" otherwise."""
+    s = str(abs(int(n)))
+    if s.startswith("8") or s in ("11", "18") or (len(s) in (5, 8) and s[:2] in ("11", "18")):
+        return "an"
+    return "a"
 
 
 def render_combined_email_digest(sections: list[dict], weekend_date_range: str, now: datetime, newsletter: dict | None = None, *, preview: bool = False, halloween: dict | None = None, holiday: dict | None = None, weather: list[dict] | None = None, halloween_extras: dict | None = None, give: list[dict] | None = None, on_sale: list[dict] | None = None, new_towns: list[dict] | None = None, reader_town: str | None = None, per_week: int | None = None, skate_outdoor: list[dict] | None = None) -> str:
@@ -9856,7 +9904,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         block = {
             "region_name": s["region_name"],
             "region_url": s["region_url"],
-            "attendable_events": prepare_email_events(attendable_events, limit=email_events_per_town(len(sections))),
+            "attendable_events": prepare_email_events(attendable_events, limit=email_events_per_town(len(sections)), town=None if winter_break else s["region_name"]),  # item 710
             "weekend_count": len([e for e in attendable_events if not e.get("merged_away")]),  # item 481
             "pick_pool": prepare_email_events([dict(e) for e in attendable_events]),  # item 484
             "series": recurring_titles(s.get("upcoming_events") or []),
@@ -9866,7 +9914,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
             "sponsor": sponsor,
         }
         if winter_break:
-            block["week_groups"] = winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], per_week)
+            block["week_groups"] = winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], per_week, town=s["region_name"])  # item 710
             # Item 633: Don't miss draws from the whole two-week window, not only its first (Christmas) weekend.
             block["pick_pool"] = [e for g in winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], 50) for e in g["events"]]
         all_blocks.append(block)
@@ -9987,7 +10035,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
                        "open": bool(e.get("open_links"))} for e in (empty_regions_summary or {}).get("entries", [])] if winter_break else [],
         house_ad=house_ad,
         weekend_date_range=weekend_date_range,
-        left_out=exclusion_summary() if preview else None,  # item 683: preview only, never the send
+        left_out=exclusion_summary(shown_elsewhere(BUILD_EXCLUSIONS, top_picks, tonight, new_years_eve)) if preview else None,  # items 683/710: preview only
         subject_line=winter_break_subject(region_blocks) if winter_break else new_years_subject(event_total) if new_years_eve else christmas_week_subject(event_total, lights_line) if christmas_week else build_combined_email_subject_line(sections, now, top_picks, on_sale),
         winter_break=winter_break,
         preheader=truncate(f"Two weeks of things to do across {_join_names([sec['region_name'] for sec in sections])}", PREHEADER_MAX_LEN) if winter_break else build_combined_email_preheader(sections),
@@ -10985,7 +11033,7 @@ def winter_break_edition(now: datetime) -> dict | None:
     ], "nye_url": SITE_BASE_URL + "new-years-eve/"}
 
 
-def winter_break_week_groups(events: list[dict], weeks: list[dict], per_week: int = WINTER_BREAK_PER_WEEK) -> list[dict]:
+def winter_break_week_groups(events: list[dict], weeks: list[dict], per_week: int = WINTER_BREAK_PER_WEEK, town: str | None = None) -> list[dict]:
     """A town's events for each week of the winter-break edition: family-suitable,
     attendable, up to `per_week` each, soonest first."""
     groups = []
@@ -10999,7 +11047,7 @@ def winter_break_week_groups(events: list[dict], weeks: list[dict], per_week: in
             on = week["start"] <= day <= week["end"] or run_covers(e, [week["start"] + timedelta(days=i) for i in range((week["end"] - week["start"]).days + 1)])  # item 686
             if on and e.get("attendable", True) and not e.get("registration_notice") and not e.get("online") and not e.get("date_conflict") and family_relevance(e) >= 0:
                 picked.append(dict(e))
-        groups.append({"label": week["label"], "events": prepare_email_events(picked, limit=per_week)})
+        groups.append({"label": week["label"], "events": prepare_email_events(picked, limit=per_week, town=town, cap_rule="week_cap")})
     return groups
 
 

@@ -9877,3 +9877,45 @@ def test_a_bare_holiday_name_from_a_library_is_a_closure_not_an_event():
     sections = [{"region_name": "Palatine", "region_url": "https://x/palatine/", "closures": closures}]
     line = build_digest.build_closures_email_line(sections, datetime(2026, 12, 22, 22, tzinfo=timezone.utc))
     assert "Palatine library: Christmas Eve (check hours)" in line["text"]
+
+
+def test_every_event_the_break_week_cap_leaves_out_is_in_the_appendix(monkeypatch):
+    # ROADMAP.md item 710: four events left the Dec 23 issue with no appendix row; the per-week cap took them.
+    monkeypatch.setattr(build_digest, "BUILD_EXCLUSIONS", [])
+    def ev(title, iso, tags=("kid_friendly",)):
+        return {"title": title, "url": "https://x/" + title.replace(" ", "-"), "date_iso": iso, "tags": list(tags), "attendable": True, "source": "Src"}
+    weeks = [{"label": "Week of Dec 21", "start": date(2026, 12, 21), "end": date(2026, 12, 27)}]
+    events = [ev("Harry Potter Party", "2026-12-23T14:00:00"), ev("Cookie Box", "2026-12-23T14:00:00"), ev("Gingerbread Build", "2026-12-26T10:00:00"),
+              ev("Family Movie", "2026-12-27T13:00:00"), ev("Bourbon Jazz", "2026-12-26T19:00:00", ()), ev("Book a Teen Librarian", "2026-12-26T10:00:00", ())]
+    groups = build_digest.winter_break_week_groups(events, weeks, 4, town="Des Plaines")
+    listed = {e["title"] for g in groups for e in g["events"]}
+    in_window = {e["title"] for e in events}
+    left = {r["title"] for r in build_digest.BUILD_EXCLUSIONS if r["town"] == "Des Plaines"}
+    assert listed | left == in_window and not listed & left and left == {"Bourbon Jazz", "Book a Teen Librarian"}
+    summary = build_digest.exclusion_summary()
+    assert summary["counts"][0]["label"].startswith("Over its town's per-week limit")
+    # A capped-out event the email shows anyway, as a Don't miss pick, is not listed as left out.
+    rows = build_digest.shown_elsewhere(build_digest.BUILD_EXCLUSIONS, [{"title": "Bourbon Jazz"}], None, {"events": []})
+    assert [r["title"] for r in rows] == ["Book a Teen Librarian"]
+
+
+def test_appendix_folds_one_sources_many_undated_items_into_one_line():
+    # ROADMAP.md item 709: 43 undated AHML items read as one line; the counts at the top are unchanged.
+    src = "Arlington Heights Memorial Library — Events"
+    rows = [{"rule": "no_date", "title": f"Item {i}", "town": "Arlington Heights", "source": src, "date_iso": ""} for i in range(43)]
+    rows.append({"rule": "no_date", "title": "Lone", "town": "Palatine", "source": "Other", "date_iso": ""})
+    summary = build_digest.exclusion_summary(rows)
+    assert summary["counts"] == [{"label": build_digest.EXCLUSION_LABELS["no_date"], "n": 44}]
+    folded = [r for r in summary["rows"] if r.get("titles")]
+    assert len(folded) == 1 and folded[0]["title"] == f"{src}, 43 items" and len(folded[0]["titles"]) == 43
+    assert [r["title"] for r in summary["rows"] if not r.get("titles")] == ["Lone"]
+
+
+def test_reading_time_takes_an_before_eight_eleven_eighteen():
+    # ROADMAP.md item 712: "A 8-minute read" in the winter-break issue.
+    assert [build_digest.indefinite_article(n) for n in (8, 11, 18, 80, 85)] == ["an"] * 5
+    assert [build_digest.indefinite_article(n) for n in (5, 9, 12, 2, 100)] == ["a"] * 5
+    words = " ".join(["word"] * (230 * 8))
+    html = f"<div>A {build_digest.READ_MIN_TOKEN}-minute read</div><p>{words}</p>"
+    assert "An 8-minute read" in build_digest.add_reading_time(html)
+    assert "A 3-minute read" in build_digest.add_reading_time(f"<div>A {build_digest.READ_MIN_TOKEN}-minute read</div><p>{' '.join(['w'] * 690)}</p>")
