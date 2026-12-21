@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **719 first** (the share note and Facebook text point to the winter-break guide while parents are looking; the window closes **Sun Jan 3**), **720** (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), then **721**, **692**, **684**, **711** (probes out), **701**, **695**, **697**, **698**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**716**~~, ~~**717**~~, ~~**718**~~ **DONE**, ~~**715**~~ **ANSWERED** (2026-12-21) (the New Year's issue shows two "Noon Year's Eve Party · Palatine" cards with no host named; **before Wed Dec 30**), **717** (the closures line's 3-item cap hides every Palatine closure 708/714 created), **715** (AHML's Issuu probes, once they answer), then **718**, ~~**711**~~ **PROBING** (2026-12-21; `skip_dates` built, market probes out), **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**713**~~, ~~**714**~~ **DONE**, **715** **PROBING** (2026-12-21) (Palatine library's Noon Year's party is merged away as a "duplicate" of Salt Creek's; duplicates must share a venue or start time; **before the Dec 23 refresh**), **714** (the library's 5 PM "New Year's Eve" closing shows as a party; **before Dec 30**), **715** (AHML's Issuu newsletter for its Noon Year party), then **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**710**~~, ~~**709**~~, ~~**712**~~ **DONE** (2026-12-20; cause: the break issue's per-week cap of 4, once Palatine's library was back) (four events left the already-scheduled winter-break issue with no appendix entry; preview 18 ideas, send 22; **before the Dec 23 refresh, about 12:00 UTC Wed**), **684** (shrink alarm; this is the case it was written for), ~~**705**~~, ~~**706**~~ **DONE** (2026-12-20) (holiday issues state the schedule; the New Year's issue's back-to-school line), then **711**, **712**, **709**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26187,6 +26188,78 @@ created a new reader problem, and 714's closures don't reach the reader.
 
      Test: a fixture town with 10 in-window events and 4 shown renders
      *"See all 10 in"*.
+
+#### Research pass 2026-12-21, evening (two-hundred-and-eighteenth pass)
+
+The build loop cleared the queue's top: 716, 717 and 718 (#588), a 703
+follow-up (#589) and 711 (#590, probes out). 715 is answered: AHML's December
+Issuu page has no readable text, so its party stays out. The scheduled Dec
+23 issue was last refreshed at 22:15 and goes out Wed 13:00 UTC.
+
+With the holiday fixes in, this pass turns to the question the business
+plan cares about: who reads it. Subscribers have been **1** on every send
+since Nov 12. One owner step has moved: issue #529 now reads *"4 left, about
+18 min"* (it said 5), and its next step is still *"Send this Thursday's
+issue to 20 local parents you know (10 min)"*.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **One holiday guide, 440 local subscribers** (Nowbam, *"How to Grow Your Email List with One Simple Holiday Strategy"*; search for winter-break guides by Chicago-area parenting sites: Mommy Poppins, mykidlist, Patch, Time Out, Little Chicago Guide) | A local blogger made one free holiday guide for their city: events, lights, indoor and outdoor ideas, New Year's Eve, a bucket list. It added **440 local subscribers** to their weekly newsletter. Every winter-break result for these suburbs is a Chicago-wide roundup or last year's list, with nothing per town. Within Ten has six per-town winter-break pages (`/<town>/winter-break/`, live Nov 1 – Jan 4), each with a signup and 12–16 dated cards. | This fortnight is the year's best chance for the owner's one outstanding growth step. Parents are actively looking for things to do with kids at home, and the site has the only per-town guide. But `SHARE_NOTE.md` (rewritten every build) still says *"what's on this weekend … one email on Thursdays"* and links `/this-weekend/`. It doesn't link the winter-break guide, and this week's issue isn't on a Thursday. |
+| **The winter-break pages after Jan 4** (`build_digest.py`: *"a per-town winter-break page, live Nov 1 – Jan 4"*; the pages' `<title>`, *"Winter break 2026 in Arlington Heights: things to do with kids, Dec 21 – Jan 3"*) | After Jan 4 the build stops writing the six pages, but the committed files stay in `docs/` as they are. They'd show a past break, under a 2026 title, at URLs that the share note, the email and any links earned over the fortnight all point to. The build doesn't remove or replace them. | A stale page at a URL people have shared is the worst first impression for someone arriving in January. These URLs are also the ones most likely to have earned links, which matters for findability (#529's indexing step). |
+| **Elk Grove Village's share note leads with a half marathon (design/UX)** (`SHARE_NOTE.md`, rewritten 06:03) | The Elk Grove Village paragraph says: *"This weekend: Fun Factory Saturday and Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland)."* A race title copied whole, in a note to a parent during the winter break. Since 707, the email's picks go through `is_family_pick`, but the share note picks its own way. | The share note is the first thing a friend sees from the site. It should name what the email would lead with, not the longest race title of the weekend. |
+
+#### P1 (new)
+
+719. **Over the break, the share note and Facebook text point to the
+     winter-break guide (now through Sun Jan 3).** Build loop:
+     - **The note.** While `/<town>/winter-break/` is live and the date
+       is inside the break (Dec 19 – Jan 3), each town's paragraph in
+       `SHARE_NOTE.md` reads like this: *"Kids home for winter break? I've
+       been putting together a free guide to the next two weeks in
+       Palatine: the Harry Potter Party Wed 2 PM, the Noon Year's Eve
+       parties, sledding hills. Here it is:
+       https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak
+       There's a free email too."* Name two of the town's own family
+       picks, using `is_family_pick` as the email does.
+     - **Facebook text.** `weekly-summary.txt` takes the same seasonal
+       hook and link.
+     - **Owner issue.** #529's step 2 adds one line: *"Best week of the
+       year for this: parents are looking for winter-break ideas now
+       (one local guide gained 440 subscribers this way)."* The step and
+       its time (10 min) are unchanged, so item 400's cap still holds.
+
+     After Jan 3, everything reverts to the weekly wording. Tests: a
+     fixture date of Dec 22 gives the winter-break note with a
+     `/winter-break/` link and two family titles; Jan 5 gives the weekly
+     note.
+
+#### P2 (new)
+
+720. **After the break, the winter-break pages wait for next year
+     honestly (before Tue Jan 5).** From Jan 4 to Oct 31, the build writes
+     each `/<town>/winter-break/` as a short off-season page:
+     - Content: *"Winter break 2026–27 is over. The next guide goes up
+       Nov 1."*, the town's *"This weekend"* link, the signup, and the
+       spring-break date from `days_off` if one is known (676).
+     - Markup: `noindex`, out of the sitemap (like item 516's thin pages),
+       same canonical URL.
+     - The page title drops the dated year.
+
+     Tests: a fixture build on Jan 6 writes the off-season page with
+     `noindex`, and the sitemap has no `winter-break/` URL. A Dec 22
+     build is unchanged.
+
+#### P3 (new)
+
+721. **Share-note picks are the email's picks.** The share note's
+     *"This weekend: A and B"* takes its two titles through
+     `is_family_pick`, ranked by `family_relevance`, as the email does.
+     Clean titles as `_clean_subject_title` does for subjects, cutting at
+     *" - "* or *":"* when the title runs over 40 characters.
+
+     Test: an Elk Grove fixture with *"Warrior Rush: Wrath of Boreas 5K -
+     10K - Half Marathon 13.1 (Chicagoland)"* and a kid-tagged library
+     event leads with the library event.
 
 ## Working agreements for autonomous iteration
 
