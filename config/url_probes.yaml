@@ -592,3 +592,19 @@ probes:
   # Item 704 answered and removed (probed 2026-12-19): ahml.info/attend/events is a Cloudflare
   # challenge ("Just a moment...", 403, 5 KB); the library's Meetup iCal answers 200 with an empty
   # calendar (424 bytes, no VEVENT).
+  # Item 715 (2026-12-21): AHML's own monthly newsletter on Issuu, a first-party route to its
+  # Noon Year party while ahml.info is behind a Cloudflare challenge. Does Issuu serve readable text?
+  - url: https://issuu.com/ahml/docs/ahmlnewsletter-december2026
+    item: 715
+    purpose: AHML December 2026 newsletter - the Noon Year party's date, time and room?
+    patterns:
+      - '(?i)[^<]{0,80}noon year[^<]{0,160}'
+      - '(?i)[^<]{0,60}dec(?:ember)?\.? 31[^<]{0,80}'
+      - '(?i)[^<]{0,60}hendrickson[^<]{0,80}'
+  - url: https://issuu.com/ahml/docs/ahmlnewsletter-january2027
+    item: 715
+    purpose: AHML January 2027 newsletter - same patterns (it may carry Dec 31 too)
+    patterns:
+      - '(?i)[^<]{0,80}noon year[^<]{0,160}'
+      - '(?i)[^<]{0,60}dec(?:ember)?\.? 31[^<]{0,80}'
+      - '(?i)[^<]{0,60}hendrickson[^<]{0,80}'

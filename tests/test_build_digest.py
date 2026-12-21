@@ -9868,7 +9868,7 @@ def test_a_bare_holiday_name_from_a_library_is_a_closure_not_an_event():
     marker = {"title": "Christmas Eve", "url": "https://www.palatinelibrary.org/event/christmas-eve-1", "date_iso": "2026-12-24T00:00:00", "source": lib}
     party = {"title": "Noon Year's Eve Party", "url": "https://www.palatinelibrary.org/event/noon-2", "date_iso": "2026-12-31T10:45:00", "source": lib}
     service = {"title": "Christmas Eve", "url": "https://church/x", "date_iso": "2026-12-24T00:00:00", "source": "First Church — Events"}
-    timed = dict(marker, date_iso="2026-12-24T16:00:00")
+    timed = dict(marker, date_iso="2026-12-24T16:00:00", detail="Carols and cocoa for families.")  # item 714: timed and described
     assert build_digest.is_holiday_marker(marker) and not build_digest.is_holiday_marker(party)
     assert not build_digest.is_holiday_marker(service) and not build_digest.is_holiday_marker(timed)
     blocks, removed = build_digest.split_closures([{"section": "Library Events", "events": [marker, party]}])
@@ -9950,3 +9950,34 @@ def test_the_new_years_issue_says_when_school_starts_again(monkeypatch):
     monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {date(2026, 12, 24): datetime(2026, 12, 23, 7, 0), date(2026, 12, 31): datetime(2026, 12, 30, 7, 0)})
     html = build_digest.render_combined_email_digest(secs, "Dec 31 – Jan 3", datetime(2026, 12, 29, 22, 0, tzinfo=timezone.utc))
     assert "Back to school" in html and "No school this week" not in html
+
+
+def test_two_noon_years_parties_at_different_venues_and_times_both_survive():
+    # ROADMAP.md item 713: Salt Creek's 10:45 party and the library's 11:30 one are two events.
+    salt = {"title": "Noon Year's Eve Party", "date_iso": "2026-12-31T10:45:00", "url": "https://www.saltcreekpd.com/events/noon", "detail": "Sports Center"}
+    lib = {"title": "Noon Year's Eve Party", "date_iso": "2026-12-31T11:30:00", "url": "https://www.palatinelibrary.org/event/noon-years-eve-party-235524", "detail": "Drop in"}
+    out = build_digest.dedupe_events([{"events": [salt]}, {"events": [lib]}])
+    assert sorted(e["url"] for b in out for e in b["events"]) == sorted([salt["url"], lib["url"]])
+    # Item 173's case still collapses: two feeds, the same Oktoberfest at the same time.
+    v = {"title": "Palatine Oktoberfest (Friday)", "date_iso": "2026-09-25T17:00:00", "url": "https://www.palatine.il.us/oktoberfest", "detail": ""}
+    m = {"title": "Palatine Oktoberfest - Friday", "date_iso": "2026-09-25T17:00:00", "url": "https://downtownpalatine.com/oktoberfest", "detail": "Beer tent"}
+    out = build_digest.dedupe_events([{"events": [v]}, {"events": [m]}])
+    assert sum(len(b["events"]) for b in out) == 1
+    # Same site, different times (a library listing the same title twice): still one.
+    a = dict(lib, date_iso="2026-12-31T10:00:00", detail="")
+    out = build_digest.dedupe_events([{"events": [a, lib]}])
+    assert sum(len(b["events"]) for b in out) == 1
+
+
+def test_a_timed_bare_holiday_marker_is_a_closure_with_its_time():
+    # ROADMAP.md item 714: the library's "New Year's Eve" at 5 PM with no description is its closing.
+    lib = "Palatine Public Library District — Events"
+    marker = {"title": "New Year's Eve", "url": "https://www.palatinelibrary.org/event/new-years-eve-228025", "date_iso": "2026-12-31T17:00:00", "source": lib, "detail": ""}
+    dance = {"title": "New Year's Eve", "url": "https://www.palatinelibrary.org/event/dance-1", "date_iso": "2026-12-31T17:00:00", "source": lib, "detail": "A family dance with music."}
+    hunt = {"title": "New Year's Eve Scavenger Hunt", "url": "https://www.palatinelibrary.org/event/hunt-2", "date_iso": "2026-12-31T14:00:00", "source": lib, "detail": ""}
+    assert build_digest.is_holiday_marker(marker) and not build_digest.is_holiday_marker(dance) and not build_digest.is_holiday_marker(hunt)
+    blocks, removed = build_digest.split_closures([{"section": "Library Events", "events": [marker, hunt]}])
+    closures = build_digest.build_closures(blocks, date(2026, 12, 29), removed)
+    line = build_digest.build_closures_email_line([{"region_name": "Palatine", "region_url": "https://x/p/", "closures": closures}], datetime(2026, 12, 29, 22, tzinfo=timezone.utc))
+    assert "Palatine library: New Year's Eve, closes 5 PM (check hours)" in line["text"]
+    assert build_digest.marker_time("2026-12-31T16:30:00") == "4:30 PM" and build_digest.marker_time("2026-12-24T00:00:00") == ""
