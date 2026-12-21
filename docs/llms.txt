@@ -2,7 +2,7 @@
 
 > A hyperlocal weekend/trip planner for Chicago-area ZIP codes. Aggregates village news, public library events, and park district programs per town, rebuilt automatically (usually multiple times a week), so it stays current without a human keeping it that way.
 
-As of this build, 46 of 52 configured sources reported successfully; the rest is a source that didn't answer this time, not missing coverage.
+As of this build, 47 of 52 configured sources reported successfully; the rest is a source that didn't answer this time, not missing coverage.
 
 ## Regions
 - [Arlington Heights (60005)](https://withintenmiles.com/arlington-heights-60005/): Pulled automatically from the Village, Memorial Library, and Park District — plus Harmony Park and Lake Arlington — several times a week, a short drive from Mount Prospect.
@@ -116,7 +116,7 @@ As of this build, 46 of 52 configured sources reported successfully; the rest is
 
 ## Past weekly issues
 - [All issues, newest first](https://withintenmiles.com/issues/)
-- [Winter break: two weeks of things to do · 22 ideas](https://withintenmiles.com/issues/2026-12-23/)
+- [Winter break: two weeks of things to do · 23 ideas](https://withintenmiles.com/issues/2026-12-23/)
 - [Santa Photo Experience at Woodfield Mall](https://withintenmiles.com/issues/2026-12-17/)
 - [Winter Wonderland in Mount Prospect · 52 things](https://withintenmiles.com/issues/2026-12-10/)
 - [Des Plaines tree lighting with Santa · 45 things](https://withintenmiles.com/issues/2026-12-03/)
