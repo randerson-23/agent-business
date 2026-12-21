@@ -4,7 +4,7 @@
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
   <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 45 configured sources.</description>
-  <lastBuildDate>Mon, 21 Dec 2026 06:01:54 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 14:03:32 +0000</lastBuildDate>
   <item>
     <title>Palatine: Teen Craft Kit: Llama Snowflakes</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-teen-craft-kit-llama-snowflakes-2026-12-21</link>
@@ -92,14 +92,6 @@
     <description>Official listing: https://www.palatinelibrary.org/event/stitch-n-sew-239886</description>
     <pubDate>Wed, 23 Dec 2026 18:30:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/stitch-n-sew-239886">Palatine Public Library District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Cosmic Skate</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-25</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-25</guid>
-    <description>West Meadows Ice Arena (Rolling Meadows) · ≈ 1 mi from Palatine. As the lights go off the excitement level goes up! Our Cosmic Skate is every Friday Night… Official listing: https://www.chicagonorthwest.com/event/cosmic-skate/26911/</description>
-    <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/cosmic-skate/26911/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Palatine: Crafty Kids</title>
@@ -404,6 +396,14 @@
     <description>Official listing: https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421</description>
     <pubDate>Mon, 11 Jan 2027 09:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Toddler Storytime</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-11</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/toddler-storytime-241019</description>
+    <pubDate>Mon, 11 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/toddler-storytime-241019">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>

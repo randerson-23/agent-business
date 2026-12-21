@@ -169,12 +169,12 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 |---|---|---|
 | Arlington Ale House | Arlington Heights | Open Mic Night at Arlington Ale House (2026-12-17); DJ Night at Arlington Ale House (2026-12-18); Open Mic Night at Arlington Ale House (2026-12-24) |
 | IMPROV Chicago | Arlington Heights | Natasha Leggero at IMPROV Chicago (2026-12-17); The Get Up & Hustle Tour at Improv Chicago (2026-12-20) |
-| Moretti's | Arlington Heights | Bar Bingo at Moretti's (2026-12-17); Bar Bingo at Moretti's (2026-12-24) |
+| Moretti's | Arlington Heights | Bar Bingo at Moretti's (2026-12-24) |
 | Opera In Focus | Arlington Heights | A Christmas Offering at Opera In Focus (2026-12-23) |
 | Palm Court Restaurant | Arlington Heights | Murder Mystery Co. Dinner Theater Show at Palm Court Restaurant (2026-12-18) |
-| Peggy Kinnane's | Arlington Heights | Trivia Night at Peggy Kinnane's (2026-12-17); Trivia Night at Peggy Kinnane's (2026-12-24) |
-| Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-20) |
-| Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-20) |
+| Peggy Kinnane's | Arlington Heights | Trivia Night at Peggy Kinnane's (2026-12-24) |
+| Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-21) |
+| Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-21) |
 | At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Trivia Night at At Work Sports Bar (2026-12-23); Karoake Night at At Work Sports Bar (2026-12-24) |
 | Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17); Music Bingo at Fox & Turtle (2026-12-24) |
 | Local Bar & Grille | Elk Grove Village | Live Music at Local Bar & Grille (2026-12-19) |
