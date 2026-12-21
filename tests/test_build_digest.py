@@ -10023,3 +10023,14 @@ def test_a_capped_source_that_failed_this_build_is_not_judged_again():
     health = {"r:Library": [500] * 3}
     assert build_digest.detect_truncated_sources(health, reach={"r:Library": build_digest.NOT_FETCHED}) == []
     assert build_digest.detect_truncated_sources(health, reach={"r:Library": 20}) == ["r:Library"]
+
+
+def test_a_recurrence_skip_date_leaves_no_card_and_says_why(monkeypatch):
+    # ROADMAP.md item 711: the market's 2020 season skipped Jan 2; a config can say so.
+    monkeypatch.setattr(build_digest, "BUILD_EXCLUSIONS", [])
+    item = {"title": "Palatine Winter Farmers' Market", "url": "https://www.palatine.il.us/217/Farmers-Market", "detail": "d", "tags": ["outdoor"],
+            "recurrence": {"starts": "2026-11-07", "ends": "2027-04-30", "weekday": "Saturday", "time": "09:00", "nth": [1, 3], "skip_dates": ["2027-01-02"]}}
+    days = [e["date_iso"][:10] for e in build_digest.expand_recurring_annual_event(item, "Palatine", date(2026, 12, 21))]
+    assert "2027-01-02" not in days and "2027-01-16" in days
+    row = build_digest.exclusion_summary()["rows"][0]
+    assert row["label"] == "Skipped by organiser" and row["date_iso"] == "2027-01-02"
