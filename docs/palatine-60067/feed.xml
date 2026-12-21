@@ -3,24 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 36 of 45 configured sources. 4 sources are shown from their last update, up to 9 hours ago.</description>
-  <lastBuildDate>Sun, 20 Dec 2026 22:03:04 +0000</lastBuildDate>
-  <item>
-    <title>Palatine: St. Paul United Church Christmas Pageant</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-st-paul-united-church-christmas-pageant-2026-12-20</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-st-paul-united-church-christmas-pageant-2026-12-20</guid>
-    <description>https://www.palatine.il.us/calendar.aspx?EID=2342 Official listing: https://www.palatine.il.us/calendar.aspx?CID=14</description>
-    <pubDate>Sun, 20 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
-  </item>
-  <item>
-    <title>Palatine: Service of Remembrance and Hope</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-service-of-remembrance-and-hope-2026-12-20</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-service-of-remembrance-and-hope-2026-12-20</guid>
-    <description>A special Christmas service especially for those who are grieving https://www.palatine.il.us/calendar.aspx?EID=2304 Official listing: https://www.palatine.il.us/calendar.aspx?CID=14</description>
-    <pubDate>Sun, 20 Dec 2026 16:00:00 +0000</pubDate>
-    <source url="https://www.palatine.il.us/calendar.aspx?CID=14">Village of Palatine — Calendar</source>
-  </item>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 45 configured sources.</description>
+  <lastBuildDate>Mon, 21 Dec 2026 06:01:54 +0000</lastBuildDate>
   <item>
     <title>Palatine: Teen Craft Kit: Llama Snowflakes</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-teen-craft-kit-llama-snowflakes-2026-12-21</link>
@@ -110,6 +94,14 @@
     <source url="https://www.palatinelibrary.org/event/stitch-n-sew-239886">Palatine Public Library District — Events</source>
   </item>
   <item>
+    <title>Palatine: Cosmic Skate</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-25</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-25</guid>
+    <description>West Meadows Ice Arena (Rolling Meadows) · ≈ 1 mi from Palatine. As the lights go off the excitement level goes up! Our Cosmic Skate is every Friday Night… Official listing: https://www.chicagonorthwest.com/event/cosmic-skate/26911/</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/cosmic-skate/26911/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
     <title>Palatine: Crafty Kids</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-crafty-kids-2026-12-26</link>
     <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-crafty-kids-2026-12-26</guid>
@@ -175,19 +167,19 @@
   </item>
   <item>
     <title>Palatine: Noon Year's Eve Party</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31</guid>
+    <link>https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31-2</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31-2</guid>
     <description>Ring in the New Year early at our Noon Year’s celebration located at the Sports Center. Come dressed in your favorite pajamas! There will be a bounce house,… Official listing: https://www.saltcreekpd.com/event/noon-years-eve-party-4/</description>
     <pubDate>Thu, 31 Dec 2026 10:45:00 +0000</pubDate>
     <source url="https://www.saltcreekpd.com/event/noon-years-eve-party-4/">Salt Creek Rural Park District — Events</source>
   </item>
   <item>
-    <title>Palatine: New Year's Eve</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-new-year-s-eve-2026-12-31</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-new-year-s-eve-2026-12-31</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/new-years-eve-228025</description>
-    <pubDate>Thu, 31 Dec 2026 17:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/new-years-eve-228025">Palatine Public Library District — Events</source>
+    <title>Palatine: Noon Year's Eve Party</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/noon-years-eve-party-235524</description>
+    <pubDate>Thu, 31 Dec 2026 11:30:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/noon-years-eve-party-235524">Palatine Public Library District — Events</source>
   </item>
   <item>
     <title>Palatine: Crafty Kids</title>
@@ -404,6 +396,14 @@
     <description>Official listing: https://www.palatinelibrary.org/event/spice-club-244986</description>
     <pubDate>Mon, 11 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/spice-club-244986">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Teen Mini Art Gallery</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-teen-mini-art-gallery-2027-01-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-teen-mini-art-gallery-2027-01-11</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421</description>
+    <pubDate>Mon, 11 Jan 2027 09:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>

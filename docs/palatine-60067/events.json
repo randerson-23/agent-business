@@ -2,72 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-20T22:03:04+00:00",
-  "numberOfItems": 28,
+  "dateModified": "2026-12-21T06:01:54+00:00",
+  "numberOfItems": 27,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "St. Paul United Church Christmas Pageant",
-        "startDate": "2026-12-20T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-st-paul-united-church-christmas-pageant-2026-12-20",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "https://www.palatine.il.us/calendar.aspx?EID=2342"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Service of Remembrance and Hope",
-        "startDate": "2026-12-20T16:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-service-of-remembrance-and-hope-2026-12-20",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/calendar.aspx?CID=14",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "A special Christmas service especially for those who are grieving https://www.palatine.il.us/calendar.aspx?EID=2304"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Teen Craft Kit: Llama Snowflakes",
@@ -96,7 +36,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Winter Reading Concert with Jim Gill",
@@ -125,7 +65,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Laser Cut Ornament Sessions",
@@ -154,7 +94,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Winter Escape / Escape de Invierno",
@@ -183,7 +123,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "The Floor is Lava",
@@ -212,7 +152,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -241,7 +181,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance Drop-In",
@@ -270,7 +210,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Wizard Winter Wonderland",
@@ -299,7 +239,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Latin Wednesdays at Drink",
@@ -329,7 +269,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Harry Potter Party",
@@ -358,7 +298,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Stitch ‘N Sew",
@@ -387,12 +327,42 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 12,
+      "item": {
+        "@type": "Event",
+        "name": "Cosmic Skate",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/cosmic-skate/26911/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "West Meadows Ice Arena (Rolling Meadows) · ≈ 1 mi from Palatine. As the lights go off the excitement level goes up! Our Cosmic Skate is every Friday Night…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
         "startDate": "2026-12-26",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-crafty-kids-2026-12-26",
+        "url": "https://withintenmiles.com/e/2026-12-26-crafty-kids/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -411,12 +381,12 @@
           "name": "Palatine Public Library District",
           "url": "https://www.palatinelibrary.org"
         },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
+        "image": "https://withintenmiles.com/og/e/2026-12-26-crafty-kids.png"
       }
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -445,7 +415,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Referral Services Drop-In Hours-Rand Rd",
@@ -474,7 +444,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Let's Play S'more Bingo!",
@@ -503,7 +473,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -532,7 +502,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -561,7 +531,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Referral Services Drop-In Hours-North Hoffman",
@@ -590,7 +560,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",
@@ -619,12 +589,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
         "startDate": "2026-12-31T10:45:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31-2",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -650,12 +620,12 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 22,
       "item": {
         "@type": "Event",
-        "name": "New Year's Eve",
-        "startDate": "2026-12-31T17:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-new-year-s-eve-2026-12-31",
+        "name": "Noon Year's Eve Party",
+        "startDate": "2026-12-31T11:30:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -668,7 +638,7 @@
             "addressRegion": "IL"
           }
         },
-        "sameAs": "https://www.palatinelibrary.org/event/new-years-eve-228025",
+        "sameAs": "https://www.palatinelibrary.org/event/noon-years-eve-party-235524",
         "organizer": {
           "@type": "Organization",
           "name": "Palatine Public Library District",
@@ -679,7 +649,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -708,7 +678,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -737,7 +707,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -766,7 +736,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -796,7 +766,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Curbside Pickup",

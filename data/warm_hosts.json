@@ -8,6 +8,10 @@
    {
     "date": "2026-12-18",
     "title": "DJ Night at Arlington Ale House"
+   },
+   {
+    "date": "2026-12-24",
+    "title": "Open Mic Night at Arlington Ale House"
    }
   ],
   "name": "Arlington Ale House",
@@ -20,12 +24,12 @@
     "title": "Trivia Night at At Work Sports Bar"
    },
    {
-    "date": "2026-12-18",
-    "title": "Karoake Night at At Work Sports Bar"
-   },
-   {
     "date": "2026-12-23",
     "title": "Trivia Night at At Work Sports Bar"
+   },
+   {
+    "date": "2026-12-24",
+    "title": "Karoake Night at At Work Sports Bar"
    }
   ],
   "name": "At Work Sports Bar",
@@ -47,6 +51,12 @@
     "date": "2026-12-16",
     "time": "13:30",
     "title": "Rising Up from Indian Country Coffee Talk",
+    "venue": "Des Plaines History Center"
+   },
+   {
+    "date": "2027-01-20",
+    "time": "01:30",
+    "title": "Women and the Holocaust: Subversive Resisters",
     "venue": "Des Plaines History Center"
    }
   ],
@@ -908,6 +918,10 @@
    {
     "date": "2026-12-17",
     "title": "Music Bingo at Fox & Turtle"
+   },
+   {
+    "date": "2026-12-24",
+    "title": "Music Bingo at Fox & Turtle"
    }
   ],
   "name": "Fox & Turtle",
@@ -961,6 +975,10 @@
    {
     "date": "2026-12-23",
     "title": "Hitmix Bingo at Local Bar and Grille"
+   },
+   {
+    "date": "2026-12-24",
+    "title": "Karaoke at Local Bar and Grille"
    }
   ],
   "name": "Local Bar and Grille",
@@ -1066,6 +1084,10 @@
    {
     "date": "2026-12-17",
     "title": "Bar Bingo at Moretti's"
+   },
+   {
+    "date": "2026-12-24",
+    "title": "Bar Bingo at Moretti's"
    }
   ],
   "name": "Moretti's",
@@ -1135,6 +1157,10 @@
   "events": [
    {
     "date": "2026-12-17",
+    "title": "Trivia Night at Peggy Kinnane's"
+   },
+   {
+    "date": "2026-12-24",
     "title": "Trivia Night at Peggy Kinnane's"
    }
   ],

@@ -3,24 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Wheeling</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 41 of 52 configured sources. 4 sources are shown from their last update, up to 9 hours ago.</description>
-  <lastBuildDate>Sun, 20 Dec 2026 22:03:04 +0000</lastBuildDate>
-  <item>
-    <title>Wheeling: Winter Wildlife Walk</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-winter-wildlife-walk-2026-12-20</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-winter-wildlife-walk-2026-12-20</guid>
-    <description>River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join a guided walk to learn about wildlife while looking for tracks and evidence of animals. Official listing: https://fpdcc.com/event/winter-wildlife-walk/</description>
-    <pubDate>Sun, 20 Dec 2026 13:30:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/winter-wildlife-walk/">Forest Preserves of Cook County — north</source>
-  </item>
-  <item>
-    <title>Wheeling: What’s On The Menu?</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-20</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-20</guid>
-    <description>River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join us at feeding time to learn about our outdoor ambassador animals and their habits. Also… Official listing: https://fpdcc.com/event/whats-on-the-menu/2026-12-20/</description>
-    <pubDate>Sun, 20 Dec 2026 15:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/whats-on-the-menu/2026-12-20/">Forest Preserves of Cook County — north</source>
-  </item>
+  <description>Upcoming events in Wheeling, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 46 of 52 configured sources.</description>
+  <lastBuildDate>Mon, 21 Dec 2026 06:01:54 +0000</lastBuildDate>
   <item>
     <title>Wheeling: My Grown Up And Me: Little Chefs</title>
     <link>https://withintenmiles.com/wheeling-60090/#ev-my-grown-up-and-me-little-chefs-2026-12-21</link>
@@ -125,6 +109,14 @@
  Informal Spanish conversation session to practice and improve your speaking skills by talking to native… Official listing: https://indiantrails.libnet.info/event/17092618</description>
     <pubDate>Tue, 22 Dec 2026 17:30:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/17092618">Indian Trails Public Library — Events</source>
+  </item>
+  <item>
+    <title>Wheeling: What’s On The Menu?</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-26</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-26</guid>
+    <description>River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join us at feeding time to learn about our outdoor ambassador animals and their habits. Also… Official listing: https://fpdcc.com/event/whats-on-the-menu/2026-12-26/</description>
+    <pubDate>Sat, 26 Dec 2026 15:00:00 +0000</pubDate>
+    <source url="https://fpdcc.com/event/whats-on-the-menu/2026-12-26/">Forest Preserves of Cook County — north</source>
   </item>
   <item>
     <title>Wheeling: Winter Nature Day</title>
@@ -450,6 +442,15 @@ Hoopla or another library app? Talk… Official listing: https://indiantrails.li
  Chat with fellow creatives, get inspired or discover a new paper craft tool during this self-guided crafting… Official listing: https://indiantrails.libnet.info/event/17599113</description>
     <pubDate>Tue, 12 Jan 2027 16:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/17599113">Indian Trails Public Library — Events</source>
+  </item>
+  <item>
+    <title>Wheeling: Engineering Challenge: Crash Test Dummies</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-engineering-challenge-crash-test-dummies-2027-01-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-engineering-challenge-crash-test-dummies-2027-01-12</guid>
+    <description>Tuesday, January 12 2027 4:30pm - 5:30pm 
+ Are you a builder or creative problem solver? Use your STEAM skills to complete engineering challenges using simple… Official listing: https://indiantrails.libnet.info/event/17569097</description>
+    <pubDate>Tue, 12 Jan 2027 16:30:00 +0000</pubDate>
+    <source url="https://indiantrails.libnet.info/event/17569097">Indian Trails Public Library — Events</source>
   </item>
 </channel>
 </rss>

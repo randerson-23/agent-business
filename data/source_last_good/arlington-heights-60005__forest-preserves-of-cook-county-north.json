@@ -1,28 +1,6 @@
 {
- "fetched_at": "2026-12-20T22:03:04+00:00",
+ "fetched_at": "2026-12-21T06:01:54+00:00",
  "items": [
-  {
-   "date": "20261220T133000",
-   "detail": "Join a guided walk to learn about wildlife while looking for tracks and evidence of animals.",
-   "end_date": "20261220T133000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Winter Wildlife Walk",
-   "url": "https://fpdcc.com/event/winter-wildlife-walk/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261220T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261220T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-20/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261222T100000",
    "detail": "Nature stories, crafts, and activities. Children ages 3-6 w/ adult.",
@@ -176,60 +154,6 @@
    "url": "https://fpdcc.com/event/winter-tree-id/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270108T170000",
-   "detail": "Join a naturalist as we look for local birds. A limited supply of binoculars available for loan at select events. 3 miles.",
-   "end_date": "20270108T170000",
-   "lat": 41.89585788,
-   "lon": -87.83089023,
-   "title": "Evening Owl Hike",
-   "url": "https://fpdcc.com/event/evening-owl-hike/",
-   "venue_city": "",
-   "venue_name": "Thatcher Woods"
-  },
-  {
-   "date": "20270109",
-   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Beginner Cross-Country Ski Lessons",
-   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-09/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
-   "date": "20270109T093000",
-   "detail": "Remove invasive species. Tools provided. Ages 8 & up w/ adult. High schoolers may earn service hours.",
-   "end_date": "20270109T120000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Restoration Workday",
-   "url": "https://fpdcc.com/event/restoration-workday-10/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20270109T100000",
-   "detail": "Learn the basics of natural dyeing with the invasive common buckthorn. Presented by Katelyn Patton.",
-   "end_date": "20270109T120000",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Buckthorn Dye Workshop",
-   "url": "https://fpdcc.com/event/buckthorn-dye-workshop/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270109T100000",
-   "detail": "Learn the art and science of botanical preservation! Explore uses for pressed plants and take one home. Materials provided.",
-   "end_date": "20270109T120000",
-   "lat": 42.03603048,
-   "lon": -88.2307714,
-   "title": "Winter Workshop: Plant Press",
-   "url": "https://fpdcc.com/event/winter-workshop-plant-press/",
-   "venue_city": "Elgin",
-   "venue_name": "Rolling Knolls"
   },
   {
    "date": "20270109T100000",
@@ -657,6 +581,82 @@
    "url": "https://fpdcc.com/event/winter-wellness-through-art/",
    "venue_city": "",
    "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
+  },
+  {
+   "date": "20270116T110000",
+   "detail": "Discover the diets and habitats of our ambassador animals and watch an engaging feeding demonstration.",
+   "end_date": "20270116T110000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "Feeding Time",
+   "url": "https://fpdcc.com/event/feeding-time-2/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20270116T123000",
+   "detail": "Rent some outdoor gear (for free!) and hit the trail: snowshoes (weather dependent), crampons, trekking poles, binoculars and field guides. Ask our rangers questions, grab some maps, warm up by a fire. ID required for rentals.",
+   "end_date": "20270116T143000",
+   "lat": 41.6807903,
+   "lon": -87.86088567,
+   "title": "Winter Outdoor Gear Rentals",
+   "url": "https://fpdcc.com/event/winter-outdoor-gear-rentals-2/",
+   "venue_city": "",
+   "venue_name": "Swallow Cliff Woods-North"
+  },
+  {
+   "date": "20270116T130000",
+   "detail": "Learn about Cook County’s urban coyote population. Ages 14 & up.",
+   "end_date": "20270116T130000",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Coyotes",
+   "url": "https://fpdcc.com/event/coyotes/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270116T130000",
+   "detail": "Join volunteer Penny Willoughby in our classroom from the Deer Grove Artists Meetup to create Valentine cards to share, a pretty notebook and a creative envelope folio, all in vintage junk journal style. A fun and easy afternoon celebrating love and creativity. All supplies included.",
+   "end_date": "20270116T130000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Valentine Card Upcycling Workshop",
+   "url": "https://fpdcc.com/event/valentine-card-upcycling-workshop/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270116T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270116T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-16/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270116T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270116T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-16/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270117",
+   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Beginner Cross-Country Ski Lessons",
+   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-17/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"
