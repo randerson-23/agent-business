@@ -1184,6 +1184,7 @@ EXCLUSION_LABELS = {
     "week_cap": "Over its town's per-week limit in the break issue (lower family relevance)",
     "email_cap": "Over its town's limit in the email (lower family relevance)",
     "no_date": "No date (its own page gave none)",
+    "skipped_by_organiser": "Skipped by organiser",
 }
 
 
@@ -2359,10 +2360,21 @@ def expand_recurring_annual_event(item: dict, region_name: str, today: date) -> 
         recurrence_note = f"{' and '.join(ordinal[n] for n in nth)} {weekday_name.capitalize()}s through {ends.strftime('%b %-d')}"
     else:
         recurrence_note = f"Every {weekday_name.capitalize()} through {ends.strftime('%b %-d')}"
+    # ROADMAP.md item 711: `skip_dates: [YYYY-MM-DD]`, dates the organiser says it skips.
+    skips = set()
+    for raw in rec.get("skip_dates") or []:
+        try:
+            skips.add(date.fromisoformat(str(raw)))
+        except ValueError:
+            logger.warning("Invalid recurrence skip date %r for %r - ignored", raw, title)
     events = []
     d = first
     while d <= window_end:
         if nth and ((d.day - 1) // 7 + 1) not in nth:
+            d += timedelta(days=7)
+            continue
+        if d in skips:
+            note_exclusion("skipped_by_organiser", title, region_name, "config", d.isoformat())
             d += timedelta(days=7)
             continue
         event = _build_annual_event_dict(
