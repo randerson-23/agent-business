@@ -151,7 +151,7 @@ PREVIEW ONLY, NOT PART OF THE EMAIL — SUBJECT LINE: {{ subject_line }}
 <td bgcolor="#ffffff" class="wt-paper" style="background-color:#ffffff; border-radius:12px; padding:18px 22px; font-family:{{ sans }};">
 <div class="wt-accent" style="font-size:12px; font-weight:600; letter-spacing:1.5px; color:{{ accent }}; padding-bottom:8px;">☔ RAIN PLAN: INDOOR PICKS</div>
 {% for e in rain_plan %}
-<div style="padding:4px 0; font-size:15px;"><a href="{{ e.url }}" class="wt-ink" style="color:{{ ink }}; font-weight:600; text-decoration:none;">{{ e.title }}</a> <span class="wt-muted" style="font-size:13px; color:{{ muted }};">{{ e.pick_town }} · {{ e.email_when or e.date }}</span></div>
+<div style="padding:4px 0; font-size:15px;"><a href="{{ e.url }}" class="wt-ink" style="color:{{ ink }}; font-weight:600; text-decoration:none;">{{ e.title }}</a> <span class="wt-muted" style="font-size:13px; color:{{ muted }};">{{ e.pick_town }} · {{ e.email_when or e.date }}{% if e.twin_host %} · {{ e.twin_host }}{% endif %}</span></div>
 {% endfor %}
 </td>
 </tr>
@@ -212,7 +212,7 @@ PREVIEW ONLY, NOT PART OF THE EMAIL — SUBJECT LINE: {{ subject_line }}
 <td width="40" valign="top" style="width:40px; font-size:24px; line-height:30px;">{{ ev.email_emoji }}</td>
 <td valign="top">
 <a href="{{ ev.url }}" class="wt-ink" style="font-family:{{ serif }}; font-size:18px; font-weight:bold; line-height:1.3; color:{{ ink }}; text-decoration:none;">{{ ev.title|display_title }}</a>
-<div class="wt-muted" style="font-family:{{ sans }}; font-size:13px; color:{{ muted }}; padding-top:3px;">{{ ev.town }}{% if ev.tonight_when %} &nbsp;·&nbsp; {{ ev.tonight_when }}{% endif %}</div>
+<div class="wt-muted" style="font-family:{{ sans }}; font-size:13px; color:{{ muted }}; padding-top:3px;">{{ ev.town }}{% if ev.tonight_when %} &nbsp;·&nbsp; {{ ev.tonight_when }}{% endif %}{% if ev.twin_host %} &nbsp;·&nbsp; {{ ev.twin_host }}{% endif %}</div>
 {% if ev.google_calendar_url %}<div style="font-family:{{ sans }}; font-size:12px; padding-top:4px;"><a href="{{ ev.google_calendar_url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">📅 Add to Google Calendar</a></div>{% endif %}
 </td>
 </tr>
@@ -258,7 +258,7 @@ DON'T MISS {% if winter_break %}OVER THE BREAK{% else %}THIS WEEKEND{% endif %}
 <td width="40" valign="top" style="width:40px; font-size:24px; line-height:30px;">{{ pick.email_emoji }}</td>
 <td valign="top">
 <a href="{{ pick.url }}" class="wt-ink" style="font-family:{{ serif }}; font-size:18px; font-weight:bold; line-height:1.3; color:{{ ink }}; text-decoration:none;">{{ pick.title|display_title }}</a>
-<div class="wt-muted" style="font-family:{{ sans }}; font-size:13px; color:{{ muted }}; padding-top:3px;">{{ pick.pick_town }} &nbsp;·&nbsp; {{ pick.email_when or pick.date }}</div>
+<div class="wt-muted" style="font-family:{{ sans }}; font-size:13px; color:{{ muted }}; padding-top:3px;">{{ pick.pick_town }} &nbsp;·&nbsp; {{ pick.email_when or pick.date }}{% if pick.twin_host %} &nbsp;·&nbsp; {{ pick.twin_host }}{% endif %}</div>
 {% if pick.google_calendar_url %}<div style="font-family:{{ sans }}; font-size:12px; padding-top:4px;"><a href="{{ pick.google_calendar_url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">📅 Add to Google Calendar</a></div>{% endif %}
 </td>
 </tr>
@@ -464,7 +464,7 @@ Indoor ideas, anytime this week:
 
 <tr>
 <td style="padding-top:14px; font-family:{{ sans }}; font-size:14px; font-weight:600;">
-<a href="{{ block.region_url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">See everything in {{ block.region_name }} &rarr;</a>
+<a href="{{ block.region_url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">{% if block.capped_total %}See all {{ block.capped_total }} in {{ block.region_name }}{% else %}See everything in {{ block.region_name }}{% endif %} &rarr;</a>
 </td>
 </tr>
 

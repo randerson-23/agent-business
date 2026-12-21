@@ -9981,3 +9981,38 @@ def test_a_timed_bare_holiday_marker_is_a_closure_with_its_time():
     line = build_digest.build_closures_email_line([{"region_name": "Palatine", "region_url": "https://x/p/", "closures": closures}], datetime(2026, 12, 29, 22, tzinfo=timezone.utc))
     assert "Palatine library: New Year's Eve, closes 5 PM (check hours)" in line["text"]
     assert build_digest.marker_time("2026-12-31T16:30:00") == "4:30 PM" and build_digest.marker_time("2026-12-24T00:00:00") == ""
+
+
+def test_twin_cards_name_their_hosts():
+    # ROADMAP.md item 716: two "Noon Year's Eve Party · Palatine" cards with no host named.
+    salt = {"title": "Noon Year's Eve Party", "url": "https://saltcreekpd.com/a", "source": "Salt Creek Park District — Events", "venue": "Salt Creek Sports Center"}
+    lib = {"title": "Noon Year's Eve Party", "url": "https://www.palatinelibrary.org/event/noon-years-eve-party-235524", "source": "Palatine Public Library District — Events"}
+    lone = {"title": "Gingerbread Build", "url": "https://x/g", "source": "Des Plaines Park District — Events"}
+    assert build_digest.name_twin_hosts([salt], [lib, lone]) == 2
+    assert salt["twin_host"] == "Salt Creek Sports Center" and lib["twin_host"] == "Palatine Public Library District"
+    assert lib["email_where"] == "Palatine Public Library District" and "twin_host" not in lone
+
+
+def test_closures_line_gives_every_town_a_place():
+    # ROADMAP.md item 717: four venues in three towns all show; a venue's entries merge.
+    def c(title, day, source, **kw):
+        return dict({"title": title, "date": day, "source": source, "url": "https://x/" + title}, **kw)
+    secs = [{"region_name": "Mount Prospect", "region_url": "https://x/mp/", "closures": [
+                c("Library Closed at 5 p.m.", date(2026, 12, 31), "Mount Prospect Public Library — Events"),
+                c("Library Closed", date(2027, 1, 1), "Mount Prospect Public Library — Events"),
+                c("Village Hall Closed", date(2027, 1, 1), "Village of Mount Prospect — News")]},
+            {"region_name": "Des Plaines", "region_url": "https://x/dp/", "closures": [c("Library Closed", date(2027, 1, 1), "Des Plaines Public Library — Events")]},
+            {"region_name": "Palatine", "region_url": "https://x/p/", "closures": [c("New Year's Eve", date(2026, 12, 31), "Palatine Public Library District — Events", holiday_marker=True, marker_time="5 PM")]}]
+    line = build_digest.build_closures_email_line(secs, datetime(2026, 12, 29, 22, tzinfo=timezone.utc), per_line=3)["text"]
+    assert "Mount Prospect library: closes at 5 p.m. Thu, closed Fri" in line
+    assert "Des Plaines library" in line and "Palatine library: New Year's Eve, closes 5 PM (check hours)" in line
+    assert "+1 more" in line and "Mount Prospect village offices" not in line
+
+
+def test_see_all_link_counts_capped_towns(monkeypatch):
+    # ROADMAP.md item 718: 10 in-window events, 4 shown -> "See all 10 in".
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {date(2026, 12, 24): datetime(2026, 12, 23, 7, 0), date(2026, 12, 31): datetime(2026, 12, 30, 7, 0)})
+    evs = [{"title": f"Family Thing {i}", "url": f"https://x/{i}", "date_iso": f"2026-12-{23 + i % 4}T1{i % 9}:00:00", "tags": ["kid_friendly"], "attendable": True, "detail": "d"} for i in range(10)]
+    secs = [{"region_name": "Palatine", "region_url": "https://x/p/", "weekend_events": evs[:2], "upcoming_events": evs, "evergreen": []}]
+    html = build_digest.render_combined_email_digest(secs, "Dec 23 – Jan 3", datetime(2026, 12, 22, 22, tzinfo=timezone.utc))
+    assert "See all 10 in Palatine" in html

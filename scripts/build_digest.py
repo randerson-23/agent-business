@@ -9664,6 +9664,40 @@ def is_moved_delivery(now: datetime) -> bool:
     return any(moved == delivery for moved in load_delivery_overrides().values())
 
 
+def event_host(event: dict) -> str:
+    """Item 716: who runs an event, for telling twins apart: its venue, else its
+    source's organisation ("Salt Creek Park District — Events" -> "Salt Creek
+    Park District")."""
+    venue = str(event.get("venue") or "").strip()
+    if venue:
+        return venue
+    return re.split(r"\s+[—–-]\s+", str(event.get("source") or ""))[0].strip()
+
+
+def name_twin_hosts(*lists) -> int:
+    """ROADMAP.md item 716: when the email shows two cards with the same (or
+    near-duplicate) title, each names its host: "Palatine · 11:30 AM ·
+    Palatine Public Library District". Marks `twin_host` on each, and fills an
+    empty `email_where` on town-list cards. A lone card is unchanged. Returns
+    how many cards were marked."""
+    shown = [e for lst in lists for e in (lst or []) if isinstance(e, dict) and e.get("title")]
+    marked = 0
+    for i, a in enumerate(shown):
+        for b in shown[i + 1:]:
+            if a is b or (a.get("url") and a.get("url") == b.get("url")):
+                continue
+            ha, hb = event_host(a), event_host(b)
+            if not ha or not hb or ha == hb or not _is_near_duplicate_title(a["title"], b["title"]):
+                continue
+            for e, h in ((a, ha), (b, hb)):
+                if not e.get("twin_host"):
+                    e["twin_host"] = h
+                    marked += 1
+                if not e.get("email_where"):
+                    e["email_where"] = h
+    return marked
+
+
 def build_schedule_line(now: datetime, overrides: dict[date, datetime] | None = None) -> str | None:
     """ROADMAP.md item 705: a moved (holiday) issue says when the next ones
     come, from config/newsletter.yaml's delivery_overrides and the regular
@@ -9943,6 +9977,10 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         }
         if winter_break:
             block["week_groups"] = winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], per_week, town=s["region_name"])  # item 710
+            # Item 718: when the per-week cap left some out, the link says how many there are.
+            _all = [e for g in winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], 1000) for e in g["events"]]
+            if len(_all) > sum(len(g["events"]) for g in block["week_groups"]):
+                block["capped_total"] = len(_all)
             # Item 633: Don't miss draws from the whole two-week window, not only its first (Christmas) weekend.
             block["pick_pool"] = [e for g in winter_break_week_groups(s.get("upcoming_events") or [], winter_break["weeks"], 50) for e in g["events"]]
         all_blocks.append(block)
@@ -10004,6 +10042,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     pick_blocks = [dict(b, pick_pool=[e for e in (b.get("pick_pool") or b.get("attendable_events") or []) if ((e.get("title") or "").strip().lower(), e.get("url")) not in shown_above])
                    for b in region_blocks] if shown_above else region_blocks
     top_picks = pick_email_top_picks(pick_blocks, min_towns=1 if special_edition else 2, prefer_holiday=christmas_week)
+    name_twin_hosts(top_picks, (tonight or {}).get("events"), (new_years_eve or {}).get("events"),  # item 716
+                    *[b.get("attendable_events") for b in region_blocks],
+                    *[g.get("events") for b in region_blocks for g in b.get("week_groups") or []])
     thanksgiving = thanksgiving_morning(sections, now)  # items 510, 512
     lights_line = build_lights_email_line(load_light_displays(email_delivery_time(now).date(), TOWN_CENTRES), now)  # item 527
     event_total = sum(len([e for e in s["weekend_events"] if e.get("attendable", True)]) for s in sections)
@@ -10787,10 +10828,16 @@ def closure_agency(source: str, town: str) -> str:
     return name or town
 
 
-def build_closures_email_line(sections: list[dict], now: datetime) -> dict | None:
-    """One email line when any town's feeds post a holiday closure this week."""
-    parts, url = [], None
+def build_closures_email_line(sections: list[dict], now: datetime, per_line: int = 4) -> dict | None:
+    """One email line when any town's feeds post a holiday closure this week.
+    Item 717: entries merge by venue first ("Mount Prospect library: closes at
+    5 p.m. Thu, closed Fri"), then each town gets one entry, in the issue's
+    town order, before a second entry from any town; whatever is still left
+    out ends the line as "+N more"."""
+    by_town: list[tuple[str, list[tuple[str, list[str]]]]] = []
+    url = None
     for s in sections:
+        venues: dict[str, list[str]] = {}
         for c in s.get("closures") or []:
             agency = closure_agency(c.get("source") or "", s["region_name"])  # item 612
             span = c.get("day_span") or c["date"].strftime("%a")
@@ -10799,13 +10846,23 @@ def build_closures_email_line(sections: list[dict], now: datetime) -> dict | Non
                     else "closed" if agency != s["region_name"] and _PLAIN_CLOSED.search(c["title"])
                     else f"{'closes' if early.group(1).lower() in ('at', 'early') else 'closed'} {early.group(1).lower()}{early.group(2)}".strip() if early
                     else display_title(c["title"])[:60])
-            part = f"{agency}: {what}" if c.get("holiday_marker") else f"{agency}: {what} {span}"  # items 557, 566, 612, 708
-            if part not in parts:
-                parts.append(part)
+            piece = what if c.get("holiday_marker") else f"{what} {span}"  # items 557, 566, 612, 708
+            if piece not in venues.setdefault(agency, []):
+                venues[agency].append(piece)
             url = url or s["region_url"] + "#closures"
-    if not parts:
+        if venues:
+            by_town.append((s["region_name"], list(venues.items())))
+    if not by_town:
         return None
-    return {"text": "🔒 " + " · ".join(parts[:3]), "url": url}
+    entries = [f"{agency}: {', '.join(pieces)}" for _, venues in by_town for agency, pieces in venues]
+    ordered, rounds = [], max(len(v) for _, v in by_town)
+    for r in range(rounds):  # one per town first, in town order
+        for _, venues in by_town:
+            if r < len(venues):
+                agency, pieces = venues[r]
+                ordered.append(f"{agency}: {', '.join(pieces)}")
+    shown, rest = ordered[:per_line], len(entries) - min(per_line, len(ordered))
+    return {"text": "🔒 " + " · ".join(shown) + (f" · +{rest} more" if rest > 0 else ""), "url": url}
 
 
 # ROADMAP.md item 561: the information box, most time-critical first; four lines
