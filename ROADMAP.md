@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **713 first** (Palatine library's Noon Year's party is merged away as a "duplicate" of Salt Creek's; duplicates must share a venue or start time; **before the Dec 23 refresh**), **714** (the library's 5 PM "New Year's Eve" closing shows as a party; **before Dec 30**), **715** (AHML's Issuu newsletter for its Noon Year party), then **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**713**~~, ~~**714**~~ **DONE**, **715** **PROBING** (2026-12-21) (Palatine library's Noon Year's party is merged away as a "duplicate" of Salt Creek's; duplicates must share a venue or start time; **before the Dec 23 refresh**), **714** (the library's 5 PM "New Year's Eve" closing shows as a party; **before Dec 30**), **715** (AHML's Issuu newsletter for its Noon Year party), then **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**710**~~, ~~**709**~~, ~~**712**~~ **DONE** (2026-12-20; cause: the break issue's per-week cap of 4, once Palatine's library was back) (four events left the already-scheduled winter-break issue with no appendix entry; preview 18 ideas, send 22; **before the Dec 23 refresh, about 12:00 UTC Wed**), **684** (shrink alarm; this is the case it was written for), ~~**705**~~, ~~**706**~~ **DONE** (2026-12-20) (holiday issues state the schedule; the New Year's issue's back-to-school line), then **711**, **712**, **709**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**707**~~, ~~**708**~~ **DONE** (2026-12-19/20) (the winter-break issue's top slot is an adult sewing circle while a Harry Potter party sits below; "Today" with family picks only; **before Tue Dec 22**), **708** ("Christmas Eve" listed as a Palatine event), **705** (holiday issues state the schedule), **706**, then **709**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**703**~~ **DONE** (2026-12-19; the send-not-skipped check waits on the next scheduled build) (every build is now red on Des Plaines library's 500-item truncation error, and a red build skips the send; **must be green before Mon Dec 21**, when 641 schedules the Dec 23 issue), ~~**704**~~ **DONE** (2026-12-19; probes out for the 403 page and the Meetup feed) (AHML 403s the runner; add its own Meetup iCal, gentler page reads), **705** (holiday issues state the schedule), then **706**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26081,7 +26081,7 @@ reads the New Year's issue, which goes out Wed Dec 30.
 
 #### P1 (new)
 
-713. **Duplicates must share a venue or a start time (before the Dec 23
+713. **DONE (2026-12-21, build loop: `same_place_or_time`. Same-day near-duplicate titles are one event only when they share a site or venue, or start within 30 minutes; an untimed item can't contradict a time. A local build lists `noon-years-eve-party-235524` on Palatine's page and on /new-years-eve/.)** **Duplicates must share a venue or a start time (before the Dec 23
      refresh, about 12:00 UTC Wed).** In `dedupe_events`:
      - Two same-day items with near-duplicate titles are one event only
        when they also match on place or time. That means the same source
@@ -26097,7 +26097,7 @@ reads the New Year's issue, which goes out Wed Dec 30.
      sources at the same time collapse. The rebuilt Dec 30 preview links
      `noon-years-eve-party-235524`.
 
-714. **A timed bare holiday marker is a closure too (before Wed Dec
+714. **DONE (2026-12-21, build loop: a timed bare holiday name with no description, from a library or park-district source, goes to closures as "Palatine library: New Year's Eve, closes 5 PM (check hours)". 708's untimed rule is unchanged.)** **A timed bare holiday marker is a closure too (before Wed Dec
      30).** Extend 708's `is_holiday_marker` to cover a bare holiday title
      with an empty description from a library or park-district source,
      even when it has a time.
@@ -26114,7 +26114,7 @@ reads the New Year's issue, which goes out Wed Dec 30.
 
 #### P2 (new)
 
-715. **Read AHML's own newsletter for its headline family events.** In
+715. **PROBING (2026-12-21, build loop: the two Issuu newsletter probes are out. Add the candidate, or record "no readable text", once they answer.)** **Read AHML's own newsletter for its headline family events.** In
      `url_probes.yaml`, add `https://issuu.com/ahml/docs/ahmlnewsletter-december2026`
      and `…-january2027`, with patterns for *"Noon Year"*, *"Dec(ember)?
      31"* and *"Hendrickson"*.

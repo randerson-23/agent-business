@@ -10646,10 +10646,22 @@ def is_holiday_marker(event: dict) -> bool:
     if not _BARE_HOLIDAY.match(event.get("title") or ""):
         return False
     iso = event.get("date_iso") or ""
-    if len(iso) > 10 and not iso[10:].startswith("T00:00"):
-        return False
+    if len(iso) > 10 and not iso[10:].startswith("T00:00") and (event.get("detail") or "").strip():
+        return False  # item 714: a timed marker counts only with no description
     source = (event.get("source") or "").lower()
     return "library" in source or "park district" in source
+
+
+def marker_time(iso: str | None) -> str:
+    """Item 714: "5 PM" / "4:30 PM" from a timed holiday marker; "" when untimed."""
+    try:
+        t = datetime.fromisoformat(iso or "").time()
+    except ValueError:
+        return ""
+    if t == time(0, 0):
+        return ""
+    h = t.hour % 12 or 12
+    return f"{h}{':%02d' % t.minute if t.minute else ''} {'AM' if t.hour < 12 else 'PM'}"
 
 
 def split_closures(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -10694,7 +10706,7 @@ def build_closures(blocks: list[dict], local_today: date, removed: list[dict] | 
         if local_today <= day <= local_today + timedelta(days=7) and (e["title"], day) not in seen:
             seen.add((e["title"], day))
             found.append({"title": e["title"].strip(), "url": e["url"], "date": day, "label": day.strftime("%a %b ") + str(day.day), "source": e.get("source") or "",
-                          **({"holiday_marker": True} if e.get("holiday_marker") else {})})
+                          **({"holiday_marker": True, "marker_time": marker_time(e.get("date_iso"))} if e.get("holiday_marker") else {})})
     if not window:
         found.sort(key=lambda c: c["date"])
         return merge_closures(found)[:CLOSURE_MAX_ITEMS]
@@ -10783,7 +10795,7 @@ def build_closures_email_line(sections: list[dict], now: datetime) -> dict | Non
             agency = closure_agency(c.get("source") or "", s["region_name"])  # item 612
             span = c.get("day_span") or c["date"].strftime("%a")
             early = _CLOSED_AT.match(c["title"]) if agency != s["region_name"] else None  # item 670: "Library Closed at 5 p.m."
-            what = (f"{display_title(c['title'])} (check hours)" if c.get("holiday_marker")  # item 708
+            what = (f"{display_title(c['title'])}{', closes ' + c['marker_time'] if c.get('marker_time') else ''} (check hours)" if c.get("holiday_marker")  # items 708/714
                     else "closed" if agency != s["region_name"] and _PLAIN_CLOSED.search(c["title"])
                     else f"{'closes' if early.group(1).lower() in ('at', 'early') else 'closed'} {early.group(1).lower()}{early.group(2)}".strip() if early
                     else display_title(c["title"])[:60])
@@ -11317,6 +11329,36 @@ def filter_past_events(blocks: list[dict], today: date) -> list[dict]:
     return filtered
 
 
+def _event_host(event: dict) -> str:
+    try:
+        host = urlparse(event.get("url") or "").netloc.lower()
+    except ValueError:
+        return ""
+    return host[4:] if host.startswith("www.") else host
+
+
+def same_place_or_time(a: dict, b: dict, minutes: int = 30) -> bool:
+    """ROADMAP.md item 713: two same-day, same-titled items are one event only
+    when they also share a place (the same site, or the same venue name) or a
+    time (starts within `minutes`; an untimed item can't contradict a time).
+    Salt Creek's Noon Year's party at 10:45 and the library's at 11:30 are two."""
+    ha, hb = _event_host(a), _event_host(b)
+    if ha and ha == hb:
+        return True
+    va, vb = (str(a.get("venue") or "").strip().lower(), str(b.get("venue") or "").strip().lower())
+    if va and va == vb:
+        return True
+    try:
+        ta, tb = datetime.fromisoformat(a.get("date_iso") or ""), datetime.fromisoformat(b.get("date_iso") or "")
+    except ValueError:
+        return True
+    if ta.time() == time(0, 0) or tb.time() == time(0, 0):
+        return True
+    if (ta.tzinfo is None) != (tb.tzinfo is None):
+        ta, tb = ta.replace(tzinfo=None), tb.replace(tzinfo=None)
+    return abs((ta - tb).total_seconds()) <= minutes * 60
+
+
 def dedupe_events(blocks: list[dict]) -> list[dict]:
     """Collapse near-duplicate dated items across every source in a
     region's build (ROADMAP.md item 173) - e.g. a village feed and a
@@ -11366,7 +11408,7 @@ def dedupe_events(blocks: list[dict]) -> list[dict]:
             continue
         for group in groups:
             leader = flat[group[0]][2]
-            if event_day(leader) == day and _is_near_duplicate_title(leader["title"], event["title"]):
+            if event_day(leader) == day and _is_near_duplicate_title(leader["title"], event["title"]) and same_place_or_time(leader, event):  # item 713
                 group.append(i)
                 break
         else:
