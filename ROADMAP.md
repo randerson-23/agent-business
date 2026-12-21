@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **716 first** (the New Year's issue shows two "Noon Year's Eve Party · Palatine" cards with no host named; **before Wed Dec 30**), **717** (the closures line's 3-item cap hides every Palatine closure 708/714 created), **715** (AHML's Issuu probes, once they answer), then **718**, **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**716**~~, ~~**717**~~, ~~**718**~~ **DONE**, ~~**715**~~ **ANSWERED** (2026-12-21) (the New Year's issue shows two "Noon Year's Eve Party · Palatine" cards with no host named; **before Wed Dec 30**), **717** (the closures line's 3-item cap hides every Palatine closure 708/714 created), **715** (AHML's Issuu probes, once they answer), then **718**, **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**713**~~, ~~**714**~~ **DONE**, **715** **PROBING** (2026-12-21) (Palatine library's Noon Year's party is merged away as a "duplicate" of Salt Creek's; duplicates must share a venue or start time; **before the Dec 23 refresh**), **714** (the library's 5 PM "New Year's Eve" closing shows as a party; **before Dec 30**), **715** (AHML's Issuu newsletter for its Noon Year party), then **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**710**~~, ~~**709**~~, ~~**712**~~ **DONE** (2026-12-20; cause: the break issue's per-week cap of 4, once Palatine's library was back) (four events left the already-scheduled winter-break issue with no appendix entry; preview 18 ideas, send 22; **before the Dec 23 refresh, about 12:00 UTC Wed**), **684** (shrink alarm; this is the case it was written for), ~~**705**~~, ~~**706**~~ **DONE** (2026-12-20) (holiday issues state the schedule; the New Year's issue's back-to-school line), then **711**, **712**, **709**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**707**~~, ~~**708**~~ **DONE** (2026-12-19/20) (the winter-break issue's top slot is an adult sewing circle while a Harry Potter party sits below; "Today" with family picks only; **before Tue Dec 22**), **708** ("Christmas Eve" listed as a Palatine event), **705** (holiday issues state the schedule), **706**, then **709**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26115,7 +26115,7 @@ reads the New Year's issue, which goes out Wed Dec 30.
 
 #### P2 (new)
 
-715. **PROBING (2026-12-21, build loop: the two Issuu newsletter probes are out. Add the candidate, or record "no readable text", once they answer.)** **Read AHML's own newsletter for its headline family events.** In
+715. **ANSWERED (2026-12-21: the December 2026 Issuu page answers 200 but carries no readable text, and January 2027 is 404. AHML's party stays out; probes removed.)** **PROBING (2026-12-21, build loop: the two Issuu newsletter probes are out. Add the candidate, or record "no readable text", once they answer.)** **Read AHML's own newsletter for its headline family events.** In
      `url_probes.yaml`, add `https://issuu.com/ahml/docs/ahmlnewsletter-december2026`
      and `…-january2027`, with patterns for *"Noon Year"*, *"Dec(ember)?
      31"* and *"Hendrickson"*.
@@ -26148,7 +26148,7 @@ created a new reader problem, and 714's closures don't reach the reader.
 
 #### P1 (new)
 
-716. **When two cards share a title, each names its host (before Wed Dec
+716. **DONE (2026-12-21, build loop: `name_twin_hosts` covers picks, Today/Tonight, the New Year's Eve section, town lists and week groups. Near-duplicate titles with different hosts each show their venue, or their source's organisation, as `twin_host`, and a town-list card's empty `email_where` takes the host. A lone card is unchanged.)** **When two cards share a title, each names its host (before Wed Dec
      30).** In the combined email, and on any page that lists more than
      one card, if two shown events have the same or near-duplicate titles
      (`_is_near_duplicate_title`), add the venue or host to the line under
@@ -26163,7 +26163,7 @@ created a new reader problem, and 714's closures don't reach the reader.
 
 #### P2 (new)
 
-717. **The closures line has room for every town.** In the closures text:
+717. **DONE (2026-12-21, build loop: the closures line merges entries by venue, then takes one entry per town in town order, up to 4, then "+N more", followed by the template's own arrow.)** **The closures line has room for every town.** In the closures text:
      - Merge entries by venue before cutting. For example, Mount
        Prospect library's two entries become *"Mount Prospect library:
        closes 5 p.m. Thu, closed Fri"*.
@@ -26178,7 +26178,7 @@ created a new reader problem, and 714's closures don't reach the reader.
 
 #### P3 (new)
 
-718. **"See everything in Palatine" says how many there are.** When the
+718. **DONE (2026-12-21, build loop: when the per-week cap leaves a town's events out of the break issue, its link reads "See all N in <Town> →".)** **"See everything in Palatine" says how many there are.** When the
      per-week cap (710) leaves events out of a town in the email, the
      town's link reads *"See all 14 in Palatine →"* rather than *"See
      everything in Palatine →"*. It counts the town's in-window events,
