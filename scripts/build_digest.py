@@ -881,7 +881,8 @@ def detect_source_regressions(health: dict) -> list[str]:
 SOURCE_ITEM_CAPS: dict[str, int] = {}  # item 480: per-source `max_items`, filled while fetching
 # Item 703: for a source that reached its cap, the days from today to its
 # latest kept dated item. A cap that only cuts a far-off tail is a warning.
-SOURCE_CAP_REACH: dict[str, int | None] = {}
+SOURCE_CAP_REACH: dict[str, int | str | None] = {}
+NOT_FETCHED = "not fetched"  # item 703 follow-up: a source whose fetch failed this build
 FAR_ITEM_DAYS = 180  # item 703: items further out are dropped before the cap, when the cap would bite
 TRUNCATION_NEAR_DAYS = 60  # item 703: a cap is an error only when it cuts inside this
 FEED_FETCH_HEADROOM = 3  # item 703: feeds are read past the cap so the date cut comes first
@@ -935,6 +936,9 @@ def detect_truncated_sources(health: dict, cap: int = MAX_ITEMS_PER_SOURCE, caps
         own = (caps or {}).get(key, cap)  # a source with its own `max_items` is judged against that
         if len(history) >= 3 and history[-3:] == [own] * 3:
             days = (reach or {}).get(key)
+            if days == NOT_FETCHED:  # no new count this build: nothing new to judge
+                logger.warning("Source at its cap: %s failed this build; its last counts are not judged again.", key)
+                continue
             if days is not None and days >= TRUNCATION_NEAR_DAYS:  # item 703: only a far-off tail is cut
                 logger.warning("Source at its cap: %s keeps items %d days out; the cap cuts only beyond that.", key, days)
                 continue
@@ -1522,7 +1526,9 @@ def fetch_region_sections(
             raw_items, far_dropped, reach = cap_by_date(raw_items, item_cap, (copy_clock(now) if now else datetime.now(timezone.utc)).astimezone(LOCAL_TZ).date())  # item 703
             if far_dropped:
                 logger.info("%s: %d item(s) more than %d days out dropped before the %d-item cap.", source["name"], far_dropped, FAR_ITEM_DAYS, item_cap)
-            SOURCE_CAP_REACH[f"{region_id}:{source['name']}"] = reach
+            # Item 703 follow-up: a source that failed this build has no new count, so its old
+            # history at the cap is not judged again (Des Plaines' 403 on Dec 21 failed the build).
+            SOURCE_CAP_REACH[f"{region_id}:{source['name']}"] = NOT_FETCHED if transport_failed else reach
             if source.get("read_event_pages") or source.get("require_dates"):  # items 699/700: an undated item is dated from its page, or left out
                 fetched = len(raw_items)
                 raw_items = keep_dated_items(raw_items, source["name"], region_name, now, read=bool(source.get("read_event_pages")))
