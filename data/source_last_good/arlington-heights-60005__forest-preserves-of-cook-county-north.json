@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T14:03:32+00:00",
+ "fetched_at": "2026-12-21T22:01:03+00:00",
  "items": [
   {
    "date": "20261222T100000",
@@ -152,6 +152,17 @@
    "lon": -87.785286183849,
    "title": "Winter Tree ID",
    "url": "https://fpdcc.com/event/winter-tree-id/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270109T100000",
+   "detail": "Learn the basics of natural dyeing with the invasive common buckthorn. Presented by Katelyn Patton.",
+   "end_date": "20270109T120000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Buckthorn Dye Workshop",
+   "url": "https://fpdcc.com/event/buckthorn-dye-workshop/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
   },
@@ -647,16 +658,6 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-16/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270117",
-   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Beginner Cross-Country Ski Lessons",
-   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-17/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

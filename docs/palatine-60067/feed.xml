@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 36 of 45 configured sources. 4 sources are shown from their last update, up to 4 hours ago.</description>
-  <lastBuildDate>Mon, 21 Dec 2026 17:57:02 +0000</lastBuildDate>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 45 configured sources.</description>
+  <lastBuildDate>Mon, 21 Dec 2026 22:01:03 +0000</lastBuildDate>
   <item>
     <title>Palatine: Teen Craft Kit: Llama Snowflakes</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-teen-craft-kit-llama-snowflakes-2026-12-21</link>
@@ -14,28 +14,12 @@
     <source url="https://www.palatinelibrary.org/event/teen-craft-kit-llama-snowflakes-238419">Palatine Public Library District — Events</source>
   </item>
   <item>
-    <title>Palatine: Winter Reading Concert with Jim Gill</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-winter-reading-concert-with-jim-gill-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winter-reading-concert-with-jim-gill-2026-12-21</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/yts-program-234603</description>
-    <pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/yts-program-234603">Palatine Public Library District — Events</source>
-  </item>
-  <item>
     <title>Palatine: Laser Cut Ornament Sessions</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-laser-cut-ornament-sessions-2026-12-21</link>
     <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-laser-cut-ornament-sessions-2026-12-21</guid>
     <description>Official listing: https://www.palatinelibrary.org/event/laser-cut-ornament-sessions-242810</description>
     <pubDate>Mon, 21 Dec 2026 13:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/laser-cut-ornament-sessions-242810">Palatine Public Library District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Winter Escape / Escape de Invierno</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-winter-escape-escape-de-invierno-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winter-escape-escape-de-invierno-2026-12-21</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/winter-escape-244999</description>
-    <pubDate>Mon, 21 Dec 2026 13:30:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/winter-escape-244999">Palatine Public Library District — Events</source>
   </item>
   <item>
     <title>Palatine: The Floor is Lava</title>
@@ -366,6 +350,14 @@
     <source url="https://www.palatinelibrary.org/event/crafty-kids-247199">Palatine Public Library District — Events</source>
   </item>
   <item>
+    <title>Palatine: Curbside Pickup</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2027-01-09</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2027-01-09</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/curbside-pickup-247819</description>
+    <pubDate>Sat, 09 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/curbside-pickup-247819">Palatine Public Library District — Events</source>
+  </item>
+  <item>
     <title>Palatine: Winter Painting</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-winter-painting-2027-01-10</link>
     <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winter-painting-2027-01-10</guid>
@@ -374,36 +366,44 @@
     <source url="https://fpdcc.com/event/winter-painting/">Forest Preserves of Cook County — north</source>
   </item>
   <item>
-    <title>Palatine: Little Sprouts Sound Lab</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-little-sprouts-sound-lab-2027-01-12</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-little-sprouts-sound-lab-2027-01-12</guid>
-    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Explore nature’s soundscape through sensory activities and sound‑making. Ages 2-6 w/ adult.… Official listing: https://fpdcc.com/event/little-sprouts-sound-lab-5/</description>
-    <pubDate>Tue, 12 Jan 2027 10:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/little-sprouts-sound-lab-5/">Forest Preserves of Cook County — north</source>
+    <title>Palatine: Spice Club</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-spice-club-2027-01-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-spice-club-2027-01-11</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/spice-club-244986</description>
+    <pubDate>Mon, 11 Jan 2027 00:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/spice-club-244986">Palatine Public Library District — Events</source>
   </item>
   <item>
-    <title>Palatine: 2 miles at 2</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-2-miles-at-2-2027-01-13</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-2-miles-at-2-2027-01-13</guid>
-    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Join us for a hike. Ages 18 &amp; up. Also Wed Jan 27, Wed Feb 10. Official listing: https://fpdcc.com/event/2-miles-at-2-2/</description>
-    <pubDate>Wed, 13 Jan 2027 14:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/2-miles-at-2-2/">Forest Preserves of Cook County — north</source>
+    <title>Palatine: Teen Mini Art Gallery</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-teen-mini-art-gallery-2027-01-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-teen-mini-art-gallery-2027-01-11</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421</description>
+    <pubDate>Mon, 11 Jan 2027 09:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421">Palatine Public Library District — Events</source>
   </item>
   <item>
-    <title>Palatine: Senior Nature Club</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-senior-nature-club-2027-01-14</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-senior-nature-club-2027-01-14</guid>
-    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Discover the natural world with a themed activity. Ages 55 &amp; up. Also Thu Feb 11. Official listing: https://fpdcc.com/event/senior-nature-club-5/</description>
-    <pubDate>Thu, 14 Jan 2027 10:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/senior-nature-club-5/">Forest Preserves of Cook County — north</source>
+    <title>Palatine: Toddler Storytime</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-11</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/toddler-storytime-241019</description>
+    <pubDate>Mon, 11 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/toddler-storytime-241019">Palatine Public Library District — Events</source>
   </item>
   <item>
-    <title>Palatine: Paint &amp; Craft Night</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-paint-craft-night-2027-01-15</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-paint-craft-night-2027-01-15</guid>
-    <description>Create a piece of art or craft with Smiling Shamrock Art! The instructor will guide you through the project and provide you with all the supplies you will… Official listing: https://www.saltcreekpd.com/event/paint-craft-night-10/</description>
-    <pubDate>Fri, 15 Jan 2027 18:30:00 +0000</pubDate>
-    <source url="https://www.saltcreekpd.com/event/paint-craft-night-10/">Salt Creek Rural Park District — Events</source>
+    <title>Palatine: Resin Bookmarks</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-resin-bookmarks-2027-01-11</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-resin-bookmarks-2027-01-11</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/resin-bookmarks-242837</description>
+    <pubDate>Mon, 11 Jan 2027 13:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/resin-bookmarks-242837">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: ESL Conversation Club</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-esl-conversation-club-2027-01-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-esl-conversation-club-2027-01-12</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/esl-conversation-club-225571</description>
+    <pubDate>Tue, 12 Jan 2027 09:30:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/esl-conversation-club-225571">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>

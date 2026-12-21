@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Des Plaines</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 15 of 19 configured sources. 1 source is shown from its last update, up to 4 hours ago.</description>
-  <lastBuildDate>Mon, 21 Dec 2026 17:57:02 +0000</lastBuildDate>
+  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 16 of 19 configured sources.</description>
+  <lastBuildDate>Mon, 21 Dec 2026 22:01:03 +0000</lastBuildDate>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-21</link>
@@ -344,6 +344,15 @@ Alex 630-673-3987 Official listing: https://desplaines.libnet.info/event/1719061
     <source url="https://desplaines.libnet.info/event/18244487">Des Plaines Public Library — Events</source>
   </item>
   <item>
+    <title>Des Plaines: Des Plaines Shambhala Meditation Group</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2027-01-04</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2027-01-04</guid>
+    <description>Monday, January 04 2027 6:30pm - 8:30pm 
+ For more information, please call 773-743-8147 Official listing: https://desplaines.libnet.info/event/18259376</description>
+    <pubDate>Mon, 04 Jan 2027 18:30:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/18259376">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
     <title>Des Plaines: Makerspace Orientations: On-Zoom 2026-2027</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-makerspace-orientations-on-zoom-2026-2027-2027-01-05</link>
     <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-makerspace-orientations-on-zoom-2026-2027-2027-01-05</guid>
@@ -439,14 +448,6 @@ Alex 630-673-3987 Official listing: https://desplaines.libnet.info/event/1719061
  A free screening of the independent film The Drama. Official listing: https://desplaines.libnet.info/event/17758263</description>
     <pubDate>Fri, 08 Jan 2027 18:30:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/17758263">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Pink Floyd Nite with Echoes of Pompeii - Playing 50Th Anniversary of Animals Album and Other Hits</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-pink-floyd-nite-with-echoes-of-pompeii-playing-50th-annivers-2027-01-08</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-pink-floyd-nite-with-echoes-of-pompeii-playing-50th-annivers-2027-01-08</guid>
-    <description>From Syd Barrett’s early psychedelia to the cinematic, synth-driven sound of The Division Bell, Echoes of Pompeii takes the scenic route through Pink Floyd’s… Official listing: https://desplainestheatre.com/event/pink-floyd-nite-with-echoes-of-pompeii-9/</description>
-    <pubDate>Fri, 08 Jan 2027 20:00:00 +0000</pubDate>
-    <source url="https://desplainestheatre.com/event/pink-floyd-nite-with-echoes-of-pompeii-9/">Des Plaines Theatre — Events</source>
   </item>
 </channel>
 </rss>
