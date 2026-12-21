@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **716 first** (the New Year's issue shows two "Noon Year's Eve Party · Palatine" cards with no host named; **before Wed Dec 30**), **717** (the closures line's 3-item cap hides every Palatine closure 708/714 created), **715** (AHML's Issuu probes, once they answer), then **718**, **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**713**~~, ~~**714**~~ **DONE**, **715** **PROBING** (2026-12-21) (Palatine library's Noon Year's party is merged away as a "duplicate" of Salt Creek's; duplicates must share a venue or start time; **before the Dec 23 refresh**), **714** (the library's 5 PM "New Year's Eve" closing shows as a party; **before Dec 30**), **715** (AHML's Issuu newsletter for its Noon Year party), then **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**710**~~, ~~**709**~~, ~~**712**~~ **DONE** (2026-12-20; cause: the break issue's per-week cap of 4, once Palatine's library was back) (four events left the already-scheduled winter-break issue with no appendix entry; preview 18 ideas, send 22; **before the Dec 23 refresh, about 12:00 UTC Wed**), **684** (shrink alarm; this is the case it was written for), ~~**705**~~, ~~**706**~~ **DONE** (2026-12-20) (holiday issues state the schedule; the New Year's issue's back-to-school line), then **711**, **712**, **709**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**707**~~, ~~**708**~~ **DONE** (2026-12-19/20) (the winter-break issue's top slot is an adult sewing circle while a Harry Potter party sits below; "Today" with family picks only; **before Tue Dec 22**), **708** ("Christmas Eve" listed as a Palatine event), **705** (holiday issues state the schedule), **706**, then **709**, **701**, **695**, **697**, **698**, **692**, **684**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26127,6 +26128,65 @@ reads the New Year's issue, which goes out Wed Dec 30.
 
      Owner time: none. Tests: a fixture newsletter text with the party
      line yields a confirmed candidate dated Dec 31, 11 AM.
+
+#### Research pass 2026-12-21 (two-hundred-and-seventeenth pass)
+
+The build loop shipped 713 and 714 (#587, merged 06:01). 715's Issuu probes
+are still out. The scheduled Dec 23 issue was refreshed at 06:05. The
+previews (06:06) are later than the merge (item 673): the Dec 23 issue has
+**21 ideas** and the Dec 30 issue **16**.
+
+Palatine library's own Noon Year's party is back. But fixing the merge
+created a new reader problem, and 714's closures don't reach the reader.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Two cards with the same name, back to back (design/UX)** (`docs/previews/2026-12-30/combined-email-preview.html`, built 06:06) | The New Year's issue now reads *"THURSDAY: NEW YEAR'S EVE · 🎉 Noon Year's Eve Party · Palatine · 11:30 AM"*, then straight below, *"DON'T MISS THIS WEEKEND · 🎨 Noon Year's Eve Party · Palatine · Thu Dec 31 · 10:45 AM"*. These are the library's and Salt Creek's, but neither card names its host or venue, so a reader sees what looks like one event listed twice at two different times. | Item 713 was right to keep both. But a parent choosing between a free drop-in at the library and Salt Creek's party (registration required, ages 10 and under) can't tell which card is which, and the email looks like it made a mistake. |
+| **714's closures never reach the reader** (both previews' 🔒 line; `build_closures` and the closures text in `build_digest.py`, which builds `"🔒 " + " · ".join(parts[:3])`) | The Dec 23 line is *"Des Plaines Theatre: closed Thu–Fri · Des Plaines library: closed Thu–Fri · Mount Prospect library: closed Thu–Fri"*. The Dec 30 line is *"Des Plaines library: closed Thu–Fri · Mount Prospect library: closes at 5 p.m. Thu · Mount Prospect library: closed Fri"*. **Neither includes Palatine.** 708 and 714 now move Palatine library's *"Christmas Eve"*, *"Christmas Day"*, *"New Year's Eve, closes 5 PM"* and *"New Year's Day"* out of the lists, but the line keeps only the first three entries, so Palatine's are cut every time. | The markers were taken out of the lists so readers would see them as closures, and now readers see them nowhere. Palatine is the lead town in the Dec 30 issue's strip. |
+| **Mount Prospect's New Year's party, still unconfirmed** (searches: Daily Herald *"things to do"* roundups, *"Mount Prospect New Year's Eve 2026 family event"*; mykidlist; the item 702 probe) | The Downtown Merchants Association's *"New Year's Eve-Eve"* (its fifth year in 2025: Dec 30, 9 AM–noon, $14–17, balloon drop, plus Station 34's two seatings) has **no 2026 listing** anywhere searched. Its own page serves a bot-check loader (702). The Daily Herald's roundup for the week of Dec 27 usually runs about Dec 22–24. | No new item. 669's candidate stays unconfirmed. The next pass should search the Herald's roundup once it's posted. If it gives a 2026 date, that's search-confirmed text under item 554, but only from the association's own wording quoted there. |
+| **How long should the break issue be?** (beehiiv's 2025 *State of Newsletters* on length; Campaign Monitor; a Litmus finding, via a secondary blog, that a visible reading time lifts clicks 18%) | No study covers local event digests. Vendor numbers conflict, and the consistent advice is to test with your own readers. The site already shows a reading time (*"An 8-minute read"*). The Dec 23 issue now cuts **24** events with *"Over its town's per-week limit"* and keeps 21. | Nothing argues for changing the 4-per-town-per-week cap. The cut events should stay one tap away, which is the point of 718. |
+
+#### P1 (new)
+
+716. **When two cards share a title, each names its host (before Wed Dec
+     30).** In the combined email, and on any page that lists more than
+     one card, if two shown events have the same or near-duplicate titles
+     (`_is_near_duplicate_title`), add the venue or host to the line under
+     the title: *"Palatine · 11:30 AM · Palatine Public Library"* and
+     *"Palatine · Thu Dec 31 · 10:45 AM · Salt Creek Sports Center"*. Do
+     this everywhere such cards appear together: the Today and Tonight
+     box, the holiday-day section, Don't miss and the town lists.
+
+     Tests: the two Noon Year fixtures both get their venue; a lone card
+     keeps today's line. The Dec 30 preview shows *"Palatine Public
+     Library"* and *"Salt Creek"* next to the two parties.
+
+#### P2 (new)
+
+717. **The closures line has room for every town.** In the closures text:
+     - Merge entries by venue before cutting. For example, Mount
+       Prospect library's two entries become *"Mount Prospect library:
+       closes 5 p.m. Thu, closed Fri"*.
+     - Then show at most one entry per town, ordered by the issue's town
+       strip.
+     - If anything is still left out, end the line with *"+N more →"*,
+       linking to the existing closures URL.
+
+     Tests: a fixture with four venues in three towns shows all three
+     towns; Palatine's *"New Year's Eve, closes 5 PM"* appears in the Dec
+     30 preview's 🔒 line.
+
+#### P3 (new)
+
+718. **"See everything in Palatine" says how many there are.** When the
+     per-week cap (710) leaves events out of a town in the email, the
+     town's link reads *"See all 14 in Palatine →"* rather than *"See
+     everything in Palatine →"*. It counts the town's in-window events,
+     including the capped ones. Ordinary weeks with nothing capped keep
+     today's wording.
+
+     Test: a fixture town with 10 in-window events and 4 shown renders
+     *"See all 10 in"*.
 
 ## Working agreements for autonomous iteration
 
