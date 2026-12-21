@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-21",
  "rows": [
   {
    "name": "Express Gifts",
@@ -19,6 +19,11 @@
    "brand": "Kinokuniya"
   },
   {
+   "name": "Scout's Tales Bookstore",
+   "category": "books",
+   "website": ""
+  },
+  {
    "name": "Ali Dream Flowers",
    "category": "florist",
    "website": "https://alidreamflowers.com"
@@ -33,11 +38,6 @@
    "category": "jewelry",
    "website": "",
    "brand": "Kay Jewelers"
-  },
-  {
-   "name": "Persin & Robbin Jewelers",
-   "category": "jewelry",
-   "website": ""
   },
   {
    "name": "Obsession",
@@ -152,6 +152,11 @@
    "brand": "Cooper's Hawk"
   },
   {
+   "name": "Domino's",
+   "category": "restaurant",
+   "website": "https://www.dominos.com/"
+  },
+  {
    "name": "Golden Brunch",
    "category": "restaurant",
    "website": "https://goldenbrunch.com"
@@ -221,6 +226,11 @@
    "name": "Scratchboard Kitchen",
    "category": "restaurant",
    "website": "https://scratchboardkitchenah.com/"
+  },
+  {
+   "name": "Thai Twist",
+   "category": "restaurant",
+   "website": "https://www.thaitwistkitchen.com/"
   },
   {
    "name": "Ttowa Korean Bistro",
@@ -471,6 +481,12 @@
    "name": "First Ascent Arlington Heights",
    "category": "climbing",
    "website": ""
+  },
+  {
+   "name": "School of Rock",
+   "category": "music_school",
+   "website": "",
+   "brand": "School of Rock"
   },
   {
    "name": "The Think Tank",

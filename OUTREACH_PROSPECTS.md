@@ -1,6 +1,6 @@
 # Outreach prospects (OpenStreetMap)
 
-Generated 2026-12-15 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
+Generated 2026-12-21 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
 
 > Data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL). **For outreach use only; never share or republish this file.** Names and websites only: no emails or phone numbers are kept, even where OSM has them. Order is the likelihood of buying a holiday listing (gifts, toys and books first, restaurants last); from Dec 1 to Jan 31, fitness, swim, dance, music and tutoring businesses lead each town (item 657). OSM coverage is volunteer-made: treat a missing shop as unknown, not as closed, and check the business's own site or a visit before writing to it.
 
@@ -10,51 +10,107 @@ At most 10, two per town, each with its reason and its email filled in, ready to
 
 | # | Name | Town | Why | Pitch | Website |
 |---|---|---|---|---|---|
-| 1 | Napleton Palatine Hyundai | Palatine | Already hosts public events: FREE Trunk or Treat at Napleton Palatine Hyundai (2026-10-24) | Event Promo | see the warm list below |
-| 2 | Napleton's Palatine Mazda | Palatine | Already hosts public events: FREE Trunk or Treat at Napleton's Palatine Mazda (2026-10-24) | Event Promo | see the warm list below |
-| 3 | Anytime Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
-| 4 | Russian School of Mathematics | Wheeling | Franchise location: required local marketing budget | New year, new class | <https://www.mathschool.com/locations/wheeling> |
-| 5 | Barre3 | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: Barre3 Arlington Heights](https://duckduckgo.com/?q=Barre3+Arlington+Heights+IL) |
-| 6 | Club Pilates | Mount Prospect | Franchise location: required local marketing budget | New year, new class | [search: Club Pilates Mount Prospect](https://duckduckgo.com/?q=Club+Pilates+Mount+Prospect+IL) |
-| 7 | Crunch Fitness | Mount Prospect | Franchise location: required local marketing budget | New year, new class | [search: Crunch Fitness Mount Prospect](https://duckduckgo.com/?q=Crunch+Fitness+Mount+Prospect+IL) |
-| 8 | Planet Fitness | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: Planet Fitness Arlington Heights](https://duckduckgo.com/?q=Planet+Fitness+Arlington+Heights+IL) |
-| 9 | Royal Academy of Dance | Elk Grove Village | Dance: January sign-ups | New year, new class | <https://royaldance.net> |
-| 10 | Willow Hill Lights | Northbrook | Seasonal attractions near the towns | Weekly Spot | see the warm list below |
+| 1 | Drink | Palatine | Already hosts public events: Latin Wednesdays at Drink (2026-12-23) | Event Promo | see the warm list below |
+| 2 | Local Bar and Grille | Elk Grove Village | Already hosts public events: Karaoke at Local Bar and Grille (2026-12-24) | Event Promo | see the warm list below |
+| 3 | Arlington Ale House | Arlington Heights | Already hosts public events: Open Mic Night at Arlington Ale House (2026-12-24) | Event Promo | see the warm list below |
+| 4 | At Work Sports Bar | Elk Grove Village | Already hosts public events: Karoake Night at At Work Sports Bar (2026-12-24) | Event Promo | see the warm list below |
+| 5 | IMPROV Chicago | Arlington Heights | Already hosts public events: The Get Up & Hustle Tour at Improv Chicago (2026-12-20) | Event Promo | see the warm list below |
+| 6 | Bella Napoli | Palatine | Already hosts public events: Live Bands at Bella Napoli (2026-12-19) | Event Promo | see the warm list below |
+| 7 | Anytime Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
+| 8 | Russian School of Mathematics | Wheeling | Franchise location: required local marketing budget | New year, new class | <https://www.mathschool.com/locations/wheeling> |
+| 9 | Club Pilates | Mount Prospect | Franchise location: required local marketing budget | New year, new class | [search: Club Pilates Mount Prospect](https://duckduckgo.com/?q=Club+Pilates+Mount+Prospect+IL) |
+| 10 | Crunch Fitness | Mount Prospect | Franchise location: required local marketing budget | New year, new class | [search: Crunch Fitness Mount Prospect](https://duckduckgo.com/?q=Crunch+Fitness+Mount+Prospect+IL) |
 
-<details><summary>1. Email to Napleton Palatine Hyundai</summary>
+<details><summary>1. Email to Drink</summary>
 
 ```text
-Hi Napleton Palatine Hyundai,
+Hi Drink,
 
-Your next event, like Trunk or Treat on Sat Oct 24, could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 6 things to do in Palatine, so first place matters.
+Your Latin Wednesdays on Wed Dec 23 could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 2 things to do in Palatine, so first place matters.
 
-An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by Napleton Palatine Hyundai", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by Drink", until the day itself. It's $20, and while our founding offer lasts your first one is free.
 
 Reply "yes" with the link you want it to open, and I'll set it up.
 ```
 
 </details>
 
-<details><summary>2. Email to Napleton's Palatine Mazda</summary>
+<details><summary>2. Email to Local Bar and Grille</summary>
 
 ```text
-Hi Napleton's Palatine Mazda,
+Hi Local Bar and Grille,
 
-Your next event, like Trunk or Treat on Sat Oct 24, could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 6 things to do in Palatine, so first place matters.
+Your Karaoke on Thu Dec 24 could lead Elk Grove Village's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 6 things to do in Elk Grove Village, so first place matters.
 
-An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by Napleton's Palatine Mazda", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+An Event Promo puts your event first on the Elk Grove Village page and in Thursday morning's email, labelled "Presented by Local Bar and Grille", until the day itself. It's $20, and while our founding offer lasts your first one is free.
 
 Reply "yes" with the link you want it to open, and I'll set it up.
 ```
 
 </details>
 
-<details><summary>3. Email to Anytime Fitness</summary>
+<details><summary>3. Email to Arlington Ale House</summary>
+
+```text
+Hi Arlington Ale House,
+
+Your Open Mic Night on Thu Dec 24 could lead Arlington Heights's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 3 things to do in Arlington Heights, so first place matters.
+
+An Event Promo puts your event first on the Arlington Heights page and in Thursday morning's email, labelled "Presented by Arlington Ale House", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
+<details><summary>4. Email to At Work Sports Bar</summary>
+
+```text
+Hi At Work Sports Bar,
+
+Your Karoake Night on Thu Dec 24 could lead Elk Grove Village's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 6 things to do in Elk Grove Village, so first place matters.
+
+An Event Promo puts your event first on the Elk Grove Village page and in Thursday morning's email, labelled "Presented by At Work Sports Bar", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
+<details><summary>5. Email to IMPROV Chicago</summary>
+
+```text
+Hi IMPROV Chicago,
+
+Your next event, like Get Up & Hustle Tour on Sun Dec 20, could lead Arlington Heights's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 3 things to do in Arlington Heights, so first place matters.
+
+An Event Promo puts your event first on the Arlington Heights page and in Thursday morning's email, labelled "Presented by IMPROV Chicago", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
+<details><summary>6. Email to Bella Napoli</summary>
+
+```text
+Hi Bella Napoli,
+
+Your next event, like Live Bands on Sat Dec 19, could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. This week we list 2 things to do in Palatine, so first place matters.
+
+An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by Bella Napoli", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
+<details><summary>7. Email to Anytime Fitness</summary>
 
 ```text
 Hi Anytime Fitness,
 
-January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 10 things to do in Des Plaines this week.
+January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 5 things to do in Des Plaines this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -63,12 +119,12 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>4. Email to Russian School of Mathematics</summary>
+<details><summary>8. Email to Russian School of Mathematics</summary>
 
 ```text
 Hi Russian School of Mathematics,
 
-January is when Wheeling families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 4 things to do in Wheeling this week.
+January is when Wheeling families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 2 things to do in Wheeling this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -77,26 +133,12 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>5. Email to Barre3</summary>
-
-```text
-Hi Barre3,
-
-January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 2 things to do in Arlington Heights this week.
-
-A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
-
-Reply with your first January session, and I'll set it up.
-```
-
-</details>
-
-<details><summary>6. Email to Club Pilates</summary>
+<details><summary>9. Email to Club Pilates</summary>
 
 ```text
 Hi Club Pilates,
 
-January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 1 things to do in Mount Prospect this week.
+January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -105,58 +147,16 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>7. Email to Crunch Fitness</summary>
+<details><summary>10. Email to Crunch Fitness</summary>
 
 ```text
 Hi Crunch Fitness,
 
-January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 1 things to do in Mount Prospect this week.
+January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
 Reply with your first January session, and I'll set it up.
-```
-
-</details>
-
-<details><summary>8. Email to Planet Fitness</summary>
-
-```text
-Hi Planet Fitness,
-
-January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 2 things to do in Arlington Heights this week.
-
-A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
-
-Reply with your first January session, and I'll set it up.
-```
-
-</details>
-
-<details><summary>9. Email to Royal Academy of Dance</summary>
-
-```text
-Hi Royal Academy of Dance,
-
-January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 10 things to do in Elk Grove Village this week.
-
-A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
-
-Reply with your first January session, and I'll set it up.
-```
-
-</details>
-
-<details><summary>10. Email to Willow Hill Lights</summary>
-
-```text
-Hi Willow Hill Lights,
-
-Your shop is exactly what families in Northbrook look for on a weekend. Within Ten, the free weekly guide to what's on within ten miles, lists .
-
-A Weekly Spot puts your name, two sentences and a link at the top of one Thursday issue. No contract: book one week and see.
-
-Reply with the week you want, and I'll hold it.
 ```
 
 </details>
@@ -392,6 +392,7 @@ Reply with your first January session, and I'll set it up.
 |---|---|---|
 | Barre3 | Fitness studio · Franchise: required local marketing budget | [search: Barre3 Arlington Heights](https://duckduckgo.com/?q=Barre3+Arlington+Heights+IL) |
 | Planet Fitness | Fitness studio · Franchise: required local marketing budget | [search: Planet Fitness Arlington Heights](https://duckduckgo.com/?q=Planet+Fitness+Arlington+Heights+IL) |
+| School of Rock | Music lessons · Franchise: required local marketing budget | [search: School of Rock Arlington Heights](https://duckduckgo.com/?q=School+of+Rock+Arlington+Heights+IL) |
 | Kumon | Tutoring · Franchise: required local marketing budget | [search: Kumon Arlington Heights](https://duckduckgo.com/?q=Kumon+Arlington+Heights+IL) |
 | Precision Training | Fitness studio | <https://www.precisiontrainingpt.com> |
 | The Think Tank | Tutoring | <https://thinktankprep.com/> |
@@ -421,6 +422,7 @@ Reply with your first January session, and I'll set it up.
 | Armand's Pizzeria | Restaurant | <https://www.armandspizzeriamenu.com/> |
 | Bistro Chen | Restaurant | <https://bistrochen.com/> |
 | Cooper's Hawk | Restaurant | <https://chwinery.com/locations/illinois/arlington-heights> |
+| Domino's | Restaurant | <https://www.dominos.com/> |
 | Golden Brunch | Restaurant | <https://goldenbrunch.com> |
 | Hey Nonny | Restaurant | <https://www.heynonny.com/> |
 | Javier's Sabor Mexicano | Restaurant | <https://javiers.biz/> |
@@ -435,6 +437,7 @@ Reply with your first January session, and I'll set it up.
 | Ramen USA | Restaurant | <https://umacaexp.com/> |
 | Salsa 17 | Restaurant | <https://www.salsa17grill.com/> |
 | Scratchboard Kitchen | Restaurant | <https://scratchboardkitchenah.com/> |
+| Thai Twist | Restaurant | <https://www.thaitwistkitchen.com/> |
 | Ttowa Korean Bistro | Restaurant | <https://www.ttowakoreanbistro.com/> |
 | Chili's | Restaurant | [search: Chili's Arlington Heights](https://duckduckgo.com/?q=Chili%27s+Arlington+Heights+IL) |
 | Chuck E. Cheese | Restaurant | [search: Chuck E. Cheese Arlington Heights](https://duckduckgo.com/?q=Chuck+E.+Cheese+Arlington+Heights+IL) |
@@ -442,9 +445,11 @@ Reply with your first January session, and I'll set it up.
 | Golden Corral | Restaurant | [search: Golden Corral Arlington Heights](https://duckduckgo.com/?q=Golden+Corral+Arlington+Heights+IL) |
 | Olive Garden | Restaurant | [search: Olive Garden Arlington Heights](https://duckduckgo.com/?q=Olive+Garden+Arlington+Heights+IL) |
 
-<details><summary>No web contact found (46)</summary>
+1 more not shown (lower-priority categories).
 
-Commuter Fitness (Fitness studio), Flexx Personal Training (Fitness studio), Willow Yoga (Fitness studio), Camelot Pool (Swim school), First Ascent Arlington Heights (Climbing gym), Flaherty Jewelers (Jeweller), Persin & Robbin Jewelers (Jeweller), Robyn's Nest (Clothes), Transformations (Clothes), The Bakester (Bakery), Berry Yo (Ice cream), Around Cafe (Cafe), Egg House (Cafe), Mango House Cafe (Cafe), Releaf (Cafe), 5th Ave Sushi (Restaurant), Asian Bistro (Restaurant), Barnaby's (Restaurant), Bibibop (Restaurant), Big Ange's (Restaurant), Bird's Nest (Restaurant), Carlos and Carlos (Restaurant), Chennai Central South Indian Kitchen (Restaurant), Chick 'n Fizz (Restaurant), China Buffet (Restaurant), Chinese Munch In (Restaurant), Cilantro (Restaurant), Courtland's Garage (Restaurant), Dondi's Pizza (Restaurant), Egg Harbor Cafe (Restaurant), Francesca's (Restaurant), Gail's Carriage Place (Restaurant), Garibaldi's Italian Eatery (Restaurant), Gumrai Thai (Restaurant), JD's Q and Brew (Restaurant), Mago (Restaurant), Once Upon a Bagel (Restaurant), Pinoy Grill (Restaurant), Shakou (Restaurant), Sozai Banzai (Restaurant), Teriyaki Chopper (Restaurant), Thlaco Taco Tijuanense #2 (Restaurant), Village Grill of Arlington (Restaurant), Walker Bros. Original Pancake House (Restaurant), Wayne's Pizza (Restaurant), Yen Yen (Restaurant)
+<details><summary>No web contact found (45)</summary>
+
+Commuter Fitness (Fitness studio), Flexx Personal Training (Fitness studio), Willow Yoga (Fitness studio), Camelot Pool (Swim school), First Ascent Arlington Heights (Climbing gym), Scout's Tales Bookstore (Bookshop), Flaherty Jewelers (Jeweller), Robyn's Nest (Clothes), Transformations (Clothes), The Bakester (Bakery), Berry Yo (Ice cream), Around Cafe (Cafe), Egg House (Cafe), Mango House Cafe (Cafe), Releaf (Cafe), 5th Ave Sushi (Restaurant), Asian Bistro (Restaurant), Barnaby's (Restaurant), Bibibop (Restaurant), Big Ange's (Restaurant), Bird's Nest (Restaurant), Carlos and Carlos (Restaurant), Chennai Central South Indian Kitchen (Restaurant), Chick 'n Fizz (Restaurant), China Buffet (Restaurant), Chinese Munch In (Restaurant), Cilantro (Restaurant), Courtland's Garage (Restaurant), Dondi's Pizza (Restaurant), Egg Harbor Cafe (Restaurant), Francesca's (Restaurant), Gail's Carriage Place (Restaurant), Garibaldi's Italian Eatery (Restaurant), Gumrai Thai (Restaurant), JD's Q and Brew (Restaurant), Mago (Restaurant), Once Upon a Bagel (Restaurant), Pinoy Grill (Restaurant), Shakou (Restaurant), Sozai Banzai (Restaurant), Teriyaki Chopper (Restaurant), Thlaco Taco Tijuanense #2 (Restaurant), Village Grill of Arlington (Restaurant), Walker Bros. Original Pancake House (Restaurant), Wayne's Pizza (Restaurant)
 
 </details>
 
