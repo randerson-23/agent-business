@@ -25872,7 +25872,7 @@ previews (06:23) are later than both merges, so they can be quoted (item
 
 #### P1 (new)
 
-703. **DONE (2026-12-19, build loop: `cap_by_date` runs before every source's cap. When a fetch exceeds the cap, items more than 180 days out go first, then the earliest are kept, and RSS/iCal feeds are read to 3× the cap so the cut comes first. The truncation check fails only when a capped source's latest kept item is under 60 days out (unknown reach still fails); otherwise it logs a warning. The check and the cap are unchanged. The send-not-skipped confirmation is for the next scheduled build after merge.)** **The truncation alarm stops failing the build over a far-off tail
+703. **DONE (2026-12-19, build loop: `cap_by_date` runs before every source's cap. When a fetch exceeds the cap, items more than 180 days out go first, then the earliest are kept, and RSS/iCal feeds are read to 3× the cap so the cut comes first. The truncation check fails only when a capped source's latest kept item is under 60 days out (unknown reach still fails); otherwise it logs a warning. The check and the cap are unchanged. The send-not-skipped confirmation is for the next scheduled build after merge. Follow-up 2026-12-21: when the Des Plaines feed answered 403, its stale 500s failed the 17:56 build. A source whose fetch failed this build is now not judged again (`NOT_FETCHED`), only warned about.)** **The truncation alarm stops failing the build over a far-off tail
      (today; must be green before Mon Dec 21).** Build loop:
      - **Cut by date before counting.** Before the 500-item cap is
        applied, drop source items more than 180 days out. Do this per

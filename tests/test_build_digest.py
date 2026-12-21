@@ -10016,3 +10016,10 @@ def test_see_all_link_counts_capped_towns(monkeypatch):
     secs = [{"region_name": "Palatine", "region_url": "https://x/p/", "weekend_events": evs[:2], "upcoming_events": evs, "evergreen": []}]
     html = build_digest.render_combined_email_digest(secs, "Dec 23 – Jan 3", datetime(2026, 12, 22, 22, tzinfo=timezone.utc))
     assert "See all 10 in Palatine" in html
+
+
+def test_a_capped_source_that_failed_this_build_is_not_judged_again():
+    # Item 703 follow-up: Des Plaines' feed answered 403 on Dec 21; its stale 500s failed the build.
+    health = {"r:Library": [500] * 3}
+    assert build_digest.detect_truncated_sources(health, reach={"r:Library": build_digest.NOT_FETCHED}) == []
+    assert build_digest.detect_truncated_sources(health, reach={"r:Library": 20}) == ["r:Library"]
