@@ -5413,7 +5413,7 @@ def test_winter_break_season_window_and_event_selection():
     # ROADMAP.md item 259.
     at = lambda y, m, d: datetime(y, m, d, 18, tzinfo=timezone.utc)
     assert not build_digest.winter_break_season(at(2026, 10, 31)) and build_digest.winter_break_season(at(2026, 11, 1))
-    assert build_digest.winter_break_season(at(2027, 1, 4)) and not build_digest.winter_break_season(at(2027, 1, 5))
+    assert build_digest.winter_break_season(at(2027, 1, 3)) and not build_digest.winter_break_season(at(2027, 1, 4))  # item 720: off-season from Jan 4
     assert build_digest.winter_break_window(at(2026, 11, 20)) == (date(2026, 12, 21), date(2027, 1, 3))
     assert build_digest.winter_break_window(at(2027, 1, 2)) == (date(2026, 12, 21), date(2027, 1, 3))  # still last year's break in January
     events = [
@@ -10061,3 +10061,12 @@ def test_facebook_text_leads_with_the_break_guide(monkeypatch):
     assert "Kids home for winter break?" in txt and "palatine-60067/winter-break/?utm_source=facebook" in txt
     monkeypatch.setitem(build_digest.BREAK_SUMMARY, "on", False)
     assert "winter-break" not in build_digest.build_weekly_summary_txt({"name": "Palatine", "id": "palatine-60067"}, [], [], build_digest.SITE_BASE_URL + "palatine-60067/", "Jan 8–10")
+
+
+def test_off_season_winter_break_page_is_honest_and_noindex():
+    # ROADMAP.md item 720.
+    html = build_digest.render_winter_break_off_season({"name": "Palatine"}, "palatine-60067", date(2027, 1, 6))
+    assert 'content="noindex, follow"' in html and "Winter break 2026\u201327 is over. The next guide goes up Nov 1." in html
+    assert 'rel="canonical" href="' + build_digest.SITE_BASE_URL + 'palatine-60067/winter-break/"' in html
+    assert "palatine-60067/this-weekend/" in html and "join/" in html
+    assert "2026" not in html.split("</title>")[0]
