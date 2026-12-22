@@ -1605,6 +1605,9 @@ def fetch_region_sections(
             raw_items = kept
         if source.get("multi_location"):  # item 646: one organiser, events at venues across the region
             raw_items = keep_nearby_venues(raw_items, source["name"], [t["name"] for t in TOWN_CENTRES] or [region_name], TOWN_CENTRES)
+        _src_today = (copy_clock(now) if now else datetime.now(timezone.utc)).astimezone(LOCAL_TZ).date()
+        raw_items = settle_shared_dates(raw_items, _src_today, source["name"])  # item 722
+        raw_items = [tidy_ticketed_item(dict(it), _src_today) for it in raw_items]  # item 723
         events = []
         for item in raw_items:
             if is_placeholder_title(item.get("title")):  # item 565: "test", "TBD"... never an event
@@ -1617,6 +1620,7 @@ def fetch_region_sections(
                 continue
             tags = infer_tags(item.get("title", ""), item.get("detail", ""), section=source["section"])
             tags = merge_default_tags(source.get("default_tags"), tags)
+            tags = merge_default_tags(item.get("extra_tags"), tags)  # item 723: "Family Series" / "Disney's"
             # ROADMAP.md item 354: a venue-type override (theatres and libraries are indoors).
             veto = set(source.get("veto_tags") or [])
             tags = [t for t in tags if t not in veto]
@@ -1632,7 +1636,7 @@ def fetch_region_sections(
             # ROADMAP.md item 603: one cleaning path. Title casing and blurb
             # cleaning happen here, once, so every page, hub, feed and export
             # shows the same text the email does.
-            clean_detail = clean_blurb(item.get("detail") or "", item.get("title", "")) or ""
+            clean_detail = clean_blurb(item.get("display_detail") or item.get("detail") or "", item.get("title", "")) or ""  # item 723
             event = {
                 "title": display_title(item.get("title", "")),
                 "detail": truncate(clean_detail),
@@ -1738,7 +1742,7 @@ def is_placeholder_title(title: str | None) -> bool:
 
 # ROADMAP.md item 567: a show at a ticketed venue (theatre, performing-arts centre)
 # is kid-friendly only when its own text says so, not from a keyword match.
-_FAMILY_SIGNAL = re.compile(r"family[- ]friendly|for (?:the )?(?:whole )?family|families|all ages|for kids|kids'? (?:show|price|tickets?)|children'?s (?:show|theatre|theater|price|tickets?)|child(?:ren)? (?:tickets?|price)|\bages \d\b(?!\d)|\bages 1[0-2]\b|\bages \d\s*(?:-|–|to)\s*1?\d\b", re.IGNORECASE)  # item 610: "ages 17+" is not a family signal
+_FAMILY_SIGNAL = re.compile(r"family[- ]friendly|family series|for (?:the )?(?:whole )?family|families|all ages|for kids|kids'? (?:show|price|tickets?)|children'?s (?:show|theatre|theater|price|tickets?)|child(?:ren)? (?:tickets?|price)|\bages \d\b(?!\d)|\bages 1[0-2]\b|\bages \d\s*(?:-|–|to)\s*1?\d\b", re.IGNORECASE)  # item 610: "ages 17+" is not a family signal
 
 
 _TEXT_DAY = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(20\d\d)?", re.IGNORECASE)
@@ -1761,6 +1765,88 @@ def first_time_on_day(text: str, day: date) -> time | None:
             if 0 <= h < 24 and int(t.group(2) or 0) < 60:
                 return time(h, int(t.group(2) or 0))
     return None
+
+
+_RUN_TEXT = re.compile(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:,?\s+(20\d\d))?\s*[–—-]\s*"
+                       r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(20\d\d)")
+_TEXT_TIME_AT = re.compile(r"^\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m", re.IGNORECASE)
+
+
+def _raw_day(raw) -> date | None:
+    iso = parse_event_date_iso(raw)
+    try:
+        return date.fromisoformat(iso[:10]) if iso else None
+    except ValueError:
+        return None
+
+
+def settle_shared_dates(items: list[dict], today: date, source_name: str = "") -> list[dict]:
+    """ROADMAP.md item 722: Metropolis's feed copied one show's date (May 24)
+    onto two neighbours whose own text says "January 16, 2027: 7:30 PM" and
+    "April 1, 2027". When an item's stored date is shared with another item in
+    the same source, its own text names exactly one complete date with a year,
+    and that date is in the future and differs, the text's date is taken (with
+    the time right after it, if any). Every other mismatch is left alone."""
+    by_day: dict[date, list[dict]] = {}
+    for it in items:
+        d = _raw_day(it.get("date"))
+        if d:
+            by_day.setdefault(d, []).append(it)
+    for d, group in by_day.items():
+        if len(group) < 2:
+            continue
+        for it in group:
+            text = str(it.get("detail") or "")
+            found = {}
+            for m in _FULL_DATE.finditer(text):
+                try:
+                    day = datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%B %d %Y").date()
+                except ValueError:
+                    continue
+                found.setdefault(day, m)
+            if len(found) != 1:
+                continue
+            day, m = next(iter(found.items()))
+            if day == d or day < today:
+                continue
+            t = _TEXT_TIME_AT.match(text[m.end():])
+            when = datetime.combine(day, time(int(t.group(1)) % 12 + (12 if t.group(3).lower() == "p" else 0), int(t.group(2) or 0))) if t else datetime.combine(day, time(0, 0))
+            other = next((o.get("title") for o in group if o is not it), "")
+            logger.warning("%s: %r date taken from text, %s (stored date shared with %r)", source_name, it.get("title"), day.isoformat(), other)
+            it["date"] = when.isoformat()
+    return items
+
+
+def tidy_ticketed_item(item: dict, today: date) -> dict:
+    """ROADMAP.md item 723: a theatre listing whose text opens "Purchase
+    Tickets" (Metropolis). A leading "<Month D[, YYYY]> – <Month D, YYYY>" is a
+    run (item 686's `run_end`, listed from today while it plays); "Family
+    Series" or a title starting "Disney's" adds kid_friendly; the description
+    drops "Purchase Tickets" and the date text and starts at "ABOUT THE SHOW:"
+    when present."""
+    text = str(item.get("detail") or "")
+    if not text.lstrip().lower().startswith("purchase tickets"):
+        return item
+    m = _RUN_TEXT.search(text[:300])
+    if m:
+        try:
+            end = datetime.strptime(f"{m.group(4)} {m.group(5)} {m.group(6)}", "%B %d %Y").date()
+            start = datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3) or m.group(6)}", "%B %d %Y").date()
+        except ValueError:
+            start = end = None
+        if start and end and start < end and end >= today:
+            item["date"] = max(start, today).isoformat()
+            item["end_date"] = end.isoformat()
+            item["run_end"] = end.isoformat()
+    if re.search(r"family series", text, re.IGNORECASE) or str(item.get("title") or "").lower().startswith("disney's"):
+        item["extra_tags"] = sorted(set(item.get("extra_tags") or []) | {"kid_friendly"})
+    about = re.search(r"ABOUT THE SHOW:\s*", text)
+    if about or m:  # the card's description; the raw text stays for time parsing
+        clean = text[about.end():] if about else re.sub(r"^\s*Purchase Tickets\s*", "", text).replace(m.group(0), " ")
+        if not about:  # drop the run's trailing performance notes ("American Sign Language interpreted performance: ...")
+            clean = re.sub(r"^\s*(?:[A-Z][\w ]{0,60}performance:\s*[^.]*?\d{4},?\s*[\d:]*\s*(?:[ap]\.?m\.?)?\s*)+", "", clean)
+        item["display_detail"] = re.sub(r"\s+", " ", clean).strip()
+    return item
 
 
 def theatre_show_without_family_signal(item: dict, source: dict) -> bool:

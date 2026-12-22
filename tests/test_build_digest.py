@@ -10070,3 +10070,33 @@ def test_off_season_winter_break_page_is_honest_and_noindex():
     assert 'rel="canonical" href="' + build_digest.SITE_BASE_URL + 'palatine-60067/winter-break/"' in html
     assert "palatine-60067/this-weekend/" in html and "join/" in html
     assert "2026" not in html.split("</title>")[0]
+
+
+def test_a_copied_stored_date_is_settled_from_the_items_own_text():
+    # ROADMAP.md item 722: Metropolis copied May 24 onto Mulberry Street and Second Hand News.
+    four = {"title": "The Four C-Notes", "date": "20270524", "detail": "Purchase Tickets May 24th, 2027: 7:30pmMay 25th, 2027: 2:00pm Tickets: $40 ABOUT THE SHOW: Tribute."}
+    mul = {"title": "Mulberry Street, A Billy Joel Experience", "date": "20270524", "detail": "Purchase Tickets January 16, 2027: 7:30 PM Tickets: $40 ABOUT THE SHOW: Billy Joel tribute."}
+    shn = {"title": "Second Hand News", "date": "20270524", "detail": "Purchase Tickets April 1, 2027: 7:30 PM Tickets: $40 ABOUT THE SHOW: Fleetwood Mac."}
+    out = build_digest.settle_shared_dates([four, mul, shn], date(2026, 12, 22), "Metropolis")
+    assert out[1]["date"] == "2027-01-16T19:30:00" and out[2]["date"] == "2027-04-01T19:30:00" and out[0]["date"] == "20270524"
+    lone = {"title": "Lone Show", "date": "20270301", "detail": "Purchase Tickets February 2, 2027: 7:30 PM"}
+    assert build_digest.settle_shared_dates([lone], date(2026, 12, 22))[0]["date"] == "20270301"  # a lone mismatch is still held out
+
+
+def test_theatre_runs_and_family_series_read_as_such(monkeypatch):
+    # ROADMAP.md item 723: Disney's The Little Mermaid, Jan 27 - Feb 14, 2027.
+    mermaid = {"title": "Disney's The Little Mermaid", "url": "https://www.metropolisarts.com/event/mermaid/", "date": "20270127",
+               "detail": "Purchase TicketsJanuary 27, 2027 \u2013 February 14, 2027 American Sign Language interpreted performance: February 5, 2027, 7:30 pm "
+                         "Open Captioned performance: February 6, 2027, 2:00 pm Tickets: Regular $49, Students $25 Age Recommendation: All ages"}
+    pete = {"title": "Pete the Cat", "url": "https://www.metropolisarts.com/event/pete/", "date": "20270315",
+            "detail": "Purchase Tickets Next Page Productions presents Pete the Cat A part of Metropolis Family Series March 15 \u2013 March 17, 2027, 10:00 am"}
+    tribute = {"title": "Mulberry Street", "url": "https://www.metropolisarts.com/event/m/", "date": "20270116", "detail": "Purchase Tickets January 16, 2027: 7:30 PM Tickets: $40 ABOUT THE SHOW: Billy Joel tribute."}
+    monkeypatch.setitem(build_digest.FETCHERS, "stub", lambda url, **kw: [dict(mermaid), dict(pete), dict(tribute)])
+    cfg = {"region": {"id": "r", "name": "R", "state": "IL"}, "sources": [{"name": "Metropolis", "type": "stub", "url": "https://x/", "section": "Arts", "enabled": True}]}
+    ev = {e["url"]: e for e in build_digest.fetch_region_sections(cfg, now=datetime(2026, 12, 22, 12, tzinfo=timezone.utc))[0]["events"]}
+    m = ev[mermaid["url"]]
+    assert m["date_iso"].startswith("2027-01-27") and m["run_end"] == "2027-02-14" and "kid_friendly" in m["tags"]
+    assert "2027" not in (m["detail"] or "") and "Purchase" not in (m["detail"] or "")
+    assert "kid_friendly" in ev[pete["url"]]["tags"]
+    t = ev[tribute["url"]]
+    assert not t.get("run_end") and t["date_iso"] == "2027-01-16T19:30:00" and "kid_friendly" not in t["tags"]
