@@ -7,35 +7,35 @@ Paste into a text or an email. Plain text; the link carries `utm_source=friend&u
 ## If you're writing to someone in Arlington Heights
 
 ```text
-I've been building a free weekly email of what's on this weekend in Arlington Heights and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Arlington Heights: Bounce into the New Year Sun 1 PM and The Second City's Nut-Cracking Holiday Revue Sun 7:30 PM. Here it is: https://withintenmiles.com/arlington-heights-60005/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Des Plaines
 
 ```text
-I've been building a free weekly email of what's on this weekend in Des Plaines and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines: Laugh-O-Lympics Tue 1 PM and Build Your Own Holiday Cookie Box Wed 2 PM. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-I've been building a free page of what's on in Elk Grove Village: library, park district and village events, updated several times a week. This weekend: Fun Factory Saturday and Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland). See it here: https://withintenmiles.com/elk-grove-village-60007/?utm_source=friend&utm_campaign=seed
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Fun Factory Saturday Sat 9:30 AM and Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland) Sun 9:30 AM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
 ```
 
 ## If you're writing to someone in Mount Prospect
 
 ```text
-I've been building a free weekly email of what's on this weekend in Mount Prospect and nearby. Library, park district and village stuff, one email on Thursdays. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Mount Prospect. Here it is: https://withintenmiles.com/mount-prospect-60056/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Palatine
 
 ```text
-I've been building a free weekly email of what's on this weekend in Palatine and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: Crafty Kids. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Noon Year's Eve Party Thu 10:45 AM and Crafty Kids Sat. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Wheeling
 
 ```text
-I've been building a free weekly email of what's on this weekend in Wheeling and nearby. Library, park district and village stuff, one email on Thursdays. This weekend: What’s On The Menu? and Winter Nature Day. Here's the rest: https://withintenmiles.com/this-weekend/?utm_source=friend&utm_campaign=seed If it's useful, you can sign up near the top.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Wheeling: Craftapalooza Mon 3 PM and Dance Party! Tue 10 AM. Here it is: https://withintenmiles.com/wheeling-60090/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```

@@ -1,18 +1,8 @@
 {
- "fetched_at": "2026-12-21T22:01:03+00:00",
+ "fetched_at": "2026-12-22T06:05:50+00:00",
  "items": [
   {
-   "date": "2026-12-21",
-   "detail": "The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N' Jiggles play area adjacent to",
-   "lat": 42.0018819,
-   "lon": -88.0108918,
-   "title": "Carousel Rides at the Pavilion",
-   "url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
-   "venue_city": "Elk Grove Village",
-   "venue_name": "Carousel Grove"
-  },
-  {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "detail": "The Nintendo Switch™ 2 Holiday Experience offers hands-on play with Nintendo’s most powerful system yet. Play a selection of this season’s must-have games for Nintendo Switch 2, including Mario Kart™",
    "end_date": "2026-12-23",
    "lat": 42.045435,
@@ -24,17 +14,7 @@
    "venue_name": "Woodfield Mall"
   },
   {
-   "date": "2026-12-21",
-   "detail": "Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie, at her all-new meet and greet. Giggles, smiles, and snorts are the perfect welcome for Baby Evie! Meet Baby Evie",
-   "lat": 42.0457591,
-   "lon": -88.0373778,
-   "title": "Meet Baby Evie at Peppa Pig World of Play!",
-   "url": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
-   "venue_city": "Schaumburg",
-   "venue_name": "Peppa Pig World of Play Chicago"
-  },
-  {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "detail": "Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and checking it twice - so reserve your photos with Santa today! Santa arrives on Thursday, November 5th and",
    "end_date": "2026-12-24",
    "lat": 42.045435,
@@ -46,7 +26,7 @@
    "venue_name": "Woodfield Mall"
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "detail": "The Arlington Heights Park District and the Village of Arlington Heights are proud to announce a new partnership bringing Skate on Eastman at North School Park—a brand-new outdoor ice-skating",
    "end_date": "2027-01-31",
    "lat": 42.0855644,
@@ -56,42 +36,6 @@
    "url": "https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/",
    "venue_city": "Arlington Heights",
    "venue_name": "North School Park"
-  },
-  {
-   "date": "2026-12-21",
-   "detail": "Experience the magic of opera in miniature with Opera in Focus, where beautifully handcrafted rod puppets bring beloved operatic works to life on stage. Unlike traditional marionettes controlled by",
-   "end_date": "2026-12-23",
-   "lat": 42.066719,
-   "lon": -88.017401,
-   "run_end": "2026-12-23",
-   "title": "A Christmas Offering at Opera In Focus",
-   "url": "https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/",
-   "venue_city": "Rolling Meadows",
-   "venue_name": "Opera In Focus"
-  },
-  {
-   "date": "2026-12-21",
-   "detail": "Indoor Market Mid-Week Market: 11/25: FlaRa Bakery, Hugs 'N Quiches, Luciana's Kitchen 12/23: FlaRa Bakery, Ganachified, Hugs 'N Quiches, Luciana's Kitchen 12/30: FlaRa Bakery, Luciana's Kitchen",
-   "end_date": "2026-12-30",
-   "lat": 42.0844134,
-   "lon": -87.981365,
-   "run_end": "2026-12-30",
-   "title": "Bitter & Sweet Mid-Week Indoor Market",
-   "url": "https://www.chicagonorthwest.com/event/bitter-%26-sweet-mid-week-indoor-market/27586/",
-   "venue_city": "Arlington Heights",
-   "venue_name": "Bitter & Sweet Cocktails Boutique"
-  },
-  {
-   "date": "2026-12-21",
-   "detail": "It is Christmastime in Manistique, Michigan, in the late 1880’s, and a German-American family is preparing their home for the holidays. They receive a fateful letter from a cousin in Chicago, who",
-   "end_date": "2027-01-03",
-   "lat": 42.0828339,
-   "lon": -87.9840392,
-   "run_end": "2027-01-03",
-   "title": "The Christmas Schooner",
-   "url": "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/",
-   "venue_city": "Arlington Heights",
-   "venue_name": "Metropolis Performing Arts Centre"
   },
   {
    "date": "2026-12-22",
@@ -116,6 +60,42 @@
    "url": "https://www.chicagonorthwest.com/event/brendan-fitzgibbons-holiday-comedy-homecoming/27554/",
    "venue_city": "Arlington Heights",
    "venue_name": "Hey Nonny"
+  },
+  {
+   "date": "2026-12-22",
+   "detail": "Experience the magic of opera in miniature with Opera in Focus, where beautifully handcrafted rod puppets bring beloved operatic works to life on stage. Unlike traditional marionettes controlled by",
+   "end_date": "2026-12-23",
+   "lat": 42.066719,
+   "lon": -88.017401,
+   "run_end": "2026-12-23",
+   "title": "A Christmas Offering at Opera In Focus",
+   "url": "https://www.chicagonorthwest.com/event/a-christmas-offering-at-opera-in-focus/22965/",
+   "venue_city": "Rolling Meadows",
+   "venue_name": "Opera In Focus"
+  },
+  {
+   "date": "2026-12-22",
+   "detail": "Indoor Market Mid-Week Market: 11/25: FlaRa Bakery, Hugs 'N Quiches, Luciana's Kitchen 12/23: FlaRa Bakery, Ganachified, Hugs 'N Quiches, Luciana's Kitchen 12/30: FlaRa Bakery, Luciana's Kitchen",
+   "end_date": "2026-12-30",
+   "lat": 42.0844134,
+   "lon": -87.981365,
+   "run_end": "2026-12-30",
+   "title": "Bitter & Sweet Mid-Week Indoor Market",
+   "url": "https://www.chicagonorthwest.com/event/bitter-%26-sweet-mid-week-indoor-market/27586/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Bitter & Sweet Cocktails Boutique"
+  },
+  {
+   "date": "2026-12-22",
+   "detail": "It is Christmastime in Manistique, Michigan, in the late 1880’s, and a German-American family is preparing their home for the holidays. They receive a fateful letter from a cousin in Chicago, who",
+   "end_date": "2027-01-03",
+   "lat": 42.0828339,
+   "lon": -87.9840392,
+   "run_end": "2027-01-03",
+   "title": "The Christmas Schooner",
+   "url": "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Metropolis Performing Arts Centre"
   },
   {
    "date": "2026-12-23",

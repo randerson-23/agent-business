@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T22:01:03+00:00",
+ "fetched_at": "2026-12-22T06:05:50+00:00",
  "items": [
   {
    "date": "20261222T100000",
@@ -165,39 +165,6 @@
    "url": "https://fpdcc.com/event/buckthorn-dye-workshop/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270109T100000",
-   "detail": "Learn the basics of natural dyeing with the invasive common buckthorn. Presented by Katelyn Patton.",
-   "end_date": "20270109T120000",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Buckthorn Dye Workshop",
-   "url": "https://fpdcc.com/event/buckthorn-dye-workshop/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270109T100000",
-   "detail": "Help us restore native habitats— R emove I nvasive P lants with bow saws or loppers. Tools, gloves & snack provided. Closed toed shoes & long pants encouraged. Ages 15 & under w/ adult.",
-   "end_date": "20270109T120000",
-   "lat": 41.70896743,
-   "lon": -87.87715272,
-   "title": "R.I.P. Stewardship",
-   "url": "https://fpdcc.com/event/r-i-p-stewardship-2/",
-   "venue_city": "Willow Springs",
-   "venue_name": "Little Red Schoolhouse Nature Center"
-  },
-  {
-   "date": "20270109T100000",
-   "detail": "Try out winter seed sowing for your summer garden. Bring seeds to swap and watch presentations. Light refreshments offered.",
-   "end_date": "20270109T140000",
-   "lat": 41.73766183,
-   "lon": -87.68113707,
-   "title": "Seed, Sip, and Sow",
-   "url": "https://fpdcc.com/event/seed-sip-and-sow/",
-   "venue_city": "",
-   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
   },
   {
    "date": "20270109T123000",
@@ -658,6 +625,38 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-16/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270117",
+   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Beginner Cross-Country Ski Lessons",
+   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-17/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270117T090000",
+   "detail": "Restore local habitat and control invasive species. Equipment provided. Ages 12 & up. Ages 12-17 w/ adult.",
+   "end_date": "20270117T120000",
+   "lat": 41.89324535,
+   "lon": -87.82630546,
+   "title": "Restoration Workday",
+   "url": "https://fpdcc.com/event/restoration-workday-15/",
+   "venue_city": "River Forest",
+   "venue_name": "Trailside Museum of Natural History"
+  },
+  {
+   "date": "20270117T090000",
+   "detail": "Restore local habitat and control invasive species. Equipment and refreshments provided. Ages 12 & up. Ages 12-17 w/ adult.",
+   "end_date": "20270117T120000",
+   "lat": 41.89324535,
+   "lon": -87.82630546,
+   "title": "MLK Restoration Day of Service",
+   "url": "https://fpdcc.com/event/mlk-restoration-day-of-service/",
+   "venue_city": "River Forest",
+   "venue_name": "Trailside Museum of Natural History"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

@@ -174,7 +174,7 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 | Palm Court Restaurant | Arlington Heights | Murder Mystery Co. Dinner Theater Show at Palm Court Restaurant (2026-12-18) |
 | Peggy Kinnane's | Arlington Heights | Trivia Night at Peggy Kinnane's (2026-12-24) |
 | Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-21) |
-| Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-21) |
+| Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-22) |
 | At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Trivia Night at At Work Sports Bar (2026-12-23); Karoake Night at At Work Sports Bar (2026-12-24) |
 | Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17); Music Bingo at Fox & Turtle (2026-12-24) |
 | Local Bar & Grille | Elk Grove Village | Live Music at Local Bar & Grille (2026-12-19) |
@@ -366,7 +366,7 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 |---|---|---|
 | Metropolis Performing Arts Centre | Arlington Heights | The Rock N' Horror Halloween Concert (2026-10-30); The Lightning Thief: The Percy Jackson Musical (2026-11-05); Myths and Mayhem (2026-11-05); +12 more |
 | Des Plaines History Center | Des Plaines | Rising Up from Indian Country Coffee Talk (2026-12-16); Women and the Holocaust: Subversive Resisters (2027-01-20) |
-| Des Plaines Theatre | Des Plaines | RESCHEDULED FOR 2/28/27: ROCKY™ IN CONCERT (2026-10-28); WORLD PREMIERE FILM SCREENING: YAKUZA PLAYS "THE GOLEM" - A CONCERT FILM (2026-10-29); BOURBON 'N BRASS: LIVE BLUES SHOW WITH MILES MINOR "ROCKIN THE BLUES" (2026-10-29); +136 more |
+| Des Plaines Theatre | Des Plaines | RESCHEDULED FOR 2/28/27: ROCKY™ IN CONCERT (2026-10-28); WORLD PREMIERE FILM SCREENING: YAKUZA PLAYS "THE GOLEM" - A CONCERT FILM (2026-10-29); BOURBON 'N BRASS: LIVE BLUES SHOW WITH MILES MINOR "ROCKIN THE BLUES" (2026-10-29); +137 more |
 
 ## Arlington Heights
 

@@ -3,34 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Mount Prospect</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Mount Prospect, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 29 of 34 configured sources.</description>
-  <lastBuildDate>Mon, 21 Dec 2026 22:10:15 +0000</lastBuildDate>
-  <item>
-    <title>Mount Prospect: Holiday Hunt</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-holiday-hunt-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-holiday-hunt-2026-12-21</guid>
-    <description>Holiday Hunt (Ages 3-12) Sixth annual holiday hunt! Start your holiday break by plunging into RecPlex Pool for three dive sessions per time slot. Prizes will… Official listing: https://www.mppd.org/event/holiday-hunt-4/</description>
-    <pubDate>Mon, 21 Dec 2026 16:30:00 +0000</pubDate>
-    <source url="https://www.mppd.org/event/holiday-hunt-4/">Mount Prospect Park District — Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: Sugar Cookie Decorating</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-sugar-cookie-decorating-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-sugar-cookie-decorating-2026-12-21</guid>
-    <description>Monday, December 21 2026 5:00pm - 6:00pm 
- Drop in to South Branch to decorate and eat some sweet sugar cookies. Official listing: https://mppl.libnet.info/event/17200313</description>
-    <pubDate>Mon, 21 Dec 2026 17:00:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/17200313">Mount Prospect Public Library — Events</source>
-  </item>
-  <item>
-    <title>Mount Prospect: MPPL Writers Group</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-mppl-writers-group-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-mppl-writers-group-2026-12-21</guid>
-    <description>Monday, December 21 2026 7:00pm - 8:30pm 
- Bring your current writing projects for thoughtful support and constructive critique from a group of fellow writers. Official listing: https://mppl.libnet.info/event/14049854</description>
-    <pubDate>Mon, 21 Dec 2026 19:00:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/14049854">Mount Prospect Public Library — Events</source>
-  </item>
+  <description>Upcoming events in Mount Prospect, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 25 of 34 configured sources. 4 sources are shown from their last update, up to 8 hours ago.</description>
+  <lastBuildDate>Tue, 22 Dec 2026 06:05:50 +0000</lastBuildDate>
   <item>
     <title>Mount Prospect: Movies @ MPPL: The Devil Wears Prada</title>
     <link>https://withintenmiles.com/mount-prospect-60056/#ev-movies-mppl-the-devil-wears-prada-2026-12-22</link>
@@ -447,6 +421,33 @@
  Join us for a provocative and darkly humorous conversation with author Caro Claire Burke as we dive into the debut… Official listing: https://mppl.libnet.info/event/17788407</description>
     <pubDate>Thu, 14 Jan 2027 18:00:00 +0000</pubDate>
     <source url="https://mppl.libnet.info/event/17788407">Mount Prospect Public Library — Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Completely Booked</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-completely-booked-2027-01-14</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-completely-booked-2027-01-14</guid>
+    <description>Thursday, January 14 2027 7:00pm - 8:00pm 
+ Join us for a discussion of I See Youve Called in Dead by John Kenney. Official listing: https://mppl.libnet.info/event/17443253</description>
+    <pubDate>Thu, 14 Jan 2027 19:00:00 +0000</pubDate>
+    <source url="https://mppl.libnet.info/event/17443253">Mount Prospect Public Library — Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Teen Volunteering</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-teen-volunteering-2027-01-15</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-teen-volunteering-2027-01-15</guid>
+    <description>Friday, January 15 2027 5:00pm - 6:00pm 
+ Give back to the community and earn volunteer hours at the same time. Official listing: https://mppl.libnet.info/event/16478056</description>
+    <pubDate>Fri, 15 Jan 2027 17:00:00 +0000</pubDate>
+    <source url="https://mppl.libnet.info/event/16478056">Mount Prospect Public Library — Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Community Storytime: Mount Prospect Police Department</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-community-storytime-mount-prospect-police-department-2027-01-16</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-community-storytime-mount-prospect-police-department-2027-01-16</guid>
+    <description>Saturday, January 16 2027 10:00am - 10:45am 
+ Join us for a special storytime featuring friendly officers from the Mount Prospect Police Department! Official listing: https://mppl.libnet.info/event/17147690</description>
+    <pubDate>Sat, 16 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://mppl.libnet.info/event/17147690">Mount Prospect Public Library — Events</source>
   </item>
 </channel>
 </rss>

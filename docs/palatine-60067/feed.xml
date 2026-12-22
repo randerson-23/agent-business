@@ -3,24 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 45 configured sources.</description>
-  <lastBuildDate>Mon, 21 Dec 2026 22:10:15 +0000</lastBuildDate>
-  <item>
-    <title>Palatine: Teen Craft Kit: Llama Snowflakes</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-teen-craft-kit-llama-snowflakes-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-teen-craft-kit-llama-snowflakes-2026-12-21</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/teen-craft-kit-llama-snowflakes-238419</description>
-    <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/teen-craft-kit-llama-snowflakes-238419">Palatine Public Library District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Laser Cut Ornament Sessions</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-laser-cut-ornament-sessions-2026-12-21</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-laser-cut-ornament-sessions-2026-12-21</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/laser-cut-ornament-sessions-242810</description>
-    <pubDate>Mon, 21 Dec 2026 13:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/laser-cut-ornament-sessions-242810">Palatine Public Library District — Events</source>
-  </item>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 35 of 45 configured sources. 5 sources are shown from their last update, up to 8 hours ago.</description>
+  <lastBuildDate>Tue, 22 Dec 2026 06:05:50 +0000</lastBuildDate>
   <item>
     <title>Palatine: The Floor is Lava</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-the-floor-is-lava-2026-12-22</link>
@@ -404,6 +388,22 @@
     <description>Official listing: https://www.palatinelibrary.org/event/esl-conversation-club-225571</description>
     <pubDate>Tue, 12 Jan 2027 09:30:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/esl-conversation-club-225571">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Little Sprouts Sound Lab</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-little-sprouts-sound-lab-2027-01-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-little-sprouts-sound-lab-2027-01-12</guid>
+    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Explore nature’s soundscape through sensory activities and sound‑making. Ages 2-6 w/ adult.… Official listing: https://fpdcc.com/event/little-sprouts-sound-lab-5/</description>
+    <pubDate>Tue, 12 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://fpdcc.com/event/little-sprouts-sound-lab-5/">Forest Preserves of Cook County — north</source>
+  </item>
+  <item>
+    <title>Palatine: Preschool Storytime</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-preschool-storytime-2027-01-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-preschool-storytime-2027-01-12</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/preschool-storytime-240996</description>
+    <pubDate>Tue, 12 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/preschool-storytime-240996">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>
