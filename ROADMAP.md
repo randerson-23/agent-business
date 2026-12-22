@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **720 first** (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), **722** (Mulberry Street, Jan 16, held out by a copied stored date; before the Jan 14 issue), **723** (Metropolis runs and its Family Series: The Little Mermaid, Jan 27 – Feb 14), then **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**719**~~ **DONE**, ~~**711**~~ **ANSWERED** (2026-12-22) (the share note and Facebook text point to the winter-break guide while parents are looking; the window closes **Sun Jan 3**), **720** (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), then **721**, **692**, **684**, **711** (probes out), **701**, **695**, **697**, **698**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**716**~~, ~~**717**~~, ~~**718**~~ **DONE**, ~~**715**~~ **ANSWERED** (2026-12-21) (the New Year's issue shows two "Noon Year's Eve Party · Palatine" cards with no host named; **before Wed Dec 30**), **717** (the closures line's 3-item cap hides every Palatine closure 708/714 created), **715** (AHML's Issuu probes, once they answer), then **718**, ~~**711**~~ **PROBING** (2026-12-21; `skip_dates` built, market probes out), **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**713**~~, ~~**714**~~ **DONE**, **715** **PROBING** (2026-12-21) (Palatine library's Noon Year's party is merged away as a "duplicate" of Salt Creek's; duplicates must share a venue or start time; **before the Dec 23 refresh**), **714** (the library's 5 PM "New Year's Eve" closing shows as a party; **before Dec 30**), **715** (AHML's Issuu newsletter for its Noon Year party), then **711**, **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26260,6 +26261,69 @@ issue to 20 local parents you know (10 min)"*.
      Test: an Elk Grove fixture with *"Warrior Rush: Wrath of Boreas 5K -
      10K - Half Marathon 13.1 (Chicagoland)"* and a kid-tagged library
      event leads with the library event.
+
+#### Research pass 2026-12-22 (two-hundred-and-nineteenth pass)
+
+The build loop shipped 719 (#591, merged 06:05). Each town's share note now
+opens *"Kids home for winter break?"* and links its winter-break guide. 711 is
+answered: the Village's page lists a *"2026/2027 Winter Farmers' Market"*
+with no Jan 2 skip, so the Jan 2 market stays. The scheduled Dec 23 issue
+was refreshed at 06:22 with *"23 ideas"*, and its preview (06:20, after the
+merge, item 673) agrees.
+
+With the holiday issues settled, this pass reads the Jan 7 preview (the
+first regular issue of 2027) and the Arlington Heights theatre feed behind
+it.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **A real Metropolis show is held out by a copied date** (`data/source_last_good/arlington-heights-60005__metropolis-performing-arts-centre-shows.json`; *"Date conflict"* in every preview's appendix) | Three of Metropolis's 15 saved items carry the stored date **2027-05-24**. *"The Four C-Notes"* really is May 24. *"Mulberry Street, A Billy Joel Experience"*'s own text says ***"January 16, 2027: 7:30 PM"***, and *"Second Hand News"*'s says ***"April 1, 2027"***. The feed copied one show's date onto its neighbours, and the date-conflict rule correctly refuses to choose, so both are dropped from every issue. Search confirms Mulberry Street has played Metropolis before (Jan 10, 2026). | Sat Jan 16 is in the Jan 14 issue's weekend, and it's Arlington Heights' main theatre. The conflict rule did its job of not guessing, but the evidence for which date is right is in the item itself. |
+| **Metropolis's family shows don't read as family shows** (Arlington Heights' page, the *"Disney's The Little Mermaid"* card; the same saved feed) | *"Disney's The Little Mermaid"* runs **Jan 27 – Feb 14, 2027**. *"Pete the Cat"* (Mar 15–17) and *"Charlotte's Web"* (May 5–29) are both labelled *"A part of Metropolis Family Series"*. On the town page, The Little Mermaid's card is dated only for opening day, has no *Kid-friendly* tag, and its description is the leftover of the date text: *"February 14, 2027 American Sign Language interpreted performance: February 5, 2027, 7:30 pm Open Captioned…"*. | A three-week Disney musical in the largest town is the strongest family pick of late January, and the site can't rank it: it has no kid tag, no run, and a description no parent would read. The email's picks go through `is_family_pick`, so it never reaches them. |
+| **The Jan 7 issue still calls Elk Grove Village "New" (design/UX)** (`docs/previews/2027-01-07/combined-email-preview.html`, built 06:20; `new_towns` in `build_digest.py`, item 480) | The header box reads *"New: Elk Grove Village →"*. It has said that in every combined email since the town was added in November, because `new_towns` lists every town with `email: false`, with no end date. | By January, *"New"* on the same town week after week reads as boilerplate, so readers learn to skip the info box, which also carries closures and school days. |
+| **Head term and two family competitors, re-checked** (search: *"things to do in Mount Prospect IL this weekend"*; *"Tinybeans Red Tricycle Chicago 2026"*) | No change in the results: Eventbrite under a dozen country domains, plus Patch's calendar. Red Tricycle's Chicago coverage stops around 2021, after Tinybeans bought it (table rows at lines 628 and 1970), and nothing current is indexed. **ChicagoKids.com** runs a monthly *"What's Hot"* family calendar and newsletter, city-focused, with January 2026 entries for museum family days. | No suburban per-town family competitor has appeared. ChicagoKids is recorded so it isn't researched again. It doesn't change anything, because it doesn't cover these towns. |
+
+#### P2 (new)
+
+722. **Settle a date conflict from the item's own text, when the stored
+     date is a neighbour's copy.** In the date-conflict check:
+     - Take the text date when all of these hold. The item's stored date
+       equals another item's stored date in the same source. The item's
+       own text gives exactly one complete date with a year. That date
+       is in the future.
+     - Log *"date taken from text (stored date shared with <other
+       title>)"*.
+     - Every other conflict keeps today's rule and appendix row.
+
+     Tests: the three Metropolis fixtures give Mulberry Street Jan 16
+     and Second Hand News Apr 1, and Four C-Notes stays May 24. A lone
+     item with a mismatch is still held out.
+
+723. **Theatre runs read as runs, and a family series reads as family.**
+     For Metropolis, and any `html_events` or `ics` source whose text
+     starts *"Purchase Tickets"*:
+     - **Runs.** Read a leading *"<Month D, YYYY> – <Month D, YYYY>"* as a
+       run (`run_end`, as item 686 does), so the show is listed in every
+       weekend it plays.
+     - **Family tag.** Tag `kid_friendly` when the text says *"Family
+       Series"*, or the title starts *"Disney's"*.
+     - **Clean description.** Strip *"Purchase Tickets"* and the date text
+       from the description, and start it at *"ABOUT THE SHOW:"* when
+       that's present.
+
+     Tests: the Little Mermaid fixture gives Jan 27 – Feb 14 with
+     `kid_friendly` and no date text in its description. Pete the Cat is
+     `kid_friendly`. A one-night tribute concert is unchanged.
+
+#### P3 (new)
+
+724. **"New" for six weeks, then a quiet footer line.** Give each region
+     config an `added:` date (Elk Grove Village: its first build in
+     November). `new_towns` shows *"New: <Town> →"* for six weeks after
+     that date. After that, the town moves to one footer line: *"Also on
+     the site: Elk Grove Village (web only) →"*.
+
+     Tests: a town added 3 weeks ago shows in the info box; one added 7
+     weeks ago shows only in the footer.
 
 ## Working agreements for autonomous iteration
 
