@@ -10325,7 +10325,33 @@ def prepare_winter_outdoors(region_cfg: dict, blocks: list[dict], today: date, l
 
 def winter_break_season(now: datetime) -> bool:
     today = now.astimezone(LOCAL_TZ).date()
-    return today.month in (11, 12) or (today.month == 1 and today.day <= 4)
+    return today.month in (11, 12) or (today.month == 1 and today.day <= 3)  # item 720: off-season from Jan 4
+
+
+def render_winter_break_off_season(region: dict, region_id: str, today: date) -> str:
+    """ROADMAP.md item 720: from Jan 4 to Oct 31 the winter-break URL stays
+    (links and bookmarks keep working) but says plainly that the guide is
+    over: noindex, out of the sitemap, the same canonical URL, no dated year
+    in the title. Links to the town's weekend page and the signup."""
+    season = f"{today.year - 1}\u2013{str(today.year)[2:]}" if today.month <= 10 else f"{today.year}\u2013{str(today.year + 1)[2:]}"
+    name = escape(region["name"])
+    canonical = f"{SITE_BASE_URL}{region_id}/winter-break/"
+    weekend = f"{SITE_BASE_URL}{region_id}/this-weekend/"
+    join = f"{SITE_BASE_URL}join/?utm_source=site&utm_campaign=winterbreak-offseason"
+    return (
+        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>Winter break in {name} | Within Ten</title>"
+        '<meta name="robots" content="noindex, follow">'
+        f'<link rel="canonical" href="{canonical}">'
+        "<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:32px 16px;"
+        "line-height:1.55;color:#1f1d1a;background:#fbfaf8}a{color:#b4471b}@media (prefers-color-scheme:dark){body{background:#181715;color:#ece8e2}a{color:#f08a5d}}</style>"
+        f"</head><body><h1>Winter break in {name}</h1>"
+        f"<p>Winter break {season} is over. The next guide goes up Nov 1.</p>"
+        f'<p><a href="{weekend}">What\'s on in {name} this weekend &rarr;</a></p>'
+        f'<p><a href="{join}">Get the free weekly email</a>: one email on Thursdays with the weekend in our towns.</p>'
+        "</body></html>\n"
+    )
 
 
 def share_note_in_break(today: date) -> bool:
@@ -12351,8 +12377,11 @@ def main() -> None:
             (holiday_dir / "index.html").write_text(holiday_html, encoding="utf-8")
             logger.info("Wrote %s (%d event%s, %d listing%s)", holiday_dir / "index.html", len(holiday_events), "" if len(holiday_events) == 1 else "s", len(holiday_listings), "" if len(holiday_listings) == 1 else "s")
 
-        # ROADMAP.md item 259: the winter-break page, Nov 1 - Jan 4; item 671: the whole break, not just camps.
+        # ROADMAP.md item 259: the winter-break page, Nov 1 - Jan 3; item 671: the whole break, not just camps.
         winter_live = winter_break_season(now)
+        if not winter_live:  # item 720: the URL stays, honestly off-season, noindex and out of the sitemap
+            (region_dir / "winter-break").mkdir(parents=True, exist_ok=True)
+            (region_dir / "winter-break" / "index.html").write_text(render_winter_break_off_season(region, region_id, local_today), encoding="utf-8")
         if winter_live:
             winter_events = select_winter_break_events(blocks, now)
             break_start, break_end = winter_break_window(now)
