@@ -1,6 +1,40 @@
 {
- "fetched_at": "2026-12-22T06:05:50+00:00",
+ "fetched_at": "2026-12-22T14:20:33+00:00",
  "items": [
+  {
+   "date": "2026-12-22",
+   "detail": "Enjoy breakfast, cozy ski chalet decor, a table side visit from Santa, and photo opportunities at our ski lift chair! BREAKFAST from 8 AM - 11 AM ADULTS: $35/PERSON Coffee or Seasonal Latte Choice of",
+   "end_date": "2026-12-22",
+   "lat": 42.082558,
+   "lon": -87.983255,
+   "run_end": "2026-12-22",
+   "title": "Breakfast with Santa",
+   "url": "https://www.chicagonorthwest.com/event/breakfast-with-santa/27708/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Scratchboard Kitchen"
+  },
+  {
+   "date": "2026-12-22",
+   "detail": "Palatine's own Brendan Fitzgibbons (Apple TV, The Onion) headlines and welcomes the best local comedians in this singular holiday stand-up show, It's Always Christmas, for one night only at Hey Nonny!",
+   "end_date": "2026-12-22",
+   "lat": 42.0824102,
+   "lon": -87.9843886,
+   "run_end": "2026-12-22",
+   "title": "Brendan Fitzgibbons Holiday Comedy Homecoming",
+   "url": "https://www.chicagonorthwest.com/event/brendan-fitzgibbons-holiday-comedy-homecoming/27554/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Hey Nonny"
+  },
+  {
+   "date": "2026-12-22",
+   "detail": "The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N' Jiggles play area adjacent to",
+   "lat": 42.0018819,
+   "lon": -88.0108918,
+   "title": "Carousel Rides at the Pavilion",
+   "url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "Carousel Grove"
+  },
   {
    "date": "2026-12-22",
    "detail": "The Nintendo Switch™ 2 Holiday Experience offers hands-on play with Nintendo’s most powerful system yet. Play a selection of this season’s must-have games for Nintendo Switch 2, including Mario Kart™",
@@ -12,6 +46,16 @@
    "url": "https://www.chicagonorthwest.com/event/happy-holidays-from-nintendo!/27714/",
    "venue_city": "Schaumburg",
    "venue_name": "Woodfield Mall"
+  },
+  {
+   "date": "2026-12-22",
+   "detail": "Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie, at her all-new meet and greet. Giggles, smiles, and snorts are the perfect welcome for Baby Evie! Meet Baby Evie",
+   "lat": 42.0457591,
+   "lon": -88.0373778,
+   "title": "Meet Baby Evie at Peppa Pig World of Play!",
+   "url": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Peppa Pig World of Play Chicago"
   },
   {
    "date": "2026-12-22",
@@ -36,30 +80,6 @@
    "url": "https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/",
    "venue_city": "Arlington Heights",
    "venue_name": "North School Park"
-  },
-  {
-   "date": "2026-12-22",
-   "detail": "Enjoy breakfast, cozy ski chalet decor, a table side visit from Santa, and photo opportunities at our ski lift chair! BREAKFAST from 8 AM - 11 AM ADULTS: $35/PERSON Coffee or Seasonal Latte Choice of",
-   "end_date": "2026-12-22",
-   "lat": 42.082558,
-   "lon": -87.983255,
-   "run_end": "2026-12-22",
-   "title": "Breakfast with Santa",
-   "url": "https://www.chicagonorthwest.com/event/breakfast-with-santa/27708/",
-   "venue_city": "Arlington Heights",
-   "venue_name": "Scratchboard Kitchen"
-  },
-  {
-   "date": "2026-12-22",
-   "detail": "Palatine's own Brendan Fitzgibbons (Apple TV, The Onion) headlines and welcomes the best local comedians in this singular holiday stand-up show, It's Always Christmas, for one night only at Hey Nonny!",
-   "end_date": "2026-12-22",
-   "lat": 42.0824102,
-   "lon": -87.9843886,
-   "run_end": "2026-12-22",
-   "title": "Brendan Fitzgibbons Holiday Comedy Homecoming",
-   "url": "https://www.chicagonorthwest.com/event/brendan-fitzgibbons-holiday-comedy-homecoming/27554/",
-   "venue_city": "Arlington Heights",
-   "venue_name": "Hey Nonny"
   },
   {
    "date": "2026-12-22",
@@ -186,6 +206,26 @@
    "url": "https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/",
    "venue_city": "Arlington Heights",
    "venue_name": "Arlington Ale House"
+  },
+  {
+   "date": "2026-12-24",
+   "detail": "Every Thursday. General knowledge trivia. Free to play. Reservations recommended.",
+   "lat": 42.0829,
+   "lon": -87.984152,
+   "title": "Trivia Night at Peggy Kinnane's",
+   "url": "https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Peggy Kinnane's Irish Restaurant & Pub"
+  },
+  {
+   "date": "2026-12-25",
+   "detail": "As the lights go off the excitement level goes up! Our Cosmic Skate is every Friday Night with special added feature of colorful and neon lights! Every Friday night from 8:00-9:00pm. Check our",
+   "lat": 42.093366,
+   "lon": -88.030818,
+   "title": "Cosmic Skate",
+   "url": "https://www.chicagonorthwest.com/event/cosmic-skate/26911/",
+   "venue_city": "Rolling Meadows",
+   "venue_name": "West Meadows Ice Arena"
   }
  ],
  "source": "Meet Chicago Northwest — events"

@@ -12,10 +12,6 @@
     "route": "list_ics",
     "status_code": 404
   },
-  "arlington-heights-60005:Meet Chicago Northwest \u2014 events": {
-    "exception_class": "HTTPError",
-    "status_code": 403
-  },
   "des-plaines-60016:Community Consolidated School District 62 \u2014 Calendar": {
     "exception_class": "HTTPError",
     "status_code": 403
@@ -27,5 +23,13 @@
   "mount-prospect-60056:Village of Mount Prospect \u2014 Calendar": {
     "exception_class": "HTTPError",
     "status_code": 404
+  },
+  "palatine-60067:Palatine Public Library District \u2014 Events": {
+    "exception_class": "HTTPError",
+    "status_code": 403
+  },
+  "wheeling-60090:Wheeling CCSD 21 \u2014 Calendar": {
+    "exception_class": "HTTPError",
+    "status_code": 403
   }
 }

@@ -3,8 +3,16 @@
 <channel>
   <title>Within Ten — Upcoming events in Elk Grove Village</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 16 of 23 configured sources. 4 sources are shown from their last update, up to 16 hours ago.</description>
-  <lastBuildDate>Tue, 22 Dec 2026 14:02:56 +0000</lastBuildDate>
+  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 19 of 23 configured sources. 1 source is shown from its last update, up to 16 hours ago.</description>
+  <lastBuildDate>Tue, 22 Dec 2026 14:20:33 +0000</lastBuildDate>
+  <item>
+    <title>Elk Grove Village: Carousel Rides at the Pavilion</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-22</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-22</guid>
+    <description>Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy… Official listing: https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</description>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/">Meet Chicago Northwest — events</source>
+  </item>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-22</link>
@@ -440,15 +448,6 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
  Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program. Official listing: https://egvpl.libnet.info/event/17586501</description>
     <pubDate>Tue, 05 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17586501">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Adult Book Discussion</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-adult-book-discussion-2027-01-05</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-adult-book-discussion-2027-01-05</guid>
-    <description>Tuesday, January 05 2027 10:30am - 11:30am 
- ************************************************************************ Official listing: https://egvpl.libnet.info/event/17655382</description>
-    <pubDate>Tue, 05 Jan 2027 10:30:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17655382">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
