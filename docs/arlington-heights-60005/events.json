@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-22T14:20:33+00:00",
+  "dateModified": "2026-12-22T22:03:20+00:00",
   "numberOfItems": 8,
   "itemListElement": [
     {
@@ -70,6 +70,36 @@
       "position": 3,
       "item": {
         "@type": "Event",
+        "name": "Santa Photo Experience at Woodfield Mall",
+        "startDate": "2026-12-22",
+        "url": "https://withintenmiles.com/e/2026-12-22-santa-photo-experience-at-woodfield-mall/",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/e/2026-12-22-santa-photo-experience-at-woodfield-mall.png",
+        "description": "Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
         "name": "Skate on Eastman Ice Rink",
         "startDate": "2026-12-22",
         "url": "https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-ice-rink-2026-12-22",
@@ -97,7 +127,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "The Christmas Schooner",
@@ -127,7 +157,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Bar Bingo at Moretti's",
@@ -153,37 +183,6 @@
         },
         "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
         "description": "Moretti's Ristorante & Pizzeria (Schaumburg) · ≈ 3 mi from Arlington Heights. Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot…",
-        "isAccessibleForFree": true
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Trivia Night at Peggy Kinnane's",
-        "startDate": "2026-12-24",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-trivia-night-at-peggy-kinnane-s-2026-12-24",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Peggy Kinnane's Irish Restaurant & Pub (Arlington Heights) · ≈ 0 mi from Arlington Heights. Every Thursday. General knowledge trivia. Free to play.…",
         "isAccessibleForFree": true
       }
     },

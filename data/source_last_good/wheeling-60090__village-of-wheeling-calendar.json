@@ -1,12 +1,20 @@
 {
- "fetched_at": "2026-12-22T14:02:56+00:00",
+ "fetched_at": "2026-12-22T22:03:20+00:00",
  "items": [
   {
    "date": "20261225T080000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=1959",
    "end_date": "20261225T170000",
-   "title": "Village Offices are closed for the Christmas Day Holiday",
+   "title": "Village Offices are closed Friday, December 25th for the Christmas Day Holiday",
    "uid": "1959",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20270101T080000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2281",
+   "end_date": "20270101T170000",
+   "title": "Village Offices are closed Friday, January 1st - New Year's Holiday",
+   "uid": "2281",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {
@@ -471,14 +479,6 @@
    "end_date": "20270811T235959",
    "title": "Plan Commission Meeting",
    "uid": "2269",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
-  {
-   "date": "20270816T183000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2169",
-   "end_date": "20270816T235900",
-   "title": "Village Board Regular Meeting",
-   "uid": "2169",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 44 of 52 configured sources. 2 sources are shown from their last update, up to 16 hours ago.</description>
-  <lastBuildDate>Tue, 22 Dec 2026 14:20:33 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 52 configured sources. 5 sources are shown from their last update, up to 24 hours ago.</description>
+  <lastBuildDate>Tue, 22 Dec 2026 22:03:20 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Breakfast with Santa</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-breakfast-with-santa-2026-12-22</link>
@@ -20,6 +20,14 @@
     <description>Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,… Official listing: https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/</description>
     <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Santa Photo Experience at Woodfield Mall</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-santa-photo-experience-at-woodfield-mall-2026-12-22</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-santa-photo-experience-at-woodfield-mall-2026-12-22</guid>
+    <description>Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and… Official listing: https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/</description>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Arlington Heights: Skate on Eastman Ice Rink</title>
@@ -55,6 +63,14 @@
     <source url="https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/">Meet Chicago Northwest — events</source>
   </item>
   <item>
+    <title>Elk Grove Village: Live Music at Cefalù</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-22</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-22</guid>
+    <description>Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks… Official listing: https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/</description>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
     <title>Elk Grove Village: Word of the Week</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-22</link>
     <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-22</guid>
@@ -82,20 +98,12 @@
     <source url="https://egvpl.libnet.info/event/17731412">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
-    <title>Palatine: The Floor is Lava</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-the-floor-is-lava-2026-12-22</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-the-floor-is-lava-2026-12-22</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/floor-lava-236246</description>
-    <pubDate>Tue, 22 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/floor-lava-236246">Palatine Public Library District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Curbside Pickup</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-22</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-22</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/curbside-pickup-206945</description>
-    <pubDate>Tue, 22 Dec 2026 10:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/curbside-pickup-206945">Palatine Public Library District — Events</source>
+    <title>Palatine: Happy Holidays</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-happy-holidays-2026-12-22</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-happy-holidays-2026-12-22</guid>
+    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=520</description>
+    <pubDate>Tue, 22 Dec 2026 09:15:09 +0000</pubDate>
+    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=520">Village of Palatine — News</source>
   </item>
   <item>
     <title>Wheeling: Small Serendipity</title>
@@ -150,14 +158,6 @@
     <source url="https://egvpl.libnet.info/event/17955204">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
-    <title>Palatine: Tech Assistance Drop-In</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-tech-assistance-drop-in-2026-12-22</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-tech-assistance-drop-in-2026-12-22</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/tech-assistance-drop-239050</description>
-    <pubDate>Tue, 22 Dec 2026 11:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/tech-assistance-drop-239050">Palatine Public Library District — Events</source>
-  </item>
-  <item>
     <title>Des Plaines: Laugh-O-Lympics</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-laugh-o-lympics-2026-12-22</link>
     <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-laugh-o-lympics-2026-12-22</guid>
@@ -175,14 +175,6 @@ Ages 9-12. Official listing: https://desplaines.libnet.info/event/17198840</desc
  Gift wrapping and card making stations will be set up in the Canvas from 1pm to 4:30pm! Materials are provided. Official listing: https://desplaines.libnet.info/event/17372049</description>
     <pubDate>Tue, 22 Dec 2026 13:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/17372049">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Wizard Winter Wonderland</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-wizard-winter-wonderland-2026-12-22</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-wizard-winter-wonderland-2026-12-22</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/wizard-winter-wonderland-245260</description>
-    <pubDate>Tue, 22 Dec 2026 13:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/wizard-winter-wonderland-245260">Palatine Public Library District — Events</source>
   </item>
   <item>
     <title>Elk Grove Village: S.T.E.M. Stations</title>
@@ -351,14 +343,6 @@ For teens 7th-12th grade. Official listing: https://desplaines.libnet.info/event
     <source url="https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/">Meet Chicago Northwest — events</source>
   </item>
   <item>
-    <title>Arlington Heights: Trivia Night at Peggy Kinnane's</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-trivia-night-at-peggy-kinnane-s-2026-12-24</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-trivia-night-at-peggy-kinnane-s-2026-12-24</guid>
-    <description>Peggy Kinnane's Irish Restaurant &amp; Pub (Arlington Heights) · ≈ 0 mi from Arlington Heights. Every Thursday. General knowledge trivia. Free to play.… Official listing: https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/</description>
-    <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/">Meet Chicago Northwest — events</source>
-  </item>
-  <item>
     <title>Elk Grove Village: Karaoke at Local Bar and Grille</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-karaoke-at-local-bar-and-grille-2026-12-24</link>
     <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-karaoke-at-local-bar-and-grille-2026-12-24</guid>
@@ -381,14 +365,6 @@ For teens 7th-12th grade. Official listing: https://desplaines.libnet.info/event
     <description>Fox &amp; Turtle (Itasca) · ≈ 3 mi from Elk Grove Village. Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting.… Official listing: https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/</description>
     <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/">Meet Chicago Northwest — events</source>
-  </item>
-  <item>
-    <title>Palatine: Cosmic Skate</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-25</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-25</guid>
-    <description>West Meadows Ice Arena (Rolling Meadows) · ≈ 1 mi from Palatine. As the lights go off the excitement level goes up! Our Cosmic Skate is every Friday Night… Official listing: https://www.chicagonorthwest.com/event/cosmic-skate/26911/</description>
-    <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/cosmic-skate/26911/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
@@ -433,6 +409,30 @@ For teens 7th-12th grade. Official listing: https://desplaines.libnet.info/event
  Drop by the library to make a simple craft on your own or with the help of a parent/caregiver. The craft will be… Official listing: https://egvpl.libnet.info/event/15584332</description>
     <pubDate>Sat, 26 Dec 2026 09:30:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/15584332">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Palatine: Curbside Pickup</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-26</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-26</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/curbside-pickup-206946</description>
+    <pubDate>Sat, 26 Dec 2026 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/curbside-pickup-206946">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Wheeling: What’s On The Menu?</title>
+    <link>https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-26</link>
+    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-26</guid>
+    <description>River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Join us at feeding time to learn about our outdoor ambassador animals and their habits. Also… Official listing: https://fpdcc.com/event/whats-on-the-menu/2026-12-26/</description>
+    <pubDate>Sat, 26 Dec 2026 15:00:00 +0000</pubDate>
+    <source url="https://fpdcc.com/event/whats-on-the-menu/2026-12-26/">Forest Preserves of Cook County — north</source>
+  </item>
+  <item>
+    <title>Des Plaines: Night Moves: The Ultimate Bob Seger Tribute // Small Town: John Mellencamp Experience</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-night-moves-the-ultimate-bob-seger-tribute-small-town-john-m-2026-12-26</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-night-moves-the-ultimate-bob-seger-tribute-small-town-john-m-2026-12-26</guid>
+    <description>A remarkable recreation of the live performance of Bob Seger And The Silver Bullet Band from the 70s-80s based on the Live Bullet and Nine Tonight albums. If… Official listing: https://desplainestheatre.com/event/night-moves-the-ultimate-bob-seger-tribute-small-town-john-mellencamp-experience-2/</description>
+    <pubDate>Sat, 26 Dec 2026 20:00:00 +0000</pubDate>
+    <source url="https://desplainestheatre.com/event/night-moves-the-ultimate-bob-seger-tribute-small-town-john-mellencamp-experience-2/">Des Plaines Theatre — Events</source>
   </item>
 </channel>
 </rss>

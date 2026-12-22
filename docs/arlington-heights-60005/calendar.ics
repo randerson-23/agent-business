@@ -7,8 +7,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-22-breakfast-with-santa@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20261222T000000
 DTEND:20261222T010000
@@ -18,8 +18,8 @@ URL:https://www.chicagonorthwest.com/event/breakfast-with-santa/27708/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-22-meet-baby-evie-at-peppa-pig-world-of-play@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20261222T000000
 DTEND:20261222T010000
@@ -28,9 +28,20 @@ DESCRIPTION:Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arling
 URL:https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/
 END:VEVENT
 BEGIN:VEVENT
+UID:arlington-heights-60005-2026-12-22-santa-photo-experience-at-woodfield-mall@withintenmiles.com
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
+SEQUENCE:0
+DTSTART:20261222T000000
+DTEND:20261222T010000
+SUMMARY:Santa Photo Experience at Woodfield Mall
+DESCRIPTION:Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and…
+URL:https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/
+END:VEVENT
+BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-22-skate-on-eastman-ice-rink@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20261222T000000
 DTEND:20261222T010000
@@ -40,8 +51,8 @@ URL:https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-22-the-christmas-schooner@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20261222T000000
 DTEND:20261222T010000
@@ -51,8 +62,8 @@ URL:https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-24-bar-bingo-at-moretti-s@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20261224T000000
 DTEND:20261224T010000
@@ -61,20 +72,9 @@ DESCRIPTION:Moretti's Ristorante & Pizzeria (Schaumburg) · ≈ 3 mi from Arling
 URL:https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-24-trivia-night-at-peggy-kinnane-s@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
-SEQUENCE:0
-DTSTART:20261224T000000
-DTEND:20261224T010000
-SUMMARY:Trivia Night at Peggy Kinnane's
-DESCRIPTION:Peggy Kinnane's Irish Restaurant & Pub (Arlington Heights) · ≈ 0 mi from Arlington Heights. Every Thursday. General knowledge trivia. Free to play.…
-URL:https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/
-END:VEVENT
-BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-07-provider-night@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270107T190000
 DTEND:20270107T200000
@@ -84,8 +84,8 @@ URL:https://cityofsupport.org/event/provider-night/2027-01-07/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-12-developmental-playgroup-at-arlington-heights-library@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270112T100000
 DTEND:20270112T110000
@@ -95,8 +95,8 @@ URL:https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-04-provider-night@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270204T190000
 DTEND:20270204T200000
@@ -106,8 +106,8 @@ URL:https://cityofsupport.org/event/provider-night/2027-02-04/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-09-developmental-playgroup-at-arlington-heights-library@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270209T100000
 DTEND:20270209T110000
@@ -117,8 +117,8 @@ URL:https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-04-provider-night@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270304T190000
 DTEND:20270304T200000
@@ -128,8 +128,8 @@ URL:https://cityofsupport.org/event/provider-night/2027-03-04/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-03-bounce-into-the-new-year@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270103T130000
 DTEND:20270103T140000
@@ -139,8 +139,8 @@ URL:https://www.ahpd.org/event/bounce-into-the-new-year/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-06-sweetheart-tea@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270206T123000
 DTEND:20270206T133000
@@ -150,8 +150,8 @@ URL:https://www.ahpd.org/event/sweetheart-tea-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-06-sweetheart-social@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270206T183000
 DTEND:20270206T193000
@@ -161,8 +161,8 @@ URL:https://www.ahpd.org/event/32548/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-11-preschool-open-house@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270211T180000
 DTEND:20270211T190000
@@ -172,8 +172,8 @@ URL:https://www.ahpd.org/event/preschool-open-house-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-13-lil-ravers-dance-party@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270213T103000
 DTEND:20270213T113000
@@ -183,8 +183,8 @@ URL:https://www.ahpd.org/event/lil-ravers-dance-party-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-19-teen-night-everything-is-awesome@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270219T190000
 DTEND:20270219T200000
@@ -194,8 +194,8 @@ URL:https://www.ahpd.org/event/teen-night-everything-is-awesome/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-21-team-trivia@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270221T160000
 DTEND:20270221T170000
@@ -205,8 +205,8 @@ URL:https://www.ahpd.org/event/team-trivia-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-27-the-second-city-s-nut-cracking-holiday-revue@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20261227T193000
 DTEND:20261227T203000
@@ -216,8 +216,8 @@ URL:https://www.metropolisarts.com/event/the-second-city-nut-cracking-holiday-re
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-17-hello-again-eric-gutman-sings-neil-diamond@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270117T000000
 DTEND:20270117T010000
@@ -227,52 +227,52 @@ URL:https://www.metropolisarts.com/event/hello-again-eric-gutman/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-27-disney-s-the-little-mermaid@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270127T000000
 DTEND:20270127T010000
 SUMMARY:Disney's The Little Mermaid
-DESCRIPTION:– February 14\, 2027 American Sign Language interpreted performance: February 5\, 2027\, 7:30 pm Open Captioned performance: February 6\, 2027\, 2:00 pm Tickets:…
+DESCRIPTION:Tickets: Regular $49\, Students $25 Group Rate: Groups of 8 or more are eligible for a discount. Call 847.577.2121 or come in person to the Box Office to…
 URL:https://www.metropolisarts.com/event/the-little-mermaid/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-09-creole-stomp@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270209T193000
 DTEND:20270209T203000
 SUMMARY:Creole Stomp
-DESCRIPTION:: 7:30pm Tickets: $40 ABOUT THE SHOW: Creole Stomp has captured the ears and the feet of Louisiana music fans across North America. Led by French-speaking…
+DESCRIPTION:Creole Stomp has captured the ears and the feet of Louisiana music fans across North America. Led by French-speaking Creole fiddler and accordionist Dennis…
 URL:https://www.metropolisarts.com/event/creole-stomp-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-03-the-match-game@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270303T000000
 DTEND:20270303T010000
 SUMMARY:The Match Game
-DESCRIPTION:– March 21\, 2027 American Sign Language interpreted performance: March 18\, 2027\, 7:30 pm Open Captioned performance: March 13\, 2027\, 2:00 pm A part of our…
+DESCRIPTION:A part of our Main Stage Series Tickets: Regular $49\, Students $25 Group Rate: Groups of 8 or more are eligible for a discount. Call 847.577.2121 or come in…
 URL:https://www.metropolisarts.com/event/the-match-game/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-08-methtacular@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270308T193000
 DTEND:20270308T203000
 SUMMARY:Methtacular!
-DESCRIPTION:: 7:30 PM Tickets: $25 ABOUT THE SHOW: METHTACULAR! is Steven Strafford’s hilarious\, harrowing\, and ultimately hopeful autobiographical solo show about…
+DESCRIPTION:METHTACULAR! is Steven Strafford’s hilarious\, harrowing\, and ultimately hopeful autobiographical solo show about addiction\, survival\, and the long road back…
 URL:https://www.metropolisarts.com/event/methtacular/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-09-a-motown-celebration-with-chester-gregory@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270309T000000
 DTEND:20270309T010000
@@ -282,19 +282,19 @@ URL:https://www.metropolisarts.com/event/motown-celebration/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-15-next-page-productions-presents-pete-the-cat@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270315T100000
 DTEND:20270315T110000
 SUMMARY:Next Page Productions presents Pete the Cat
-DESCRIPTION:A part of Metropolis Family Series March 15 – March 17\, 2027\, 10:00 am & 12:00 pm March 18\, 2027\, 10:00 am Sensory-Friendly Show: March 17\, 2027\, 12:00 pm…
+DESCRIPTION:Next Page Productions presents Pete the Cat A part of Metropolis Family Series \, 10:00 am & 12:00 pm March 18\, 2027\, 10:00 am Sensory-Friendly Show: March 17\,…
 URL:https://www.metropolisarts.com/event/pete-the-cat-next-page/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-03-a-rock-n-roll-tribute-from-elvis-to-the-beatles-featuring-the-neverly-brothers@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270403T140000
 DTEND:20270403T150000
@@ -304,8 +304,8 @@ URL:https://www.metropolisarts.com/event/the-neverly-brothers-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-17-metropolis-the-heart-of-the-arts@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270417T180000
 DTEND:20270417T190000
@@ -315,30 +315,30 @@ URL:https://www.metropolisarts.com/event/metropolis-gala-2027-the-heart-of-the-a
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-28-rodgers-hammerstein-s-oklahoma@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270428T000000
 DTEND:20270428T010000
 SUMMARY:Rodgers & Hammerstein's Oklahoma
-DESCRIPTION:– May 30\, 2027 **American Sign Language interpreted performance: May 6\, 2027\, 7:30 pm **Open Captioned performance: May 8\, 2027\, 2:00 pm A part of our Main…
+DESCRIPTION:**American Sign Language interpreted performance: May 6\, 2027\, 7:30 pm **Open Captioned performance: May 8\, 2027\, 2:00 pm A part of our Main Stage Series…
 URL:https://www.metropolisarts.com/event/oklahoma/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-05-05-charlotte-s-web@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270505T000000
 DTEND:20270505T010000
 SUMMARY:Charlotte's Web
-DESCRIPTION:Charlotte’s Web A part of Metropolis Family Series May 5\, 2027 – May 29\, 2027 American Sign Language interpreted performance: by request Sensory-Friendly…
+DESCRIPTION:Charlotte’s Web A part of Metropolis Family Series American Sign Language interpreted performance: by request Sensory-Friendly performance: May 21\, 2027\,…
 URL:https://www.metropolisarts.com/event/charlottes-web/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-05-24-the-four-c-notes-the-premier-four-seasons-tribute@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
 DTSTART:20270524T193000
 DTEND:20270524T203000
@@ -347,23 +347,23 @@ DESCRIPTION:THE FOUR C NOTES are the Midwest’s ONLY tribute recreating the ico
 URL:https://www.metropolisarts.com/event/the-four-c-notes-2027/
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2027-05-24-mulberry-street-a-billy-joel-experience@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+UID:arlington-heights-60005-2027-01-16-mulberry-street-a-billy-joel-experience@withintenmiles.com
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
-DTSTART:20270524T000000
-DTEND:20270524T010000
+DTSTART:20270116T193000
+DTEND:20270116T203000
 SUMMARY:Mulberry Street\, A Billy Joel Experience
 DESCRIPTION:MULBERRY STREET is the premier Billy Joel tribute! MULBERRY STREET brings the music of the Piano Man to life in an exciting concert led by Chicago pianist and…
 URL:https://www.metropolisarts.com/event/mulberry-street-a-billy-joel-experience-2027/
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2027-05-24-second-hand-news-a-tribute-to-fleetwood-mac@withintenmiles.com
-DTSTAMP:20261222T142033Z
-LAST-MODIFIED:20261222T142033Z
+UID:arlington-heights-60005-2027-04-01-second-hand-news-a-tribute-to-fleetwood-mac@withintenmiles.com
+DTSTAMP:20261222T220320Z
+LAST-MODIFIED:20261222T220320Z
 SEQUENCE:0
-DTSTART:20270524T000000
-DTEND:20270524T010000
+DTSTART:20270401T193000
+DTEND:20270401T203000
 SUMMARY:Second Hand News: A Tribute to Fleetwood Mac
 DESCRIPTION:Second Hand News recreates the experience of seeing Fleetwood Mac in their heyday. Powerful vocals\, fiery guitar solos\, a dynamic rhythm section\, and…
 URL:https://www.metropolisarts.com/event/second-hand-news/

@@ -45,6 +45,16 @@
   "name": "Bella Napoli",
   "town": "Palatine"
  },
+ "cefal": {
+  "events": [
+   {
+    "date": "2026-12-22",
+    "title": "Live Music at Cefalù"
+   }
+  ],
+  "name": "Cefalù",
+  "town": "Elk Grove Village"
+ },
  "des plaines history center": {
   "events": [
    {
@@ -1074,6 +1084,12 @@
    {
     "date": "2026-12-30",
     "title": "Winter Camp Showcase",
+    "venue": "Metropolis Performing Arts Centre"
+   },
+   {
+    "date": "2027-01-16",
+    "time": "19:30",
+    "title": "Mulberry Street, A Billy Joel Experience",
     "venue": "Metropolis Performing Arts Centre"
    },
    {

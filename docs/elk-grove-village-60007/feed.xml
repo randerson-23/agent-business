@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Elk Grove Village</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 19 of 23 configured sources. 1 source is shown from its last update, up to 16 hours ago.</description>
-  <lastBuildDate>Tue, 22 Dec 2026 14:20:33 +0000</lastBuildDate>
+  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 17 of 23 configured sources. 3 sources are shown from their last update, up to 24 hours ago.</description>
+  <lastBuildDate>Tue, 22 Dec 2026 22:03:20 +0000</lastBuildDate>
   <item>
     <title>Elk Grove Village: Carousel Rides at the Pavilion</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-22</link>
@@ -12,6 +12,14 @@
     <description>Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy… Official listing: https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</description>
     <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Live Music at Cefalù</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-22</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-22</guid>
+    <description>Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks… Official listing: https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/</description>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
@@ -439,15 +447,6 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
  Smarty Pants Balloon School is a balloon twisting workshop that teaches kids how to make balloon sculptures! Official listing: https://egvpl.libnet.info/event/17588434</description>
     <pubDate>Mon, 04 Jan 2027 10:45:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17588434">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-05</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-05</guid>
-    <description>Tuesday, January 05 2027 12:00am - 11:59pm 
- Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program. Official listing: https://egvpl.libnet.info/event/17586501</description>
-    <pubDate>Tue, 05 Jan 2027 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17586501">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
