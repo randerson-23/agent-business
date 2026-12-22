@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **725 first** (closures line: ranges, no restated titles, the library before village offices; **before Wed Dec 30**), **726** (the unused free founding offer runs through January for January's buyers; **before Thu Dec 31**), then **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**720**~~ **DONE** (2026-12-22) (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), ~~**722**~~, ~~**723**~~ **DONE** (2026-12-22) (Mulberry Street, Jan 16, held out by a copied stored date; before the Jan 14 issue), **723** (Metropolis runs and its Family Series: The Little Mermaid, Jan 27 – Feb 14), then **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**719**~~ **DONE**, ~~**711**~~ **ANSWERED** (2026-12-22) (the share note and Facebook text point to the winter-break guide while parents are looking; the window closes **Sun Jan 3**), **720** (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), then **721**, **692**, **684**, **711** (probes out), **701**, **695**, **697**, **698**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**716**~~, ~~**717**~~, ~~**718**~~ **DONE**, ~~**715**~~ **ANSWERED** (2026-12-21) (the New Year's issue shows two "Noon Year's Eve Party · Palatine" cards with no host named; **before Wed Dec 30**), **717** (the closures line's 3-item cap hides every Palatine closure 708/714 created), **715** (AHML's Issuu probes, once they answer), then **718**, ~~**711**~~ **PROBING** (2026-12-21; `skip_dates` built, market probes out), **684**, **701**, **695**, **697**, **698**, **692**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26324,6 +26325,71 @@ it.
 
      Tests: a town added 3 weeks ago shows in the info box; one added 7
      weeks ago shows only in the footer.
+
+#### Research pass 2026-12-22, evening (two-hundred-and-twentieth pass)
+
+The build loop shipped 720 (#592), then 722 and 723 (#593, merged 22:02).
+After the break, the winter-break pages will say so and go noindex.
+Mulberry Street now takes Jan 16 from its own text. The Little Mermaid now
+reads as a family run. Main is green. The Dec 23 issue was refreshed at
+22:18 (*"23 ideas"*), and its preview (22:39, after the merge, item 673)
+agrees.
+
+That issue goes out tomorrow at 13:00 UTC. Its final refresh, about 12:00,
+comes before the next build-loop run (13:51), so anything below is for the
+Dec 30 issue and January.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The closures line now names everyone, but clumsily (design/UX)** (the Dec 23 and Dec 30 previews; 717's merge-by-venue, one per town) | Dec 23: *"Des Plaines Theatre: closed Thu–Fri · Mount Prospect library: closed Thu–Fri · **Palatine village offices: Christmas Eve (Village Offices Closed) Thu, Christmas Day (Village Offices Closed) Fri** · **Wheeling library: closed Thu, closed Fri** · +3 more"*. Dec 30: *"… Wheeling library: closed Thu, closed Fri · +1 more"*. Three faults. Merged days aren't joined into a range. Raw titles are repeated in parentheses. And Palatine's single slot goes to the **village offices** rather than the library, the venue a family would actually go to. | The line is meant to save a wasted trip, and parents go to libraries and park districts, not village hall. A line that reads like a calendar dump gets skipped. |
+| **The sponsor page's only free offer ends in nine days, unused** (`docs/sponsor/index.html`; `FOUNDING_PROMO_ENDS = date(2026, 12, 31)` and `founding_promos_used: 0` in `config/sponsors.yaml`, item 388) | *"Founding offer: your first Event Promo is free. **5 of 5 spots left, through Dec 31.**"* No local business has been offered it in person: #529's outreach steps are still open, and *"Send these ten this month"* hasn't been sent. From Jan 1 the build hides the offer, leaving the page with only paid tiers. Yet the same page says January is the month to buy: *"New year, new class. January is when families sign up for winter sessions … Fitness studios, tutoring, swim and music lessons."* | The free promo is the one zero-risk step for a first local business, and the business plan's first revenue depends on one business saying yes. It's ending without ever having been tried, just as the page's own January pitch begins. |
+| **Spring sign-ups and youth sports, re-checked** (search: *"spring 2027 baseball softball registration Mount Prospect …"*; *"park district spring 2027 program registration"*; MPPD's TeamSideline pages; Chicago Park District's Spring 2027 page) | MPPD's 2026 girls' softball deadline was **Fri Feb 13, 9 AM**, on TeamSideline. AHPD sends families to AHYAA. No 2027 dates are indexed for the four park districts yet. Chicago Park District's spring session is Jan 4 – Mar 14, with registration that opened Dec 8–14. Items 460 and 597 already read TeamSideline and badge deadlines (*"register by …"*). | Nothing new to build. It's recorded so the next pass doesn't redo it. The Jan 7–Feb 11 issues' *"Sign-ups"* block will carry the 2027 deadlines once MPPD posts them. |
+| **IndexNow, re-checked** (`data/indexnow_log.json`, Dec 19–22) | Every build's ping to `api.indexnow.org` still returns 403 *"UserForbiddedToAccessSite"* and falls back to Yandex (`accepted_by: yandex.com`), as recorded since item 265. | No change. Bing still waits on the owner's verification (#529). |
+
+#### P1 (new)
+
+725. **The closures line reads like a sentence, and gives each town the
+     venue families use (before Wed Dec 30).** In the closures text after
+     717's merge:
+     - **Ranges.** Consecutive days with the same wording join into one
+       range: *"closed Thu, closed Fri"* becomes *"closed Thu–Fri"*.
+     - **No repeated titles.** When a source's titles only restate the
+       closure, such as *"Christmas Eve (Village Offices Closed)"*, the
+       entry reads *"Palatine village offices: closed Thu–Fri"*.
+     - **Families' venue first.** In the one-per-town slot, rank by family
+       use: library, then park district, then theatre or arts centre, then
+       village offices. Lower-ranked entries go into *"+N more"*.
+
+     Tests: Wheeling's fixture gives *"closed Thu–Fri"*. A town with both
+     library and village-office closures shows the library. A rebuilt
+     Dec 30 preview's 🔒 line has no *"closed Thu, closed Fri"* and no
+     parenthesised titles.
+
+#### P2 (new)
+
+726. **The founding offer runs through January, aimed at January's
+     buyers.** Move `FOUNDING_PROMO_ENDS` into `config/sponsors.yaml` as
+     `founding_offer_ends:` (default 2027-01-31), so the owner can end or
+     extend it without touching code. From Jan 1, the offer's line names
+     the month's buyers: *"Founding offer: your first Event Promo is free,
+     for a class, session or open house starting in January or February.
+     5 of 5 left, through Jan 31."* The *"Claim"* mailto is unchanged.
+
+     Owner time: none. The owner can set the date back to Dec 31 in one
+     line if they'd rather end it. Tests: a Jan 2 fixture shows the
+     offer with *"through Jan 31"*, and Feb 1 hides it.
+
+#### P3 (new)
+
+727. **"This week's availability" names the next issue.** On `/sponsor/`,
+     replace the bare *"Open this week"* rows with one line naming the
+     next send and its town slots: *"Next issue: Thu Jan 7. Open in all six
+     towns. Book by Mon Jan 4."* The booking cutoff is item 641's
+     scheduling day. Special editions use their own dates from
+     `delivery_overrides`.
+
+     Test: on Dec 31 the line names Thu Jan 7 and Mon Jan 4. On Dec 24
+     it names Wed Dec 30.
 
 ## Working agreements for autonomous iteration
 
