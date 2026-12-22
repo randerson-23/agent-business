@@ -75,3 +75,14 @@ def test_dated_asks_expire_and_links_read_town_names():
     title, body = oi.build_issue(late, set(), 1, [("Wheeling", "https://withintenmiles.com/wheeling-60090/weekly-summary.txt")])
     assert "(4 left" in title and "- Wheeling: https://" in body
     assert oi.town_names()["palatine-60067"] == "Palatine"
+
+
+def test_step_two_gets_the_winter_break_line_over_the_break():
+    # ROADMAP.md item 719: same step, same minutes.
+    import owner_issue
+    from datetime import date as _date
+    steps = [{"n": 2, "title": "Share", "text": "Send the note.", "minutes": 10}]
+    _, body = owner_issue.build_issue(steps, set(), 3, [], today=_date(2026, 12, 22))
+    assert "winter-break ideas now" in body
+    _, body = owner_issue.build_issue(steps, set(), 3, [], today=_date(2027, 1, 5))
+    assert "winter-break ideas" not in body

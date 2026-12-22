@@ -128,7 +128,12 @@ def town_names() -> dict[str, str]:
     return out
 
 
-def build_issue(steps: list[dict], done: set[int], subscribers: int | None, towns: list[tuple[str, str]]) -> tuple[str, str]:
+def in_winter_break(today) -> bool:
+    """Item 719: Dec 19 - Jan 3, when parents look for winter-break ideas."""
+    return (today.month == 12 and today.day >= 19) or (today.month == 1 and today.day <= 3)
+
+
+def build_issue(steps: list[dict], done: set[int], subscribers: int | None, towns: list[tuple[str, str]], today: date | None = None) -> tuple[str, str]:
     order = sorted(steps, key=lambda s: (0 if s["n"] == 2 and (subscribers or 0) < 20 else 1, s["n"]))
     open_steps = [s for s in order if s["n"] not in done]
     minutes = sum(s["minutes"] for s in open_steps)
@@ -137,6 +142,8 @@ def build_issue(steps: list[dict], done: set[int], subscribers: int | None, town
     if open_steps:
         nxt = open_steps[0]
         lines += [f"## Next: step {nxt['n']}", "", nxt["text"], ""]
+        if nxt["n"] == 2 and in_winter_break(today or date.today()):  # item 719: same step, same minutes
+            lines += ["Best week of the year for this: parents are looking for winter-break ideas now (one local guide gained 440 subscribers this way).", ""]
         if nxt["n"] == 2:
             lines += [f"The note, rewritten each build with this weekend's picks: https://github.com/{REPO_DEFAULT}/blob/main/SHARE_NOTE.md", ""]
         if nxt["n"] == 2 and towns:
