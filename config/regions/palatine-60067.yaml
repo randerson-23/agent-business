@@ -297,6 +297,8 @@ annual_events:
     url: "https://www.palatine.il.us/217/Farmers-Market"
     venue: "Palatine Train Station parking lot"
     tags: ["outdoor", "food"]
+    # Item 711 (2026-12-21): the Village's page names a 2026/2027 winter season and no Jan 2
+    # skip (it skipped Jan 2 in 2020); add `skip_dates:` only if its own text says so.
     recurrence:
       starts: "2026-11-07"
       ends: "2027-04-30"

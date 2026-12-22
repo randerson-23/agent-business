@@ -10034,3 +10034,30 @@ def test_a_recurrence_skip_date_leaves_no_card_and_says_why(monkeypatch):
     assert "2027-01-02" not in days and "2027-01-16" in days
     row = build_digest.exclusion_summary()["rows"][0]
     assert row["label"] == "Skipped by organiser" and row["date_iso"] == "2027-01-02"
+
+
+def test_share_note_points_to_the_winter_break_guide_over_the_break():
+    # ROADMAP.md item 719.
+    evs = [{"title": "Harry Potter Party", "date_iso": "2026-12-23T14:00:00", "tags": ["indoor"], "attendable": True},
+           {"title": "Stitch 'N Sew", "date_iso": "2026-12-23T18:30:00", "tags": ["indoor"], "attendable": True},
+           {"title": "Noon Year's Eve Party", "date_iso": "2026-12-31T10:45:00", "tags": ["kid_friendly"], "attendable": True}]
+    evs.append({"title": "Meet Baby Evie at Peppa Pig World of Play!", "date_iso": "2026-12-22T00:00:00", "tags": ["kid_friendly"], "attendable": True, "run_end": "2027-01-03", "regional": True})
+    picks = build_digest.winter_break_share_picks(evs, date(2026, 12, 22), date(2027, 1, 3))
+    assert len(picks) == 2 and not any("Stitch" in p or "Peppa" in p for p in picks)
+    assert "Harry Potter Party Wed 2 PM" in picks
+    urls = {"Palatine": build_digest.SITE_BASE_URL + "palatine-60067/"}
+    note = build_digest.build_share_note([], ["Palatine"], {"Palatine": ["X"]}, ["Palatine"], urls, {"Palatine": picks})
+    assert "Kids home for winter break?" in note and "palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak" in note
+    assert "Harry Potter Party" in note and "free email too" in note
+    weekly = build_digest.build_share_note([], ["Palatine"], {"Palatine": ["X"]}, ["Palatine"], urls)
+    assert "winter-break" not in weekly and "free weekly email" in weekly
+    assert build_digest.share_note_in_break(date(2026, 12, 22)) and not build_digest.share_note_in_break(date(2027, 1, 5))
+
+
+def test_facebook_text_leads_with_the_break_guide(monkeypatch):
+    # ROADMAP.md item 719.
+    monkeypatch.setitem(build_digest.BREAK_SUMMARY, "on", True)
+    txt = build_digest.build_weekly_summary_txt({"name": "Palatine", "id": "palatine-60067"}, [], [], build_digest.SITE_BASE_URL + "palatine-60067/", "Dec 25–27")
+    assert "Kids home for winter break?" in txt and "palatine-60067/winter-break/?utm_source=facebook" in txt
+    monkeypatch.setitem(build_digest.BREAK_SUMMARY, "on", False)
+    assert "winter-break" not in build_digest.build_weekly_summary_txt({"name": "Palatine", "id": "palatine-60067"}, [], [], build_digest.SITE_BASE_URL + "palatine-60067/", "Jan 8–10")

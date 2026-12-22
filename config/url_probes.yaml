@@ -596,19 +596,6 @@ probes:
   # answers 200 (130 KB) but its page carries no readable newsletter text (no "Noon Year",
   # "Dec 31" or "Hendrickson"): Issuu renders the document in a viewer. january2027 is 404.
   # AHML's Noon Year party stays out; nothing is guessed.
-  # Item 711 (2026-12-21): does the Palatine Winter Farmers' Market run on Sat Jan 2, 2027?
-  # In 2020 it skipped Jan 2 ("except on Jan. 2", Patch). The organiser's page and the Village's.
-  - url: https://palatinesistercities.org/winter-farmers-market
-    item: 711
-    purpose: Palatine Sister Cities winter market - 2026-27 dates, and any Jan 2 skip?
-    patterns:
-      - '(?i)[^<]{0,80}20(?:26|27)[^<]{0,80}'
-      - '(?i)[^<]{0,80}jan(?:uary)?\.? 2\b[^<]{0,80}'
-      - '(?i)[^<]{0,80}except[^<]{0,80}'
-  - url: https://www.palatine.il.us/217/Farmers-Market
-    item: 711
-    purpose: Village of Palatine Farmers' Market page - this winter's dates, any Jan 2 skip?
-    patterns:
-      - '(?i)[^<]{0,80}20(?:26|27)[^<]{0,80}'
-      - '(?i)[^<]{0,80}jan(?:uary)?\.? 2\b[^<]{0,80}'
-      - '(?i)[^<]{0,80}except[^<]{0,80}'
+  # Item 711 answered and removed (probed 2026-12-21): palatinesistercities.org/winter-farmers-market
+  # is 404; the Village's Farmers' Market page heads a "2026/2027 Winter Farmers' Market" section
+  # with no Jan 2 or "except" in its text, so no skip date is set (nothing guessed).

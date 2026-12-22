@@ -2732,8 +2732,40 @@ def _join_titles(titles: list[str]) -> str:
     return titles[0] if len(titles) == 1 else ", ".join(titles[:-1]) + f" and {titles[-1]}"
 
 
+def winter_break_share_picks(events: list[dict], today: date, end: date, limit: int = 2) -> list[str]:
+    """ROADMAP.md item 719: a town's two family picks over the rest of the
+    break, as the email picks them (`is_family_pick`, ranked by
+    `family_relevance`, then date): "Harry Potter Party Wed 2 PM"."""
+    found = []
+    for e in events:
+        try:
+            start = datetime.fromisoformat(e.get("date_iso") or "")
+        except ValueError:
+            continue
+        if start.tzinfo is not None:
+            start = start.astimezone(LOCAL_TZ).replace(tzinfo=None)
+        if not (today <= start.date() <= end) or e.get("attendable") is False or not is_family_pick(e):
+            continue
+        if e.get("run_end") or e.get("regional"):  # item 689: a bureau run or regional item is never the town's pick
+            continue
+        found.append((-family_relevance(e), start, e))
+    found.sort(key=lambda f: (f[0], f[1]))
+    out, seen = [], set()
+    for _, start, e in found:
+        title = _clean_subject_title(display_title(e["title"]))
+        if title.lower() in seen:
+            continue
+        seen.add(title.lower())
+        when = start.strftime("%a") + ("" if start.time() == time(0, 0) else " " + marker_time(start.isoformat()))
+        out.append(f"{title} {when}")
+        if len(out) == limit:
+            break
+    return out
+
+
 def build_share_note(issues: list[dict], towns: list[str], picks: dict[str, list[str]] | None = None,
-                     email_towns: list[str] | None = None, town_urls: dict[str, str] | None = None) -> str:
+                     email_towns: list[str] | None = None, town_urls: dict[str, str] | None = None,
+                     winter_picks: dict[str, list[str]] | None = None) -> str:
     """ROADMAP.md items 433/435/616: a short personal note the owner can paste
     into a text or email to someone they know, rewritten every build with that
     town's top picks this weekend. It links /this-weekend/ (or, for a town the
@@ -2754,7 +2786,12 @@ def build_share_note(issues: list[dict], towns: list[str], picks: dict[str, list
         near = f"{town} and nearby" if rest else town
         titles = [t for t in (picks or {}).get(town, []) if t][:3]
         this_weekend = f"This weekend: {_join_titles(titles)}. " if titles else ""
-        if town in email_towns:
+        if winter_picks is not None and town in winter_picks:  # item 719: over the break, the break guide
+            guide = ((town_urls or {}).get(town) or SITE_BASE_URL) + "winter-break/?utm_source=friend&utm_campaign=winterbreak"
+            named = f": {_join_titles(winter_picks[town])}" if winter_picks[town] else ""
+            text = (f"Kids home for winter break? I've been putting together a free guide to the next two weeks in {town}{named}. "
+                    f"Here it is: {guide}" + (" There's a free email too." if town in email_towns else ""))
+        elif town in email_towns:
             text = (f"I've been building a free weekly email of what's on this weekend in {near}. "
                     f"Library, park district and village stuff, one email on Thursdays. {this_weekend}Here's the rest: {link} "
                     "If it's useful, you can sign up near the top.")
@@ -7885,6 +7922,9 @@ def format_date_range(start: date, end: date) -> str:
     return f"{start.strftime('%b %-d')}–{end.strftime('%b %-d')}"
 
 
+BREAK_SUMMARY: dict = {"on": False}  # item 719: set each build, Dec 19 - Jan 3 while the break pages are live
+
+
 def build_weekly_summary_txt(
     region: dict, weekend_events: list[dict], evergreen: list[dict], region_url: str, weekend_date_range: str, nearby: list[dict] | None = None,
     hub_entries: list[dict] | None = None,
@@ -7912,6 +7952,9 @@ def build_weekly_summary_txt(
     """
     subject_line = f"SUBJECT: {build_email_subject_line(region, weekend_events)}\n\n"
     post_lines = [f"What's happening in {region['name']} this weekend ({weekend_date_range}):", ""]
+    if BREAK_SUMMARY.get("on"):  # item 719: over the break, the break guide leads and is the link
+        post_lines = [f"Kids home for winter break? A free guide to the next two weeks in {region['name']} is in the first comment.", ""] + post_lines
+        region_url = region_url.rstrip("/") + "/winter-break/?utm_source=facebook&utm_campaign=winterbreak"
     for event in hub_entries or []:  # item 584: the town's own hub entries lead
         prefix = f"{event['date']} — " if event.get("date") else ""
         post_lines.append(f"- {prefix}{event['title']}")
@@ -10285,6 +10328,11 @@ def winter_break_season(now: datetime) -> bool:
     return today.month in (11, 12) or (today.month == 1 and today.day <= 4)
 
 
+def share_note_in_break(today: date) -> bool:
+    """Item 719: Dec 19 - Jan 3, when parents look for winter-break ideas."""
+    return (today.month == 12 and today.day >= 19) or (today.month == 1 and today.day <= 3)
+
+
 def winter_break_window(now: datetime) -> tuple[date, date]:
     """Dec 21 through Jan 3 of the season now open (the year before in
     January), so the same dates are used from November through Jan 4."""
@@ -11712,6 +11760,7 @@ def main() -> None:
         logger.info("AS_OF=%s: building as of %s for a preview; nothing is submitted.", as_of, now.isoformat())
     ANSWERED_SOURCES.clear()  # item 530: this build's answers only
     LATEST_ISSUE["url"] = latest_issue_url(load_issues())  # item 626
+    BREAK_SUMMARY["on"] = bool(winter_break_season(now)) and share_note_in_break(now.astimezone(LOCAL_TZ).date())  # item 719
     DATE_CHECKS.clear()  # item 598: event pages read at most once a day
     try:
         DATE_CHECKS.update(json.loads(DATE_CHECKS_PATH.read_text(encoding="utf-8")) if DATE_CHECKS_PATH.exists() else {})
@@ -12682,8 +12731,14 @@ def main() -> None:
     share_picks = {sec["region_name"]: [display_title(p["title"]) for p in hub_town_picks(sec.get("weekend_events") or [], 3)] for sec in combined_email_sections}  # item 616
     for r in region_summaries:  # towns outside the email (Elk Grove Village) pick from their own weekend
         share_picks.setdefault(r["name"], [display_title(p["title"]) for p in r.get("weekend_picks") or []])
+    winter_share = None
+    _today = now.astimezone(LOCAL_TZ).date()
+    if share_note_in_break(_today):  # item 719: Dec 19 - Jan 3, towns with a live winter-break page
+        _end = winter_break_window(now)[1]
+        _events = {sec["region_name"]: sec.get("upcoming_events") or [] for sec in combined_email_sections}
+        winter_share = {r["name"]: winter_break_share_picks(_events.get(r["name"]) or [], _today, _end) for r in region_summaries if r.get("winter_break")}
     SHARE_NOTE_PATH.write_text(build_share_note(issues, [r["name"] for r in region_summaries], share_picks, email_town_names,
-                                                {r["name"]: SITE_BASE_URL + r["path"] for r in region_summaries}), encoding="utf-8")  # items 433, 616
+                                                {r["name"]: SITE_BASE_URL + r["path"] for r in region_summaries}, winter_share), encoding="utf-8")  # items 433, 616, 719
     for i, issue in enumerate(issues):
         issue_dir = OUTPUT_DIR / "issues" / issue["date"]
         issue_dir.mkdir(parents=True, exist_ok=True)
