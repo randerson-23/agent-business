@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **731 first** (the January outreach shortlist leads with six bars pitching past events; family and January buyers first, upcoming events only; **before Mon Jan 4**), **732** (birthday-party venues as a prospect category), then **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**728**~~, ~~**729**~~, ~~**730**~~ **DONE** (2026-12-23) ("Free" fires on "Crawlers are free": a paid Noon Year's party is labelled Free; **before Wed Dec 30**), **729** ("Curbside Pickup" ×15 and drop-in service hours listed as events; **before Dec 30**), then **730**, ~~**727**~~, ~~**721**~~ **DONE** (2026-12-23), **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**725**~~, ~~**726**~~ **DONE** (2026-12-23) (closures line: ranges, no restated titles, the library before village offices; **before Wed Dec 30**), **726** (the unused free founding offer runs through January for January's buyers; **before Thu Dec 31**), then **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**720**~~ **DONE** (2026-12-22) (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), ~~**722**~~, ~~**723**~~ **DONE** (2026-12-22) (Mulberry Street, Jan 16, held out by a copied stored date; before the Jan 14 issue), **723** (Metropolis runs and its Family Series: The Little Mermaid, Jan 27 – Feb 14), then **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26455,6 +26456,60 @@ leads its strip.
      Test: an untimed, undescribed *"Crafty Kids"* loses its slot to a
      timed, described event. A week with only undescribed events still
      fills the picks.
+
+#### Research pass 2026-12-23, evening (two-hundred-and-twenty-second pass)
+
+The build loop shipped 728, 729 and 730 (#595), then 727 and 721 (#596,
+merged 22:02). The winter-break issue went out today. The Dec 30 preview
+(22:23, after the merge, item 673) has *"14 ideas"*. Salt Creek's party no
+longer reads *"Free"*, and *"Curbside Pickup"* is gone.
+
+The issue pipeline is in good shape, so this pass turns to the business
+plan's revenue: the outreach list the owner would send from in January.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The January shortlist leads with six bars, pitching past events** (`OUTREACH_PROSPECTS.md`, rewritten 22:13; `build_shortlist` in `scripts/osm_prospects.py`) | *"Send these ten this month"* lists **Drink** (Latin Wednesdays), **Local Bar and Grille** (karaoke), **Arlington Ale House** (open mic), **At Work Sports Bar** (karaoke), **IMPROV Chicago** and **Bella Napoli** (live bands) as #1–6. The four January studios (Anytime Fitness, Russian School of Mathematics, Club Pilates, Crunch) come only at #7–10. `build_shortlist` adds every warm host first, sorted by event count, with no family test. Each pitch also cites `host["events"][-1]`, so Drink's draft reads *"Your Latin Wednesdays on Wed Dec 23 could lead Palatine's section"*, about an event that will have passed before the owner sends it. It also says *"This week we list 2 things to do in Palatine"*. | The email goes to families, and its picks are family-filtered (707, 730). A bar's karaoke night is the kind of listing the email leaves out, so a pitch promising *"first … in Thursday morning's email"* may not come true. The top of the list is where the owner's limited time goes (item 400: about 60 minutes in total), and *"we list 2 things"* undersells the product in the opening line. |
+| **What family newsletters actually sell** (Macaroni KID editions' advertising pages: Gig Harbor's *"2026 marketing packages"*, Southern Dutchess's *"After-School Activities Guide"*, Madison's packages; Mommy Poppins' business listings) | Macaroni KID's advertisers: *"camps, classes, dining, childcare, entertainment, health services, shopping"*. Its guides are organised by **Summer Camps, Education & Schools, Birthday Parties, Health & Wellness**. An after-school guide lists *"art, dance, music, martial arts, sports, tutoring, STEM, swim, and theater classes"*. A newsletter feature starts at **$99**, and a 2026 offer ran **through Jan 15**, so January is their selling season too. Mommy Poppins sells to *"camps, classes, schools"*. | Those are Within Ten's buyers too, at $20–$175, under its price. The prospect script already has `JANUARY_ORDER` (fitness, swim, martial arts, gymnastics, climbing, dance, music, language, tutoring), but ranks it after any warm bar. **Birthday-party venues** (trampoline parks, indoor play, party rooms), a year-round Macaroni KID category, aren't in the script at all. |
+| **The Dec 30 issue after 728–730 (design/UX)** (`docs/previews/2026-12-30/combined-email-preview.html`) | The picks and the Palatine list now hold only real, described events. The issue is down to 14 ideas, from 16, because service hours and a mislabelled tag were removed rather than events lost. | No item. It's recorded so the shrink isn't mistaken for a regression (684). |
+
+#### P1 (new)
+
+731. **The January shortlist leads with family buyers, and each pitch
+     cites an upcoming event (before Mon Jan 4).** In `build_shortlist`:
+     - **Family test first.** A warm host enters the first eight slots
+       only if at least one of its events passes `is_family_pick` (or has
+       a kid tag). Adult-only hosts (bars, comedy clubs, karaoke) take at
+       most two slots, after the family and January rows.
+     - **January first, Dec–Jan.** From Dec 1 to Jan 31, `JANUARY_ORDER`
+       studios with a contact rank ahead of non-family warm hosts.
+     - **Upcoming events only.** The pitch cites the host's next event at
+       least seven days after the build. A host with none gets the
+       product pitch without an event line.
+     - **No small counts.** Drop *"This week we list N things to do in
+       <town>"* when N is under 10. Say *"the free weekly guide families
+       in <town> use"* instead.
+
+     Tests: a fixture with three bars and two swim schools puts the swim
+     schools first. A host whose only event is two days away gets no
+     event line. Counts under 10 don't appear.
+
+#### P2 (new)
+
+732. **Birthday-party venues are a prospect category.** In
+     `osm_prospects.py`:
+     - Add `leisure=trampoline_park`, `leisure=indoor_play`,
+       `amenity=events_venue` with *"party"* in the name, and
+       `shop=party`, as category `birthday_party`, with the label
+       *"Birthday parties"*.
+     - Its pitch is the Weekly Spot: *"Families plan birthdays a month
+       out. A month of Weekly Spots puts <name> in front of them."*
+     - It's year-round, so no January gate. It can take one shortlist
+       slot when no January studio fills that town's pair.
+
+     Owner time: same as any prospect. Tests: an OSM fixture
+     trampoline park in Wheeling appears under *"Birthday parties"* with
+     the Weekly Spot pitch.
 
 ## Working agreements for autonomous iteration
 
