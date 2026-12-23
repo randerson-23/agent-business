@@ -320,6 +320,7 @@
 
   <section class="block">
     <h2>This week's availability</h2>
+    {% if next_issue %}<p style="margin:0 0 10px;"><strong>{{ next_issue }}</strong></p>{% endif %}
     <div class="availability-list">
       {% for a in availability %}
       <div class="availability-row">
@@ -327,7 +328,7 @@
         {% if a.booked %}
         <span class="status booked">Sponsored by {{ a.sponsor_title }}</span>
         {% else %}
-        <span class="status open">Open this week</span>
+        <span class="status open">Open</span>
         {% endif %}
       </div>
       {% endfor %}

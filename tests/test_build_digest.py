@@ -126,7 +126,7 @@ def test_render_sponsor_page_shows_tiers_and_availability():
     html = build_digest.render_sponsor_page(availability, datetime.now(timezone.utc))
     assert "Annual Partner" in html
     assert "Neighborhood Authority" in html
-    assert "Open this week" in html
+    assert "Next issue:" in html and ">Open<" in html  # item 727
     assert "Sponsored by Acme Dentistry" in html
     assert "issues/new" in html
 
@@ -10167,3 +10167,25 @@ def test_a_dont_miss_pick_has_a_time_or_a_description():
     assert [p["title"] for p in picks] == ["Family Gingerbread Build"]
     only = build_digest.pick_email_top_picks([{"region_name": "A", "attendable_events": [thin]}], min_towns=1, limit=1)
     assert [p["title"] for p in only] == ["Crafty Kids"]
+
+
+def test_sponsor_page_names_the_next_issue_and_its_booking_day(monkeypatch):
+    # ROADMAP.md item 727.
+    overrides = {date(2026, 12, 24): datetime(2026, 12, 23, 7, 0), date(2026, 12, 31): datetime(2026, 12, 30, 7, 0)}
+    towns = [{"region_name": n, "booked": False} for n in ("A", "B", "C", "D", "E", "F")]
+    line = build_digest.next_issue_line(towns, datetime(2026, 12, 31, 18, tzinfo=timezone.utc), overrides)
+    assert line == "Next issue: Thu Jan 7. Open in all six towns. Book by Mon Jan 4."
+    assert build_digest.next_issue_line(towns, datetime(2026, 12, 24, 18, tzinfo=timezone.utc), overrides).startswith("Next issue: Wed Dec 30.")
+    assert "Book by Mon Dec 28" in build_digest.next_issue_line(towns, datetime(2026, 12, 24, 18, tzinfo=timezone.utc), overrides)
+    booked = [dict(towns[0], booked=True)] + towns[1:3]
+    assert "Open in B and C." in build_digest.next_issue_line(booked, datetime(2026, 12, 31, 18, tzinfo=timezone.utc), overrides)
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: overrides)
+    assert "Next issue: Thu Jan 7" in build_digest.render_sponsor_page(towns, datetime(2026, 12, 31, 18, tzinfo=timezone.utc))
+
+
+def test_share_note_picks_are_the_emails_picks():
+    # ROADMAP.md item 721: Elk Grove led with a half-marathon's full title.
+    race = {"title": "Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland)", "date_iso": "2027-01-09T08:00:00", "tags": ["outdoor"], "attendable": True}
+    lib = {"title": "Family Storytime", "date_iso": "2027-01-09T10:00:00", "tags": ["kid_friendly", "indoor"], "attendable": True}
+    picks = build_digest.weekly_share_picks([race, lib], 2)
+    assert picks[0] == "Family Storytime" and picks[1] == "Warrior Rush"
