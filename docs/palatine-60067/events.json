@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-23T14:01:27+00:00",
-  "numberOfItems": 25,
+  "dateModified": "2026-12-23T14:03:59+00:00",
+  "numberOfItems": 18,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -157,64 +157,6 @@
       "position": 6,
       "item": {
         "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2026-12-26T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-26",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-206946",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "Referral Services Drop-In Hours-Rand Rd",
-        "startDate": "2026-12-28T11:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-referral-services-drop-in-hours-rand-rd-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/referral-services-drop-hours-rand-rd-222443",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "item": {
-        "@type": "Event",
         "name": "Let's Play S'more Bingo!",
         "startDate": "2026-12-28T13:00:00-06:00",
         "url": "https://withintenmiles.com/palatine-60067/#ev-let-s-play-s-more-bingo-2026-12-28",
@@ -241,7 +183,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -270,94 +212,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2026-12-29T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-29",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-206947",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 11,
-      "item": {
-        "@type": "Event",
-        "name": "Referral Services Drop-In Hours-North Hoffman",
-        "startDate": "2026-12-30T13:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-referral-services-drop-in-hours-north-hoffman-2026-12-30",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/referral-services-drop-hours-154629",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 12,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2026-12-31T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-206948",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 13,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -382,13 +237,12 @@
           "url": "https://www.saltcreekpd.com"
         },
         "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Ring in the New Year early at our Noon Year’s celebration located at the Sports Center. Come dressed in your favorite pajamas! There will be a bounce house,…",
-        "isAccessibleForFree": true
+        "description": "Ring in the New Year early at our Noon Year’s celebration located at the Sports Center. Come dressed in your favorite pajamas! There will be a bounce house,…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -417,7 +271,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -446,7 +300,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -475,7 +329,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -504,7 +358,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -534,36 +388,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2027-01-02T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2027-01-02",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-247816",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 20,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -592,7 +417,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -621,36 +446,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2027-01-05T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2027-01-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-247817",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 23,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -679,7 +475,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Interview Clinic",
@@ -708,7 +504,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "ESL Conversation Club-Virtual",

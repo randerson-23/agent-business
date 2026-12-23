@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events across every region — Within Ten",
-  "dateModified": "2026-12-23T14:01:27+00:00",
-  "numberOfItems": 135,
+  "dateModified": "2026-12-23T14:03:59+00:00",
+  "numberOfItems": 128,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -40,6 +40,36 @@
       "position": 2,
       "item": {
         "@type": "Event",
+        "name": "Bitter & Sweet Mid-Week Indoor Market",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-bitter-sweet-mid-week-indoor-market-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/bitter-%26-sweet-mid-week-indoor-market/27586/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Bitter & Sweet Cocktails Boutique (Arlington Heights) · ≈ 0 mi from Arlington Heights. Indoor Market Mid-Week Market: 11/25: FlaRa Bakery, Hugs 'N Quiches,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
         "name": "Meet Baby Evie at Peppa Pig World of Play!",
         "startDate": "2026-12-23",
         "url": "https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-23",
@@ -67,7 +97,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "Paul Marinaro Holiday Show",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-paul-marinaro-holiday-show-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/paul-marinaro-holiday-show/27732/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Hey Nonny (Arlington Heights) · ≈ 0 mi from Arlington Heights. Vocalist Paul Marinaro, dubbed as having “one of the most beautiful vocal instruments in the…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Skate on Eastman Ice Rink",
@@ -97,7 +157,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "The Christmas Schooner",
@@ -127,7 +187,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -159,7 +219,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 8,
+      "item": {
+        "@type": "Event",
+        "name": "Carousel Rides at the Pavilion",
+        "startDate": "2026-12-23",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-23",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Carousel Rides at the Pavilion",
@@ -219,7 +309,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Hitmix Bingo at Local Bar and Grille",
@@ -249,7 +339,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Trivia Night at At Work Sports Bar",
@@ -279,7 +369,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Live Music at Cefalù",
@@ -309,7 +399,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -339,7 +429,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -369,7 +459,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Gift-Wrapping Station",
@@ -399,7 +489,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Latin Wednesdays at Drink",
@@ -429,7 +519,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Build Your Own Holiday Cookie Box",
@@ -461,7 +551,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Harry Potter Party",
@@ -490,7 +580,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Stitch ‘N Sew",
@@ -515,68 +605,6 @@
           "url": "https://www.palatinelibrary.org"
         },
         "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 18,
-      "item": {
-        "@type": "Event",
-        "name": "Bar Bingo at Moretti's",
-        "startDate": "2026-12-24",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-24",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Moretti's Ristorante & Pizzeria (Schaumburg) · ≈ 3 mi from Arlington Heights. Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot…",
-        "isAccessibleForFree": true
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 19,
-      "item": {
-        "@type": "Event",
-        "name": "Trivia Night at Peggy Kinnane's",
-        "startDate": "2026-12-24",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-trivia-night-at-peggy-kinnane-s-2026-12-24",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Peggy Kinnane's Irish Restaurant & Pub (Arlington Heights) · ≈ 0 mi from Arlington Heights. Every Thursday. General knowledge trivia. Free to play.…",
-        "isAccessibleForFree": true
       }
     },
     {
@@ -855,35 +883,6 @@
       "position": 29,
       "item": {
         "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2026-12-26T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-26",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-206946",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 30,
-      "item": {
-        "@type": "Event",
         "name": "What’s On The Menu?",
         "startDate": "2026-12-26T15:00:00-06:00",
         "url": "https://withintenmiles.com/wheeling-60090/#ev-what-s-on-the-menu-2026-12-26",
@@ -911,7 +910,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Night Moves: The Ultimate Bob Seger Tribute // Small Town: John Mellencamp Experience",
@@ -942,7 +941,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with DONNY DeMARCO & TUNE TOWN",
@@ -973,7 +972,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1005,7 +1004,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1035,7 +1034,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1065,7 +1064,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland)",
@@ -1095,7 +1094,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Winter Nature Day",
@@ -1125,7 +1124,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Tech en el Forum (Spanish)",
@@ -1157,7 +1156,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "The Second City's Nut-Cracking Holiday Revue",
@@ -1188,7 +1187,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1220,7 +1219,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1250,7 +1249,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1280,7 +1279,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1310,7 +1309,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Little Miss Ann",
@@ -1340,36 +1339,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
-      "item": {
-        "@type": "Event",
-        "name": "Referral Services Drop-In Hours-Rand Rd",
-        "startDate": "2026-12-28T11:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-referral-services-drop-in-hours-rand-rd-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/referral-services-drop-hours-rand-rd-222443",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 46,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Let's Play S'more Bingo!",
@@ -1398,7 +1368,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Magician Trent James",
@@ -1428,7 +1398,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -1457,7 +1427,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Craftapalooza",
@@ -1488,7 +1458,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Happy Spinsters",
@@ -1520,7 +1490,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1552,7 +1522,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -1584,7 +1554,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Horror Book Club",
@@ -1616,7 +1586,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1648,7 +1618,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1678,7 +1648,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1708,7 +1678,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1738,36 +1708,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2026-12-29T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-29",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-206947",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 59,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "Dance Party!",
@@ -2199,35 +2140,6 @@
       "position": 73,
       "item": {
         "@type": "Event",
-        "name": "Referral Services Drop-In Hours-North Hoffman",
-        "startDate": "2026-12-30T13:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-referral-services-drop-in-hours-north-hoffman-2026-12-30",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/referral-services-drop-hours-154629",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 74,
-      "item": {
-        "@type": "Event",
         "name": "6-7 Escape Room",
         "startDate": "2026-12-30T13:30:00-06:00",
         "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-6-7-escape-room-2026-12-30",
@@ -2255,7 +2167,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 71,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2285,7 +2197,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 72,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2315,36 +2227,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2026-12-31T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-206948",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 78,
+      "position": 73,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -2369,13 +2252,12 @@
           "url": "https://www.saltcreekpd.com"
         },
         "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Ring in the New Year early at our Noon Year’s celebration located at the Sports Center. Come dressed in your favorite pajamas! There will be a bounce house,…",
-        "isAccessibleForFree": true
+        "description": "Ring in the New Year early at our Noon Year’s celebration located at the Sports Center. Come dressed in your favorite pajamas! There will be a bounce house,…"
       }
     },
     {
       "@type": "ListItem",
-      "position": 79,
+      "position": 74,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -2404,7 +2286,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 80,
+      "position": 75,
       "item": {
         "@type": "Event",
         "name": "2027 New Year's Day Virtual 5K - Des Plaines",
@@ -2433,7 +2315,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 81,
+      "position": 76,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2465,7 +2347,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 82,
+      "position": 77,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2495,7 +2377,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 83,
+      "position": 78,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -2524,7 +2406,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 84,
+      "position": 79,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -2553,7 +2435,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 85,
+      "position": 80,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -2582,7 +2464,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 86,
+      "position": 81,
       "item": {
         "@type": "Event",
         "name": "Personal Hygiene Items Donation Drive",
@@ -2613,7 +2495,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 87,
+      "position": 82,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -2643,7 +2525,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 88,
+      "position": 83,
       "item": {
         "@type": "Event",
         "name": "Adult Subscription Bag",
@@ -2674,7 +2556,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 89,
+      "position": 84,
       "item": {
         "@type": "Event",
         "name": "Polyglot Toastmasters (German Speaking Club)",
@@ -2706,7 +2588,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 90,
+      "position": 85,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -2736,7 +2618,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 91,
+      "position": 86,
       "item": {
         "@type": "Event",
         "name": "Sketchbook Saturdays",
@@ -2766,7 +2648,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 92,
+      "position": 87,
       "item": {
         "@type": "Event",
         "name": "Life Drawing at the Library 2026",
@@ -2798,7 +2680,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 93,
+      "position": 88,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -2828,36 +2710,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 94,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2027-01-02T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2027-01-02",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-247816",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 95,
+      "position": 89,
       "item": {
         "@type": "Event",
         "name": "The Chain - Tribute to Fleetwood Mac",
@@ -2888,7 +2741,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 96,
+      "position": 90,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass: Live Jazz with the Bourbon 'N Brass Brian Patti Prohibition Dance Band - 20S & 30S Dance Hits",
@@ -2919,7 +2772,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 97,
+      "position": 91,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2951,7 +2804,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 98,
+      "position": 92,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2981,7 +2834,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 99,
+      "position": 93,
       "item": {
         "@type": "Event",
         "name": "Storybook Cinema",
@@ -3011,7 +2864,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 100,
+      "position": 94,
       "item": {
         "@type": "Event",
         "name": "Bounce into the New Year",
@@ -3041,7 +2894,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 101,
+      "position": 95,
       "item": {
         "@type": "Event",
         "name": "Crochet Corner",
@@ -3071,7 +2924,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 102,
+      "position": 96,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -3103,7 +2956,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 103,
+      "position": 97,
       "item": {
         "@type": "Event",
         "name": "Teen Take & Make",
@@ -3135,7 +2988,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 104,
+      "position": 98,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3165,7 +3018,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 105,
+      "position": 99,
       "item": {
         "@type": "Event",
         "name": "Crafts-to-Go Kits",
@@ -3196,7 +3049,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 106,
+      "position": 100,
       "item": {
         "@type": "Event",
         "name": "High School Volunteer Kits",
@@ -3227,7 +3080,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 107,
+      "position": 101,
       "item": {
         "@type": "Event",
         "name": "Family Fun: Curious About Animals",
@@ -3258,7 +3111,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 108,
+      "position": 102,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -3287,7 +3140,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 109,
+      "position": 103,
       "item": {
         "@type": "Event",
         "name": "Smarty Pants Balloon School",
@@ -3317,7 +3170,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 110,
+      "position": 104,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -3348,7 +3201,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 111,
+      "position": 105,
       "item": {
         "@type": "Event",
         "name": "Drop-In Tech Help",
@@ -3379,7 +3232,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 112,
+      "position": 106,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance / Assistencia de Tech",
@@ -3410,7 +3263,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 113,
+      "position": 107,
       "item": {
         "@type": "Event",
         "name": "Bookworms Book Club | Grades 4-5",
@@ -3441,7 +3294,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 114,
+      "position": 108,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -3473,7 +3326,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 115,
+      "position": 109,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -3505,7 +3358,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 116,
+      "position": 110,
       "item": {
         "@type": "Event",
         "name": "Village Board Regular Meeting",
@@ -3535,7 +3388,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 117,
+      "position": 111,
       "item": {
         "@type": "Event",
         "name": "Night Off? Game On!",
@@ -3566,7 +3419,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 118,
+      "position": 112,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3596,7 +3449,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 119,
+      "position": 113,
       "item": {
         "@type": "Event",
         "name": "Makerspace Orientations: On-Zoom 2026-2027",
@@ -3628,7 +3481,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 120,
+      "position": 114,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -3657,36 +3510,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 121,
-      "item": {
-        "@type": "Event",
-        "name": "Curbside Pickup",
-        "startDate": "2027-01-05T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-curbside-pickup-2027-01-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/curbside-pickup-247817",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 122,
+      "position": 115,
       "item": {
         "@type": "Event",
         "name": "Small Serendipity",
@@ -3716,7 +3540,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 123,
+      "position": 116,
       "item": {
         "@type": "Event",
         "name": "Mini Matinee",
@@ -3747,7 +3571,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 124,
+      "position": 117,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -3777,7 +3601,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 125,
+      "position": 118,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -3807,7 +3631,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 126,
+      "position": 119,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -3836,7 +3660,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 127,
+      "position": 120,
       "item": {
         "@type": "Event",
         "name": "Play and Learn",
@@ -3867,7 +3691,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 128,
+      "position": 121,
       "item": {
         "@type": "Event",
         "name": "Job Fair",
@@ -3897,7 +3721,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 129,
+      "position": 122,
       "item": {
         "@type": "Event",
         "name": "Adult Board Game Night",
@@ -3929,7 +3753,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 130,
+      "position": 123,
       "item": {
         "@type": "Event",
         "name": "Interview Clinic",
@@ -3958,7 +3782,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 131,
+      "position": 124,
       "item": {
         "@type": "Event",
         "name": "Google: Drive y Gmail Principiantes (Spanish)",
@@ -3990,7 +3814,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 132,
+      "position": 125,
       "item": {
         "@type": "Event",
         "name": "ESL Conversation Club-Virtual",
@@ -4019,7 +3843,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 133,
+      "position": 126,
       "item": {
         "@type": "Event",
         "name": "Writers Workshop",
@@ -4050,7 +3874,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 134,
+      "position": 127,
       "item": {
         "@type": "Event",
         "name": "Elk Grove Village Board of Trustees Meeting",
@@ -4080,7 +3904,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 135,
+      "position": 128,
       "item": {
         "@type": "Event",
         "name": "Sourdough Starters for Beginners",

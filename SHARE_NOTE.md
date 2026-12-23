@@ -31,7 +31,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Palatine
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Noon Year's Eve Party Thu 10:45 AM and Crafty Kids Sat. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Crafty Kids Sat and Branching Out: Calling All Crafty Teens! Mon 3 PM. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Wheeling

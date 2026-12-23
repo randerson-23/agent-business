@@ -2587,7 +2587,7 @@
   },
   {
    "count": 12,
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -2608,13 +2608,6 @@
   }
  ],
  "palatine-60067:Palatine Public Library District \u2014 Events": [
-  {
-   "count": 141,
-   "date": "2026-12-20",
-   "horizon_days": 37,
-   "route": "html_events",
-   "type": "html_events"
-  },
   {
    "count": 141,
    "date": "2026-12-21",
@@ -2668,6 +2661,13 @@
    "count": 140,
    "date": "2026-12-22",
    "horizon_days": 37,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 140,
+   "date": "2026-12-23",
+   "horizon_days": 36,
    "route": "html_events",
    "type": "html_events"
   },
