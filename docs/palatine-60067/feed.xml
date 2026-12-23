@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 39 of 45 configured sources. 1 source is shown from its last update, up to 40 hours ago.</description>
-  <lastBuildDate>Wed, 23 Dec 2026 14:03:59 +0000</lastBuildDate>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 35 of 45 configured sources. 5 sources are shown from their last update, up to 48 hours ago.</description>
+  <lastBuildDate>Wed, 23 Dec 2026 22:03:44 +0000</lastBuildDate>
   <item>
     <title>Palatine: Latin Wednesdays at Drink</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-latin-wednesdays-at-drink-2026-12-23</link>
@@ -302,12 +302,20 @@
     <source url="https://www.palatinelibrary.org/event/tech-assistance-drop-239051">Palatine Public Library District — Events</source>
   </item>
   <item>
-    <title>Palatine: 2 miles at 2</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-2-miles-at-2-2027-01-13</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-2-miles-at-2-2027-01-13</guid>
-    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Join us for a hike. Ages 18 &amp; up. Also Wed Jan 27, Wed Feb 10. Official listing: https://fpdcc.com/event/2-miles-at-2-2/</description>
-    <pubDate>Wed, 13 Jan 2027 14:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/2-miles-at-2-2/">Forest Preserves of Cook County — north</source>
+    <title>Palatine: Middle School Makers: S'mores Magnet</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-middle-school-makers-s-mores-magnet-2027-01-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-middle-school-makers-s-mores-magnet-2027-01-12</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/middle-school-makers-237875</description>
+    <pubDate>Tue, 12 Jan 2027 15:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/middle-school-makers-237875">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Toddler Storytime</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-13</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-13</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/toddler-storytime-241020</description>
+    <pubDate>Wed, 13 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/toddler-storytime-241020">Palatine Public Library District — Events</source>
   </item>
   <item>
     <title>Palatine: ESL Read Together</title>

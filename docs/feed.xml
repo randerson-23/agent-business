@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 45 of 52 configured sources. 1 source is shown from its last update, up to 40 hours ago.</description>
-  <lastBuildDate>Wed, 23 Dec 2026 14:03:59 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 41 of 52 configured sources. 5 sources are shown from their last update, up to 48 hours ago.</description>
+  <lastBuildDate>Wed, 23 Dec 2026 22:03:44 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: A Christmas Offering at Opera In Focus</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-a-christmas-offering-at-opera-in-focus-2026-12-23</link>
@@ -128,6 +128,14 @@
  Calling all Santas Helpers! Need a secret spot to wrap a special gift? Visit our Wrapping Station in Adult… Official listing: https://egvpl.libnet.info/event/17731413</description>
     <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17731413">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Holiday Decoration Contest Winners</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-holiday-decoration-contest-winners-2026-12-23</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-holiday-decoration-contest-winners-2026-12-23</guid>
+    <description>The votes have been counted! The Mount Prospect Special Events Commission has announced the winners of the 2026 Holiday Decorating Contest! Official listing: https://www.mountprospect.org/articles/Holiday-Decoration-Contest-Winners-238.php</description>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.mountprospect.org/articles/Holiday-Decoration-Contest-Winners-238.php">Village of Mount Prospect — News</source>
   </item>
   <item>
     <title>Palatine: Latin Wednesdays at Drink</title>
@@ -420,15 +428,6 @@ Alex 630-673-3987 Official listing: https://desplaines.libnet.info/event/1719061
  Want some career, college, or scholarship advice? Need some book recommendations? Maybe sit back, relax, and play… Official listing: https://desplaines.libnet.info/event/15509806</description>
     <pubDate>Mon, 28 Dec 2026 17:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/15509806">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Des Plaines Shambhala Meditation Group</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2026-12-28</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2026-12-28</guid>
-    <description>Monday, December 28 2026 6:30pm - 8:30pm 
- For more information, please call 773-743-8147 Official listing: https://desplaines.libnet.info/event/17253019</description>
-    <pubDate>Mon, 28 Dec 2026 18:30:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17253019">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>

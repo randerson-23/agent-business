@@ -25,7 +25,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Mount Prospect
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Mount Prospect. Here it is: https://withintenmiles.com/mount-prospect-60056/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Mount Prospect: Holiday Decoration Contest Winners Wed. Here it is: https://withintenmiles.com/mount-prospect-60056/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Palatine
