@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **731 first** (the January outreach shortlist leads with six bars pitching past events; family and January buyers first, upcoming events only; **before Mon Jan 4**), **732** (birthday-party venues as a prospect category), then **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. **731 first** (the January outreach shortlist leads with six bars pitching past events; family and January buyers first, upcoming events only; **before Mon Jan 4**), **732** (birthday-party venues as a prospect category), **733**, then **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**728**~~, ~~**729**~~, ~~**730**~~ **DONE** (2026-12-23) ("Free" fires on "Crawlers are free": a paid Noon Year's party is labelled Free; **before Wed Dec 30**), **729** ("Curbside Pickup" ×15 and drop-in service hours listed as events; **before Dec 30**), then **730**, ~~**727**~~, ~~**721**~~ **DONE** (2026-12-23), **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**725**~~, ~~**726**~~ **DONE** (2026-12-23) (closures line: ranges, no restated titles, the library before village offices; **before Wed Dec 30**), **726** (the unused free founding offer runs through January for January's buyers; **before Thu Dec 31**), then **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**720**~~ **DONE** (2026-12-22) (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), ~~**722**~~, ~~**723**~~ **DONE** (2026-12-22) (Mulberry Street, Jan 16, held out by a copied stored date; before the Jan 14 issue), **723** (Metropolis runs and its Family Series: The Little Mermaid, Jan 27 – Feb 14), then **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26510,6 +26510,20 @@ plan's revenue: the outreach list the owner would send from in January.
      Owner time: same as any prospect. Tests: an OSM fixture
      trampoline park in Wheeling appears under *"Birthday parties"* with
      the Weekly Spot pitch.
+
+#### P3 (new)
+
+733. **The sponsor page and pitches state the family-newsletter price
+     anchor.** Add one line to `/sponsor/`'s pricing intro and to the
+     January pitch template: *"Family newsletters in other suburbs charge
+     $99 and up for a single feature. Here a week at the top of your
+     town's list is $25."* Keep it in `config/sponsors.yaml` as
+     `price_anchor:`, with its source (Macaroni KID editions' 2026
+     advertising pages) in a comment, so the owner can change or remove
+     it.
+
+     Test: `/sponsor/` and the January pitch both render the line when
+     `price_anchor` is set, and neither does when it's empty.
 
 ## Working agreements for autonomous iteration
 
