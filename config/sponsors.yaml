@@ -105,6 +105,9 @@ weekly_spot_price: null
 # time a founding promo is set up; /sponsor/ shows "N of 5 left" and hides the
 # offer at 5 or after Dec 31.
 founding_promos_used: 0
+# ROADMAP.md item 726: when the founding offer ends (it hides the day after). Set it
+# back to "2026-12-31" to end it now, or later to extend it.
+founding_offer_ends: "2027-01-31"
 
 # The $20 Event Promo (ROADMAP.md item 245). One entry delivers the
 # product: the event appears FIRST in its region's lists on the site, the

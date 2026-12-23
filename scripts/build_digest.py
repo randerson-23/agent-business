@@ -4726,18 +4726,33 @@ def holiday_tier_visible(tier: dict, today: date) -> bool:
 
 
 FOUNDING_PROMO_SPOTS = 5
-FOUNDING_PROMO_ENDS = date(2026, 12, 31)
+FOUNDING_PROMO_ENDS = date(2027, 1, 31)  # item 726: the default; config/sponsors.yaml's `founding_offer_ends:` overrides
 
 
-def founding_offer(used, today: date) -> dict | None:
+def founding_offer_end(cfg: dict | None) -> date:
+    """Item 726: `founding_offer_ends:` from config/sponsors.yaml, so the owner
+    can end or extend the offer in one line; FOUNDING_PROMO_ENDS otherwise."""
+    raw = (cfg or {}).get("founding_offer_ends")
+    try:
+        return date.fromisoformat(str(raw)) if raw else FOUNDING_PROMO_ENDS
+    except ValueError:
+        return FOUNDING_PROMO_ENDS
+
+
+def founding_offer(used, today: date, ends: date | None = None) -> dict | None:
     """ROADMAP.md item 388: the founding Event Promo offer for /sponsor/, or
-    None once all spots are used or after Dec 31. `used` comes from
-    `founding_promos_used:` in config/sponsors.yaml."""
+    None once all spots are used or after its end date (item 726: from
+    config, default Jan 31). `used` comes from `founding_promos_used:` in
+    config/sponsors.yaml. In the offer's own month(s) of a new year it names
+    that month's buyers ("starting in January or February")."""
+    ends = ends or FOUNDING_PROMO_ENDS
     used = used if isinstance(used, int) and not isinstance(used, bool) and used >= 0 else 0
     left = FOUNDING_PROMO_SPOTS - used
-    if left <= 0 or today > FOUNDING_PROMO_ENDS:
+    if left <= 0 or today > ends:
         return None
-    return {"left": left, "total": FOUNDING_PROMO_SPOTS, "ends": f"{FOUNDING_PROMO_ENDS.strftime('%b')} {FOUNDING_PROMO_ENDS.day}"}
+    months = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+    for_whom = f"for a class, session or open house starting in {months[today.month - 1]} or {months[today.month % 12]}" if today.month == ends.month and today.year == ends.year else ""
+    return {"left": left, "total": FOUNDING_PROMO_SPOTS, "ends": f"{ends.strftime('%b')} {ends.day}", "for_whom": for_whom}
 
 
 def early_bird_line(today: date) -> str | None:
@@ -5016,6 +5031,7 @@ def render_sponsor_page(
     payment_links: dict | None = None,
     audience: dict | None = None,
     founding_promos_used: int = 0,
+    founding_ends: date | None = None,
     launch_rate: dict | None = None,
     list_size: int | None = None,
     reader_rate: dict | None = None,
@@ -5044,7 +5060,7 @@ def render_sponsor_page(
         new_year_note=(today.month in (1, 2, 3) or (today.month == 12 and today.day >= 15)),  # item 623
         launch_line=launch_line,
         sample_holiday=SAMPLE_HOLIDAY_LISTING,
-        founding=(dict(offer, mailto_url=build_contact_mailto_url(contact_email, "Founding Event Promo", FOUNDING_PROMO_FIELDS)) if (offer := founding_offer(founding_promos_used, today)) else None),
+        founding=(dict(offer, mailto_url=build_contact_mailto_url(contact_email, "Founding Event Promo", FOUNDING_PROMO_FIELDS)) if (offer := founding_offer(founding_promos_used, today, founding_ends)) else None),
         tiers=tiers,
         payment_line=build_payment_line(tiers),
         sample_event=SAMPLE_PROMOTION_EVENT,
@@ -5120,7 +5136,7 @@ def render_promo_receipt(receipt: dict) -> str:
     return get_template_env().get_template("sponsor_receipt.html.j2").render(r=receipt, hub_url=SITE_BASE_URL, canonical_url=SITE_BASE_URL + "sponsor/", og_image_url=SITE_BASE_URL + "og/default.png")
 
 
-def render_sponsor_preview(sections: list[dict], payment_links: dict | None, contact_email: str | None, today: date | None = None, founding_promos_used: int = 0, launch_rate: dict | None = None, list_size: int | None = None, reader_rate: dict | None = None, weekly_spot_price=None) -> str:
+def render_sponsor_preview(sections: list[dict], payment_links: dict | None, contact_email: str | None, today: date | None = None, founding_promos_used: int = 0, launch_rate: dict | None = None, list_size: int | None = None, reader_rate: dict | None = None, weekly_spot_price=None, founding_ends: date | None = None) -> str:
     """ROADMAP.md items 313 and 419: the `/sponsor/preview/` page. The template
     fills in the business, town, event, venue and kind from the address in the
     visitor's browser (textContent only); the build supplies each town's colour,
@@ -5145,7 +5161,7 @@ def render_sponsor_preview(sections: list[dict], payment_links: dict | None, con
     if apply_launch_rate(spot_tier, launch_rate, list_size) is not None:  # item 487
         links["weekly_spot"] = spot_tier[0]["buy_url"]
     spot_price = spot_tier[0]["price"]
-    offer = founding_offer(founding_promos_used, today)
+    offer = founding_offer(founding_promos_used, today, founding_ends)
     mailto = build_contact_mailto_url(contact_email, "Sponsor preview", SPONSOR_INQUIRY_FIELDS) if contact_email else SITE_BASE_URL + "sponsor/"
     return get_template_env().get_template("sponsor_preview.html.j2").render(
         data_json=json_for_script({"towns": towns, "founding": {"left": offer["left"], "total": offer["total"]} if offer else None}),
@@ -11006,30 +11022,60 @@ def closure_agency(source: str, town: str) -> str:
     return name or town
 
 
+_FAMILY_VENUE_RANK = (("library", 0), ("park district", 1), ("parks", 1), ("theatre", 2), ("theater", 2), ("arts", 2), ("village offices", 4), ("city offices", 4))
+
+
+def closure_venue_rank(agency: str) -> int:
+    """Item 725: the venue families use first: library, park district,
+    theatre or arts centre, then anything else, then village/city offices."""
+    low = agency.lower()
+    return next((r for k, r in _FAMILY_VENUE_RANK if k in low), 3)
+
+
 def build_closures_email_line(sections: list[dict], now: datetime, per_line: int = 4) -> dict | None:
     """One email line when any town's feeds post a holiday closure this week.
-    Item 717: entries merge by venue first ("Mount Prospect library: closes at
-    5 p.m. Thu, closed Fri"), then each town gets one entry, in the issue's
-    town order, before a second entry from any town; whatever is still left
-    out ends the line as "+N more"."""
+    Item 717: entries merge by venue first, then each town gets one entry, in
+    the issue's town order, before a second entry from any town; whatever is
+    still left out ends the line as "+N more". Item 725: the same wording on
+    consecutive days joins into a range ("closed Thu–Fri"), a title that only
+    restates the closure ("Christmas Eve (Village Offices Closed)") reads
+    "closed", and a town's first slot goes to the venue families use."""
     by_town: list[tuple[str, list[tuple[str, list[str]]]]] = []
     url = None
     for s in sections:
-        venues: dict[str, list[str]] = {}
+        venues: dict[str, dict[str, list]] = {}
         for c in s.get("closures") or []:
             agency = closure_agency(c.get("source") or "", s["region_name"])  # item 612
-            span = c.get("day_span") or c["date"].strftime("%a")
             early = _CLOSED_AT.match(c["title"]) if agency != s["region_name"] else None  # item 670: "Library Closed at 5 p.m."
-            what = (f"{display_title(c['title'])}{', closes ' + c['marker_time'] if c.get('marker_time') else ''} (check hours)" if c.get("holiday_marker")  # items 708/714
-                    else "closed" if agency != s["region_name"] and _PLAIN_CLOSED.search(c["title"])
-                    else f"{'closes' if early.group(1).lower() in ('at', 'early') else 'closed'} {early.group(1).lower()}{early.group(2)}".strip() if early
-                    else display_title(c["title"])[:60])
-            piece = what if c.get("holiday_marker") else f"{what} {span}"  # items 557, 566, 612, 708
-            if piece not in venues.setdefault(agency, []):
-                venues[agency].append(piece)
+            if c.get("holiday_marker"):  # items 708/714
+                what = f"{display_title(c['title'])}{', closes ' + c['marker_time'] if c.get('marker_time') else ''} (check hours)"
+            elif early:
+                what = f"{'closes' if early.group(1).lower() in ('at', 'early') else 'closed'} {early.group(1).lower()}{early.group(2)}".strip()
+            elif agency != s["region_name"] and (_PLAIN_CLOSED.search(c["title"]) or re.search(r"\bclosed\b", c["title"], re.IGNORECASE)):
+                what = "closed"  # item 725: the title only restates the closure
+            else:
+                what = display_title(c["title"])[:60]
+            days = venues.setdefault(agency, {}).setdefault(what, [])
+            if not c.get("days") and c.get("day_span"):  # a span given without its dates
+                days.append(("span", c["day_span"], c["date"]))
+            for d in c.get("days") or ([] if c.get("day_span") else [c["date"]]):
+                if d not in days:
+                    days.append(d)
             url = url or s["region_url"] + "#closures"
         if venues:
-            by_town.append((s["region_name"], list(venues.items())))
+            items = []
+            for agency in sorted(venues, key=lambda a: (closure_venue_rank(a), list(venues).index(a))):
+                def span(days):
+                    dates = [d for d in days if not isinstance(d, tuple)]
+                    given = [d[1] for d in days if isinstance(d, tuple)]
+                    return ", ".join(([_day_span(dates)] if dates else []) + given)
+                first = lambda days: min(d[2] if isinstance(d, tuple) else d for d in days)  # noqa: E731
+                pieces = [what if "(check hours)" in what else f"{what} {span(days)}" for what, days in sorted(venues[agency].items(), key=lambda kv: first(kv[1]))]
+                markers = [p[: -len(" (check hours)")] for p in pieces if p.endswith(" (check hours)")]
+                if len(markers) > 1:  # "Christmas Eve, Christmas Day (check hours)"
+                    pieces = [p for p in pieces if not p.endswith(" (check hours)")] + [", ".join(markers) + " (check hours)"]
+                items.append((agency, pieces))
+            by_town.append((s["region_name"], items))
     if not by_town:
         return None
     entries = [f"{agency}: {', '.join(pieces)}" for _, venues in by_town for agency, pieces in venues]
@@ -12802,6 +12848,7 @@ def main() -> None:
         stats=sponsor_stats,
         payment_links=sponsors_cfg.get("payment_links"),
         founding_promos_used=sponsors_cfg.get("founding_promos_used") or 0,
+        founding_ends=founding_offer_end(sponsors_cfg),  # item 726
         audience=load_audience_line(),
         launch_rate=sponsors_cfg.get("launch_rate"),
         list_size=current_list_size(),
@@ -12825,7 +12872,7 @@ def main() -> None:
         (receipt_dir / "index.html").write_text(render_promo_receipt(receipt), encoding="utf-8")
     preview_dir = sponsor_dir / "preview"  # item 313: noindex, out of the sitemap, linked from nowhere
     preview_dir.mkdir(parents=True, exist_ok=True)
-    (preview_dir / "index.html").write_text(render_sponsor_preview(combined_email_sections, sponsors_cfg.get("payment_links"), contact_email, now.astimezone(LOCAL_TZ).date(), sponsors_cfg.get("founding_promos_used") or 0, sponsors_cfg.get("launch_rate"), current_list_size(), sponsors_cfg.get("reader_rate"), sponsors_cfg.get("weekly_spot_price")), encoding="utf-8")
+    (preview_dir / "index.html").write_text(render_sponsor_preview(combined_email_sections, sponsors_cfg.get("payment_links"), contact_email, now.astimezone(LOCAL_TZ).date(), sponsors_cfg.get("founding_promos_used") or 0, sponsors_cfg.get("launch_rate"), current_list_size(), sponsors_cfg.get("reader_rate"), sponsors_cfg.get("weekly_spot_price"), founding_offer_end(sponsors_cfg)), encoding="utf-8")
     logger.info("Wrote %s", sponsor_dir / "index.html")
 
     about_html = render_about_page(now, analytics, contact_email=contact_email, source_completeness=source_completeness)
