@@ -6550,16 +6550,23 @@ def test_repeated_sessions_render_as_one_card_but_keep_one_event_each():
     assert names.count("The Music Man Jr.") == 3  # unchanged: one Event per session
 
 
-def test_founding_promo_offer_shows_only_while_spots_remain_and_before_jan_1():
-    # ROADMAP.md item 388.
-    assert build_digest.founding_offer(0, date(2026, 10, 26)) == {"left": 5, "total": 5, "ends": "Dec 31"}
+def test_founding_promo_offer_shows_only_while_spots_remain_and_before_its_end():
+    # ROADMAP.md item 388; item 726: the end date comes from config (default Jan 31) and January names its buyers.
+    assert build_digest.founding_offer(0, date(2026, 10, 26)) == {"left": 5, "total": 5, "ends": "Jan 31", "for_whom": ""}
     assert build_digest.founding_offer(3, date(2026, 12, 31))["left"] == 2
     assert build_digest.founding_offer(5, date(2026, 10, 26)) is None
-    assert build_digest.founding_offer(0, date(2027, 1, 1)) is None
+    jan = build_digest.founding_offer(0, date(2027, 1, 2))
+    assert jan["ends"] == "Jan 31" and jan["for_whom"] == "for a class, session or open house starting in January or February"
+    assert build_digest.founding_offer(0, date(2027, 2, 1)) is None
+    assert build_digest.founding_offer(0, date(2027, 1, 1), date(2026, 12, 31)) is None  # the owner can end it in one line
+    assert build_digest.founding_offer_end({"founding_offer_ends": "2026-12-31"}) == date(2026, 12, 31)
+    assert build_digest.founding_offer_end({}) == date(2027, 1, 31)
     now = datetime(2026, 10, 26, 12, tzinfo=timezone.utc)
     assert "2 of 5 spots left" in build_digest.render_sponsor_page([], now, founding_promos_used=3)
     assert "Founding offer" not in build_digest.render_sponsor_page([], now, founding_promos_used=5)
-    assert "Founding offer" not in build_digest.render_sponsor_page([], datetime(2027, 1, 2, 12, tzinfo=timezone.utc))
+    page = build_digest.render_sponsor_page([], datetime(2027, 1, 2, 18, tzinfo=timezone.utc))
+    assert "For a class, session or open house starting in January or February. 5 of 5 spots left, through Jan 31." in page
+    assert "Founding offer" not in build_digest.render_sponsor_page([], datetime(2027, 2, 1, 18, tzinfo=timezone.utc))
 
 
 def test_santa_page_empty_state_points_to_each_towns_calendars_and_confirmed_tree_dates():
@@ -8902,7 +8909,7 @@ def test_hero_counts_named_towns_and_closures_name_their_agency():
         {"title": "Closed for the Christmas Holiday", "date": date(2026, 12, 24), "day_span": "Thu", "source": "City of Des Plaines — Calendar"},
         {"title": "Library Closed", "date": date(2026, 12, 24), "day_span": "Thu–Fri", "source": "Des Plaines Public Library — Events"}]}
     line = build_digest.build_closures_email_line([sec], now)["text"]
-    assert line == "🔒 Des Plaines city offices: closed Thu · Des Plaines library: closed Thu–Fri"
+    assert line == "🔒 Des Plaines library: closed Thu–Fri · Des Plaines city offices: closed Thu"  # item 725: the library first
     base = {"region_url": "https://x/a/", "weekend_events": [], "evergreen": [], "sponsor": None}
     secs = [dict(base, region_name=n, region_url=f"https://x/{i}/", weekend_events=[{"title": f"Fair {i}", "url": f"https://x/{i}/f", "date_iso": "2026-12-05T10:00:00", "attendable": True}] if i < 3 else [])
             for i, n in enumerate(["Arlington Heights", "Des Plaines", "Mount Prospect", "Palatine", "Wheeling"])]
@@ -10100,3 +10107,30 @@ def test_theatre_runs_and_family_series_read_as_such(monkeypatch):
     assert "kid_friendly" in ev[pete["url"]]["tags"]
     t = ev[tribute["url"]]
     assert not t.get("run_end") and t["date_iso"] == "2027-01-16T19:30:00" and "kid_friendly" not in t["tags"]
+
+
+def test_closures_line_reads_like_a_sentence():
+    # ROADMAP.md item 725.
+    def c(title, day, source):
+        return {"title": title, "date": day, "source": source, "url": "https://x/" + title.replace(" ", "-") + day.isoformat()}
+    wheeling = {"region_name": "Wheeling", "region_url": "https://x/w/", "closures": [
+        c("Library Closed", date(2026, 12, 24), "Indian Trails Public Library — Events"), c("Library Closed", date(2026, 12, 25), "Indian Trails Public Library — Events")]}
+    palatine = {"region_name": "Palatine", "region_url": "https://x/p/", "closures": [
+        c("Christmas Eve (Village Offices Closed)", date(2026, 12, 24), "Village of Palatine — News"),
+        c("Christmas Day (Village Offices Closed)", date(2026, 12, 25), "Village of Palatine — News"),
+        c("Library Closed", date(2026, 12, 25), "Palatine Public Library District — Events")]}
+    line = build_digest.build_closures_email_line([wheeling, palatine], datetime(2026, 12, 22, 22, tzinfo=timezone.utc))["text"]
+    assert "Wheeling library: closed Thu–Fri" in line and "closed Thu, closed Fri" not in line
+    assert line.index("Palatine library") < line.index("Palatine village offices")
+    assert "Palatine village offices: closed Thu–Fri" in line and "(Village Offices Closed)" not in line
+    one = build_digest.build_closures_email_line([wheeling, palatine], datetime(2026, 12, 22, 22, tzinfo=timezone.utc), per_line=2)["text"]
+    assert "Palatine library" in one and "village offices" not in one and "+1 more" in one
+
+
+def test_several_holiday_markers_share_one_check_hours():
+    # Item 725 follow-up: "Christmas Eve, Christmas Day (check hours)".
+    lib = "Palatine Public Library District — Events"
+    closures = [{"title": "Christmas Eve", "date": date(2026, 12, 24), "source": lib, "url": "https://x/1", "holiday_marker": True, "marker_time": ""},
+                {"title": "Christmas Day", "date": date(2026, 12, 25), "source": lib, "url": "https://x/2", "holiday_marker": True, "marker_time": ""}]
+    line = build_digest.build_closures_email_line([{"region_name": "Palatine", "region_url": "https://x/p/", "closures": closures}], datetime(2026, 12, 22, 22, tzinfo=timezone.utc))["text"]
+    assert "Palatine library: Christmas Eve, Christmas Day (check hours)" in line

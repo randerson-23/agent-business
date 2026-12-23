@@ -249,7 +249,7 @@
   {% if founding %}
   <section class="block" id="founding" style="border:2px solid var(--ink); padding:14px 16px; margin:0 0 18px;">
     <h2 style="margin-top:0">Founding offer: your first Event Promo is free</h2>
-    <p style="margin:0 0 10px;">{{ founding.left }} of {{ founding.total }} spots left, through {{ founding.ends }}. We list it, label it &ldquo;Presented by [you]&rdquo;, and send you where it appeared.</p>
+    <p style="margin:0 0 10px;">{% if founding.for_whom %}{{ founding.for_whom[0]|upper }}{{ founding.for_whom[1:] }}. {% endif %}{{ founding.left }} of {{ founding.total }} spots left, through {{ founding.ends }}. We list it, label it &ldquo;Presented by [you]&rdquo;, and send you where it appeared.</p>
     <p style="margin:0;"><a class="cta" href="{{ founding.mailto_url }}">Claim a free Event Promo &rarr;</a></p>
   </section>
   {% endif %}
