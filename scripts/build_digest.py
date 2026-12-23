@@ -2819,6 +2819,34 @@ def _join_titles(titles: list[str]) -> str:
     return titles[0] if len(titles) == 1 else ", ".join(titles[:-1]) + f" and {titles[-1]}"
 
 
+def share_title(title: str, limit: int = 40) -> str:
+    """Item 721: a share-note title: the subject cleaning, then cut at " - " or
+    ":" when it runs over `limit` characters."""
+    t = _clean_subject_title(display_title(title))
+    if len(t) > limit:
+        cuts = [t.find(sep) for sep in (" - ", ": ", " \u2013 ") if t.find(sep) >= 3]
+        if cuts:
+            return t[:min(cuts)].strip()
+    return t
+
+
+def weekly_share_picks(events: list[dict], limit: int = 3) -> list[str]:
+    """ROADMAP.md item 721: the share note's "This weekend: A and B" picks the
+    way the email does: family picks first (`is_family_pick`), ranked by
+    `family_relevance`, then date; other attendable events only fill in."""
+    pool = [e for e in events if e.get("title") and e.get("attendable", True) and not e.get("sponsored_by")]
+    ranked = sorted(pool, key=lambda e: (not is_family_pick(e), not (_KID_TAGS & set(e.get("tags") or [])), -family_relevance(e), e.get("date_iso") or "9999"))
+    out, seen = [], set()
+    for e in ranked:
+        t = share_title(e["title"])
+        if t.lower() not in seen:
+            seen.add(t.lower())
+            out.append(t)
+        if len(out) == limit:
+            break
+    return out
+
+
 def winter_break_share_picks(events: list[dict], today: date, end: date, limit: int = 2) -> list[str]:
     """ROADMAP.md item 719: a town's two family picks over the rest of the
     break, as the email picks them (`is_family_pick`, ranked by
@@ -5023,6 +5051,32 @@ def apply_reader_rate(tiers: list[dict], prices: dict | None) -> None:
                 tier["rate_line"] = prices["line"]
 
 
+def next_issue_line(availability: list[dict], now: datetime, overrides: dict[date, datetime] | None = None) -> str:
+    """ROADMAP.md item 727: "Next issue: Thu Jan 7. Open in all six towns. Book
+    by Mon Jan 4." The next delivery after now (a moved holiday issue keeps its
+    own date from delivery_overrides); the booking cutoff is that week's Monday,
+    when item 641 schedules the issue."""
+    overrides = load_delivery_overrides() if overrides is None else overrides
+    local = now.astimezone(LOCAL_TZ).replace(tzinfo=None)
+    thu = local.date() + timedelta(days=(3 - local.weekday()) % 7)
+    while True:
+        when = overrides.get(thu, datetime.combine(thu, time(7, 0)))
+        if when > local:
+            break
+        thu += timedelta(days=7)
+    cutoff = when.date() - timedelta(days=when.weekday())
+    words = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+    open_towns = [a["region_name"] for a in availability if not a.get("booked")]
+    if availability and len(open_towns) == len(availability):
+        slots = f"Open in all {words.get(len(availability), len(availability))} towns." if len(availability) > 1 else f"Open in {open_towns[0]}."
+    elif open_towns:
+        slots = f"Open in {_join_names(open_towns)}."
+    else:
+        slots = "Every town is booked; ask about the week after."
+    book = f" Book by {cutoff.strftime('%a %b')} {cutoff.day}." if cutoff > local.date() else ""
+    return f"Next issue: {when.strftime('%a %b')} {when.day}. {slots}{book}"
+
+
 def render_sponsor_page(
     availability: list[dict],
     now: datetime,
@@ -5066,6 +5120,7 @@ def render_sponsor_page(
         payment_line=build_payment_line(tiers),
         sample_event=SAMPLE_PROMOTION_EVENT,
         availability=availability,
+        next_issue=next_issue_line(availability, now),  # item 727
         generated_at=now.strftime("%Y-%m-%d %H:%M UTC"),
         canonical_url=SITE_BASE_URL + "sponsor/",
         hub_url=SITE_BASE_URL,
@@ -12918,9 +12973,9 @@ def main() -> None:
     for issue in repeat_issues:
         (OUTPUT_DIR / "issues" / issue["date"]).mkdir(parents=True, exist_ok=True)
         (OUTPUT_DIR / "issues" / issue["date"] / "index.html").write_text(render_repeat_issue_page(issue), encoding="utf-8")
-    share_picks = {sec["region_name"]: [display_title(p["title"]) for p in hub_town_picks(sec.get("weekend_events") or [], 3)] for sec in combined_email_sections}  # item 616
+    share_picks = {sec["region_name"]: weekly_share_picks(sec.get("weekend_events") or [], 3) for sec in combined_email_sections}  # items 616, 721
     for r in region_summaries:  # towns outside the email (Elk Grove Village) pick from their own weekend
-        share_picks.setdefault(r["name"], [display_title(p["title"]) for p in r.get("weekend_picks") or []])
+        share_picks.setdefault(r["name"], weekly_share_picks(r.get("weekend_picks") or [], 3))
     winter_share = None
     _today = now.astimezone(LOCAL_TZ).date()
     if share_note_in_break(_today):  # item 719: Dec 19 - Jan 3, towns with a live winter-break page
