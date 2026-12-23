@@ -1185,6 +1185,7 @@ EXCLUSION_LABELS = {
     "email_cap": "Over its town's limit in the email (lower family relevance)",
     "no_date": "No date (its own page gave none)",
     "skipped_by_organiser": "Skipped by organiser",
+    "service_hours": "Service hours, not an event",
 }
 
 
@@ -9889,6 +9890,14 @@ def build_schedule_line(now: datetime, overrides: dict[date, datetime] | None = 
     return f"{lead}Next: {', '.join(names)}, then Thursdays again from {back}."
 
 
+def is_thin_pick(event: dict) -> bool:
+    """ROADMAP.md item 730: a Don't miss pick needs a start time or a description
+    of at least 40 characters; a thin one is chosen only when nothing else is."""
+    iso = event.get("date_iso") or ""
+    timed = len(iso) > 10 and not iso[10:].startswith("T00:00")
+    return not timed and len((event.get("detail") or "").strip()) < 40 and not event.get("email_clock")
+
+
 def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2, prefer_holiday: bool = False) -> list[dict]:
     """Up to `limit` "Don't miss" events for the top of the combined email,
     at most one per town: the most family-relevant attendable event in each
@@ -9907,13 +9916,13 @@ def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2,
         for e in pool:
             e["_headliner"] = is_headliner(e, _pick_today(e))  # item 524
         hol = (lambda e: not HOLIDAY_TITLE.search(e.get("title") or "")) if prefer_holiday else (lambda e: False)  # item 666
-        ranked = sorted(pool, key=lambda e: (not e["_headliner"], hol(e), e["_recurring"], bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999"))  # item 521
+        ranked = sorted(pool, key=lambda e: (not e["_headliner"], is_thin_pick(e), hol(e), e["_recurring"], bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999"))  # item 521
         color = block.get("color", EMAIL_TOWN_COLORS[0][0])
         candidates.append(dict(ranked[0], pick_town=block["region_name"], pick_color=color))
         spare += [dict(e, pick_town=block["region_name"], pick_color=color) for e in ranked[1:]]
     if len(candidates) < min_towns or not candidates:  # item 633: a special edition needs only one town
         return []
-    key = lambda e: (not e.get("_headliner", False), prefer_holiday and not HOLIDAY_TITLE.search(e.get("title") or ""), e.get("_recurring", False), bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999")  # noqa: E731
+    key = lambda e: (not e.get("_headliner", False), is_thin_pick(e), prefer_holiday and not HOLIDAY_TITLE.search(e.get("title") or ""), e.get("_recurring", False), bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999")  # noqa: E731
     candidates.sort(key=key)
     if len(candidates) < limit:  # the empty towns' slots go to the strongest events elsewhere
         spare.sort(key=key)
@@ -10899,6 +10908,22 @@ def marker_time(iso: str | None) -> str:
     return f"{h}{':%02d' % t.minute if t.minute else ''} {'AM' if t.hour < 12 else 'PM'}"
 
 
+_SERVICE_HOURS = re.compile(
+    r"^\s*(?:curbside pick-?up|drive-?up\b|notary\b|passport\b|referral services?\b|tech help appointments?|book drop\b)|"
+    r"\bdrop-?in hours\b",
+    re.IGNORECASE,
+)
+_SERVICE_ACTIVITY = re.compile(r"\b(?:craft|lego|art|story|storytime|game|games|play|music|movie|science|stem|build|bingo|yoga|class|workshop)\b", re.IGNORECASE)
+
+
+def is_service_hours(title: str | None) -> bool:
+    """ROADMAP.md item 729: "Curbside Pickup" (x15), "Referral Services Drop-In
+    Hours-Rand Rd": a venue's service hours, not an event. A programme with an
+    activity ("School's Out Drop-in Craft", "Drop-in LEGO") is not."""
+    t = title or ""
+    return bool(_SERVICE_HOURS.search(t)) and not _SERVICE_ACTIVITY.search(t)
+
+
 def split_closures(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
     """Take closure notices out of every block (item 444) so they never reach the
     sections, picks, events.json, Event markup, feeds or /e/ pages. School-district
@@ -10911,6 +10936,9 @@ def split_closures(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
             continue
         keep = []
         for e in block.get("events", []):
+            if is_service_hours(e.get("title")):  # item 729: listed nowhere
+                note_exclusion("service_hours", e.get("title"), "", e.get("source") or "", e.get("date_iso") or "")
+                continue
             if is_holiday_marker(e):  # item 708
                 removed.append(dict(e, _section=block.get("section") or "", holiday_marker=True))
                 logger.info("Holiday marker moved to closures: %r (%s)", e.get("title"), e.get("source"))
