@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **728 first** ("Free" fires on "Crawlers are free": a paid Noon Year's party is labelled Free; **before Wed Dec 30**), **729** ("Curbside Pickup" ×15 and drop-in service hours listed as events; **before Dec 30**), then **730**, **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**728**~~, ~~**729**~~, ~~**730**~~ **DONE** (2026-12-23) ("Free" fires on "Crawlers are free": a paid Noon Year's party is labelled Free; **before Wed Dec 30**), **729** ("Curbside Pickup" ×15 and drop-in service hours listed as events; **before Dec 30**), then **730**, **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**725**~~, ~~**726**~~ **DONE** (2026-12-23) (closures line: ranges, no restated titles, the library before village offices; **before Wed Dec 30**), **726** (the unused free founding offer runs through January for January's buyers; **before Thu Dec 31**), then **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**720**~~ **DONE** (2026-12-22) (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), ~~**722**~~, ~~**723**~~ **DONE** (2026-12-22) (Mulberry Street, Jan 16, held out by a copied stored date; before the Jan 14 issue), **723** (Metropolis runs and its Family Series: The Little Mermaid, Jan 27 – Feb 14), then **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**719**~~ **DONE**, ~~**711**~~ **ANSWERED** (2026-12-22) (the share note and Facebook text point to the winter-break guide while parents are looking; the window closes **Sun Jan 3**), **720** (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), then **721**, **692**, **684**, **711** (probes out), **701**, **695**, **697**, **698**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26414,7 +26414,7 @@ leads its strip.
 
 #### P1 (new)
 
-728. **"Free" means the event is free, not that toddlers are (before Wed
+728. **DONE (2026-12-23, build loop: the bare " free " match is gone. `tagging.is_free_event` tags free only for an admission phrase, "this event is free" and the like, or a title or description starting "Free ". Qualifier lines ("Crawlers are free", "children under 3 free") no longer count.)** **"Free" means the event is free, not that toddlers are (before Wed
      Dec 30).** In `tagging.py`, keep `"free admission"`, `"free event"`,
      `"no cost"` and `"no charge"`, and replace the bare `" free "` match
      with admission phrases:
@@ -26431,7 +26431,7 @@ leads its strip.
      movie"* and *"This event is free and open to all"* keep it. A
      rebuilt Dec 30 preview's Salt Creek card has no *"Free"*.
 
-729. **Service hours aren't events.** In `split_closures`, or beside
+729. **DONE (2026-12-23, build loop: `is_service_hours` covers Curbside Pickup, Drive-up, Notary, Passport, Referral Services, Drop-In Hours, Tech Help appointments and Book Drop. Programmes with an activity word stay. These are dropped in `split_closures` and listed in the appendix as "Service hours, not an event".)** **Service hours aren't events.** In `split_closures`, or beside
      `is_holiday_marker`, a title that names a library or venue service
      moves out of the lists and isn't listed anywhere:
      - Covered titles: *"Curbside Pickup"*, *"Drive-up …"*, *"Notary …"*,
@@ -26447,7 +26447,7 @@ leads its strip.
 
 #### P3 (new)
 
-730. **A Don't miss pick has a time or a description.** In the picks
+730. **DONE (2026-12-23, build loop: `is_thin_pick`. A candidate with no start time and under 40 characters of description ranks behind every other in its town and across towns, so it's picked only when nothing else is.)** **A Don't miss pick has a time or a description.** In the picks
      selector, skip a candidate with neither a start time nor a
      description of at least 40 characters, unless nothing else
      qualifies. It stays in its town list.

@@ -34,7 +34,8 @@ TAG_KEYWORDS: dict[str, tuple[str, ...]] = {
         # "puppy" (below) already covers the common phrasing.
         "dog", "dogs", " pup ", "puppy", "canine", "pet friendly", "pet-friendly",
     ),
-    "free": ("free admission", "free event", "no cost", "no charge", " free "),
+    # Item 728: bare " free " is gone ("Crawlers are free" on a paid party); see _FREE_ADMISSION.
+    "free": ("free admission", "free event", "no cost", "no charge"),
     "indoor": (
         # " hall " (not bare "hall") - unpadded, "hall" is a literal
         # prefix of "Halloween", so any Halloween event (usually an
@@ -143,6 +144,25 @@ _OUTDOOR_PARK = _re.compile(r"(?<![a-z])park(?![a-z])(?!\s+(?:district|ridge|ave
 _INDOOR_VENUE = _re.compile(r"performing arts cent(?:er|re)|auditorium|\blibrary\b|\btheat(?:er|re)\b|\bgym(?:nasium)?\b|\bconcert hall\b|\bball ?room\b|\bfieldhouse\b")
 
 
+# ROADMAP.md item 728: "free" only when the event itself is: admission phrases,
+# "this event is free", or a title/description that starts "Free ". A qualifier
+# ("crawlers are free", "children under 2 free", "members are free") is not.
+_FREE_ADMISSION = _re.compile(
+    r"\bfree for all\b|\bfree and open to\b|\bfree to attend\b|\badmission is free\b|\bfree of charge\b|\bfree (?:admission|entry)\b|"
+    r"\b(?:this|the|our|it|it's|its)\s+(?:event|program|programme|class|show|concert|party|workshop|session|festival|market|movie|activity|storytime)?\s*(?:is|are)\s+(?:always\s+)?free\b|"
+    r"\bit'?s free\b|\b(?:events?|programs?|classes|activities) (?:is|are) free\b",
+    _re.IGNORECASE,
+)
+
+
+def is_free_event(*text_parts: str) -> bool:
+    """Item 728: the event is free, by an admission phrase or a leading "Free "."""
+    parts = [p for p in text_parts if p]
+    if any(p.lstrip().lower().startswith("free ") for p in parts):
+        return True
+    return bool(_FREE_ADMISSION.search(" ".join(parts)))
+
+
 def infer_tags(*text_parts: str, section: str = "") -> list[str]:
     """Infer tags from the title and description (`text_parts`), plus the
     source's section name (`section`) for every tag except "outdoor": a
@@ -162,6 +182,8 @@ def infer_tags(*text_parts: str, section: str = "") -> list[str]:
         hay = kid_haystack if tag == "kid_friendly" else text if tag == "outdoor" else haystack
         if any(keyword in hay for keyword in keywords) or (tag == "outdoor" and _OUTDOOR_PARK.search(text)):
             matched.add(tag)
+    if is_free_event(*text_parts):  # item 728
+        matched.add("free")
     if SENSORY_FRIENDLY.search(text) or _CALM_SENSORY.search(text):  # item 502
         matched.add("sensory_friendly")
     # ROADMAP.md item 596: a named indoor venue beats a loose outdoor word

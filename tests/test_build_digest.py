@@ -10134,3 +10134,36 @@ def test_several_holiday_markers_share_one_check_hours():
                 {"title": "Christmas Day", "date": date(2026, 12, 25), "source": lib, "url": "https://x/2", "holiday_marker": True, "marker_time": ""}]
     line = build_digest.build_closures_email_line([{"region_name": "Palatine", "region_url": "https://x/p/", "closures": closures}], datetime(2026, 12, 22, 22, tzinfo=timezone.utc))["text"]
     assert "Palatine library: Christmas Eve, Christmas Day (check hours)" in line
+
+
+def test_free_means_the_event_is_free():
+    # ROADMAP.md item 728: "Crawlers are free" on a paid Noon Year's party.
+    from tagging import infer_tags
+    salt = infer_tags("Noon Year's Eve Party", "Ring in the new year at noon! $12 per child, pre-registration required. Crawlers are free.")
+    assert "free" not in salt
+    assert "free" in infer_tags("Free family movie", "Popcorn provided.")
+    assert "free" in infer_tags("Winter Concert", "This event is free and open to all.")
+    assert "free" not in infer_tags("Holiday Brunch", "Tickets $25; children under 3 free.")
+    assert "free" not in infer_tags("Swim Night", "Members are free; guests $5.")
+
+
+def test_service_hours_are_not_events(monkeypatch):
+    # ROADMAP.md item 729.
+    monkeypatch.setattr(build_digest, "BUILD_EXCLUSIONS", [])
+    assert build_digest.is_service_hours("Curbside Pickup") and build_digest.is_service_hours("Referral Services Drop-In Hours-Rand Rd")
+    assert not build_digest.is_service_hours("School's Out Drop-in Craft") and not build_digest.is_service_hours("Drop-in LEGO")
+    evs = [{"title": t, "url": "https://x/" + str(i), "date_iso": "2026-12-30T10:00:00", "source": "Palatine Public Library District — Events"}
+           for i, t in enumerate(["Curbside Pickup", "Referral Services Drop-In Hours-Rand Rd", "School's Out Drop-in Craft"])]
+    blocks, removed = build_digest.split_closures([{"section": "Library Events", "events": evs}])
+    assert [e["title"] for e in blocks[0]["events"]] == ["School's Out Drop-in Craft"] and removed == []
+    assert {r["rule"] for r in build_digest.BUILD_EXCLUSIONS} == {"service_hours"}
+
+
+def test_a_dont_miss_pick_has_a_time_or_a_description():
+    # ROADMAP.md item 730.
+    thin = {"title": "Crafty Kids", "url": "https://x/c", "date_iso": "2026-12-26T00:00:00", "detail": "", "tags": ["kid_friendly", "free", "indoor"], "attendable": True}
+    full = {"title": "Family Gingerbread Build", "url": "https://x/g", "date_iso": "2026-12-26T10:00:00", "detail": "Build and decorate a gingerbread house to take home.", "tags": ["kid_friendly"], "attendable": True}
+    picks = build_digest.pick_email_top_picks([{"region_name": "A", "attendable_events": [thin, full]}], min_towns=1, limit=1)
+    assert [p["title"] for p in picks] == ["Family Gingerbread Build"]
+    only = build_digest.pick_email_top_picks([{"region_name": "A", "attendable_events": [thin]}], min_towns=1, limit=1)
+    assert [p["title"] for p in only] == ["Crafty Kids"]
