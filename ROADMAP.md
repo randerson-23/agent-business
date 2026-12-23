@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **728 first** ("Free" fires on "Crawlers are free": a paid Noon Year's party is labelled Free; **before Wed Dec 30**), **729** ("Curbside Pickup" ×15 and drop-in service hours listed as events; **before Dec 30**), then **730**, **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**725**~~, ~~**726**~~ **DONE** (2026-12-23) (closures line: ranges, no restated titles, the library before village offices; **before Wed Dec 30**), **726** (the unused free founding offer runs through January for January's buyers; **before Thu Dec 31**), then **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**720**~~ **DONE** (2026-12-22) (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), ~~**722**~~, ~~**723**~~ **DONE** (2026-12-22) (Mulberry Street, Jan 16, held out by a copied stored date; before the Jan 14 issue), **723** (Metropolis runs and its Family Series: The Little Mermaid, Jan 27 – Feb 14), then **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**719**~~ **DONE**, ~~**711**~~ **ANSWERED** (2026-12-22) (the share note and Facebook text point to the winter-break guide while parents are looking; the window closes **Sun Jan 3**), **720** (winter-break pages go honest and noindex after the break; **before Tue Jan 5**), then **721**, **692**, **684**, **711** (probes out), **701**, **695**, **697**, **698**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26390,6 +26391,70 @@ Dec 30 issue and January.
 
      Test: on Dec 31 the line names Thu Jan 7 and Mon Jan 4. On Dec 24
      it names Wed Dec 30.
+
+#### Research pass 2026-12-23 (two-hundred-and-twenty-first pass)
+
+The build loop shipped 725 and 726 (#594, merged 06:03). The Dec 30
+issue's closures line now reads *"Des Plaines library: closed Thu–Fri ·
+Mount Prospect library: closes at 5 p.m. Thu, closed Fri · Palatine library:
+New Year's Eve, closes 5 PM, New Year's Day (check hours) · Wheeling library:
+closed Thu–Fri"*. The founding offer now runs through Jan 31.
+
+The winter-break issue goes out today at 13:00 UTC. Its last refresh was
+06:16 (*"23 ideas"*). The previews (06:29) are later than the merge (item
+673). This pass reads the Dec 30 issue's Palatine list, the town that
+leads its strip.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **A paid, registration-preferred party is labelled "Free"** (`data/source_last_good/palatine-60067__salt-creek-rural-park-district-events.json`; `scripts/tagging.py` line 37, where the free rule includes the bare keyword `" free "`; the Dec 30 preview; search: *"Salt Creek Park District Noon Year's Eve Party 2026 fee"*) | Salt Creek's Noon Year's Eve Party card shows ***"Free · Kid-friendly"***. Its own text says *"Pre-registration is preferred. Note: **Crawlers are free. Parents are free** and must accompany children."* The free rule matches `" free "` anywhere in the text, so a note about who gets in free tags the whole event. A 2024 listing gave the party as **$12–$15, registration required**. No 2026 price is indexed, so the site can't state one, but it shouldn't say *"Free"*. | A parent who picks this card because it says free, and then pays at the door or finds it full, won't trust the next issue. *"Free"* is also a filter and a header count across the site, so the same fault inflates *"free things to do"*. |
+| **Library service hours show as events** (the same preview's Palatine list; Palatine library's saved feed) | Palatine's list for Thu Dec 31 starts with ***"Curbside Pickup · 10:00 AM · Palatine Public Library District"***. The library's feed, back since 700, has **15** *"Curbside Pickup"* items and three *"Referral Services Drop-In Hours"* (North Hoffman, Rand Rd). These are service hours, not things to go and do, and 708 and 714 only catch bare holiday names. | Service hours take list slots from real events under the per-week cap (710) in the town that leads the strip. *"Curbside Pickup"* as the first Thursday item tells a reader the list is padded. |
+| **"Free" labels and reader trust** (search: listing-accuracy complaints; The Events Calendar support threads, *"events set as free showed the cost as $10"*; Google Ads' *"Things to do price policies"*) | There's no study, but the pattern is familiar. Price fields drift from the truth, and platforms that show prices are held to accuracy rules. Google's own *"Things to do"* listings require price accuracy. | It supports 728. A wrong *"Free"* is the one tag a reader acts on with money. |
+| **A Don't miss pick with nothing to go on (design/UX)** (the Dec 30 preview, *"Don't miss this weekend"*) | The third pick is *"🎨 Crafty Kids · Palatine · Sat Jan 2"*: no time and no description. It's a weekly library program (three dates in the feed), picked into one of the issue's three headline slots. | A headline pick a parent can't act on (what time? what age?) wastes one of three slots. |
+
+#### P1 (new)
+
+728. **"Free" means the event is free, not that toddlers are (before Wed
+     Dec 30).** In `tagging.py`, keep `"free admission"`, `"free event"`,
+     `"no cost"` and `"no charge"`, and replace the bare `" free "` match
+     with admission phrases:
+     - Admission phrases: *"free for all"*, *"free and open to"*, *"free
+       to attend"*, *"admission is free"*, *"is free"* or *"are free"*
+       where the subject is the event (*"this event is free"*), and a
+       title or detail starting *"Free "*.
+     - Never free: qualifier phrases such as *"<crawlers|infants|parents|
+       adults|children under N|members> (are|is) free"*, or text with
+       *"$"*, *"fee"*, *"tickets"* or *"pre-registration"* and no admission
+       phrase.
+
+     Tests: the Salt Creek fixture gets no `free` tag. *"Free family
+     movie"* and *"This event is free and open to all"* keep it. A
+     rebuilt Dec 30 preview's Salt Creek card has no *"Free"*.
+
+729. **Service hours aren't events.** In `split_closures`, or beside
+     `is_holiday_marker`, a title that names a library or venue service
+     moves out of the lists and isn't listed anywhere:
+     - Covered titles: *"Curbside Pickup"*, *"Drive-up …"*, *"Notary …"*,
+       *"Passport …"*, *"Referral Services …"*, *"… Drop-In Hours"*,
+       *"Tech Help appointments"*, *"Book Drop …"*.
+     - It's logged as *"service hours"* in the preview appendix. Programs
+       with those words plus an activity, such as *"Drop-In Craft"* or
+       *"Drop-in LEGO"*, stay.
+
+     Tests: the fixtures *"Curbside Pickup"* and *"Referral Services
+     Drop-In Hours-Rand Rd"* go out. *"School's Out Drop-in Craft"* stays.
+     The Dec 30 preview has no *"Curbside Pickup"* card.
+
+#### P3 (new)
+
+730. **A Don't miss pick has a time or a description.** In the picks
+     selector, skip a candidate with neither a start time nor a
+     description of at least 40 characters, unless nothing else
+     qualifies. It stays in its town list.
+
+     Test: an untimed, undescribed *"Crafty Kids"* loses its slot to a
+     timed, described event. A week with only undescribed events still
+     fills the picks.
 
 ## Working agreements for autonomous iteration
 
