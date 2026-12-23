@@ -2,227 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Wheeling — Within Ten",
-  "dateModified": "2026-12-22T22:03:20+00:00",
-  "numberOfItems": 19,
+  "dateModified": "2026-12-23T06:04:15+00:00",
+  "numberOfItems": 16,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Small Serendipity",
-        "startDate": "2026-12-22T10:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-small-serendipity-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://fpdcc.com/event/small-serendipity/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Forest Preserves of Cook County",
-          "url": "https://fpdcc.com"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Nature stories, crafts, and activities. Children ages 3-6 w/ adult. Also Tue Jan 5, Tue Jan 19…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Wildlife Connections",
-        "startDate": "2026-12-22T10:30:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-wildlife-connections-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Wheeling, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://fpdcc.com/event/wildlife-connections/2026-12-22/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Forest Preserves of Cook County",
-          "url": "https://fpdcc.com"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Stop by the visitor center to learn about reptiles, mammals and birds from the residents of…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Rise & Read Morning Book Discussion",
-        "startDate": "2026-12-22T10:30:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-rise-read-morning-book-discussion-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/14170890",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 22 2026 10:30am - 11:30am \n Registration and book pickup begins November 10. A story centered around the intersection of humans, AI and…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Leslie Goddard presents Marshall Field's at Christmas",
-        "startDate": "2026-12-22T14:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-leslie-goddard-presents-marshall-field-s-at-christmas-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17008477",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 22 2026 2:00pm - 3:15pm \n Leslie Goddard presents a lecture on Marshall Field's at Christmas. This is not a historic portrayal."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "Candy Construction Crew",
-        "startDate": "2026-12-22T14:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-candy-construction-crew-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/16927289",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 22 2026 2:00pm - 3:00pm \n Create a winter wonderland out of graham crackers, frosting and candy."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Candy Architects",
-        "startDate": "2026-12-22T16:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-candy-architects-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17102730",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 22 2026 4:00pm - 5:00pm \n Work on your own candy creation, whether a traditional house or something unique."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "Spanish Conversation Practice | At the Branch",
-        "startDate": "2026-12-22T17:30:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-spanish-conversation-practice-at-the-branch-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17092618",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Tuesday, December 22 2026 5:30pm - 6:30pm \n Informal Spanish conversation session to practice and improve your speaking skills by talking to native…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
       "item": {
         "@type": "Event",
         "name": "What’s On The Menu?",
@@ -252,7 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Winter Nature Day",
@@ -282,7 +67,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Craftapalooza",
@@ -313,7 +98,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Dance Party!",
@@ -344,7 +129,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 5,
+      "item": {
+        "@type": "Event",
+        "name": "Wildlife Connections",
+        "startDate": "2026-12-29T10:30:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-wildlife-connections-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Wheeling, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://fpdcc.com/event/wildlife-connections/2026-12-29/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Forest Preserves of Cook County",
+          "url": "https://fpdcc.com"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Stop by the visitor center to learn about reptiles, mammals and birds from the residents of…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Family LEGO® Club",
@@ -375,7 +190,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Personal Hygiene Items Donation Drive",
@@ -406,7 +221,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Adult Subscription Bag",
@@ -437,7 +252,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "High School Volunteer Kits",
@@ -468,7 +283,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -499,7 +314,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance / Assistencia de Tech",
@@ -530,7 +345,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Bookworms Book Club | Grades 4-5",
@@ -561,7 +376,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Village Board Regular Meeting",
@@ -587,6 +402,98 @@
         },
         "image": "https://withintenmiles.com/og/wheeling-60090.png",
         "description": "https://www.wheelingil.gov/calendar.aspx?EID=2007"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+        "@type": "Event",
+        "name": "Small Serendipity",
+        "startDate": "2027-01-05T10:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-small-serendipity-2027-01-05",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Wheeling, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://fpdcc.com/event/small-serendipity-2/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Forest Preserves of Cook County",
+          "url": "https://fpdcc.com"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Nature stories, crafts, and activities. Children ages 3-6 w/ adult. Also Tue Jan 19, Tue Feb 2…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+        "@type": "Event",
+        "name": "Mini Matinee",
+        "startDate": "2027-01-05T10:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-mini-matinee-2027-01-05",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17548178",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Tuesday, January 05 2027 10:00am - 10:45am \n Make and decorate a cardboard train car before settling in for a short movie with a snack."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "Event",
+        "name": "Writers Workshop",
+        "startDate": "2027-01-05T18:30:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-writers-workshop-2027-01-05",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17591794",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Tuesday, January 05 2027 6:30pm - 8:45pm \n Share your work with others in a supportive atmosphere at this monthly community writers group led by author Ginnie…"
       }
     }
   ]

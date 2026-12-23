@@ -3,17 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Mount Prospect</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Mount Prospect, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 25 of 34 configured sources. 4 sources are shown from their last update, up to 24 hours ago.</description>
-  <lastBuildDate>Tue, 22 Dec 2026 22:03:20 +0000</lastBuildDate>
-  <item>
-    <title>Mount Prospect: Movies @ MPPL: The Devil Wears Prada</title>
-    <link>https://withintenmiles.com/mount-prospect-60056/#ev-movies-mppl-the-devil-wears-prada-2026-12-22</link>
-    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-movies-mppl-the-devil-wears-prada-2026-12-22</guid>
-    <description>Tuesday, December 22 2026 10:30am - 12:30pm 
- Join us for a screening of The Devil Wears Prada. Official listing: https://mppl.libnet.info/event/14038419</description>
-    <pubDate>Tue, 22 Dec 2026 10:30:00 +0000</pubDate>
-    <source url="https://mppl.libnet.info/event/14038419">Mount Prospect Public Library — Events</source>
-  </item>
+  <description>Upcoming events in Mount Prospect, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 25 of 34 configured sources. 4 sources are shown from their last update, up to 32 hours ago.</description>
+  <lastBuildDate>Wed, 23 Dec 2026 06:04:15 +0000</lastBuildDate>
   <item>
     <title>Mount Prospect: Crafts-to-Go Kits</title>
     <link>https://withintenmiles.com/mount-prospect-60056/#ev-crafts-to-go-kits-2027-01-04</link>
@@ -448,6 +439,15 @@
  Join us for a special storytime featuring friendly officers from the Mount Prospect Police Department! Official listing: https://mppl.libnet.info/event/17147690</description>
     <pubDate>Sat, 16 Jan 2027 10:00:00 +0000</pubDate>
     <source url="https://mppl.libnet.info/event/17147690">Mount Prospect Public Library — Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: CheckMates Meetup</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-checkmates-meetup-2027-01-16</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-checkmates-meetup-2027-01-16</guid>
+    <description>Saturday, January 16 2027 2:00pm - 3:30pm 
+ Join other chess fans for a mini lesson and guided instruction to sharpen your skills, or just stop by for a match! Official listing: https://mppl.libnet.info/event/17040799</description>
+    <pubDate>Sat, 16 Jan 2027 14:00:00 +0000</pubDate>
+    <source url="https://mppl.libnet.info/event/17040799">Mount Prospect Public Library — Events</source>
   </item>
 </channel>
 </rss>

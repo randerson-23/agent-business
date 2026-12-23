@@ -48,7 +48,7 @@
  "cefal": {
   "events": [
    {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "title": "Live Music at Cefalù"
    }
   ],
@@ -902,6 +902,24 @@
     "time": "19:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ & FUNK with UPTOWN RUBES",
     "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-22",
+    "time": "18:00",
+    "title": "Pre-Show Vip Upgrade: Femmes of Rock",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-22",
+    "time": "20:00",
+    "title": "Femmes of Rock - Violin Rock!!! with Special Guest Hersteria",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-22",
+    "time": "20:30",
+    "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with THE BOOTLEGGERS featuring LAURA LOPARDO on VOCALS",
+    "venue": "Des Plaines Theatre"
    }
   ],
   "name": "Des Plaines Theatre",
@@ -1235,7 +1253,7 @@
  "woodfield mall": {
   "events": [
    {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "title": "Santa Photo Experience at Woodfield Mall"
    }
   ],

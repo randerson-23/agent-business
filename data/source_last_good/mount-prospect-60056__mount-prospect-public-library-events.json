@@ -1,12 +1,6 @@
 {
- "fetched_at": "2026-12-22T22:03:20+00:00",
+ "fetched_at": "2026-12-23T06:04:15+00:00",
  "items": [
-  {
-   "date": "Tue, 22 Dec 2026 10:30:00 +0000",
-   "detail": "Tuesday, December 22 2026 10:30am - 12:30pm \n Join us for a screening of The Devil Wears Prada.",
-   "title": "Movies @ MPPL: The Devil Wears Prada",
-   "url": "https://mppl.libnet.info/event/14038419"
-  },
   {
    "date": "Thu, 24 Dec 2026 00:00:00 +0000",
    "detail": "Thursday, December 24 2026 12:00am - 11:59pm \n Visit mppl.org to access library resources and digital materials anytime.",
@@ -360,6 +354,12 @@
    "detail": "Saturday, January 16 2027 10:00am - 10:45am \n Join us for a special storytime featuring friendly officers from the Mount Prospect Police Department!",
    "title": "Community Storytime: Mount Prospect Police Department",
    "url": "https://mppl.libnet.info/event/17147690"
+  },
+  {
+   "date": "Sat, 16 Jan 2027 14:00:00 +0000",
+   "detail": "Saturday, January 16 2027 2:00pm - 3:30pm \n Join other chess fans for a mini lesson and guided instruction to sharpen your skills, or just stop by for a match!",
+   "title": "CheckMates Meetup",
+   "url": "https://mppl.libnet.info/event/17040799"
   }
  ],
  "source": "Mount Prospect Public Library — Events"

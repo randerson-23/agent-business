@@ -3,16 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 35 of 45 configured sources. 5 sources are shown from their last update, up to 24 hours ago.</description>
-  <lastBuildDate>Tue, 22 Dec 2026 22:03:20 +0000</lastBuildDate>
-  <item>
-    <title>Palatine: Happy Holidays</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-happy-holidays-2026-12-22</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-happy-holidays-2026-12-22</guid>
-    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=520</description>
-    <pubDate>Tue, 22 Dec 2026 09:15:09 +0000</pubDate>
-    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=520">Village of Palatine — News</source>
-  </item>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 35 of 45 configured sources. 5 sources are shown from their last update, up to 32 hours ago.</description>
+  <lastBuildDate>Wed, 23 Dec 2026 06:04:15 +0000</lastBuildDate>
   <item>
     <title>Palatine: Latin Wednesdays at Drink</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-latin-wednesdays-at-drink-2026-12-23</link>
@@ -404,6 +396,14 @@
     <description>Official listing: https://www.palatinelibrary.org/event/middle-school-makers-237875</description>
     <pubDate>Tue, 12 Jan 2027 15:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/middle-school-makers-237875">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Toddler Storytime</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-13</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-13</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/toddler-storytime-241020</description>
+    <pubDate>Wed, 13 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/toddler-storytime-241020">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>

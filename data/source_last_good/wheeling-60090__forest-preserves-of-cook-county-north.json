@@ -1,28 +1,6 @@
 {
- "fetched_at": "2026-12-22T22:03:20+00:00",
+ "fetched_at": "2026-12-23T06:04:15+00:00",
  "items": [
-  {
-   "date": "20261222T100000",
-   "detail": "Nature stories, crafts, and activities. Children ages 3-6 w/ adult.",
-   "end_date": "20261222T100000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Small Serendipity",
-   "url": "https://fpdcc.com/event/small-serendipity/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261222T103000",
-   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
-   "end_date": "20261222T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Wildlife Connections",
-   "url": "https://fpdcc.com/event/wildlife-connections/2026-12-22/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261223T093000",
    "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
@@ -165,39 +143,6 @@
    "url": "https://fpdcc.com/event/buckthorn-dye-workshop/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270109T123000",
-   "detail": "Rent some outdoor gear (for free!) and hit the trail: snowshoes (weather dependent), crampons, trekking poles, binoculars and field guides. Ask our rangers questions, grab some maps, warm up by a fire. ID required for rentals. Grove 7.",
-   "end_date": "20270109T143000",
-   "lat": 41.82217408,
-   "lon": -87.909561,
-   "title": "Winter Outdoor Gear Rentals",
-   "url": "https://fpdcc.com/event/winter-outdoor-gear-rentals/",
-   "venue_city": "",
-   "venue_name": "Bemis Woods-South"
-  },
-  {
-   "date": "20270109T130000",
-   "detail": "Learn how bugs survive the winter and how we can help.",
-   "end_date": "20270109T130000",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Winter Insects",
-   "url": "https://fpdcc.com/event/winter-insects/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
-   "date": "20270109T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20270109T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-09/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
   },
   {
    "date": "20270109T150000",
@@ -657,6 +602,61 @@
    "url": "https://fpdcc.com/event/mlk-restoration-day-of-service/",
    "venue_city": "River Forest",
    "venue_name": "Trailside Museum of Natural History"
+  },
+  {
+   "date": "20270117T110000",
+   "detail": "Celebrate Martin Luther King Jr. Day by exploring the winter woods, with or without snow, on a guided walk. Enjoy the beauty of the season while reflecting on Dr. King’s legacy and appreciation of the world. Snowshoes provided with 4+ inches of snow.",
+   "end_date": "20270117T110000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "MLK Winter Walk",
+   "url": "https://fpdcc.com/event/mlk-winter-walk/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20270117T130000",
+   "detail": "Honor the legacy of Dr. Martin Luther King Jr. through movement and mindfulness. Led by a University of Illinois Extension Master Naturalist, this Forest Therapy walk blends relaxing meditative practices with reflections on Dr. King’s philosophies, writings and teachings. Ages 18 & up.",
+   "end_date": "20270117T143000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Nature & Reflection: MLK Forest Therapy Walk",
+   "url": "https://fpdcc.com/event/nature-reflection-mlk-forest-therapy-walk/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270117T130000",
+   "detail": "Honor the legacy of Dr. Martin Luther King Jr. through movement and mindfulness. Led by a University of Illinois Extension Master Naturalist, this Forest Therapy walk blends relaxing meditative practices with reflections on Dr. King’s philosophies, writings and teachings. Ages 18 & up.",
+   "end_date": "20270117T143000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Nature & Reflection: MLK Forest Therapy Walk",
+   "url": "https://fpdcc.com/event/nature-reflection-mlk-forest-therapy-walk/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270117T130000",
+   "detail": "Join a naturalist and discover the field characteristics of twigs in winter.",
+   "end_date": "20270117T130000",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Winter Tree ID",
+   "url": "https://fpdcc.com/event/winter-tree-id-2/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270117T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270117T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-17/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

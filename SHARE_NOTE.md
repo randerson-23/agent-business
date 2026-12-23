@@ -13,7 +13,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Des Plaines
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines: Laugh-O-Lympics Tue 1 PM and Build Your Own Holiday Cookie Box Wed 2 PM. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines: Build Your Own Holiday Cookie Box Wed 2 PM and School's Out Drop-in Craft Tue 10:30 AM. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Elk Grove Village

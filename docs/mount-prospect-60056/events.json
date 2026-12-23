@@ -2,43 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Mount Prospect — Within Ten",
-  "dateModified": "2026-12-22T22:03:20+00:00",
-  "numberOfItems": 5,
+  "dateModified": "2026-12-23T06:04:15+00:00",
+  "numberOfItems": 7,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Movies @ MPPL: The Devil Wears Prada",
-        "startDate": "2026-12-22T10:30:00-06:00",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-movies-mppl-the-devil-wears-prada-2026-12-22",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/14038419",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Tuesday, December 22 2026 10:30am - 12:30pm \n Join us for a screening of The Devil Wears Prada."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Crafts-to-Go Kits",
@@ -69,7 +38,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Family Fun: Curious About Animals",
@@ -100,7 +69,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Drop-In Tech Help",
@@ -131,7 +100,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Night Off? Game On!",
@@ -158,6 +127,98 @@
         },
         "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
         "description": "Monday, January 04 2027 7:00pm - 8:30pm \n Spend your night off playing tabletop games with other gaming enthusiasts!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Event",
+        "name": "Play and Learn",
+        "startDate": "2027-01-05T11:30:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-play-and-learn-2027-01-05",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL",
+            "streetAddress": "125 S Emerson St"
+          }
+        },
+        "sameAs": "https://mppl.libnet.info/event/17366452",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Public Library",
+          "url": "https://mppl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Tuesday, January 05 2027 11:30am - 12:15pm \n Join us each week for storytime, sing-alongs, and developmental experiences that encourage learning through play."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "Event",
+        "name": "Job Fair",
+        "startDate": "2027-01-05T13:00:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-job-fair-2027-01-05",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.mppd.org/event/job-fair-2/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Park District",
+          "url": "https://www.mppd.org"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Job Fair Visit the Mt. Prospect Park District Job Fair at RecPlex on January 5 from 1:00-4:00 PM to explore seasonal and year round positions. On the spot…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "Event",
+        "name": "Sourdough Starters for Beginners",
+        "startDate": "2027-01-05T19:00:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-sourdough-starters-for-beginners-2027-01-05",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL",
+            "streetAddress": "125 S Emerson St"
+          }
+        },
+        "sameAs": "https://mppl.libnet.info/event/17300634",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Public Library",
+          "url": "https://mppl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Tuesday, January 05 2027 7:00pm - 8:00pm \n Looking to try something new for the new year? Create your own sourdough starter and learn the basics of baking…"
       }
     }
   ]
