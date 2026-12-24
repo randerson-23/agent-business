@@ -38,7 +38,7 @@
  "bella napoli": {
   "events": [
    {
-    "date": "2026-12-19",
+    "date": "2026-12-25",
     "title": "Live Bands at Bella Napoli"
    }
   ],
@@ -960,6 +960,10 @@
    {
     "date": "2026-12-23",
     "title": "Latin Wednesdays at Drink"
+   },
+   {
+    "date": "2026-12-25",
+    "title": "VIP Friday Nights at Drink"
    }
   ],
   "name": "Drink",
@@ -1007,7 +1011,7 @@
  "jameson": {
   "events": [
    {
-    "date": "2026-12-19",
+    "date": "2026-12-25",
     "title": "Live Music at Jameson's"
    }
   ],
@@ -1040,6 +1044,10 @@
   "events": [
    {
     "date": "2026-12-19",
+    "title": "Live Music at Local Bar & Grille"
+   },
+   {
+    "date": "2026-12-26",
     "title": "Live Music at Local Bar & Grille"
    }
   ],
@@ -1190,7 +1198,7 @@
  "peppa pig world of play": {
   "events": [
    {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "title": "Meet Baby Evie at Peppa Pig World of Play!"
    }
   ],
@@ -1220,7 +1228,7 @@
  "the schweikher house": {
   "events": [
    {
-    "date": "2026-12-23",
+    "date": "2026-12-25",
     "title": "Guided tours at The Schweikher House"
    }
   ],
@@ -1237,6 +1245,16 @@
   ],
   "name": "Twin Lakes",
   "town": "Palatine"
+ },
+ "villaggio": {
+  "events": [
+   {
+    "date": "2026-12-26",
+    "title": "Jacquelyn Vale LIVE at Villaggio"
+   }
+  ],
+  "name": "Villaggio",
+  "town": "Elk Grove Village"
  },
  "woodfield mall": {
   "events": [

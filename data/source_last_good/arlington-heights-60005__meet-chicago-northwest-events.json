@@ -1,54 +1,6 @@
 {
- "fetched_at": "2026-12-24T06:02:17+00:00",
+ "fetched_at": "2026-12-24T14:03:20+00:00",
  "items": [
-  {
-   "date": "2026-12-24",
-   "detail": "Indoor Market Mid-Week Market: 11/25: FlaRa Bakery, Hugs 'N Quiches, Luciana's Kitchen 12/23: FlaRa Bakery, Ganachified, Hugs 'N Quiches, Luciana's Kitchen 12/30: FlaRa Bakery, Luciana's Kitchen",
-   "end_date": "2026-12-30",
-   "lat": 42.0844134,
-   "lon": -87.981365,
-   "run_end": "2026-12-30",
-   "title": "Bitter & Sweet Mid-Week Indoor Market",
-   "url": "https://www.chicagonorthwest.com/event/bitter-%26-sweet-mid-week-indoor-market/27586/",
-   "venue_city": "Arlington Heights",
-   "venue_name": "Bitter & Sweet Cocktails Boutique"
-  },
-  {
-   "date": "2026-12-24",
-   "detail": "Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and checking it twice - so reserve your photos with Santa today! Santa arrives on Thursday, November 5th and",
-   "end_date": "2026-12-24",
-   "lat": 42.045435,
-   "lon": -88.036857,
-   "run_end": "2026-12-24",
-   "title": "Santa Photo Experience at Woodfield Mall",
-   "url": "https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/",
-   "venue_city": "Schaumburg",
-   "venue_name": "Woodfield Mall"
-  },
-  {
-   "date": "2026-12-24",
-   "detail": "The Arlington Heights Park District and the Village of Arlington Heights are proud to announce a new partnership bringing Skate on Eastman at North School Park—a brand-new outdoor ice-skating",
-   "end_date": "2027-01-31",
-   "lat": 42.0855644,
-   "lon": -87.9816746,
-   "run_end": "2027-01-31",
-   "title": "Skate on Eastman Ice Rink",
-   "url": "https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/",
-   "venue_city": "Arlington Heights",
-   "venue_name": "North School Park"
-  },
-  {
-   "date": "2026-12-24",
-   "detail": "It is Christmastime in Manistique, Michigan, in the late 1880’s, and a German-American family is preparing their home for the holidays. They receive a fateful letter from a cousin in Chicago, who",
-   "end_date": "2027-01-03",
-   "lat": 42.0828339,
-   "lon": -87.9840392,
-   "run_end": "2027-01-03",
-   "title": "The Christmas Schooner",
-   "url": "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/",
-   "venue_city": "Arlington Heights",
-   "venue_name": "Metropolis Performing Arts Centre"
-  },
   {
    "date": "2026-12-24",
    "detail": "Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot up to $10,000 & Tons of cool prizes. Enjoy tasty & refreshing drink specials.",
@@ -58,6 +10,16 @@
    "url": "https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/",
    "venue_city": "Schaumburg",
    "venue_name": "Moretti's Ristorante & Pizzeria"
+  },
+  {
+   "date": "2026-12-24",
+   "detail": "The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N' Jiggles play area adjacent to",
+   "lat": 42.0018819,
+   "lon": -88.0108918,
+   "title": "Carousel Rides at the Pavilion",
+   "url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "Carousel Grove"
   },
   {
    "date": "2026-12-24",
@@ -93,6 +55,16 @@
   },
   {
    "date": "2026-12-24",
+   "detail": "Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie, at her all-new meet and greet. Giggles, smiles, and snorts are the perfect welcome for Baby Evie! Meet Baby Evie",
+   "lat": 42.0457591,
+   "lon": -88.0373778,
+   "title": "Meet Baby Evie at Peppa Pig World of Play!",
+   "url": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Peppa Pig World of Play Chicago"
+  },
+  {
+   "date": "2026-12-24",
    "detail": "Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting. Each round features familiar hits, good laughs, and a chance to unwind after the week. Thursday",
    "lat": 41.971977,
    "lon": -88.009632,
@@ -110,6 +82,30 @@
    "url": "https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/",
    "venue_city": "Arlington Heights",
    "venue_name": "Arlington Ale House"
+  },
+  {
+   "date": "2026-12-24",
+   "detail": "Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and checking it twice - so reserve your photos with Santa today! Santa arrives on Thursday, November 5th and",
+   "end_date": "2026-12-24",
+   "lat": 42.045435,
+   "lon": -88.036857,
+   "run_end": "2026-12-24",
+   "title": "Santa Photo Experience at Woodfield Mall",
+   "url": "https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Woodfield Mall"
+  },
+  {
+   "date": "2026-12-24",
+   "detail": "The Arlington Heights Park District and the Village of Arlington Heights are proud to announce a new partnership bringing Skate on Eastman at North School Park—a brand-new outdoor ice-skating",
+   "end_date": "2027-01-31",
+   "lat": 42.0855644,
+   "lon": -87.9816746,
+   "run_end": "2027-01-31",
+   "title": "Skate on Eastman Ice Rink",
+   "url": "https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "North School Park"
   },
   {
    "date": "2026-12-24",
@@ -140,6 +136,88 @@
    "url": "https://www.chicagonorthwest.com/event/dj-night-at-arlington-ale-house/25650/",
    "venue_city": "Arlington Heights",
    "venue_name": "Arlington Ale House"
+  },
+  {
+   "date": "2026-12-25",
+   "detail": "This is a fun, casual night where teams compete in several rounds of trivia. Be there for a chance to win prizes and bragging rights. All are welcome! Singo Bingo starts at 7:00PM Karaoke starts at",
+   "lat": 42.021855,
+   "lon": -88.182514,
+   "title": "Friday Night Singo Bingo & Karaoke at The Chicago Loop",
+   "url": "https://www.chicagonorthwest.com/event/friday-night-singo-bingo-%26-karaoke-at-the-chicago-loop/25682/",
+   "venue_city": "Streamwood",
+   "venue_name": "Chicago Loop"
+  },
+  {
+   "date": "2026-12-25",
+   "detail": "Guests will be led through the House & Studio by an expert docent and learn about the history of the property, Modernist architect Paul Schweikher and the home’s second/residents, the Langsdorf",
+   "lat": 42.0169846,
+   "lon": -88.0434534,
+   "title": "Guided tours at The Schweikher House",
+   "url": "https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26477/",
+   "venue_city": "Schaumburg",
+   "venue_name": "The Schweikher House"
+  },
+  {
+   "date": "2026-12-25",
+   "detail": "Join us every Friday at 8pm for karaoke night.",
+   "lat": 42.026131,
+   "lon": -87.968047,
+   "title": "Karoake Night at At Work Sports Bar",
+   "url": "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/25685/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "At Work Sports Bar"
+  },
+  {
+   "date": "2026-12-25",
+   "detail": "Kick off the weekend with live music at Bella Napoli every Friday and Saturday night! Enjoy great tunes, delicious Italian favorites and a lively atmosphere - all with no cover charge .",
+   "lat": 42.0552837,
+   "lon": -88.0806558,
+   "title": "Live Bands at Bella Napoli",
+   "url": "https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Bella Napoli Woodfired Pizza & Bar"
+  },
+  {
+   "date": "2026-12-25",
+   "detail": "Live music sets the mood at Jameson’s Charhouse—pair your favorite steak or seafood with classic rock, jazz, and pop covers from local artists. Grab a cocktail, settle into the lounge, and make it a",
+   "lat": 42.1384147,
+   "lon": -87.9989232,
+   "title": "Live Music at Jameson's",
+   "url": "https://www.chicagonorthwest.com/event/live-music-at-jamesons/26654/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Jameson's Original Charhouse"
+  },
+  {
+   "date": "2026-12-25",
+   "detail": "The ultimate way to kick off the weekend with high-energy vibes and electrifying entertainment. Located in the Northwest Suburbs, Drink transforms into a lively hotspot every Friday. Featuring",
+   "lat": 42.072155,
+   "lon": -88.0575485,
+   "title": "VIP Friday Nights at Drink",
+   "url": "https://www.chicagonorthwest.com/event/vip-friday-nights-at-drink/26824/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Drink Nightclub"
+  },
+  {
+   "date": "2026-12-26",
+   "detail": "Chicagoland Songstress Jacquelyn Vale will wow you with her sultry vocals, vintage flair, and wide variety of music! Enjoy Villaggio's authentic Italian cuisine and drinks, including an extensive wine",
+   "end_date": "2026-12-26",
+   "lat": 41.968388,
+   "lon": -88.111539,
+   "run_end": "2026-12-26",
+   "title": "Jacquelyn Vale LIVE at Villaggio",
+   "url": "https://www.chicagonorthwest.com/event/jacquelyn-vale-live-at-villaggio/26337/",
+   "venue_city": "Roselle",
+   "venue_name": "Villaggio Ristorante"
+  },
+  {
+   "date": "2026-12-26",
+   "detail": "Enjoy your Saturday night at Local Bar & Grille with live music! Stop in for great food, drinks and a rotating lineup of live entertainment. Gather your friends, grab a bite and enjoy the sounds of",
+   "lat": 41.9653521,
+   "lon": -87.9925495,
+   "title": "Live Music at Local Bar & Grille",
+   "url": "https://www.chicagonorthwest.com/event/live-music-at-local-bar-%26-grille/26624/",
+   "venue_city": "Wood Dale",
+   "venue_name": "Local Bar and Grille"
   }
  ],
  "source": "Meet Chicago Northwest — events"

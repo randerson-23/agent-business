@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-24T06:02:17+00:00",
-  "numberOfItems": 20,
+  "dateModified": "2026-12-24T14:03:20+00:00",
+  "numberOfItems": 23,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -40,6 +40,96 @@
       "position": 2,
       "item": {
         "@type": "Event",
+        "name": "Live Bands at Bella Napoli",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-live-bands-at-bella-napoli-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Bella Napoli Woodfired Pizza & Bar (Schaumburg) · ≈ 4 mi from Palatine. Kick off the weekend with live music at Bella Napoli every Friday and Saturday night!…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "Live Music at Jameson's",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-live-music-at-jameson-s-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-jamesons/26654/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Jameson's Original Charhouse (Arlington Heights) · ≈ 3 mi from Palatine. Live music sets the mood at Jameson’s Charhouse—pair your favorite steak or seafood…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "VIP Friday Nights at Drink",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-vip-friday-nights-at-drink-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/vip-friday-nights-at-drink/26824/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. The ultimate way to kick off the weekend with high-energy vibes and electrifying entertainment. Located…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Event",
         "name": "Crafty Kids",
         "startDate": "2026-12-26",
         "url": "https://withintenmiles.com/e/2026-12-26-crafty-kids/",
@@ -66,7 +156,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Let's Play S'more Bingo!",
@@ -95,7 +185,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -124,7 +214,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -154,7 +244,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -183,7 +273,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -212,7 +302,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -241,7 +331,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -270,7 +360,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -300,7 +390,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -329,7 +419,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -358,7 +448,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -387,7 +477,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Interview Clinic",
@@ -416,7 +506,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "ESL Conversation Club-Virtual",
@@ -445,7 +535,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -474,7 +564,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -498,7 +588,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Chair Yoga",
@@ -527,7 +617,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -556,7 +646,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "STEAM Playground: Slope Sleds",
