@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **734 first** (the shortlist's #2 and #3 are a high-school booster club and Woodfield Mall; **before Mon Jan 4**), **735** (January rows: kids' programs before adult gyms, at most one gym; **before Jan 4**), **732**, **733**, then **736**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**734**~~, ~~**735**~~, ~~**736**~~ **DONE** (2026-12-24; 736's probes wait on first-party URLs) (the shortlist's #2 and #3 are a high-school booster club and Woodfield Mall; **before Mon Jan 4**), **735** (January rows: kids' programs before adult gyms, at most one gym; **before Jan 4**), **732**, **733**, then **736**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**731**~~ **DONE** (2026-12-24) (the January outreach shortlist leads with six bars pitching past events; family and January buyers first, upcoming events only; **before Mon Jan 4**), **732** (birthday-party venues as a prospect category), **733**, then **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**728**~~, ~~**729**~~, ~~**730**~~ **DONE** (2026-12-23) ("Free" fires on "Crawlers are free": a paid Noon Year's party is labelled Free; **before Wed Dec 30**), **729** ("Curbside Pickup" ×15 and drop-in service hours listed as events; **before Dec 30**), then **730**, ~~**727**~~, ~~**721**~~ **DONE** (2026-12-23), **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**725**~~, ~~**726**~~ **DONE** (2026-12-23) (closures line: ranges, no restated titles, the library before village offices; **before Wed Dec 30**), **726** (the unused free founding offer runs through January for January's buyers; **before Thu Dec 31**), then **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26541,7 +26541,7 @@ Reading the new list as the owner would turns up a second round.
 
 #### P1 (new)
 
-734. **The shortlist leaves out schools' booster clubs, malls and past
+734. **DONE (2026-12-24, build loop: COMMUNITY_HOST now covers boosters, PTA/PTO, parent-teacher groups, foundations, high schools and alumni groups. Mall, shopping-centre and outlet names, and names starting with a `promo_brands` entry, are skipped. A host stays warm only with an event from today on, and Why cites "next, <event> (date)". The pitch still cites only events at least 7 days out.)** **The shortlist leaves out schools' booster clubs, malls and past
      events (before Mon Jan 4).** In `osm_prospects.py`:
      - Add `booster`, `PTA`, `PTO`, `parent[- ]teacher`, `foundation`,
        `high school` and `alumni` to `COMMUNITY_HOST`.
@@ -26554,7 +26554,7 @@ Reading the new list as the owner would turns up a second round.
      Tests: *"PHS Pirate Boosters"* and *"Woodfield Mall"* fixtures are
      excluded. A host whose only event is seven weeks past isn't warm.
 
-735. **January rows rank kids' programs first.** In the January sort,
+735. **DONE (2026-12-24, build loop: the January sort ranks by audience first. Kids' categories and `kids: true` brands (RSM, Kumon, Mathnasium, Goldfish, British Swim School) come first, then climbing, then fitness_centre, with at most one adult-gym row (`ADULT_GYM_ROWS`). Within each group the franchise, independent, chain, company-owned order holds.)** **January rows rank kids' programs first.** In the January sort,
      order by audience before franchise status:
      - Kids' categories first: swimming, martial_arts, gymnastics, dance,
        music_school, tutoring and language_school, plus any
@@ -26571,7 +26571,7 @@ Reading the new list as the owner would turns up a second round.
 
 #### P3 (new)
 
-736. **Company-owned attractions rank as chains, and are checked before
+736. **DONE in part (2026-12-24, build loop: Peppa Pig World of Play and LEGOLAND Discovery Center are now `company_owned` and rank after local family warm hosts. The Woodfield page probes aren't added because the attractions' own URLs aren't on record, and none is guessed. The research loop can name them.)** **Company-owned attractions rank as chains, and are checked before
      pitching.** Mark Peppa Pig World of Play (and LEGOLAND Discovery
      Center, also Merlin) as `company_owned` in `franchise_brands.yaml`,
      so they rank after local warm hosts. Add their Woodfield pages to

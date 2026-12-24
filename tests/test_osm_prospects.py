@@ -390,15 +390,13 @@ def test_the_shortlist_is_the_right_ten_with_pitches_ready_to_paste():
     picks = op.build_shortlist(towns, warm, datetime(2026, 12, 13, tzinfo=timezone.utc), [], counts={"Palatine": 4, "Arlington Heights": 5, "Des Plaines": 11})
     names = [p["name"] for p in picks]
     assert "Immanuel Palatine" not in names
-    core = next(p for p in picks if p["name"] == "CorePower Yoga")
-    assert core["why"] == op.CHAIN_WHY and names.index("CorePower Yoga") > names.index("Barre3") and names.index("CorePower Yoga") > names.index("Iron Den")
+    # Item 735: one adult-gym row at most; the franchise wins it over the independent and the company-owned chain.
+    assert [n for n in names if n in ("CorePower Yoga", "Barre3", "Iron Den")] == ["Barre3"]
     assert next(p for p in picks if p["name"] == "Barre3")["why"] == op.FRANCHISE_WHY
     for p in picks:
         assert "[" not in p["pitch"], p["pitch"]
-    hyundai = next(p for p in picks if p["name"] == "Napleton Palatine Hyundai")["pitch"]
-    # Item 731: a past event isn't cited, and a count under 10 isn't quoted.
-    assert hyundai.startswith("Hi Napleton Palatine Hyundai,") and "Your next event could lead" in hyundai and "4 things" not in hyundai
-    assert "the free weekly guide families in Palatine use" in hyundai
+    # Item 734: a host whose only event is past isn't warm any more.
+    assert "Napleton Palatine Hyundai" not in names
 
 
 def test_january_shortlist_leads_with_family_buyers_and_upcoming_events():
@@ -416,3 +414,38 @@ def test_january_shortlist_leads_with_family_buyers_and_upcoming_events():
     b = next(p for p in picks if p["name"] == "Swim B")
     assert "Toddler Splash Time" not in b["pitch"] and "Your next event could lead" in b["pitch"]  # two days away: no event line
     assert "6 things" not in b["pitch"] and "families in Mount Prospect use" in b["pitch"]
+
+
+def test_shortlist_leaves_out_boosters_malls_and_past_hosts():
+    """ROADMAP.md item 734."""
+    now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+    warm = {"phs": {"name": "PHS Pirate Boosters", "town": "Palatine", "events": [{"title": "Craft Fair", "date": "2027-02-06"}]},
+            "mall": {"name": "Woodfield Mall", "town": "Arlington Heights", "events": [{"title": "Kids Club", "date": "2027-01-16"}]},
+            "old": {"name": "Old Host", "town": "Wheeling", "events": [{"title": "Family Day", "date": "2026-11-05"}]},
+            "ok": {"name": "Little Gym", "town": "Wheeling", "events": [{"title": "Kids Open Gym", "date": "2027-01-16"}]}}
+    names = [p["name"] for p in op.build_shortlist({}, warm, now, [], counts={})]
+    assert names == ["Little Gym"]
+    pick = op.build_shortlist({}, warm, now, [], counts={})[0]
+    assert "next, Kids Open Gym (2027-01-16)" in pick["why"]
+
+
+def test_january_rows_rank_kids_programs_first_and_one_gym_at_most():
+    """ROADMAP.md item 735."""
+    now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+    gyms = [{"name": f"Planet Fitness {i}", "brand": "Planet Fitness", "category": "fitness_centre", "website": f"https://pf{i}.example"} for i in range(6)]
+    dance = {"name": "Starlight Dance", "category": "dance", "website": "https://dance.example"}
+    rsm = {"name": "Russian School of Mathematics", "brand": "Russian School of Mathematics", "category": "fitness_centre", "website": "https://rsm.example"}
+    towns = {"Palatine": [gyms[0], dance], "Wheeling": [gyms[1], rsm], "Des Plaines": gyms[2:4], "Mount Prospect": gyms[4:6]}
+    picks = op.build_shortlist(towns, {}, now, [], counts={})
+    names = [p["name"] for p in picks]
+    assert names.index("Starlight Dance") < min(names.index(n) for n in names if n.startswith("Planet")) and "Russian School of Mathematics" in names[:2]
+    assert sum(n.startswith("Planet") for n in names) == 1
+
+
+def test_company_owned_attraction_ranks_below_a_local_family_host():
+    """ROADMAP.md item 736."""
+    now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+    warm = {"peppa": {"name": "Peppa Pig World of Play!", "town": "Arlington Heights", "events": [{"title": "Meet Peppa for kids", "date": "2027-01-16"}] * 3},
+            "local": {"name": "Kidz Corner Cafe", "town": "Palatine", "events": [{"title": "Toddler Music", "date": "2027-01-12"}]}}
+    names = [p["name"] for p in op.build_shortlist({}, warm, now, [], counts={})]
+    assert names.index("Kidz Corner Cafe") < names.index("Peppa Pig World of Play!")
