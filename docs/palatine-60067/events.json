@@ -2,100 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-23T22:03:44+00:00",
-  "numberOfItems": 18,
+  "dateModified": "2026-12-24T06:02:17+00:00",
+  "numberOfItems": 20,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Latin Wednesdays at Drink",
-        "startDate": "2026-12-23",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-latin-wednesdays-at-drink-2026-12-23",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. Join us for an unforgettable dance experience. Get ready to groove at Latin Wednesdays, the hottest dnace…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Harry Potter Party",
-        "startDate": "2026-12-23T14:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-harry-potter-party-2026-12-23",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/harry-potter-event-236797",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Stitch ‘N Sew",
-        "startDate": "2026-12-23T18:30:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-stitch-n-sew-2026-12-23",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/stitch-n-sew-239886",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Cosmic Skate",
@@ -125,7 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -154,7 +66,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Let's Play S'more Bingo!",
@@ -183,7 +95,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -212,7 +124,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -242,7 +154,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -271,7 +183,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -300,7 +212,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -329,7 +241,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -358,7 +270,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -388,7 +300,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -417,7 +329,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -446,7 +358,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -475,7 +387,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Interview Clinic",
@@ -504,7 +416,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "ESL Conversation Club-Virtual",
@@ -523,6 +435,146 @@
           }
         },
         "sameAs": "https://www.palatinelibrary.org/event/esl-conversation-club-virtual-224283",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "Event",
+        "name": "Toddler Storytime",
+        "startDate": "2027-01-06T10:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-06",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/toddler-storytime-241018",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "Event",
+        "name": "D15 Job Fair",
+        "startDate": "2027-01-06T10:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-d15-job-fair-2027-01-06",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "description": "Mark your calendar for an upcoming CCSD15 Job Fair!Date: Every Wednesday Time: 10 am to 1 p.m.Location: Educational Service Center, 580 N. 1st Bank Drive,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "item": {
+        "@type": "Event",
+        "name": "Chair Yoga",
+        "startDate": "2027-01-06T11:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-chair-yoga-2027-01-06",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/chair-yoga-233536",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "item": {
+        "@type": "Event",
+        "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
+        "startDate": "2027-01-06T15:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-cricut-activity-winter-candles-actividad-con-cricut-vela-de-2027-01-06",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/cricut-activity-winter-candles-actividad-con-cricut-vela-de-invierno-244776",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "item": {
+        "@type": "Event",
+        "name": "STEAM Playground: Slope Sleds",
+        "startDate": "2027-01-06T16:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-steam-playground-slope-sleds-2027-01-06",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/steam-playground-slope-sleds-239118",
         "organizer": {
           "@type": "Organization",
           "name": "Palatine Public Library District",

@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-23T22:03:44+00:00",
+ "fetched_at": "2026-12-24T06:02:17+00:00",
  "items": [
-  {
-   "date": "20261223T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20261223T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-23/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
   {
    "date": "20261226T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
@@ -154,27 +143,6 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-09/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270110",
-   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Beginner Cross-Country Ski Lessons",
-   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-10/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
-   "date": "20270110T063000",
-   "detail": "Step into the quiet stillness of early morning and join us for a early morning hike to witness the beauty of a new day unfolding. Gates and restroom open 15 minutes prior to start time.",
-   "end_date": "20270110T063000",
-   "lat": 41.70896743,
-   "lon": -87.87715272,
-   "title": "Sunrise Hike",
-   "url": "https://fpdcc.com/event/sunrise-hike-5/",
-   "venue_city": "Willow Springs",
-   "venue_name": "Little Red Schoolhouse Nature Center"
   },
   {
    "date": "20270110T100000",
@@ -657,6 +625,37 @@
    "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-17/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270117T150000",
+   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
+   "end_date": "20270117T150000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "What’s On The Menu?",
+   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-17/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270118T100000",
+   "detail": "Join us and other community organizations for a day of service on Martin Luther King Jr. Day. (Please note: This is not a volunteer restoration event.)",
+   "end_date": "20270118T170000",
+   "title": "Be Love: MLK Jr. Day Celebration",
+   "url": "https://fpdcc.com/event/be-love-mlk-jr-day-celebration/",
+   "venue_city": "Chicago",
+   "venue_name": "DuSable Black History Museum & Education Center"
+  },
+  {
+   "date": "20270118T100000",
+   "detail": "Stop by the nature center to participate in a self-led litter pick-up. Garbage bags and disposable gloves available.",
+   "end_date": "20270118T120000",
+   "lat": 41.60593301,
+   "lon": -87.56574946,
+   "title": "MLK, Jr. Day of Service",
+   "url": "https://fpdcc.com/event/mlk-jr-day-of-service/",
+   "venue_city": "South Holland",
+   "venue_name": "Sand Ridge Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

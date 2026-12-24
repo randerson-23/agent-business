@@ -48,7 +48,7 @@
  "cefal": {
   "events": [
    {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "title": "Live Music at Cefalù"
    }
   ],
@@ -926,6 +926,18 @@
     "time": "20:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with THE BOOTLEGGERS featuring LAURA LOPARDO on VOCALS",
     "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-23",
+    "time": "20:00",
+    "title": "7th HEAVEN: 70s and 80s ROCK",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-23",
+    "time": "20:30",
+    "title": "Bourbon 'N Brass: LIVE JAZZ WITH THE BOURBON 'N BRASS BRIAN PATTI PROHIBITION DANCE BAND - 20s & 30s DANCE HITS",
+    "venue": "Des Plaines Theatre"
    }
   ],
   "name": "Des Plaines Theatre",
@@ -1135,36 +1147,6 @@
   "name": "Moretti's",
   "town": "Arlington Heights"
  },
- "napleton palatine hyundai": {
-  "events": [
-   {
-    "date": "2026-10-24",
-    "title": "FREE Trunk or Treat at Napleton Palatine Hyundai"
-   }
-  ],
-  "name": "Napleton Palatine Hyundai",
-  "town": "Palatine"
- },
- "napleton palatine mazda": {
-  "events": [
-   {
-    "date": "2026-10-24",
-    "title": "FREE Trunk or Treat at Napleton's Palatine Mazda"
-   }
-  ],
-  "name": "Napleton's Palatine Mazda",
-  "town": "Palatine"
- },
- "napleton palatine subaru": {
-  "events": [
-   {
-    "date": "2026-10-24",
-    "title": "FREE Trunk or Treat at Napleton's Palatine Subaru"
-   }
-  ],
-  "name": "Napleton's Palatine Subaru",
-  "town": "Palatine"
- },
  "opera in focus": {
   "events": [
    {
@@ -1259,7 +1241,11 @@
  "woodfield mall": {
   "events": [
    {
-    "date": "2026-12-23",
+    "date": "2026-12-17",
+    "title": "Santa Photo Experience at Woodfield Mall"
+   },
+   {
+    "date": "2026-12-24",
     "title": "Santa Photo Experience at Woodfield Mall"
    }
   ],
