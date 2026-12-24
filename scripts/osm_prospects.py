@@ -250,15 +250,41 @@ def fill_pitch(product: str, name: str, town: str, count: int | None, event: str
         text = text.replace("Your [event] on [date] could lead", f"Your next {event} could lead")
     else:
         text = text.replace("Your [event] on [date] could lead", "Your next event could lead")
-    if count:
+    if count and count >= MIN_COUNT_TO_QUOTE:
         text = text.replace("[N] things", f"{count} things")
-    else:
-        text = text.replace("This week we list [N] things to do in [Town], so first place matters.", "First place on the [Town] page matters.")
+    else:  # item 731: no small counts
+        text = text.replace("This week we list [N] things to do in [Town], so first place matters.",
+                            "It's the free weekly guide families in [Town] use, so first place matters.")
         text = re.sub(r"(?:: )?\[N\] things[^.]*\.", ".", text)
     for slot, value in (("[Your classes / your season]", "Your classes"), ("[Your shop / your season]", "Your shop"),
                         ("[your studio / your classes]", "your classes"), ("[a dentist / an agent / a mover]", "local services")):
         text = text.replace(slot, value)
     return text.replace("[Business]", name).replace("[Town]", town)
+
+
+MIN_COUNT_TO_QUOTE = 10  # item 731: "we list 6 things" undersells; say what the guide is instead
+EVENT_LEAD_DAYS = 7  # item 731: a pitch cites an event at least a week out
+ADULT_HOST_SLOTS = 2  # item 731: bars, comedy clubs, karaoke
+_FAMILY_HOST_WORDS = re.compile(r"\b(?:famil(?:y|ies)|kids?|children|child|toddlers?|tweens?|teens?|youth|baby|babies|storytime|story time|"
+                                r"camp|swim|dance class|lego|craft|puppet|magic|santa|parents?|mommy|daddy|preschool|junior)\b", re.IGNORECASE)
+
+
+def is_family_host(host: dict) -> bool:
+    """ROADMAP.md item 731: a warm host with at least one family event (a kid
+    tag from the shared tagger, or a family word in the title)."""
+    from tagging import infer_tags
+    for ev in host.get("events") or []:
+        title = ev.get("title") or ""
+        if _FAMILY_HOST_WORDS.search(title) or {"kid_friendly", "toddler", "elementary"} & set(infer_tags(title)):
+            return True
+    return False
+
+
+def upcoming_event(host: dict, now: datetime, lead_days: int = EVENT_LEAD_DAYS) -> dict | None:
+    """Item 731: the host's next event at least `lead_days` after the build."""
+    cutoff = (now.date() if hasattr(now, "date") else now).toordinal() + lead_days
+    future = [e for e in host.get("events") or [] if e.get("date") and datetime.fromisoformat(e["date"][:10]).date().toordinal() >= cutoff]
+    return min(future, key=lambda e: e["date"]) if future else None
 
 
 def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now: datetime, past_hosts: list[dict] | None = None,
@@ -285,12 +311,20 @@ def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now:
                       "pitch": fill_pitch(product, name, town, counts.get(town), event, event_date, now)})
 
     venue_keys = venue_keys or set()
-    for key, host in sorted((warm or {}).items(), key=lambda kv: (-len(kv[1]["events"]), kv[1]["name"].lower())):
-        if key in venue_keys or COMMUNITY_HOST.search(host["name"]):
-            continue
-        ev = host["events"][-1]
-        title = warm_prospects.short_title(ev["title"])
-        add(host["name"], host["town"], f"Already hosts public events: {ev['title']} ({ev['date']})", "event_promo", "", title, ev["date"])
+    hosts = [(key, host) for key, host in sorted((warm or {}).items(), key=lambda kv: (-len(kv[1]["events"]), kv[1]["name"].lower()))
+             if key not in venue_keys and not COMMUNITY_HOST.search(host["name"])]
+
+    def add_host(host: dict) -> None:
+        last = host["events"][-1]
+        nxt = upcoming_event(host, now)  # item 731: only an event still ahead is cited
+        title = warm_prospects.short_title(nxt["title"]) if nxt else None
+        add(host["name"], host["town"], f"Already hosts public events: {last['title']} ({last['date']})", "event_promo", "",
+            title, nxt["date"] if nxt else None)
+
+    family = [h for _, h in hosts if is_family_host(h)]
+    adult = [h for _, h in hosts if not is_family_host(h)]
+    for host in family:  # item 731: family buyers first
+        add_host(host)
     if january_season(now):
         order = {"franchise": 0, None: 1, "chain": 2, "company_owned": 3}
         jan = [(town, r) for town, rows in towns.items() for r in rows or [] if r["category"] in JANUARY_ORDER]
@@ -301,6 +335,11 @@ def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now:
             kind = chain_kind(r, brands)
             why = FRANCHISE_WHY if kind == "franchise" else CHAIN_WHY if kind == "company_owned" else f"{CATEGORY_LABEL[r['category']]}: January sign-ups"
             add(r["name"], town, why, "january", contact)
+    before = len(picks)
+    for host in adult:  # item 731: adult-only hosts take at most two slots, after family and January rows
+        if len(picks) - before >= ADULT_HOST_SLOTS:
+            break
+        add_host(host)
     for h in past_hosts or []:
         product = pitches.REASON_PRODUCT.get(h.get("reason") or "")
         if product and not COMMUNITY_HOST.search(h["name"]):

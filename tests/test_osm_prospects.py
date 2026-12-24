@@ -369,7 +369,9 @@ def test_send_these_ten_shortlist_has_at_most_ten_two_per_town_each_with_a_pitch
     assert len(picks) <= 10
     from collections import Counter
     assert max(Counter(p["town"] for p in picks).values()) <= 2
-    assert picks[0]["product"] == "event_promo" and any(p["name"] == "Gym 0" and "Franchise" in p["why"] for p in picks)
+    # Item 731: generic (non-family) hosts follow the January studios, at most two of them.
+    assert picks[0]["product"] == "january" and any(p["name"] == "Gym 0" and "Franchise" in p["why"] for p in picks)
+    assert sum(1 for p in picks if p["name"].startswith("Host ")) <= op.ADULT_HOST_SLOTS
     assert any(p["name"] == "Wildbird Shack" for p in picks)
     md = op.render_markdown(towns, datetime(2026, 12, 12, tzinfo=timezone.utc))
     assert md.index(op.SHORTLIST_HEADING) < md.index("## Arlington Heights")
@@ -394,4 +396,23 @@ def test_the_shortlist_is_the_right_ten_with_pitches_ready_to_paste():
     for p in picks:
         assert "[" not in p["pitch"], p["pitch"]
     hyundai = next(p for p in picks if p["name"] == "Napleton Palatine Hyundai")["pitch"]
-    assert hyundai.startswith("Hi Napleton Palatine Hyundai,") and "like Trunk or Treat on Sat Oct 24" in hyundai and "4 things to do in Palatine" in hyundai
+    # Item 731: a past event isn't cited, and a count under 10 isn't quoted.
+    assert hyundai.startswith("Hi Napleton Palatine Hyundai,") and "Your next event could lead" in hyundai and "4 things" not in hyundai
+    assert "the free weekly guide families in Palatine use" in hyundai
+
+
+def test_january_shortlist_leads_with_family_buyers_and_upcoming_events():
+    """ROADMAP.md item 731."""
+    now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+    warm = {f"bar {i}": {"name": f"Bar {i}", "town": t, "events": [{"title": "Karaoke Night", "date": "2026-12-26"}, {"title": "Trivia Night", "date": "2027-01-15"}]}
+            for i, t in enumerate(["Palatine", "Wheeling", "Des Plaines"])}
+    warm["swim a"] = {"name": "Swim A", "town": "Arlington Heights", "events": [{"title": "Kids Swim Lessons Open House", "date": "2027-01-09"}]}
+    warm["swim b"] = {"name": "Swim B", "town": "Mount Prospect", "events": [{"title": "Toddler Splash Time", "date": "2026-12-26"}]}
+    picks = op.build_shortlist({}, warm, now, [], counts={"Arlington Heights": 25, "Mount Prospect": 6})
+    names = [p["name"] for p in picks]
+    assert names[:2] == ["Swim A", "Swim B"] and sum(n.startswith("Bar") for n in names) == 2
+    a = next(p for p in picks if p["name"] == "Swim A")
+    assert "Kids Swim Lessons Open House on Sat Jan 9" in a["pitch"] and "25 things" in a["pitch"]
+    b = next(p for p in picks if p["name"] == "Swim B")
+    assert "Toddler Splash Time" not in b["pitch"] and "Your next event could lead" in b["pitch"]  # two days away: no event line
+    assert "6 things" not in b["pitch"] and "families in Mount Prospect use" in b["pitch"]
