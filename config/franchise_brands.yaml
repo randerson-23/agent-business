@@ -15,10 +15,15 @@ franchise:
   - name: "Orangetheory"
   - name: "F45"
   - name: "Russian School of Mathematics"
+    kids: true  # item 735: a kids' program
   - name: "Kumon"
+    kids: true  # item 735: a kids' program
   - name: "Mathnasium"
+    kids: true  # item 735: a kids' program
   - name: "Goldfish Swim School"
+    kids: true  # item 735: a kids' program
   - name: "British Swim School"
+    kids: true  # item 735: a kids' program
   - name: "School of Rock"
 company_owned:
   # Athletech News on CorePower's CEO change: "once franchised... the majority of
@@ -26,6 +31,10 @@ company_owned:
   - name: "CorePower Yoga"
   - name: "LA Fitness"
   - name: "Life Time"
+  # ROADMAP.md item 736: Merlin Entertainments' attractions at Woodfield; their
+  # marketing is central, so they rank after local warm hosts.
+  - name: "Peppa Pig World of Play"
+  - name: "LEGOLAND Discovery Center"
 # ROADMAP.md item 690: national brands whose store promotions (a mall's "Nintendo
 # Switch holiday experience") are advertising, not local events. A bureau item naming
 # one is left out (and listed in the preview's left-out appendix); a local group's event

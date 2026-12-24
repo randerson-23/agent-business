@@ -164,8 +164,13 @@ def load_franchise_brands(path: Path | None = None) -> dict[str, list[str]]:
         data = yaml.safe_load((path or FRANCHISE_BRANDS_PATH).read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         data = {}
-    return {kind: [str(b.get("name") or "").strip().lower() for b in data.get(kind) or [] if isinstance(b, dict) and b.get("name")]
-            for kind in ("franchise", "company_owned")}
+    out = {kind: [str(b.get("name") or "").strip().lower() for b in data.get(kind) or [] if isinstance(b, dict) and b.get("name")]
+           for kind in ("franchise", "company_owned")}
+    # Items 734/735: kids' brands, and national brands' promotions (never a warm host).
+    out["kids"] = [str(b.get("name") or "").strip().lower() for kind in ("franchise", "company_owned") for b in data.get(kind) or []
+                   if isinstance(b, dict) and b.get("name") and b.get("kids")]
+    out["promo"] = [str(b).strip().lower() for b in data.get("promo_brands") or [] if str(b).strip()]
+    return out
 
 
 def chain_kind(row: dict, brands: dict[str, list[str]] | None = None) -> str | None:
@@ -212,8 +217,12 @@ WEEKEND_SIGNAL_PATH = ROOT / "data" / "weekend_signal.json"
 # Item 662: schools, churches and agencies are community hosts, never sales prospects.
 COMMUNITY_HOST = re.compile(
     r"\b(?:immanuel|lutheran|catholic|methodist|presbyterian|baptist|episcopal|church|parish|chapel|ministr\w*|"
-    r"st\.|saint|temple|synagogue|mosque|kindergarten|preschool|montessori|school|academy|park district|library)\b",
+    r"st\.|saint|temple|synagogue|mosque|kindergarten|preschool|montessori|school|academy|park district|library|"
+    r"boosters?|pta|pto|parent[- ]teacher|foundation|high school|alumni)\b",  # item 734: school groups
     re.IGNORECASE)
+_NOT_A_PROSPECT = re.compile(r"\b(?:mall|shopping cent(?:er|re)|outlets?)\b", re.IGNORECASE)  # item 734: Woodfield Mall
+KIDS_CATEGORIES = {"swimming", "martial_arts", "gymnastics", "dance", "music_school", "tutoring", "language_school"}  # item 735
+ADULT_GYM_ROWS = 1  # item 735: at most one fitness_centre row in the ten
 
 
 def town_counts(path: Path | None = None) -> dict[str, int]:
@@ -311,30 +320,47 @@ def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now:
                       "pitch": fill_pitch(product, name, town, counts.get(town), event, event_date, now)})
 
     venue_keys = venue_keys or set()
+    promo = brands.get("promo") or []
     hosts = [(key, host) for key, host in sorted((warm or {}).items(), key=lambda kv: (-len(kv[1]["events"]), kv[1]["name"].lower()))
-             if key not in venue_keys and not COMMUNITY_HOST.search(host["name"])]
+             if key not in venue_keys and not COMMUNITY_HOST.search(host["name"]) and not _NOT_A_PROSPECT.search(host["name"])
+             and not any(host["name"].lower().startswith(b) for b in promo)
+             and upcoming_event(host, now, 0)]  # item 734: a host with only past events isn't warm
 
     def add_host(host: dict) -> None:
-        last = host["events"][-1]
-        nxt = upcoming_event(host, now)  # item 731: only an event still ahead is cited
-        title = warm_prospects.short_title(nxt["title"]) if nxt else None
-        add(host["name"], host["town"], f"Already hosts public events: {last['title']} ({last['date']})", "event_promo", "",
-            title, nxt["date"] if nxt else None)
+        nxt = upcoming_event(host, now)  # items 731/734: only an event at least a week ahead is cited
+        soon = upcoming_event(host, now, 0)
+        add(host["name"], host["town"], f"Already hosts public events: next, {soon['title']} ({soon['date']})", "event_promo", "",
+            warm_prospects.short_title(nxt["title"]) if nxt else None, nxt["date"] if nxt else None)
 
-    family = [h for _, h in hosts if is_family_host(h)]
+    owned = lambda h: chain_kind({"name": h["name"]}, brands) == "company_owned"  # noqa: E731  item 736
+    family = sorted([h for _, h in hosts if is_family_host(h)], key=owned)
     adult = [h for _, h in hosts if not is_family_host(h)]
     for host in family:  # item 731: family buyers first
         add_host(host)
     if january_season(now):
         order = {"franchise": 0, None: 1, "chain": 2, "company_owned": 3}
         jan = [(town, r) for town, rows in towns.items() for r in rows or [] if r["category"] in JANUARY_ORDER]
-        for town, r in sorted(jan, key=lambda tr: (order[chain_kind(tr[1], brands)], not tr[1]["website"], RANK[tr[1]["category"]], tr[1]["name"].lower())):
+        kids_brands = brands.get("kids") or []
+
+        def audience(r: dict) -> int:  # item 735: kids' programs, then climbing, then adult gyms
+            names = [n.lower() for n in (r.get("brand"), r.get("name")) if n]
+            if r["category"] in KIDS_CATEGORIES or any(n.startswith(b) for n in names for b in kids_brands):
+                return 0
+            return 1 if r["category"] == "climbing" else 2
+
+        gyms = 0
+        for town, r in sorted(jan, key=lambda tr: (audience(tr[1]), order[chain_kind(tr[1], brands)], not tr[1]["website"], RANK[tr[1]["category"]], tr[1]["name"].lower())):
             contact = contact_cell(r, town)
             if contact is None:
                 continue
+            if audience(r) == 2 and gyms >= ADULT_GYM_ROWS:
+                continue
             kind = chain_kind(r, brands)
             why = FRANCHISE_WHY if kind == "franchise" else CHAIN_WHY if kind == "company_owned" else f"{CATEGORY_LABEL[r['category']]}: January sign-ups"
+            n = len(picks)
             add(r["name"], town, why, "january", contact)
+            if audience(r) == 2 and len(picks) > n:
+                gyms += 1
     before = len(picks)
     for host in adult:  # item 731: adult-only hosts take at most two slots, after family and January rows
         if len(picks) - before >= ADULT_HOST_SLOTS:
