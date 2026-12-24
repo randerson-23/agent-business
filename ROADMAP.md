@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **737 first** (the shortlist pitches Salt Creek's own Twin Lakes, a light show closing in early January, and an expired "Holiday listing"; **before Mon Jan 4**), **732**, **733**, then **738**, **739**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**734**~~, ~~**735**~~, ~~**736**~~ **DONE** (2026-12-24; 736's probes wait on first-party URLs) (the shortlist's #2 and #3 are a high-school booster club and Woodfield Mall; **before Mon Jan 4**), **735** (January rows: kids' programs before adult gyms, at most one gym; **before Jan 4**), **732**, **733**, then **736**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**731**~~ **DONE** (2026-12-24) (the January outreach shortlist leads with six bars pitching past events; family and January buyers first, upcoming events only; **before Mon Jan 4**), **732** (birthday-party venues as a prospect category), **733**, then **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**728**~~, ~~**729**~~, ~~**730**~~ **DONE** (2026-12-23) ("Free" fires on "Crawlers are free": a paid Noon Year's party is labelled Free; **before Wed Dec 30**), **729** ("Curbside Pickup" ×15 and drop-in service hours listed as events; **before Dec 30**), then **730**, ~~**727**~~, ~~**721**~~ **DONE** (2026-12-23), **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26580,6 +26581,62 @@ Reading the new list as the owner would turns up a second round.
 
      Test: a company-owned warm host ranks below a local family warm
      host.
+
+#### Research pass 2026-12-24, evening (two-hundred-and-twenty-fourth pass)
+
+The build loop shipped 734, 735 and most of 736 (#598, merged 14:02).
+*"Send these ten this month"* now opens with kids' programs: **Russian School
+of Mathematics** (Wheeling), **School of Rock** and **Kumon** (Arlington
+Heights), and **Royal Academy of Dance** (Elk Grove Village). There's one
+gym, Anytime Fitness at #5. The lower half still has three faults.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **A park district's own venue, and January pitches for things that end in January** (`OUTREACH_PROSPECTS.md`, rewritten 14:02, rows 6–10; search: *"Twin Lakes Recreation Area Palatine Winterfest"*) | #7 is **Twin Lakes**, Palatine, for *"Winterfest at Twin Lakes (2027-01-16)"*. Twin Lakes Recreation Area belongs to the **Salt Creek Rural Park District**, which runs Winterfest: sled dogs and birds of prey, a Saturday in mid-January, $7+ with pre-registration in past years. It's a public agency, not a buyer. #9 is **Willow Hill Lights** (Northbrook), pitched a Weekly Spot, but the light show's season ends in early January. #10 is the **Downtown Palatine Business Association**, pitched *"Holiday listing"*, a product that ends Dec 31. #6 is **Local Bar and Grille**, still cited for *"Karaoke … (2026-12-24)"*, today, though 734 asks for events at least seven days out. | The owner sends this list in January. Pitching a park district, a show about to close and a product that's already expired wastes three of the ten emails, and makes the list look unreviewed. |
+| **No independent newsletter has appeared in these towns** (search: Substack or beehiiv newsletters for Arlington Heights, Mount Prospect, Palatine) | Every result is the **Daily Herald** or the **Village of Mount Prospect**, whose bimonthly Village Newsletter (Jan–Feb 2026: the Shining Stars Gala, Veteran Banner Program) isn't an events guide. Search finds no local Substack or beehiiv weekly guide. | The niche is still empty. Recorded as a table row so the next pass doesn't repeat the search. |
+| **The appendix's date-conflict rows are village news, not events (design/UX)** (the Dec 30 and Jan 7 previews' *"Left out of this issue"*) | Five of the seven standing *"Date conflict"* rows are news articles: *"Mount Prospect's 2026-27 Shining Star Award Winners Announced"*, *"Mail Ballot, Early Voting/… November 3, 2026 Gubernatorial Election"*, *"Cooling Sites Available"*, *"Mount Prospect Update - November 21, 2025"* and Palatine's *"New Illinois E-Bike Rules Start January 1, 2027"*. Their date checks 404 every build. The same rows appear in every preview. | The appendix exists so a person can spot a real dropped event at a glance. Seven permanent rows of noise make that harder. Mulberry Street was in this list for a week before pass 219 noticed it. |
+
+#### P1 (new)
+
+737. **The shortlist leaves out public agencies and expired seasonal
+     pitches (before Mon Jan 4).** In `build_shortlist`:
+     - **Agencies.** Skip a warm host when every one of its events comes
+       from a park-district, library, village or school source, as Twin
+       Lakes' Winterfest does from Salt Creek. The agency is the host,
+       not a business.
+     - **Seasonal.** After Dec 31, drop the *"Holiday listing"* product,
+       and drop seasonal attractions whose `season_end` (or last known
+       event) falls before the shortlist's month ends. Willow Hill Lights
+       drops out.
+     - **Seven days.** Apply 734's rule to adult warm hosts too: only an
+       event at least seven days out counts as *"next"*.
+
+     Tests: a fixture host whose only events come from Salt Creek's feed
+     is skipped. On Jan 2, a *"Holiday listing"* row and an attraction
+     ending Jan 3 are absent. A bar whose next event is today isn't
+     warm.
+
+#### P3 (new)
+
+738. **News items skip the date-conflict check.** Items from a source
+     marked informational (village news, *"Update"* posts) never enter
+     the date-conflict comparison, and never reach the appendix's
+     *"Date conflict"* rows. They're already kept out of the attendable
+     lists. The check stays for event sources.
+
+     Test: the five news fixtures make no appendix rows. The Metropolis
+     fixtures from 722 still settle or conflict as before.
+
+739. **A franchise prospect's contact cell is the location's own page.**
+     When a shortlist row has no OSM `website`, and its brand in
+     `franchise_brands.yaml` has a `locator:` URL pattern (Kumon, School
+     of Rock, Anytime Fitness, Crunch …), fill the pattern for the town.
+     Use the link only if a URL probe answers 200 with the town's name in
+     the page. Otherwise keep the search link.
+
+     Test: a brand with `locator: "https://www.example.com/{town-slug}/"`
+     and a probe answering 200 with *"Arlington Heights"* gives that URL.
+     A 404 keeps the search link.
 
 ## Working agreements for autonomous iteration
 
