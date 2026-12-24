@@ -10,88 +10,18 @@ At most 10, two per town, each with its reason and its email filled in, ready to
 
 | # | Name | Town | Why | Pitch | Website |
 |---|---|---|---|---|---|
-| 1 | Peppa Pig World of Play! | Arlington Heights | Already hosts public events: Meet Baby Evie at Peppa Pig World of Play! (2026-12-23) | Event Promo | see the warm list below |
-| 2 | PHS Pirate Boosters | Palatine | Already hosts public events: PHS Pirate Boosters Present: Fall Craft Fair (2026-11-07) | Event Promo | see the warm list below |
-| 3 | Woodfield Mall | Arlington Heights | Already hosts public events: Santa Photo Experience at Woodfield Mall (2026-12-23) | Event Promo | see the warm list below |
-| 4 | Anytime Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
-| 5 | Club Pilates | Palatine | Franchise location: required local marketing budget | New year, new class | <https://www.clubpilates.com/location/palatine> |
-| 6 | Russian School of Mathematics | Wheeling | Franchise location: required local marketing budget | New year, new class | <https://www.mathschool.com/locations/wheeling> |
-| 7 | Crunch Fitness | Mount Prospect | Franchise location: required local marketing budget | New year, new class | [search: Crunch Fitness Mount Prospect](https://duckduckgo.com/?q=Crunch+Fitness+Mount+Prospect+IL) |
-| 8 | Orangetheory Fitness | Mount Prospect | Franchise location: required local marketing budget | New year, new class | [search: Orangetheory Fitness Mount Prospect](https://duckduckgo.com/?q=Orangetheory+Fitness+Mount+Prospect+IL) |
-| 9 | Planet Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | [search: Planet Fitness Des Plaines](https://duckduckgo.com/?q=Planet+Fitness+Des+Plaines+IL) |
-| 10 | Royal Academy of Dance | Elk Grove Village | Dance: January sign-ups | New year, new class | <https://royaldance.net> |
+| 1 | Russian School of Mathematics | Wheeling | Franchise location: required local marketing budget | New year, new class | <https://www.mathschool.com/locations/wheeling> |
+| 2 | School of Rock | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: School of Rock Arlington Heights](https://duckduckgo.com/?q=School+of+Rock+Arlington+Heights+IL) |
+| 3 | Kumon | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: Kumon Arlington Heights](https://duckduckgo.com/?q=Kumon+Arlington+Heights+IL) |
+| 4 | Royal Academy of Dance | Elk Grove Village | Dance: January sign-ups | New year, new class | <https://royaldance.net> |
+| 5 | Anytime Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
+| 6 | Local Bar and Grille | Elk Grove Village | Already hosts public events: next, Karaoke at Local Bar and Grille (2026-12-24) | Event Promo | see the warm list below |
+| 7 | Twin Lakes | Palatine | Already hosts public events: next, Winterfest at Twin Lakes (2027-01-16) | Event Promo | see the warm list below |
+| 8 | Breakaway Basketball | Mount Prospect | Camp providers | Starter: 3 weeks | see the warm list below |
+| 9 | Willow Hill Lights | Northbrook | Seasonal attractions near the towns | Weekly Spot | see the warm list below |
+| 10 | Downtown Palatine Business Association | Palatine | Downtown business associations | Holiday listing | see the warm list below |
 
-<details><summary>1. Email to Peppa Pig World of Play!</summary>
-
-```text
-Hi Peppa Pig World of Play!,
-
-Your next event could lead Arlington Heights's section of Within Ten, the free weekly guide to what's on within ten miles. It's the free weekly guide families in Arlington Heights use, so first place matters.
-
-An Event Promo puts your event first on the Arlington Heights page and in Thursday morning's email, labelled "Presented by Peppa Pig World of Play!", until the day itself. It's $20, and while our founding offer lasts your first one is free.
-
-Reply "yes" with the link you want it to open, and I'll set it up.
-```
-
-</details>
-
-<details><summary>2. Email to PHS Pirate Boosters</summary>
-
-```text
-Hi PHS Pirate Boosters,
-
-Your next event could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. It's the free weekly guide families in Palatine use, so first place matters.
-
-An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by PHS Pirate Boosters", until the day itself. It's $20, and while our founding offer lasts your first one is free.
-
-Reply "yes" with the link you want it to open, and I'll set it up.
-```
-
-</details>
-
-<details><summary>3. Email to Woodfield Mall</summary>
-
-```text
-Hi Woodfield Mall,
-
-Your next event could lead Arlington Heights's section of Within Ten, the free weekly guide to what's on within ten miles. It's the free weekly guide families in Arlington Heights use, so first place matters.
-
-An Event Promo puts your event first on the Arlington Heights page and in Thursday morning's email, labelled "Presented by Woodfield Mall", until the day itself. It's $20, and while our founding offer lasts your first one is free.
-
-Reply "yes" with the link you want it to open, and I'll set it up.
-```
-
-</details>
-
-<details><summary>4. Email to Anytime Fitness</summary>
-
-```text
-Hi Anytime Fitness,
-
-January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
-
-A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
-
-Reply with your first January session, and I'll set it up.
-```
-
-</details>
-
-<details><summary>5. Email to Club Pilates</summary>
-
-```text
-Hi Club Pilates,
-
-January is when Palatine families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
-
-A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
-
-Reply with your first January session, and I'll set it up.
-```
-
-</details>
-
-<details><summary>6. Email to Russian School of Mathematics</summary>
+<details><summary>1. Email to Russian School of Mathematics</summary>
 
 ```text
 Hi Russian School of Mathematics,
@@ -105,12 +35,12 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>7. Email to Crunch Fitness</summary>
+<details><summary>2. Email to School of Rock</summary>
 
 ```text
-Hi Crunch Fitness,
+Hi School of Rock,
 
-January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
+January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -119,12 +49,12 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>8. Email to Orangetheory Fitness</summary>
+<details><summary>3. Email to Kumon</summary>
 
 ```text
-Hi Orangetheory Fitness,
+Hi Kumon,
 
-January is when Mount Prospect families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
+January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -133,10 +63,24 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>9. Email to Planet Fitness</summary>
+<details><summary>4. Email to Royal Academy of Dance</summary>
 
 ```text
-Hi Planet Fitness,
+Hi Royal Academy of Dance,
+
+January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
+
+A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Reply with your first January session, and I'll set it up.
+```
+
+</details>
+
+<details><summary>5. Email to Anytime Fitness</summary>
+
+```text
+Hi Anytime Fitness,
 
 January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
 
@@ -147,16 +91,72 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>10. Email to Royal Academy of Dance</summary>
+<details><summary>6. Email to Local Bar and Grille</summary>
 
 ```text
-Hi Royal Academy of Dance,
+Hi Local Bar and Grille,
 
-January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
+Your next event could lead Elk Grove Village's section of Within Ten, the free weekly guide to what's on within ten miles. It's the free weekly guide families in Elk Grove Village use, so first place matters.
 
-A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+An Event Promo puts your event first on the Elk Grove Village page and in Thursday morning's email, labelled "Presented by Local Bar and Grille", until the day itself. It's $20, and while our founding offer lasts your first one is free.
 
-Reply with your first January session, and I'll set it up.
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
+<details><summary>7. Email to Twin Lakes</summary>
+
+```text
+Hi Twin Lakes,
+
+Your Winterfest on Sat Jan 16 could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. It's the free weekly guide families in Palatine use, so first place matters.
+
+An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by Twin Lakes", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
+<details><summary>8. Email to Breakaway Basketball</summary>
+
+```text
+Hi Breakaway Basketball,
+
+Families in Mount Prospect plan their weekends from Within Ten, the free weekly guide to what's on within ten miles. Your classes fit right next to them.
+
+The Starter is three Weekly Spots in a row: your name, two sentences and a link at the top of each Thursday issue, at 10% off the weekly rate. Three weeks is long enough to see which clicks it brings.
+
+Reply with the week you'd like to start, and I'll send the details.
+```
+
+</details>
+
+<details><summary>9. Email to Willow Hill Lights</summary>
+
+```text
+Hi Willow Hill Lights,
+
+Your shop is exactly what families in Northbrook look for on a weekend. Within Ten, the free weekly guide to what's on within ten miles, lists .
+
+A Weekly Spot puts your name, two sentences and a link at the top of one Thursday issue. No contract: book one week and see.
+
+Reply with the week you want, and I'll hold it.
+```
+
+</details>
+
+<details><summary>10. Email to Downtown Palatine Business Association</summary>
+
+```text
+Hi Downtown Palatine Business Association,
+
+Families in Palatine are planning December now, and Within Ten's Palatine holiday page lists the tree lightings, markets and Santa visits they're looking for.
+
+A holiday listing adds your shop under them: name, one line, address and link, live through Dec 31.
+
+Reply with the line you'd like, and I'll put it up.
 ```
 
 </details>
