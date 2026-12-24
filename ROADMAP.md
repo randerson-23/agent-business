@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **734 first** (the shortlist's #2 and #3 are a high-school booster club and Woodfield Mall; **before Mon Jan 4**), **735** (January rows: kids' programs before adult gyms, at most one gym; **before Jan 4**), **732**, **733**, then **736**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**731**~~ **DONE** (2026-12-24) (the January outreach shortlist leads with six bars pitching past events; family and January buyers first, upcoming events only; **before Mon Jan 4**), **732** (birthday-party venues as a prospect category), **733**, then **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**728**~~, ~~**729**~~, ~~**730**~~ **DONE** (2026-12-23) ("Free" fires on "Crawlers are free": a paid Noon Year's party is labelled Free; **before Wed Dec 30**), **729** ("Curbside Pickup" ×15 and drop-in service hours listed as events; **before Dec 30**), then **730**, ~~**727**~~, ~~**721**~~ **DONE** (2026-12-23), **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**725**~~, ~~**726**~~ **DONE** (2026-12-23) (closures line: ranges, no restated titles, the library before village offices; **before Wed Dec 30**), **726** (the unused free founding offer runs through January for January's buyers; **before Thu Dec 31**), then **727**, **721**, **724**, **698**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26524,6 +26525,61 @@ plan's revenue: the outreach list the owner would send from in January.
 
      Test: `/sponsor/` and the January pitch both render the line when
      `price_anchor` is set, and neither does when it's empty.
+
+#### Research pass 2026-12-24 (two-hundred-and-twenty-third pass)
+
+The build loop shipped 731 (#597, merged 06:01). The winter-break issue went
+out on Dec 23 to 1 recipient: 1 open, 0 clicks. The bars are gone from
+*"Send these ten this month"* (`OUTREACH_PROSPECTS.md`, rewritten 06:01).
+Reading the new list as the owner would turns up a second round.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The new top three: a booster club, a mall, a franchise play centre** (`OUTREACH_PROSPECTS.md` rows 1–3; `COMMUNITY_HOST` and the warm-host step in `build_shortlist`) | #1 is **Peppa Pig World of Play** (Arlington Heights, *"Meet Baby Evie"*). #2 is **PHS Pirate Boosters** (Palatine): its reason cites *"Fall Craft Fair (**2026-11-07**)"*, seven weeks past. #3 is **Woodfield Mall**, for its Santa run. `COMMUNITY_HOST` excludes *"school"* and *"academy"* but not *"Boosters"*, so a high-school booster club passes as a business. Woodfield is a Simon property. 690's `promo_brands` blocks Simon promotions from the email, but the shortlist doesn't check it. 731 fixed the pitch text, but the *"Why"* column still cites the latest event, even when it's past. | Pitching a volunteer booster club, or a national mall, for a $20 Event Promo wastes two of the owner's ten emails. It also contradicts the sponsor page's own rule, *"Local businesses only"*. |
+| **Peppa Pig World of Play is a joint venture, and its status is unclear** (search: NBC Chicago and ABC7 on the 2021 opening in Rainforest Cafe's Woodfield space; Toybook: eOne and **Merlin Entertainments**, with eOne since acquired by **Hasbro**; a MapQuest listing showing *"Closed"*) | It's a branded indoor play centre run by national entertainment companies, inside Woodfield. Its 2026 events are in the warm data (*"Meet Baby Evie"*, Dec 23), so it's probably open, but a third-party listing says closed. | A company-owned attraction should rank like 731's company-owned chain studios, after local businesses. Confirm it's open before the owner emails it. |
+| **January's buyers are kids' programs, not adult gyms** (Sylvan Learning on franchisee *"local grassroots marketing"* support, via 1851 Franchise; an enrollment-marketing guide's *"treat January like an enrollment season"*; Entrepreneur's 2026 Franchise 500 children's-enrichment ranking; Macaroni KID's after-school guide categories, pass 222) | Rows #4–9 are **Anytime Fitness, Club Pilates, Russian School of Mathematics, Crunch Fitness, Orangetheory, Planet Fitness**. Five of the six are adult gyms. Only #10, **Royal Academy of Dance**, is a kids' studio. `build_shortlist` sorts January rows by franchise status first (*"franchise, independent, chain, company-owned"*) and category second, so any franchise gym beats an independent dance, swim or music school. The guidance is consistent: kids' enrichment providers (tutoring, swim, martial arts, STEM, dance) run January enrollment pushes with local budgets. | The audience is parents choosing classes for their children. A gym membership is the weakest fit in the issue's *"Start something new"* block. `config/franchise_brands.yaml` already names the right brands (RSM, Kumon, Mathnasium, Goldfish Swim School, British Swim School), but the sort order buries them. |
+
+#### P1 (new)
+
+734. **The shortlist leaves out schools' booster clubs, malls and past
+     events (before Mon Jan 4).** In `osm_prospects.py`:
+     - Add `booster`, `PTA`, `PTO`, `parent[- ]teacher`, `foundation`,
+       `high school` and `alumni` to `COMMUNITY_HOST`.
+     - Skip hosts whose name matches `promo_brands`, or `mall` / `shopping
+       center` (Woodfield Mall).
+     - The *"Why"* column cites the host's next event at least seven days
+       out, as 731's pitch does. A host with only past events drops out
+       of the warm group, and can return under another reason.
+
+     Tests: *"PHS Pirate Boosters"* and *"Woodfield Mall"* fixtures are
+     excluded. A host whose only event is seven weeks past isn't warm.
+
+735. **January rows rank kids' programs first.** In the January sort,
+     order by audience before franchise status:
+     - Kids' categories first: swimming, martial_arts, gymnastics, dance,
+       music_school, tutoring and language_school, plus any
+       `franchise_brands` entry tagged `kids: true` (RSM, Kumon,
+       Mathnasium, Goldfish, British Swim School).
+     - Then climbing.
+     - `fitness_centre` last, with at most one adult-gym row in the ten.
+     - Within each group, keep 731's franchise, independent,
+       chain, company-owned order.
+
+     Tests: a fixture with Planet Fitness (franchise) and an independent
+     dance studio puts the dance studio first. Ten candidates with six
+     gyms yield at most one gym.
+
+#### P3 (new)
+
+736. **Company-owned attractions rank as chains, and are checked before
+     pitching.** Mark Peppa Pig World of Play (and LEGOLAND Discovery
+     Center, also Merlin) as `company_owned` in `franchise_brands.yaml`,
+     so they rank after local warm hosts. Add their Woodfield pages to
+     `url_probes.yaml`: a page that doesn't answer 200 with current
+     hours drops the prospect, and the reason is recorded.
+
+     Test: a company-owned warm host ranks below a local family warm
+     host.
 
 ## Working agreements for autonomous iteration
 
