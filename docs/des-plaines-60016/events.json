@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Des Plaines — Within Ten",
-  "dateModified": "2026-12-24T14:05:44+00:00",
-  "numberOfItems": 31,
+  "dateModified": "2026-12-25T06:11:50+00:00",
+  "numberOfItems": 35,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -987,6 +987,131 @@
         },
         "image": "https://withintenmiles.com/og/des-plaines-60016.png",
         "description": "Wednesday, January 06 2027 9:00am - 9:00pm \n All ages. What will be in your Wacky Wednesday craft bag? Drop by the Youth Services desk to pick one up and find…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 32,
+      "item": {
+        "@type": "Event",
+        "name": "Winter Tree ID",
+        "startDate": "2027-01-07T11:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-winter-tree-id-2027-01-07",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://fpdcc.com/event/winter-tree-id/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Forest Preserves of Cook County",
+          "url": "https://fpdcc.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Caldwell Woods Wellness Center (Chicago) · ≈ 6 mi from Des Plaines. Enjoy a guided walk and learn how to identify trees in the winter."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "item": {
+        "@type": "Event",
+        "name": "Monthly Writing Meet Up",
+        "startDate": "2027-01-07T18:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-monthly-writing-meet-up-2027-01-07",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/17668534",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Thursday, January 07 2027 6:30pm - 8:30pm \n Meet fellow writers, network, and meet your deadlines; bring your laptop and bring your inspiration!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "item": {
+        "@type": "Event",
+        "name": "Google: Google Drive and Gmail",
+        "startDate": "2027-01-07T18:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-google-google-drive-and-gmail-2027-01-07",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18211092",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Thursday, January 07 2027 6:30pm - 7:30pm \n Discover what Google Drive has to offer. Learn how to navigate Google Drive, create folders, organize documents,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "item": {
+        "@type": "Event",
+        "name": "Bourbon 'N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
+        "startDate": "2027-01-07T19:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-speakeasy-live-blues-with-the-downtown-charl-2027-01-07",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/bourbon-n-brass-speakeasy-live-blues-with-the-downtown-charlie-brown-band-10/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Join us in our intimate Bourbon ‘N Brass Speakeasy, located on the 2nd floor of the Des Plaines Theatre, for an evening of Blues with Downtown Charlie Brown…"
       }
     }
   ]

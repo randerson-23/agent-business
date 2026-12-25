@@ -39,6 +39,7 @@
   "events": [
    {
     "date": "2026-12-25",
+    "source": "Meet Chicago Northwest — events",
     "title": "Live Bands at Bella Napoli"
    }
   ],
@@ -48,7 +49,8 @@
  "cefal": {
   "events": [
    {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
+    "source": "Meet Chicago Northwest — events",
     "title": "Live Music at Cefalù"
    }
   ],
@@ -65,6 +67,7 @@
    },
    {
     "date": "2027-01-20",
+    "source": "Des Plaines History Center — Events",
     "time": "01:30",
     "title": "Women and the Holocaust: Subversive Resisters",
     "venue": "Des Plaines History Center"
@@ -797,12 +800,14 @@
    },
    {
     "date": "2026-12-26",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:00",
     "title": "Night Moves: The Ultimate Bob Seger Tribute // Small Town: John Mellencamp Experience",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2026-12-26",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with DONNY DeMARCO & TUNE TOWN",
     "venue": "Des Plaines Theatre"
@@ -815,6 +820,7 @@
    },
    {
     "date": "2026-12-29",
+    "source": "Des Plaines Theatre — Events",
     "time": "11:00",
     "title": "$1 FILM SERIES - \"Toy Story 5\"",
     "venue": "Des Plaines Theatre"
@@ -827,18 +833,21 @@
    },
    {
     "date": "2027-01-02",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:00",
     "title": "THE CHAIN - TRIBUTE TO FLEETWOOD MAC with special guest NO LIMIT",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-02",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon 'N Brass: LIVE JAZZ WITH THE BOURBON 'N BRASS BRIAN PATTI PROHIBITION DANCE BAND - 20s & 30s DANCE HITS",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-07",
+    "source": "Des Plaines Theatre — Events",
     "time": "19:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
     "venue": "Des Plaines Theatre"
@@ -851,92 +860,114 @@
    },
    {
     "date": "2027-01-08",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:00",
     "title": "Pink Floyd Nite with Echoes of Pompeii - Playing 50Th Anniversary of Animals Album and Other Hits",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-08",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ, RAT PACK, 70s, 80s, MOTOWN & DANCE with CASEY MYLES & THE BOOTLEGGERS",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-09",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:00",
     "title": "Time Traveller - Tribute to the Moody Blues",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-09",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon 'N Brass: Live Blues with Dave Weld & the Imperial Flames",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-14",
+    "source": "Des Plaines Theatre — Events",
     "time": "19:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE BLUES SHOW WITH SEAN McKEE BLUES BAND",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-15",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:00",
     "title": "Sabbath: Long Live Ozzy",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-15",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon 'N Brass Speakeasy: Live Jazz with Nick Pontarelli Trio",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-16",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:00",
     "title": "Heart by Heart Featuring Steve Fossen and Michael Derosier of Heart",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-16",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with DONNY DeMARCO & TUNE TOWN",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-21",
+    "source": "Des Plaines Theatre — Events",
     "time": "19:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ & FUNK with UPTOWN RUBES",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-22",
+    "source": "Des Plaines Theatre — Events",
     "time": "18:00",
     "title": "Pre-Show Vip Upgrade: Femmes of Rock",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-22",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:00",
     "title": "Femmes of Rock - Violin Rock!!! with Special Guest Hersteria",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-22",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with THE BOOTLEGGERS featuring LAURA LOPARDO on VOCALS",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-23",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:00",
     "title": "7th HEAVEN: 70s and 80s ROCK",
     "venue": "Des Plaines Theatre"
    },
    {
     "date": "2027-01-23",
+    "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon 'N Brass: LIVE JAZZ WITH THE BOURBON 'N BRASS BRIAN PATTI PROHIBITION DANCE BAND - 20s & 30s DANCE HITS",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-24",
+    "source": "Des Plaines Theatre — Events",
+    "time": "17:00",
+    "title": "The Docksiders - Yacht Rock Experience",
     "venue": "Des Plaines Theatre"
    }
   ],
@@ -963,6 +994,7 @@
    },
    {
     "date": "2026-12-25",
+    "source": "Meet Chicago Northwest — events",
     "title": "VIP Friday Nights at Drink"
    }
   ],
@@ -1012,6 +1044,7 @@
   "events": [
    {
     "date": "2026-12-25",
+    "source": "Meet Chicago Northwest — events",
     "title": "Live Music at Jameson's"
    }
   ],
@@ -1048,6 +1081,7 @@
    },
    {
     "date": "2026-12-26",
+    "source": "Meet Chicago Northwest — events",
     "title": "Live Music at Local Bar & Grille"
    }
   ],
@@ -1121,6 +1155,7 @@
    },
    {
     "date": "2026-12-27",
+    "source": "Metropolis Performing Arts Centre — Shows",
     "time": "19:30",
     "title": "The Second City's Nut-Cracking Holiday Revue",
     "venue": "Metropolis Performing Arts Centre"
@@ -1132,12 +1167,14 @@
    },
    {
     "date": "2027-01-16",
+    "source": "Metropolis Performing Arts Centre — Shows",
     "time": "19:30",
     "title": "Mulberry Street, A Billy Joel Experience",
     "venue": "Metropolis Performing Arts Centre"
    },
    {
     "date": "2027-01-17",
+    "source": "Metropolis Performing Arts Centre — Shows",
     "title": "Hello Again: Eric Gutman Sings Neil Diamond",
     "venue": "Metropolis Performing Arts Centre"
    }
@@ -1229,6 +1266,7 @@
   "events": [
    {
     "date": "2026-12-25",
+    "source": "Meet Chicago Northwest — events",
     "title": "Guided tours at The Schweikher House"
    }
   ],
@@ -1239,6 +1277,7 @@
   "events": [
    {
     "date": "2027-01-16",
+    "source": "Salt Creek Rural Park District — Events",
     "time": "12:00",
     "title": "Winterfest at Twin Lakes"
    }
@@ -1250,6 +1289,7 @@
   "events": [
    {
     "date": "2026-12-26",
+    "source": "Meet Chicago Northwest — events",
     "title": "Jacquelyn Vale LIVE at Villaggio"
    }
   ],

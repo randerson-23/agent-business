@@ -6,75 +6,20 @@ X-WR-CALNAME:Within Ten — Arlington Heights
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-24-bar-bingo-at-moretti-s@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+UID:arlington-heights-60005-2026-12-25-skate-on-eastman-ice-rink@withintenmiles.com
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
-DTSTART:20261224T000000
-DTEND:20261224T010000
-SUMMARY:Bar Bingo at Moretti's
-DESCRIPTION:Moretti's Ristorante & Pizzeria (Schaumburg) · ≈ 3 mi from Arlington Heights. Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot…
-URL:https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/
-END:VEVENT
-BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-24-meet-baby-evie-at-peppa-pig-world-of-play@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20261224T000000
-DTEND:20261224T010000
-SUMMARY:Meet Baby Evie at Peppa Pig World of Play!
-DESCRIPTION:Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family\, Baby Evie\,…
-URL:https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/
-END:VEVENT
-BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-24-open-mic-night-at-arlington-ale-house@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20261224T000000
-DTEND:20261224T010000
-SUMMARY:Open Mic Night at Arlington Ale House
-DESCRIPTION:Arlington Ale House (Arlington Heights) · ≈ 0 mi from Arlington Heights. All talent levels welcome.
-URL:https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/
-END:VEVENT
-BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-24-santa-photo-experience-at-woodfield-mall@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20261224T000000
-DTEND:20261224T010000
-SUMMARY:Santa Photo Experience at Woodfield Mall
-DESCRIPTION:Woodfield Mall (Schaumburg) · ≈ 4 mi from Arlington Heights. Time for Santa photos! The ultimate holiday tradition awaits. And Santa is making a list and…
-URL:https://www.chicagonorthwest.com/event/santa-photo-experience-at-woodfield-mall/25535/
-END:VEVENT
-BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-24-skate-on-eastman-ice-rink@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20261224T000000
-DTEND:20261224T010000
+DTSTART:20261225T000000
+DTEND:20261225T010000
 SUMMARY:Skate on Eastman Ice Rink
 DESCRIPTION:North School Park (Arlington Heights) · ≈ 0 mi from Arlington Heights. The Arlington Heights Park District and the Village of Arlington Heights are proud to…
 URL:https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2026-12-24-trivia-night-at-peggy-kinnane-s@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20261224T000000
-DTEND:20261224T010000
-SUMMARY:Trivia Night at Peggy Kinnane's
-DESCRIPTION:Peggy Kinnane's Irish Restaurant & Pub (Arlington Heights) · ≈ 0 mi from Arlington Heights. Every Thursday. General knowledge trivia. Free to play.…
-URL:https://www.chicagonorthwest.com/event/trivia-night-at-peggy-kinnanes/25890/
-END:VEVENT
-BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-16-psf-match-day-competition-2027@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270216T000000
 DTEND:20270216T010000
@@ -82,64 +27,9 @@ SUMMARY:PSF Match Day Competition 2027!
 URL:https://runsignup.com/Race/IL/ArlingtonHeights/PSFMatchDayCompetition
 END:VEVENT
 BEGIN:VEVENT
-UID:arlington-heights-60005-2027-01-07-provider-night@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20270107T190000
-DTEND:20270107T200000
-SUMMARY:Provider Night
-DESCRIPTION:Use this time on the 1st Thursday of every month (7-8pm) to collaborate with other providers (and stock up on good deals)! No need to RSVP–just stop in!
-URL:https://cityofsupport.org/event/provider-night/2027-01-07/
-END:VEVENT
-BEGIN:VEVENT
-UID:arlington-heights-60005-2027-01-12-developmental-playgroup-at-arlington-heights-library@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20270112T100000
-DTEND:20270112T110000
-SUMMARY:Developmental Playgroup at Arlington Heights Library
-DESCRIPTION:An inclusive drop-in playgroup for children who receive or are considering therapy services\, ages 0-5. Children play while families meet and find support.…
-URL:https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2027-01-12/
-END:VEVENT
-BEGIN:VEVENT
-UID:arlington-heights-60005-2027-02-04-provider-night@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20270204T190000
-DTEND:20270204T200000
-SUMMARY:Provider Night
-DESCRIPTION:Use this time on the 1st Thursday of every month (7-8pm) to collaborate with other providers (and stock up on good deals)! No need to RSVP–just stop in!
-URL:https://cityofsupport.org/event/provider-night/2027-02-04/
-END:VEVENT
-BEGIN:VEVENT
-UID:arlington-heights-60005-2027-02-09-developmental-playgroup-at-arlington-heights-library@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20270209T100000
-DTEND:20270209T110000
-SUMMARY:Developmental Playgroup at Arlington Heights Library
-DESCRIPTION:An inclusive drop-in playgroup for children who receive or are considering therapy services\, ages 0-5. Children play while families meet and find support.…
-URL:https://cityofsupport.org/event/developmental-playgroup-at-arlington-heights-library/2027-02-09/
-END:VEVENT
-BEGIN:VEVENT
-UID:arlington-heights-60005-2027-03-04-provider-night@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
-SEQUENCE:0
-DTSTART:20270304T190000
-DTEND:20270304T200000
-SUMMARY:Provider Night
-DESCRIPTION:Use this time on the 1st Thursday of every month (7-8pm) to collaborate with other providers (and stock up on good deals)! No need to RSVP–just stop in!
-URL:https://cityofsupport.org/event/provider-night/2027-03-04/
-END:VEVENT
-BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-03-bounce-into-the-new-year@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270103T130000
 DTEND:20270103T140000
@@ -149,8 +39,8 @@ URL:https://www.ahpd.org/event/bounce-into-the-new-year/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-06-sweetheart-tea@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270206T123000
 DTEND:20270206T133000
@@ -160,8 +50,8 @@ URL:https://www.ahpd.org/event/sweetheart-tea-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-06-sweetheart-social@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270206T183000
 DTEND:20270206T193000
@@ -171,8 +61,8 @@ URL:https://www.ahpd.org/event/32548/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-11-preschool-open-house@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270211T180000
 DTEND:20270211T190000
@@ -182,8 +72,8 @@ URL:https://www.ahpd.org/event/preschool-open-house-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-13-lil-ravers-dance-party@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270213T103000
 DTEND:20270213T113000
@@ -193,8 +83,8 @@ URL:https://www.ahpd.org/event/lil-ravers-dance-party-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-19-teen-night-everything-is-awesome@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270219T190000
 DTEND:20270219T200000
@@ -204,8 +94,8 @@ URL:https://www.ahpd.org/event/teen-night-everything-is-awesome/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-21-team-trivia@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270221T160000
 DTEND:20270221T170000
@@ -215,8 +105,8 @@ URL:https://www.ahpd.org/event/team-trivia-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2026-12-27-the-second-city-s-nut-cracking-holiday-revue@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20261227T193000
 DTEND:20261227T203000
@@ -226,8 +116,8 @@ URL:https://www.metropolisarts.com/event/the-second-city-nut-cracking-holiday-re
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-17-hello-again-eric-gutman-sings-neil-diamond@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270117T000000
 DTEND:20270117T010000
@@ -237,8 +127,8 @@ URL:https://www.metropolisarts.com/event/hello-again-eric-gutman/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-27-disney-s-the-little-mermaid@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270127T000000
 DTEND:20270127T010000
@@ -248,8 +138,8 @@ URL:https://www.metropolisarts.com/event/the-little-mermaid/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-02-09-creole-stomp@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270209T193000
 DTEND:20270209T203000
@@ -259,8 +149,8 @@ URL:https://www.metropolisarts.com/event/creole-stomp-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-03-the-match-game@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270303T000000
 DTEND:20270303T010000
@@ -270,8 +160,8 @@ URL:https://www.metropolisarts.com/event/the-match-game/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-08-methtacular@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270308T193000
 DTEND:20270308T203000
@@ -281,8 +171,8 @@ URL:https://www.metropolisarts.com/event/methtacular/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-09-a-motown-celebration-with-chester-gregory@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270309T000000
 DTEND:20270309T010000
@@ -292,8 +182,8 @@ URL:https://www.metropolisarts.com/event/motown-celebration/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-03-15-next-page-productions-presents-pete-the-cat@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270315T100000
 DTEND:20270315T110000
@@ -303,8 +193,8 @@ URL:https://www.metropolisarts.com/event/pete-the-cat-next-page/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-03-a-rock-n-roll-tribute-from-elvis-to-the-beatles-featuring-the-neverly-brothers@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270403T140000
 DTEND:20270403T150000
@@ -314,8 +204,8 @@ URL:https://www.metropolisarts.com/event/the-neverly-brothers-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-17-metropolis-the-heart-of-the-arts@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270417T180000
 DTEND:20270417T190000
@@ -325,8 +215,8 @@ URL:https://www.metropolisarts.com/event/metropolis-gala-2027-the-heart-of-the-a
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-28-rodgers-hammerstein-s-oklahoma@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270428T000000
 DTEND:20270428T010000
@@ -336,8 +226,8 @@ URL:https://www.metropolisarts.com/event/oklahoma/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-05-05-charlotte-s-web@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270505T000000
 DTEND:20270505T010000
@@ -347,8 +237,8 @@ URL:https://www.metropolisarts.com/event/charlottes-web/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-05-24-the-four-c-notes-the-premier-four-seasons-tribute@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270524T193000
 DTEND:20270524T203000
@@ -358,8 +248,8 @@ URL:https://www.metropolisarts.com/event/the-four-c-notes-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-01-16-mulberry-street-a-billy-joel-experience@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270116T193000
 DTEND:20270116T203000
@@ -369,8 +259,8 @@ URL:https://www.metropolisarts.com/event/mulberry-street-a-billy-joel-experience
 END:VEVENT
 BEGIN:VEVENT
 UID:arlington-heights-60005-2027-04-01-second-hand-news-a-tribute-to-fleetwood-mac@withintenmiles.com
-DTSTAMP:20261224T140544Z
-LAST-MODIFIED:20261224T140544Z
+DTSTAMP:20261225T061150Z
+LAST-MODIFIED:20261225T061150Z
 SEQUENCE:0
 DTSTART:20270401T193000
 DTEND:20270401T203000

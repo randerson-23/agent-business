@@ -176,7 +176,7 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 | Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-24) |
 | Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-17); Santa Photo Experience at Woodfield Mall (2026-12-24) |
 | At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Trivia Night at At Work Sports Bar (2026-12-23); Karoake Night at At Work Sports Bar (2026-12-24) |
-| Cefalù | Elk Grove Village | Live Music at Cefalù (2026-12-24) |
+| Cefalù | Elk Grove Village | Live Music at Cefalù (2026-12-25) |
 | Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17); Music Bingo at Fox & Turtle (2026-12-24) |
 | Local Bar & Grille | Elk Grove Village | Live Music at Local Bar & Grille (2026-12-19); Live Music at Local Bar & Grille (2026-12-26) |
 | Local Bar and Grille | Elk Grove Village | Hitmix Bingo at Local Bar and Grille (2026-12-16); Karaoke at Local Bar and Grille (2026-12-17); Hitmix Bingo at Local Bar and Grille (2026-12-23); +1 more |
@@ -281,28 +281,6 @@ Reply "yes" with the link you want it to open, and I'll set it up.
 |---|---|---|
 | Fremd Viking Booster Club | Palatine | Holiday Craft Fair, Sat Dec 12, Fremd High School (from listings; confirm on the club's own channels) |
 
-### Seasonal attractions near the towns
-
-Seasonal attractions near the towns: offer a Weekly Spot at the launch rate for the December issues.
-
-<details><summary>Pitch: Weekly Spot (copy, fill the [brackets])</summary>
-
-```text
-Hi [Business],
-
-[Your shop / your season] is exactly what families in [Town] look for on a weekend. Within Ten, the free weekly guide to what's on within ten miles, lists [N] things to do there this week.
-
-A Weekly Spot puts your name, two sentences and a link at the top of one Thursday issue. No contract: book one week and see.
-
-Reply with the week you want, and I'll hold it.
-```
-
-</details>
-
-| Host | Town | Event |
-|---|---|---|
-| Willow Hill Lights | Northbrook | Drive-through holiday light show, Nov 13 - Jan 3, timed tickets |
-
 ### Downtown business associations
 
 Downtown business associations: send OUTREACH_TEMPLATES.md section 13 (Small Business Saturday) and 13a (holiday listing, $20 through Dec 15); one association speaks for many member shops.
@@ -365,7 +343,7 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 |---|---|---|
 | Metropolis Performing Arts Centre | Arlington Heights | The Rock N' Horror Halloween Concert (2026-10-30); The Lightning Thief: The Percy Jackson Musical (2026-11-05); Myths and Mayhem (2026-11-05); +13 more |
 | Des Plaines History Center | Des Plaines | Rising Up from Indian Country Coffee Talk (2026-12-16); Women and the Holocaust: Subversive Resisters (2027-01-20) |
-| Des Plaines Theatre | Des Plaines | RESCHEDULED FOR 2/28/27: ROCKY™ IN CONCERT (2026-10-28); WORLD PREMIERE FILM SCREENING: YAKUZA PLAYS "THE GOLEM" - A CONCERT FILM (2026-10-29); BOURBON 'N BRASS: LIVE BLUES SHOW WITH MILES MINOR "ROCKIN THE BLUES" (2026-10-29); +143 more |
+| Des Plaines Theatre | Des Plaines | RESCHEDULED FOR 2/28/27: ROCKY™ IN CONCERT (2026-10-28); WORLD PREMIERE FILM SCREENING: YAKUZA PLAYS "THE GOLEM" - A CONCERT FILM (2026-10-29); BOURBON 'N BRASS: LIVE BLUES SHOW WITH MILES MINOR "ROCKIN THE BLUES" (2026-10-29); +144 more |
 
 ## Arlington Heights
 
