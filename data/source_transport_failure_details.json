@@ -3,11 +3,6 @@
     "exception_class": "HTTPError",
     "status_code": 403
   },
-  "arlington-heights-60005:Arlington Heights Park District \u2014 Events": {
-    "exception_class": "ConnectTimeout",
-    "route": "list_ics_retry",
-    "status_code": null
-  },
   "arlington-heights-60005:Arlington Heights School District 25 \u2014 Calendar": {
     "exception_class": "HTTPError",
     "status_code": 403
@@ -38,10 +33,6 @@
     "status_code": null
   },
   "wheeling-60090:Wheeling CCSD 21 \u2014 Calendar": {
-    "exception_class": "HTTPError",
-    "status_code": 403
-  },
-  "wheeling-60090:Wheeling Park District \u2014 Events": {
     "exception_class": "HTTPError",
     "status_code": 403
   }
