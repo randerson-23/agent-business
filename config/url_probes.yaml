@@ -599,3 +599,35 @@ probes:
   # Item 711 answered and removed (probed 2026-12-21): palatinesistercities.org/winter-farmers-market
   # is 404; the Village's Farmers' Market page heads a "2026/2027 Winter Farmers' Market" section
   # with no Jan 2 or "except" in its text, so no skip date is set (nothing guessed).
+  # Item 740 (2026-12-25): Des Plaines Park District as The Events Calendar - which route answers?
+  - url: https://www.dpparks.org/wp-json/tribe/events/v1/events?per_page=5
+    item: 740
+    purpose: Des Plaines Park District - Events Calendar REST route (Prairie Lakes New Year's Eve party?)
+    patterns:
+      - '"start_date"\s*:\s*"[^"]{1,20}"'
+      - '(?i)"title"\s*:\s*"[^"]{0,80}new year[^"]{0,40}"'
+  - url: https://www.dpparks.org/?post_type=tribe_events&ical=1
+    item: 740
+    purpose: Des Plaines Park District - Events Calendar list iCal export
+    patterns:
+      - 'BEGIN:VEVENT'
+      - 'DTSTART[^\r\n]{0,40}'
+      - '(?i)SUMMARY:[^\r\n]{0,40}new year[^\r\n]{0,40}'
+  # Item 742 (2026-12-25): Palatine Park District's events from a real route. Which answers with dated events?
+  - url: https://www.palatineparks.org/wp-json/tribe/events/v1/events?per_page=5
+    item: 742
+    purpose: Palatine Park District - Events Calendar REST route
+    patterns:
+      - '"start_date"\s*:\s*"[^"]{1,20}"'
+  - url: https://www.palatineparks.org/?ical=1
+    item: 742
+    purpose: Palatine Park District - iCal export
+    patterns:
+      - 'BEGIN:VEVENT'
+      - 'DTSTART[^\r\n]{0,40}'
+  - url: https://ilpalatineweb.myvscloud.com/webtrac/web/search.html?module=AR&type=SPECEVNT
+    item: 742
+    purpose: Palatine Park District - WebTrac special-events list (item 223)
+    patterns:
+      - '(?i)[^<]{0,60}\b\d{1,2}/\d{1,2}/20\d\d\b[^<]{0,60}'
+      - '(?i)<title>[^<]{0,120}</title>'

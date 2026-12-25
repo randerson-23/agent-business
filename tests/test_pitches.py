@@ -12,7 +12,7 @@ import warm_prospects  # noqa: E402
 def test_each_pitch_is_short_has_a_proof_number_and_one_reply_action():
     for key, (name, text) in pitches.PRODUCTS.items():
         assert pitches.words(text) <= pitches.MAX_WORDS, key
-        assert "[N]" in text and "[Town]" in text, key
+        assert ("[N]" in text or key == "january") and "[Town]" in text, key  # item 743: the January pitch names what the guide is, not a count
         last = text.strip().splitlines()[-1]
         assert last.startswith("Reply") and text.count("Reply") == 1, key
 
@@ -38,3 +38,8 @@ def test_outreach_batch_emails_stay_under_150_words_for_every_kind():
         body = outreach_batch.body_for(kind, "Palatine Boosters", ev, "Palatine", "https://withintenmiles.com/sponsor/preview/?x=1", owner)
         assert pitches.words(body) <= pitches.MAX_WORDS, (kind, pitches.words(body))
         assert pitches.REASON_PRODUCT[kind] == "event_promo"
+
+
+def test_sponsor_copy_has_no_count_line_and_leads_kids_first():
+    """ROADMAP.md item 743."""
+    assert "We list [N]" not in pitches.pitch("january") and "families in [Town] use" in pitches.pitch("january")

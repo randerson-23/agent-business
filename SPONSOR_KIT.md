@@ -317,7 +317,7 @@ Reply "yes", and I'll check that [Town] is still open.
 ```text
 Hi [Business],
 
-January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in [Town] use.
 
 A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 

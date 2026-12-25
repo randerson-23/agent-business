@@ -122,6 +122,7 @@ sources:
     enabled: true
   - name: "City of Des Plaines — News"
     type: html_events
+    require_dates: false  # item 741: a news listing; its items are undated by nature
     # Fixed 2026-08-30 (see header note): the City's real domain is
     # desplainesil.gov, not desplaines.org - confirmed via WebSearch
     # against the City's own "Access Your Government" and Media Services
@@ -167,19 +168,14 @@ sources:
     enabled: true
 
   - name: "Des Plaines Park District — Events"
-    type: html_events
-    # Pointed directly at dpparks.org 2026-08-29, based on real evidence
-    # (see header note): the previous dppd.org/events source already
-    # returned one real dated event whose own detail link was
-    # dpparks.org/event/13491/ - matching the default detail-link pattern
-    # (/event/\d+) fetchers.py already applies with no config needed. If
-    # dpparks.org runs a real events listing at this path, this should
-    # surface more than the one item dppd.org's page incidentally linked
-    # to. Still html_events, not ics, since no calendar export URL has
-    # been confirmed. Fails soft to 0 items (same as before) if this
-    # guess at the listing-page path is wrong.
-    url: "https://www.dpparks.org/events"
-    keywords: ["event", "class", "program", "camp", "swim", "sport", "concert", "festival"]
+    # ROADMAP.md item 740 (2026-12-25): the html_events scrape of /events listed the
+    # site's own menu ("Program Areas", "EVENT VENUES"), never a dated event. dpparks.org
+    # runs The Events Calendar (its detail links are /event/...), so this reads it as
+    # tribe_events: month iCal exports, then the REST route, then this list export.
+    # config/url_probes.yaml (item 740) asks which route answers; if none does, the source
+    # fails and lists nothing (item 741) instead of menu links.
+    type: tribe_events
+    url: "https://www.dpparks.org/?post_type=tribe_events&ical=1"
     section: "Park District Events"
     enabled: true
 

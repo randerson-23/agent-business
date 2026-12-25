@@ -65,7 +65,7 @@ PRODUCTS = {
     "january": ("New year, new class", (
         "Hi [Business],\n\n"
         "January is when [Town] families sign up for something new, and Within Ten's January issues carry a "
-        "\"Start something new\" block of programs starting soon. We list [N] things to do in [Town] this week.\n\n"
+        "\"Start something new\" block of programs starting soon. It's the free weekly guide families in [Town] use.\n\n"
         "A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday "
         "issues, with a link to your schedule, while families are choosing.\n\n"
         "Reply with your first January session, and I'll set it up."
