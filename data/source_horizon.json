@@ -160,13 +160,6 @@
   },
   {
    "count": 7,
-   "date": "2026-12-21",
-   "horizon_days": 62,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 7,
    "date": "2026-12-22",
    "horizon_days": 61,
    "route": "month_ics",
@@ -197,6 +190,13 @@
    "count": 7,
    "date": "2026-12-24",
    "horizon_days": 59,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 7,
+   "date": "2026-12-25",
+   "horizon_days": 58,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -865,13 +865,6 @@
  ],
  "des-plaines-60016:Des Plaines Park District \u2014 Events": [
   {
-   "count": 21,
-   "date": "2026-12-20",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
    "count": 20,
    "date": "2026-12-21",
    "horizon_days": null,
@@ -933,6 +926,13 @@
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
+  },
+  {
+   "count": 11,
+   "date": "2026-12-25",
+   "horizon_days": 57,
+   "route": "rest",
+   "type": "tribe_events"
   }
  ],
  "des-plaines-60016:Des Plaines Public Library \u2014 Events": [
@@ -1831,13 +1831,6 @@
    "type": "tribe_events"
   },
   {
-   "count": 21,
-   "date": "2026-12-21",
-   "horizon_days": 65,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
    "count": 20,
    "date": "2026-12-22",
    "horizon_days": 64,
@@ -1869,6 +1862,13 @@
    "count": 20,
    "date": "2026-12-24",
    "horizon_days": 62,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 20,
+   "date": "2026-12-25",
+   "horizon_days": 61,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -2768,13 +2768,6 @@
   },
   {
    "count": 8,
-   "date": "2026-12-21",
-   "horizon_days": 67,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 8,
    "date": "2026-12-22",
    "horizon_days": 66,
    "route": "month_ics",
@@ -2805,6 +2798,13 @@
    "count": 8,
    "date": "2026-12-24",
    "horizon_days": 64,
+   "route": "month_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 8,
+   "date": "2026-12-25",
+   "horizon_days": 63,
    "route": "month_ics",
    "type": "tribe_events"
   },
@@ -3481,13 +3481,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-21",
-   "horizon_days": null,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 0,
    "date": "2026-12-22",
    "horizon_days": null,
    "route": "ics",
@@ -3524,6 +3517,13 @@
   {
    "count": 0,
    "date": "2026-12-24",
+   "horizon_days": null,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-25",
    "horizon_days": null,
    "route": "ics",
    "type": "ics"

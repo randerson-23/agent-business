@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Des Plaines — Within Ten",
-  "dateModified": "2026-12-25T14:01:28+00:00",
-  "numberOfItems": 35,
+  "dateModified": "2026-12-25T14:12:27+00:00",
+  "numberOfItems": 37,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -487,6 +487,36 @@
       "position": 16,
       "item": {
         "@type": "Event",
+        "name": "Family New Year’s Eve Party",
+        "startDate": "2026-12-31T14:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-family-new-year-s-eve-party-2026-12-31",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.dpparks.org/event/family-new-years-eve-party-2/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Park District",
+          "url": "https://www.dpparks.org"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Join us as we ring in 2027! Bring the entire family for a fun-filled celebration to welcome the New Year. Thursday, December 31 from 2:00p to 4:00p at Prairie…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "Event",
         "name": "2027 New Year's Day Virtual 5K - Des Plaines",
         "startDate": "2027-01-01",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-2027-new-year-s-day-virtual-5k-des-plaines-2027-01-01",
@@ -513,7 +543,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -545,7 +575,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Polyglot Toastmasters (German Speaking Club)",
@@ -577,7 +607,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Life Drawing at the Library 2026",
@@ -609,7 +639,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "THE CHAIN - TRIBUTE TO FLEETWOOD MAC with special guest NO LIMIT",
@@ -640,7 +670,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass: Live Jazz with the Bourbon 'N Brass Brian Patti Prohibition Dance Band - 20S & 30S Dance Hits",
@@ -671,7 +701,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -703,7 +733,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -735,7 +765,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Teen Take & Make",
@@ -767,7 +797,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -799,7 +829,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -831,7 +861,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 28,
+      "item": {
+        "@type": "Event",
+        "name": "Ring in the New Year Sound Bath",
+        "startDate": "2027-01-04T18:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-ring-in-the-new-year-sound-bath-2027-01-04",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.dpparks.org/event/ring-in-the-new-year-sound-bath/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Park District",
+          "url": "https://www.dpparks.org"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Begin the New Year with intention, peace, and relaxation. Wear your favorite pajamas or comfortable clothing and settle into a candlelit sound bath, designed…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Makerspace Orientations: On-Zoom 2026-2027",
@@ -863,7 +923,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Adult Board Game Night",
@@ -895,7 +955,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Google: Drive y Gmail Principiantes (Spanish)",
@@ -927,7 +987,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Foodies Unite!",
@@ -959,7 +1019,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Wacky Wednesday",
@@ -991,7 +1051,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Winter Tree ID",
@@ -1021,7 +1081,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Monthly Writing Meet Up",
@@ -1053,7 +1113,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Google: Google Drive and Gmail",
@@ -1085,7 +1145,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Bourbon 'N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
