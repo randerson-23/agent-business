@@ -3,7 +3,7 @@
     "build-digest.yml",
     "send-watchdog.yml"
   ],
-  "measured_at": "2026-12-24T14:56:00Z",
+  "measured_at": "2026-12-25T14:53:56Z",
   "window_days": 7,
   "workflows": {
     "audience-snapshot.yml": {
@@ -20,7 +20,7 @@
       "flag_hours": 12.0,
       "flagged": false,
       "max_hours_late": 9.8,
-      "median_hours_late": 6.9,
+      "median_hours_late": 7.3,
       "missing": 0,
       "ran": 6
     },
@@ -29,7 +29,7 @@
       "flag_hours": 0.9,
       "flagged": true,
       "max_hours_late": 7.9,
-      "median_hours_late": 7.5,
+      "median_hours_late": 7.6,
       "missing": 1,
       "ran": 7
     },
@@ -38,7 +38,7 @@
       "flag_hours": 12.0,
       "flagged": false,
       "max_hours_late": 6.1,
-      "median_hours_late": 3.3,
+      "median_hours_late": 4.1,
       "missing": 0,
       "ran": 7
     },
@@ -47,7 +47,7 @@
       "flag_hours": 12.0,
       "flagged": false,
       "max_hours_late": 8.7,
-      "median_hours_late": 6.0,
+      "median_hours_late": 6.5,
       "missing": 0,
       "ran": 6
     },
@@ -73,8 +73,8 @@
       "expected": 1,
       "flag_hours": 12.0,
       "flagged": false,
-      "max_hours_late": 4.3,
-      "median_hours_late": 4.3,
+      "max_hours_late": 5.2,
+      "median_hours_late": 5.2,
       "missing": 0,
       "ran": 1
     },
@@ -83,7 +83,7 @@
       "flag_hours": 12.0,
       "flagged": false,
       "max_hours_late": 7.3,
-      "median_hours_late": 4.5,
+      "median_hours_late": 5.4,
       "missing": 0,
       "ran": 7
     },
@@ -92,7 +92,7 @@
       "flag_hours": 12.0,
       "flagged": false,
       "max_hours_late": 7.8,
-      "median_hours_late": 5.2,
+      "median_hours_late": 5.7,
       "missing": 0,
       "ran": 6
     },
@@ -110,7 +110,7 @@
       "flag_hours": 2.5,
       "flagged": true,
       "max_hours_late": 9.8,
-      "median_hours_late": 5.9,
+      "median_hours_late": 6.3,
       "missing": 1,
       "ran": 8
     },
