@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **740 first** (Des Plaines Park District's source is its website menu: switch to tribe_events so the Prairie Lakes New Year's Eve party reaches the Dec 30 issue; **before Mon Dec 28**), **741** (undated `html_events` items are never listed; Palatine Park District and Randhurst list menu links; **before Dec 28**), **701** (health counts dated items), then **742**, **743**, **738**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**737**~~, ~~**732**~~ **DONE** (2026-12-25) (the shortlist pitches Salt Creek's own Twin Lakes, a light show closing in early January, and an expired "Holiday listing"; **before Mon Jan 4**), **732**, ~~**733**~~ **DONE** (2026-12-25), then **738**, **739**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**734**~~, ~~**735**~~, ~~**736**~~ **DONE** (2026-12-24; 736's probes wait on first-party URLs) (the shortlist's #2 and #3 are a high-school booster club and Woodfield Mall; **before Mon Jan 4**), **735** (January rows: kids' programs before adult gyms, at most one gym; **before Jan 4**), **732**, **733**, then **736**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**731**~~ **DONE** (2026-12-24) (the January outreach shortlist leads with six bars pitching past events; family and January buyers first, upcoming events only; **before Mon Jan 4**), **732** (birthday-party venues as a prospect category), **733**, then **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26637,6 +26638,77 @@ gym, Anytime Fitness at #5. The lower half still has three faults.
      Test: a brand with `locator: "https://www.example.com/{town-slug}/"`
      and a probe answering 200 with *"Arlington Heights"* gives that URL.
      A 404 keeps the search link.
+
+#### Research pass 2026-12-25 (two-hundred-and-twenty-fifth pass)
+
+The build loop shipped 737 and 732 (#601), then 733 (#602, merged 06:21).
+The shortlist now leaves out agencies and expired seasons, adds birthday-party
+venues, and `/sponsor/` and the January pitch carry the price anchor
+(*"Family newsletters in other suburbs charge $99 and up for a single
+feature. Here a week at the top of your town's list is $25."*).
+
+This pass asked what families in Des Plaines would find for New Year's
+Eve. The answer exposed two park-district sources that have never listed
+a dated event.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Des Plaines Park District's source is its website menu** (`data/source_last_good/des-plaines-60016__des-plaines-park-district-events.json`, Dec 23; `source_health.json`, 20–21 items on every build; Des Plaines' town page) | All 20 saved items are navigation links with **no date**: *"Swim Programs/Aqua Fitness"*, *"Preschool Classes"*, *"Events Tickets"*, *"Previous Events"*, *"Next Events"* … The source is `html_events` on `dpparks.org/events`, configured on Aug 29 as *"a guess at the listing-page path"*. Six of these show on Des Plaines' page. Search finds the district's own events pages at `dpparks.org/events/list`, `/events/category/family-event` and `/events/list/?eventDisplay=past`, which are **The Events Calendar**'s (Tribe) URL scheme. The source type `tribe_events` already works for C.I.T.Y. of Support and the Forest Preserves. | Search shows the district's 2026 **family New Year's Eve party at Prairie Lakes Community Center, Thu Dec 31, 2–4 PM** (adults free with a child, in past years free with registration). It's missing from the Dec 30 issue, which Monday's build (Dec 28) schedules. Des Plaines' park district is a main family source in a town the email covers, and health has recorded 20 healthy items for months. |
+| **The same fault in Palatine's park district and Randhurst** (all saved sources scanned for mostly-undated items) | **Palatine Park District — Events** (`html_events` on `palatineparks.org/events`): 12 of 12 items undated, starting *"Program Areas"*, and two show on Palatine's page. **Randhurst Village**: its one item is *"EVENT VENUES"*, which shows on Mount Prospect's page. Item 700 fixed this only for Palatine's library (`require_dates: true` per source). Item 223 found Palatine Park District's special events on **Vermont Systems WebTrac**. | Two of the four big park districts list nothing real. Every undated menu link takes a slot and tells a parent the page is broken. 701's dated-item health check would have flagged all three. |
+| **What the sponsor page now says (design/UX)** (`docs/sponsor/index.html`, generated 06:22) | It reads well: the price anchor first, the founding offer *"5 of 5 spots left, through Jan 31"*, the January block. Two faults left. The copy-ready pitch templates still say *"We list [N] things to do in [Town] this week"*, which 731 removed from the shortlist drafts. And the January line lists *"Fitness studios, tutoring, swim and music lessons"*, gyms first, which 735 just moved to the back. | The page is what a business reads after an email. It should match the pitch and lead with the buyers the list now targets. |
+
+#### P1 (new)
+
+740. **Des Plaines Park District reads its real calendar (before Mon Dec
+     28).** Switch the source to `type: tribe_events` on
+     `https://www.dpparks.org`, the route the Forest Preserves and C.I.T.Y.
+     of Support already use. Keep `?post_type=tribe_events&ical=1` as the
+     fallback.
+     - Spend one probe to confirm which route answers. Record it in the
+       source's comment, replacing the Aug 29 *"guess"* note.
+     - If neither answers, mark the source failed (`NoDatedItems`, as in
+       700) so it stops listing menu links.
+
+     Tests: a Tribe REST fixture yields dated Des Plaines events. A
+     rebuilt Dec 30 preview lists the Prairie Lakes New Year's Eve party
+     (Dec 31, 2 PM), or the appendix says why not.
+
+741. **No `html_events` source lists undated menu links (before Dec
+     28).** Make 700's `require_dates: true` the default for every
+     `html_events` source. An undated item is never saved or listed. A
+     source with no dated items is recorded as failed (`NoDatedItems`),
+     so the appendix and the watchdog see it.
+     - Sources that are deliberately undated (evergreen guides, news
+       feeds marked `informational`) opt out with `require_dates: false`.
+
+     Tests: *"Program Areas"*, *"EVENT VENUES"* and *"Swim Programs/Aqua
+     Fitness"* fixtures are never listed, and their sources show as
+     failed. Village news sources still list their items.
+
+#### P2 (new)
+
+742. **Palatine Park District's events from a real route.** Probe
+     `palatineparks.org` for a Tribe route (`/wp-json/tribe/events/v1/events`,
+     `?ical=1`), and item 223's WebTrac special-events list
+     (`ilpalatineweb.myvscloud.com/webtrac/web/search.html?module=AR&type=SPECEVNT`).
+     Switch the source to whichever returns dated events. If none does,
+     record it, and the source stays failed under 741.
+
+     Test: a fixture of whichever route answers yields dated Palatine
+     events.
+
+#### P3 (new)
+
+743. **The sponsor page's pitches match the shortlist's.**
+     - In `/sponsor/`'s copy-ready templates, drop *"We list [N] things
+       to do in [Town] this week"*, as 731 did for the drafts. Use *"the
+       free weekly guide families in [Town] use"*.
+     - Reorder the January line kids-first: *"Swim, dance, music,
+       martial arts and tutoring: a Starter or Event Promo puts your first
+       session in front of them."* Fitness studios go last, or drop out.
+
+     Test: `/sponsor/` has no *"We list"* and no leading *"Fitness
+     studios"*.
 
 ## Working agreements for autonomous iteration
 
