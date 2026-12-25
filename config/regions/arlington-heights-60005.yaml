@@ -114,6 +114,7 @@ sources:
     enabled: true
   - name: "Village of Arlington Heights — News"
     type: html_events
+    require_dates: false  # item 741: a news listing; its items are undated by nature
     url: "https://www.vah.com/newslist.php"
     detail_link_pattern: "news_detail_T\\d+_R\\d+\\.php"
     keywords: ["news", "press release", "mayor", "board", "meeting", "notice", "advisory", "alert"]

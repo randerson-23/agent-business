@@ -4214,7 +4214,7 @@ def test_fetch_region_sections_applies_source_default_tags(monkeypatch):
     monkeypatch.setitem(
         build_digest.FETCHERS, "html_events",
         _stub_fetcher([{"title": "Street Fest", "detail": "Rides and inflatables in the park.",
-                        "url": "https://example.test/fest", "date": None}]),
+                        "url": "https://example.test/fest", "date": "2099-06-06"}]),
     )
     region_cfg = {
         "region": {"id": "testville", "name": "Testville"},
@@ -4234,7 +4234,7 @@ def test_fetch_region_sections_without_default_tags_is_unchanged(monkeypatch):
     monkeypatch.setitem(
         build_digest.FETCHERS, "html_events",
         _stub_fetcher([{"title": "Ticketed Show", "detail": "A concert.",
-                        "url": "https://example.test/show", "date": None}]),
+                        "url": "https://example.test/show", "date": "2099-06-06"}]),
     )
     region_cfg = {
         "region": {"id": "testville", "name": "Testville"},
@@ -10211,3 +10211,28 @@ def test_january_pitch_carries_the_price_anchor(monkeypatch):
     assert "Family newsletters charge $99 and up. Here a week is $25.\n\nReply" in text
     monkeypatch.setattr(op, "price_anchor", lambda: None)
     assert "Family newsletters" not in op.fill_pitch("january", "Starlight Dance", "Palatine", 18)
+
+
+def test_sponsor_page_has_no_we_list_count_and_no_leading_fitness_studios():
+    # ROADMAP.md item 743.
+    html = build_digest.render_sponsor_page([], datetime(2027, 1, 2, 18, tzinfo=timezone.utc))
+    assert "We list [N]" not in html and "Fitness studios, tutoring" not in html
+    assert "Swim, dance, music, martial arts and tutoring" in html
+
+
+def test_html_events_lists_only_dated_items_by_default(monkeypatch):
+    # ROADMAP.md item 741: menu links never become cards; news listings opt out.
+    monkeypatch.setattr(build_digest, "BUILD_EXCLUSIONS", [])
+    menu = [{"title": t, "url": "https://www.dpparks.org/" + str(i), "date": None, "detail": ""} for i, t in enumerate(["Program Areas", "EVENT VENUES", "Swim Programs/Aqua Fitness"])]
+    news = [{"title": "Snow Parking Ban in Effect", "url": "https://www.desplaines.org/news/1", "date": None, "detail": ""}]
+    monkeypatch.setitem(build_digest.FETCHERS, "html_events", lambda url, **kw: menu if "dpparks" in url else news)
+    details: dict = {}
+    cfg = {"region": REGION, "sources": [
+        {"name": "Park District", "type": "html_events", "url": "https://www.dpparks.org/events", "section": "Park District Events", "enabled": True},
+        {"name": "City — News", "type": "html_events", "url": "https://www.desplaines.org/news", "section": "News", "require_dates": False, "enabled": True}]}
+    blocks = build_digest.fetch_region_sections(cfg, transport_failure_details=details)
+    titles = [e["title"] for b in blocks for e in b["events"]]
+    assert not any(t in titles for t in ("Program Areas", "Event Venues", "EVENT VENUES", "Swim Programs/Aqua Fitness"))
+    assert any("Snow Parking Ban" in t for t in titles)
+    assert any(v.get("exception_class") == "NoDatedItems" for v in details.values())
+    assert build_digest.requires_dates({"type": "html_events"}) and not build_digest.requires_dates({"type": "html_events", "informational": True})

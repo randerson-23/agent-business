@@ -1454,6 +1454,16 @@ def event_location_text(event: dict) -> str:
     return ", ".join(p for p in (event.get("venue"), event.get("street_address"), event.get("town")) if p)
 
 
+def requires_dates(source: dict) -> bool:
+    """ROADMAP.md item 741: every `html_events` source lists only dated items
+    unless it opts out (`require_dates: false`, for news listings) or is
+    marked `informational`. A scrape of a listing page otherwise picks up the
+    site's menu ("Program Areas", "EVENT VENUES") as undated cards."""
+    if "require_dates" in source:
+        return bool(source["require_dates"])
+    return source.get("type") == "html_events" and not source.get("informational")
+
+
 def keep_dated_items(raw_items: list[dict], source_name: str, region_name: str, now: datetime | None, *, read: bool = True) -> list[dict]:
     """ROADMAP.md item 699: a `read_event_pages` (or item 700's `require_dates`)
     source's items, dated from their own pages where the listing gave none
@@ -1531,7 +1541,7 @@ def fetch_region_sections(
             # Item 703 follow-up: a source that failed this build has no new count, so its old
             # history at the cap is not judged again (Des Plaines' 403 on Dec 21 failed the build).
             SOURCE_CAP_REACH[f"{region_id}:{source['name']}"] = NOT_FETCHED if transport_failed else reach
-            if source.get("read_event_pages") or source.get("require_dates"):  # items 699/700: an undated item is dated from its page, or left out
+            if source.get("read_event_pages") or requires_dates(source):  # items 699/700/741: an undated item is dated from its page, or left out
                 fetched = len(raw_items)
                 raw_items = keep_dated_items(raw_items, source["name"], region_name, now, read=bool(source.get("read_event_pages")))
                 if fetched and not raw_items and not transport_failed:  # item 700: nothing listable is a failure, not N healthy items
@@ -1546,7 +1556,7 @@ def fetch_region_sections(
                         logger.warning("Could not save last-good copy for %s: %s", source["name"], exc)
                 else:
                     saved = load_last_good(last_good_dir, region_id, source["name"], copy_clock(now))  # item 682: real time, even in a preview
-                    if saved is not None and (source.get("read_event_pages") or source.get("require_dates")):  # item 699: an older copy's undated items too
+                    if saved is not None and (source.get("read_event_pages") or requires_dates(source)):  # item 699: an older copy's undated items too
                         saved = (keep_dated_items(saved[0], source["name"], region_name, now, read=False), saved[1])
                         saved = saved if saved[0] else None
                     note_exclusion("source_copy" if saved is not None else "source_failed", source["name"], region_name, source["name"])  # item 683
