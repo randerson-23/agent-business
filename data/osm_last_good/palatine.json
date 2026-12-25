@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "rows": [
   {
    "name": "Lakeshore Learning Store",
@@ -166,6 +166,12 @@
    "name": "Building M",
    "category": "swimming",
    "website": ""
+  },
+  {
+   "name": "Kids Empire",
+   "category": "birthday_party",
+   "website": "https://www.kidsempire.com/store-locator/kids-empire-palatine-deer-grove",
+   "brand": "Kids Empire"
   }
  ]
 }

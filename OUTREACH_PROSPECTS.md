@@ -1,6 +1,6 @@
 # Outreach prospects (OpenStreetMap)
 
-Generated 2026-12-24 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
+Generated 2026-12-25 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
 
 > Data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL). **For outreach use only; never share or republish this file.** Names and websites only: no emails or phone numbers are kept, even where OSM has them. Order is the likelihood of buying a holiday listing (gifts, toys and books first, restaurants last); from Dec 1 to Jan 31, fitness, swim, dance, music and tutoring businesses lead each town (item 657). OSM coverage is volunteer-made: treat a missing shop as unknown, not as closed, and check the business's own site or a visit before writing to it.
 
@@ -15,11 +15,10 @@ At most 10, two per town, each with its reason and its email filled in, ready to
 | 3 | Kumon | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: Kumon Arlington Heights](https://duckduckgo.com/?q=Kumon+Arlington+Heights+IL) |
 | 4 | Royal Academy of Dance | Elk Grove Village | Dance: January sign-ups | New year, new class | <https://royaldance.net> |
 | 5 | Anytime Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
-| 6 | Local Bar and Grille | Elk Grove Village | Already hosts public events: next, Karaoke at Local Bar and Grille (2026-12-24) | Event Promo | see the warm list below |
+| 6 | Kids Empire | Palatine | Birthday parties: families plan a month out | Weekly Spot: birthdays | <https://www.kidsempire.com/store-locator/kids-empire-palatine-deer-grove> |
 | 7 | Twin Lakes | Palatine | Already hosts public events: next, Winterfest at Twin Lakes (2027-01-16) | Event Promo | see the warm list below |
 | 8 | Breakaway Basketball | Mount Prospect | Camp providers | Starter: 3 weeks | see the warm list below |
-| 9 | Willow Hill Lights | Northbrook | Seasonal attractions near the towns | Weekly Spot | see the warm list below |
-| 10 | Downtown Palatine Business Association | Palatine | Downtown business associations | Holiday listing | see the warm list below |
+| 9 | Nicholas Sportsplex (Mt. Prospect Ice Arena) | Mount Prospect | Winter attractions (rinks, indoor play) | Weekly Spot | see the warm list below |
 
 <details><summary>1. Email to Russian School of Mathematics</summary>
 
@@ -68,7 +67,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Royal Academy of Dance,
 
-January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
+January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 10 things to do in Elk Grove Village this week.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -91,16 +90,16 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>6. Email to Local Bar and Grille</summary>
+<details><summary>6. Email to Kids Empire</summary>
 
 ```text
-Hi Local Bar and Grille,
+Hi Kids Empire,
 
-Your next event could lead Elk Grove Village's section of Within Ten, the free weekly guide to what's on within ten miles. It's the free weekly guide families in Elk Grove Village use, so first place matters.
+Families plan birthdays a month out. A month of Weekly Spots puts Kids Empire in front of them: your name, two sentences and a link at the top of each Thursday issue of Within Ten, the free weekly guide to what's on within ten miles.
 
-An Event Promo puts your event first on the Elk Grove Village page and in Thursday morning's email, labelled "Presented by Local Bar and Grille", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+No contract: book four weeks and see which clicks they bring.
 
-Reply "yes" with the link you want it to open, and I'll set it up.
+Reply with the week you'd like to start, and I'll hold it.
 ```
 
 </details>
@@ -133,30 +132,16 @@ Reply with the week you'd like to start, and I'll send the details.
 
 </details>
 
-<details><summary>9. Email to Willow Hill Lights</summary>
+<details><summary>9. Email to Nicholas Sportsplex (Mt. Prospect Ice Arena)</summary>
 
 ```text
-Hi Willow Hill Lights,
+Hi Nicholas Sportsplex (Mt. Prospect Ice Arena),
 
-Your shop is exactly what families in Northbrook look for on a weekend. Within Ten, the free weekly guide to what's on within ten miles, lists .
+Your shop is exactly what families in Mount Prospect look for on a weekend. Within Ten, the free weekly guide to what's on within ten miles, lists .
 
 A Weekly Spot puts your name, two sentences and a link at the top of one Thursday issue. No contract: book one week and see.
 
 Reply with the week you want, and I'll hold it.
-```
-
-</details>
-
-<details><summary>10. Email to Downtown Palatine Business Association</summary>
-
-```text
-Hi Downtown Palatine Business Association,
-
-Families in Palatine are planning December now, and Within Ten's Palatine holiday page lists the tree lightings, markets and Santa visits they're looking for.
-
-A holiday listing adds your shop under them: name, one line, address and link, live through Dec 31.
-
-Reply with the line you'd like, and I'll put it up.
 ```
 
 </details>
@@ -484,9 +469,9 @@ Reply with your first January session, and I'll set it up.
 | Giordano's Pizzeria | Restaurant | [search: Giordano's Pizzeria Des Plaines](https://duckduckgo.com/?q=Giordano%27s+Pizzeria+Des+Plaines+IL) |
 | LongHorn Steakhouse | Restaurant | [search: LongHorn Steakhouse Des Plaines](https://duckduckgo.com/?q=LongHorn+Steakhouse+Des+Plaines+IL) |
 
-<details><summary>No web contact found (39)</summary>
+<details><summary>No web contact found (40)</summary>
 
-Move The Beat (Dance), R.C. Wahl Jewelers (Jeweller), Ania's Style Boutique (Clothes), B's Sweet Bites (Bakery), Mi Tierrita Colombia (Bakery), Marciano Ice Cream (Ice cream), Brew Coffee Lab (Cafe), Illusion Cafe (Cafe), American Wild Burger (Restaurant), Big House (Restaurant), Bosna Grill (Restaurant), Chef of Siam (Restaurant), Don's Dock (Restaurant), Dotombori (Restaurant), Euro Grill (Restaurant), Galaxy Hot Pot & Grill (Restaurant), Giacomo's Ristorante Italiano (Restaurant), KOW (Restaurant), Krasa (Restaurant), Laredo Taco Company® (Restaurant), Los Chapines Tortilleria (Restaurant), Los Tamales Oaxaqueños (Restaurant), Mariachi's Tacos (Restaurant), Mexico 2000 #3 (Restaurant), Mexico Restaurant (Restaurant), New Seoul Korean BBQ (Restaurant), Orange & Chicken Des Plaines (Restaurant), Papa Ray's Pizza and Wings (Restaurant), Pho Dung Gia (Restaurant), Silver Stallion (Restaurant), Sofia Grill (Restaurant), Sunrise Grill (Restaurant), Tasty Cuisine (Restaurant), The Dime (opening soon) (Restaurant), The Stadium Sports Bar & Pizza (Restaurant), Tiki Terrace (Restaurant), Via Roma (Restaurant), Wonton Gourmet (Restaurant), Zaika Indian cuisine (Restaurant)
+Move The Beat (Dance), R.C. Wahl Jewelers (Jeweller), Ania's Style Boutique (Clothes), B's Sweet Bites (Bakery), Mi Tierrita Colombia (Bakery), Marciano Ice Cream (Ice cream), Brew Coffee Lab (Cafe), Illusion Cafe (Cafe), American Wild Burger (Restaurant), Big House (Restaurant), Bosna Grill (Restaurant), Chef of Siam (Restaurant), Don's Dock (Restaurant), Dotombori (Restaurant), Euro Grill (Restaurant), Galaxy Hot Pot & Grill (Restaurant), Giacomo's Ristorante Italiano (Restaurant), KOW (Restaurant), Krasa (Restaurant), Laredo Taco Company® (Restaurant), Los Chapines Tortilleria (Restaurant), Los Tamales Oaxaqueños (Restaurant), Mariachi's Tacos (Restaurant), Mexico 2000 #3 (Restaurant), Mexico Restaurant (Restaurant), New Seoul Korean BBQ (Restaurant), Orange & Chicken Des Plaines (Restaurant), Papa Ray's Pizza and Wings (Restaurant), Pho Dung Gia (Restaurant), Silver Stallion (Restaurant), Sofia Grill (Restaurant), Sunrise Grill (Restaurant), Tasty Cuisine (Restaurant), The Dime (opening soon) (Restaurant), The Stadium Sports Bar & Pizza (Restaurant), Tiki Terrace (Restaurant), Via Roma (Restaurant), Wonton Gourmet (Restaurant), Zaika Indian cuisine (Restaurant), Get Air Trampoline Park (Birthday parties)
 
 </details>
 
@@ -644,6 +629,7 @@ Reply with your first January session, and I'll set it up.
 | Taco Shop | Restaurant | <https://www.taco-shop.net/> |
 | Thai House | Restaurant | <https://thaihousepalatine.com/> |
 | Denny's | Restaurant | [search: Denny's Palatine](https://duckduckgo.com/?q=Denny%27s+Palatine+IL) |
+| Kids Empire | Birthday parties | <https://www.kidsempire.com/store-locator/kids-empire-palatine-deer-grove> |
 
 <details><summary>No web contact found (14)</summary>
 
@@ -708,9 +694,9 @@ Reply with your first January session, and I'll set it up.
 | Cooper's Hawk | Restaurant | [search: Cooper's Hawk Wheeling](https://duckduckgo.com/?q=Cooper%27s+Hawk+Wheeling+IL) |
 | Perkins | Restaurant | [search: Perkins Wheeling](https://duckduckgo.com/?q=Perkins+Wheeling+IL) |
 
-<details><summary>No web contact found (54)</summary>
+<details><summary>No web contact found (55)</summary>
 
-CentreTown Fitness (Fitness studio), Happy Goat Yoga Studio (Fitness studio), Howard Long Wellness Center (Fitness studio), St Michael Gym (Fitness studio), Wheeling Park Tennis Bubble (Fitness studio), Ohio Valley MMA (Martial arts), Studio MC Performing Arts Centre (Dance), Wheeling Jamboree (Music lessons), SMART-Center (Tutoring), Buffalo Creek Country & Primitive Decor (Gift shop), East Wheeling Clay Works (Gift shop), Puddleducks (Gift shop), Under the Elder Tree Apothecary (Gift shop), Ziklag (Gift shop), Paradox Book Store (Bookshop), Vigilant Books (Bookshop), Angel Vines (Florist), Wheeling Flower Shop (Florist), Jewelry & Watch Company (Jeweller), Ash & Tin Boutique (Clothes), Clothes Collections (Clothes), Moonlight Intimate Apparel (Clothes), REStyle Wheeling (Clothes), VC Wares (Clothes), Lucky Candies 2 (Sweets), Mmm Popcorn (Sweets), Bite Me Bakery (Bakery), Arctic Spoon (Cafe), Centre Cup Coffee (Cafe), Eckhart House (Cafe), Empress Emporium (Cafe), Mugshots (Cafe), Paramount Coffee (Cafe), Stella's Place (Cafe), The Belgian Waffle Shop (Cafe), Wheeling Coffee Shoppe (Cafe), Avenue Eats (Restaurant), Boston Fish Market (Restaurant), Carlito's Soul Kitchen (Restaurant), Elle & Jack's (Restaurant), Grecos (Restaurant), Hall of Fame Cafe (Restaurant), HD Cuisine (Restaurant), Kitchen House Cafe (Restaurant), Panda Chinese Kitchen (Restaurant), Rise n Dine Pancake Cafe (Restaurant), Sarah's On Main (Restaurant), Soup Shack (Restaurant), Taqueria 304 (Restaurant), The Windmill (Restaurant), The Wood Fired Pizza Co. (Restaurant), TJ's Sports Garden (Restaurant), Vagabond Kitchen (Restaurant), Ye Olde Alpha (Restaurant)
+CentreTown Fitness (Fitness studio), Happy Goat Yoga Studio (Fitness studio), Howard Long Wellness Center (Fitness studio), St Michael Gym (Fitness studio), Wheeling Park Tennis Bubble (Fitness studio), Ohio Valley MMA (Martial arts), Studio MC Performing Arts Centre (Dance), Wheeling Jamboree (Music lessons), SMART-Center (Tutoring), Buffalo Creek Country & Primitive Decor (Gift shop), East Wheeling Clay Works (Gift shop), Puddleducks (Gift shop), Under the Elder Tree Apothecary (Gift shop), Ziklag (Gift shop), Paradox Book Store (Bookshop), Vigilant Books (Bookshop), Angel Vines (Florist), Wheeling Flower Shop (Florist), Jewelry & Watch Company (Jeweller), Ash & Tin Boutique (Clothes), Clothes Collections (Clothes), Moonlight Intimate Apparel (Clothes), REStyle Wheeling (Clothes), VC Wares (Clothes), Lucky Candies 2 (Sweets), Mmm Popcorn (Sweets), Bite Me Bakery (Bakery), Arctic Spoon (Cafe), Centre Cup Coffee (Cafe), Eckhart House (Cafe), Empress Emporium (Cafe), Mugshots (Cafe), Paramount Coffee (Cafe), Stella's Place (Cafe), The Belgian Waffle Shop (Cafe), Wheeling Coffee Shoppe (Cafe), Avenue Eats (Restaurant), Boston Fish Market (Restaurant), Carlito's Soul Kitchen (Restaurant), Elle & Jack's (Restaurant), Grecos (Restaurant), Hall of Fame Cafe (Restaurant), HD Cuisine (Restaurant), Kitchen House Cafe (Restaurant), Panda Chinese Kitchen (Restaurant), Rise n Dine Pancake Cafe (Restaurant), Sarah's On Main (Restaurant), Soup Shack (Restaurant), Taqueria 304 (Restaurant), The Windmill (Restaurant), The Wood Fired Pizza Co. (Restaurant), TJ's Sports Garden (Restaurant), Vagabond Kitchen (Restaurant), Ye Olde Alpha (Restaurant), Stages (Birthday parties)
 
 </details>
 

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "rows": [
   {
    "name": "7 Red Roses",
@@ -350,6 +350,11 @@
   {
    "name": "Move The Beat",
    "category": "dance",
+   "website": ""
+  },
+  {
+   "name": "Get Air Trampoline Park",
+   "category": "birthday_party",
    "website": ""
   }
  ]

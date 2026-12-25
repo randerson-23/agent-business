@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "rows": [
   {
    "name": "Buffalo Creek Country & Primitive Decor",
@@ -423,6 +423,11 @@
   {
    "name": "SMART-Center",
    "category": "tutoring",
+   "website": ""
+  },
+  {
+   "name": "Stages",
+   "category": "birthday_party",
    "website": ""
   }
  ]
