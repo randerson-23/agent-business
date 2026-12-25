@@ -109,6 +109,12 @@ founding_promos_used: 0
 # back to "2026-12-31" to end it now, or later to extend it.
 founding_offer_ends: "2027-01-31"
 
+# ROADMAP.md item 733: a price anchor on /sponsor/ and in the January pitch. Source
+# (research pass 222): Macaroni KID editions' 2026 advertising pages, single
+# features from $99. {weekly_price} is filled with the live Weekly Spot price.
+# Set it to "" to remove the line everywhere.
+price_anchor: "Family newsletters in other suburbs charge $99 and up for a single feature. Here a week at the top of your town's list is {weekly_price}."
+
 # The $20 Event Promo (ROADMAP.md item 245). One entry delivers the
 # product: the event appears FIRST in its region's lists on the site, the
 # weekly email and the weekend summary, labelled "Featured" with the
