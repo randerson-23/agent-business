@@ -276,6 +276,18 @@ A Weekly Spot puts your name, two sentences and a link at the top of one Thursda
 Reply with the week you want, and I'll hold it.
 ```
 
+### Weekly Spot: birthdays
+
+```text
+Hi [Business],
+
+Families plan birthdays a month out. A month of Weekly Spots puts [Business] in front of them: your name, two sentences and a link at the top of each Thursday issue of Within Ten, the free weekly guide to what's on within ten miles: [N] things to do in [Town] this week.
+
+No contract: book four weeks and see which clicks they bring.
+
+Reply with the week you'd like to start, and I'll hold it.
+```
+
 ### Holiday listing
 
 ```text

@@ -47,6 +47,7 @@ hosts:
     town: "Northbrook"
     reason: holiday_attraction
     event: "Drive-through holiday light show, Nov 13 - Jan 3, timed tickets"
+    season_end: "2027-01-03"  # item 737: not pitched once the season ends inside the shortlist's month
     source: "https://www.willowhilllights.com/"
 
   # ROADMAP.md item 543: a downtown business association (one lead, many member shops).

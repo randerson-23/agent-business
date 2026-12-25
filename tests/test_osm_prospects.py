@@ -449,3 +449,27 @@ def test_company_owned_attraction_ranks_below_a_local_family_host():
             "local": {"name": "Kidz Corner Cafe", "town": "Palatine", "events": [{"title": "Toddler Music", "date": "2027-01-12"}]}}
     names = [p["name"] for p in op.build_shortlist({}, warm, now, [], counts={})]
     assert names.index("Kidz Corner Cafe") < names.index("Peppa Pig World of Play!")
+
+
+def test_shortlist_leaves_out_agencies_and_expired_seasonal_pitches():
+    """ROADMAP.md item 737."""
+    jan2 = datetime(2027, 1, 2, tzinfo=timezone.utc)
+    warm = {"twin": {"name": "Twin Lakes", "town": "Palatine", "events": [{"title": "Winterfest at Twin Lakes", "date": "2027-01-16", "source": "Salt Creek Park District — Events"}]},
+            "bar": {"name": "Corner Tap", "town": "Wheeling", "events": [{"title": "Trivia Night", "date": "2027-01-02"}]},
+            "gym": {"name": "Little Gym", "town": "Des Plaines", "events": [{"title": "Kids Open Gym", "date": "2027-01-16", "source": "Little Gym — Events"}]}}
+    past = [{"name": "Willow Hill Lights", "town": "Northbrook", "reason": "holiday_attraction", "event": "Light show", "season_end": "2027-01-03", "note": ""},
+            {"name": "Downtown Palatine Business Association", "town": "Palatine", "reason": "business_association", "event": "", "note": ""}]
+    names = [p["name"] for p in op.build_shortlist({}, warm, jan2, past, counts={})]
+    assert names == ["Little Gym"]  # no agency, no bar whose next event is today, no expired season, no holiday listing
+
+
+def test_birthday_party_venues_are_a_prospect_category():
+    """ROADMAP.md item 732."""
+    row = op.row_from_element({"tags": {"name": "Sky Zone Wheeling", "leisure": "trampoline_park", "website": "https://skyzone.example/wheeling"}})
+    assert row["category"] == "birthday_party" and op.CATEGORY_LABEL["birthday_party"] == "Birthday parties"
+    assert op.row_from_element({"tags": {"name": "Party City", "shop": "party"}})["category"] == "birthday_party"
+    assert op.row_from_element({"tags": {"name": "Hall Rental", "amenity": "events_venue"}}) is None
+    picks = op.build_shortlist({"Wheeling": [row]}, {}, datetime(2027, 3, 3, tzinfo=timezone.utc), [], counts={"Wheeling": 18})
+    assert picks[0]["why"] == op.BIRTHDAY_WHY and picks[0]["product"] == "birthday"
+    assert "Families plan birthdays a month out. A month of Weekly Spots puts Sky Zone Wheeling in front of them" in picks[0]["pitch"]
+    assert "[" not in picks[0]["pitch"]

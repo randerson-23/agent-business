@@ -37,6 +37,15 @@ PRODUCTS = {
         "book one week and see.\n\n"
         "Reply with the week you want, and I'll hold it."
     )),
+    # ROADMAP.md item 732: birthday-party venues, year-round.
+    "birthday": ("Weekly Spot: birthdays", (
+        "Hi [Business],\n\n"
+        "Families plan birthdays a month out. A month of Weekly Spots puts [Business] in front of them: your name, "
+        "two sentences and a link at the top of each Thursday issue of Within Ten, the free weekly guide to what's "
+        "on within ten miles: [N] things to do in [Town] this week.\n\n"
+        "No contract: book four weeks and see which clicks they bring.\n\n"
+        "Reply with the week you'd like to start, and I'll hold it."
+    )),
     "holiday": ("Holiday listing", (
         "Hi [Business],\n\n"
         "Families in [Town] are planning December now, and Within Ten's [Town] holiday page lists the tree "
@@ -70,7 +79,7 @@ REASON_PRODUCT = {
     "warm": "event_promo", "fair": "event_promo", "venue": "event_promo",
     "holiday_attraction": "weekly_spot", "winter_attraction": "weekly_spot",
     "business_association": "holiday", "camp_provider": "starter",
-    "new_mover_advertiser": "welcome", "january_class": "january",
+    "new_mover_advertiser": "welcome", "january_class": "january", "birthday_party": "birthday",
 }
 
 
