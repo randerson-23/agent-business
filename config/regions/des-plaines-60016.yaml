@@ -172,8 +172,9 @@ sources:
     # site's own menu ("Program Areas", "EVENT VENUES"), never a dated event. dpparks.org
     # runs The Events Calendar (its detail links are /event/...), so this reads it as
     # tribe_events: month iCal exports, then the REST route, then this list export.
-    # config/url_probes.yaml (item 740) asks which route answers; if none does, the source
-    # fails and lists nothing (item 741) instead of menu links.
+    # Probed 2026-12-25: both the REST route (/wp-json/tribe/events/v1/events, JSON with
+    # start dates) and this list export answer 200; the first build read 11 events by REST,
+    # including the Family New Year's Eve Party (Dec 31, 2-4 PM, Prairie Lakes).
     type: tribe_events
     url: "https://www.dpparks.org/?post_type=tribe_events&ical=1"
     section: "Park District Events"

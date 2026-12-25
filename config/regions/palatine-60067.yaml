@@ -194,6 +194,10 @@ sources:
     enabled: true
 
   - name: "Palatine Park District — Events"
+    # ROADMAP.md item 742 (probed 2026-12-25): no route with dated events. The Tribe REST
+    # route is 404, ?ical=1 serves the HTML page, and the WebTrac special-events list is a
+    # Cloudflare challenge (not worked around). Under item 741 the source lists nothing
+    # undated and shows as failed (NoDatedItems) until a route appears.
     type: html_events
     # Unconfirmed guess (see header note) - deliberately html_events, not
     # ics, since no calendar-platform export URL has been confirmed here.
