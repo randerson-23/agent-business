@@ -117,6 +117,8 @@ def collect_hosts(events: list[dict], town: str) -> list[dict]:
                 row["time"] = clock  # item 415: the batch quotes the listed time and place
             if e.get("venue"):
                 row["venue"] = str(e["venue"])
+            if e.get("source"):
+                row["source"] = str(e["source"])  # item 737: an agency's own event isn't a business lead
             found.append(row)
     return found
 
@@ -200,7 +202,7 @@ def update_registry(registry: dict, found: list[dict], today: date) -> dict:
     registry = {k: dict(v, events=list(v.get("events") or [])) for k, v in registry.items()}
     for f in found:
         entry = registry.setdefault(host_key(f["host"]), {"name": f["host"], "town": f["town"], "events": []})
-        row = {"title": f["title"], "date": f["date"], **{k: f[k] for k in ("time", "venue") if f.get(k)}}
+        row = {"title": f["title"], "date": f["date"], **{k: f[k] for k in ("time", "venue", "source") if f.get(k)}}
         # Item 408: an older row for the same title dated a few days earlier is a send-date
         # placeholder from before event dates were read from the cards; the real date replaces it.
         entry["events"] = [
@@ -286,7 +288,7 @@ def load_past_hosts(path: Path = PAST_HOSTS_PATH) -> list[dict]:
     for h in data.get("hosts") or []:
         if not isinstance(h, dict) or not h.get("name") or not h.get("reason"):
             continue
-        fields = {k: str(h.get(k) or "") for k in ("name", "town", "reason", "event")}
+        fields = {k: str(h.get(k) or "") for k in ("name", "town", "reason", "event", "season_end")}
         if any(_CONTACT_LIKE.search(v) for v in fields.values()):
             continue
         out.append(dict(fields, note=str(notes.get(fields["reason"]) or "")))

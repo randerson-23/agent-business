@@ -56,7 +56,20 @@ CATEGORY_LABEL.update({
 JANUARY_HEADING = "New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January"
 SPORT_CATEGORY = {"swimming": "swimming", "martial_arts": "martial_arts", "karate": "martial_arts", "taekwondo": "martial_arts",
                   "judo": "martial_arts", "jiu-jitsu": "martial_arts", "gymnastics": "gymnastics", "climbing": "climbing"}
-RANK = {key: i for i, key in enumerate(SHOP_ORDER + AMENITY_ORDER + JANUARY_ORDER)}
+CATEGORY_LABEL["birthday_party"] = "Birthday parties"  # item 732
+RANK = {key: i for i, key in enumerate(SHOP_ORDER + AMENITY_ORDER + JANUARY_ORDER + ["birthday_party"])}
+BIRTHDAY_WHY = "Birthday parties: families plan a month out"
+
+
+def birthday_category(tags: dict) -> str | None:
+    """ROADMAP.md item 732: trampoline parks, indoor play, party shops, and
+    event venues with "party" in the name. Year-round."""
+    name = tags.get("name") or ""
+    if tags.get("leisure") in ("trampoline_park", "indoor_play") or tags.get("shop") == "party":
+        return "birthday_party"
+    if tags.get("amenity") == "events_venue" and re.search(r"\bpart(?:y|ies)\b", name, re.IGNORECASE):
+        return "birthday_party"
+    return None
 
 
 def january_season(now: datetime) -> bool:
@@ -117,6 +130,9 @@ def build_query(town: str) -> str:
         '  nwr["leisure"~"^(fitness_centre|sports_centre|dance)$"]["name"](area.town);\n'  # item 657
         '  nwr["amenity"~"^(music_school|dancing_school|language_school|prep_school)$"]["name"](area.town);\n'
         '  nwr["office"="educational_institution"]["name"](area.town);\n'
+        '  nwr["leisure"~"^(trampoline_park|indoor_play)$"]["name"](area.town);\n'  # item 732
+        '  nwr["shop"="party"]["name"](area.town);\n'
+        '  nwr["amenity"="events_venue"]["name"~"[Pp]art(y|ies)"](area.town);\n'
         ");\nout tags center;"
     )
 
@@ -126,7 +142,7 @@ def row_from_element(el: dict) -> dict | None:
     a category we do not list. Website only: contact details are dropped."""
     tags = el.get("tags") or {}
     name = (tags.get("name") or "").strip()
-    category = tags.get("shop") if tags.get("shop") in SHOP_ORDER else tags.get("amenity") if tags.get("amenity") in AMENITY_ORDER else january_category(tags)
+    category = tags.get("shop") if tags.get("shop") in SHOP_ORDER else tags.get("amenity") if tags.get("amenity") in AMENITY_ORDER else (january_category(tags) or birthday_category(tags))
     if not name or category is None:
         return None
     website = (tags.get("website") or tags.get("contact:website") or tags.get("url") or "").strip()
@@ -274,6 +290,22 @@ def fill_pitch(product: str, name: str, town: str, count: int | None, event: str
 MIN_COUNT_TO_QUOTE = 10  # item 731: "we list 6 things" undersells; say what the guide is instead
 EVENT_LEAD_DAYS = 7  # item 731: a pitch cites an event at least a week out
 ADULT_HOST_SLOTS = 2  # item 731: bars, comedy clubs, karaoke
+AGENCY_SOURCE = re.compile(r"\b(?:park district|library|village of|city of|school|district \d+|township|forest preserve)\b", re.IGNORECASE)  # item 737
+
+
+def is_agency_host(host: dict) -> bool:
+    """ROADMAP.md item 737: every event of the host comes from a park-district,
+    library, village or school source (Twin Lakes' Winterfest, from Salt
+    Creek): the agency is the host, not a business. A host with any event of
+    unknown source is not judged an agency."""
+    events = host.get("events") or []
+    return bool(events) and all(AGENCY_SOURCE.search(str(e.get("source") or "")) for e in events)
+
+
+def month_end(now: datetime):
+    from datetime import date as _date, timedelta as _td
+    first_next = _date(now.year + (now.month == 12), now.month % 12 + 1, 1)
+    return first_next - _td(days=1)
 _FAMILY_HOST_WORDS = re.compile(r"\b(?:famil(?:y|ies)|kids?|children|child|toddlers?|tweens?|teens?|youth|baby|babies|storytime|story time|"
                                 r"camp|swim|dance class|lego|craft|puppet|magic|santa|parents?|mommy|daddy|preschool|junior)\b", re.IGNORECASE)
 
@@ -324,6 +356,7 @@ def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now:
     hosts = [(key, host) for key, host in sorted((warm or {}).items(), key=lambda kv: (-len(kv[1]["events"]), kv[1]["name"].lower()))
              if key not in venue_keys and not COMMUNITY_HOST.search(host["name"]) and not _NOT_A_PROSPECT.search(host["name"])
              and not any(host["name"].lower().startswith(b) for b in promo)
+             and not is_agency_host(host)  # item 737
              and upcoming_event(host, now, 0)]  # item 734: a host with only past events isn't warm
 
     def add_host(host: dict) -> None:
@@ -334,7 +367,7 @@ def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now:
 
     owned = lambda h: chain_kind({"name": h["name"]}, brands) == "company_owned"  # noqa: E731  item 736
     family = sorted([h for _, h in hosts if is_family_host(h)], key=owned)
-    adult = [h for _, h in hosts if not is_family_host(h)]
+    adult = [h for _, h in hosts if not is_family_host(h) and upcoming_event(h, now)]  # item 737: a week out, as 734
     for host in family:  # item 731: family buyers first
         add_host(host)
     if january_season(now):
@@ -361,6 +394,14 @@ def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now:
             add(r["name"], town, why, "january", contact)
             if audience(r) == 2 and len(picks) > n:
                 gyms += 1
+    for town, rows in towns.items():  # item 732: one birthday venue where no January studio filled the pair
+        if per_town.get(town, 0) >= SHORTLIST_PER_TOWN:
+            continue
+        for r in sorted([r for r in rows or [] if r["category"] == "birthday_party"], key=lambda r: (not r["website"], r["name"].lower())):
+            contact = contact_cell(r, town)
+            if contact is not None:
+                add(r["name"], town, BIRTHDAY_WHY, "birthday", contact)
+                break
     before = len(picks)
     for host in adult:  # item 731: adult-only hosts take at most two slots, after family and January rows
         if len(picks) - before >= ADULT_HOST_SLOTS:
@@ -368,6 +409,14 @@ def build_shortlist(towns: dict[str, list[dict] | None], warm: dict | None, now:
         add_host(host)
     for h in past_hosts or []:
         product = pitches.REASON_PRODUCT.get(h.get("reason") or "")
+        if product == "holiday" and now.month not in (11, 12):  # item 737: no holiday listing after Dec 31
+            continue
+        if h.get("season_end"):  # item 737: a season ending inside the shortlist's month isn't pitched
+            try:
+                if datetime.fromisoformat(str(h["season_end"])[:10]).date() <= month_end(now):
+                    continue
+            except ValueError:
+                pass
         if product and not COMMUNITY_HOST.search(h["name"]):
             add(h["name"], h["town"], (h.get("note") or h["reason"]).split(":")[0], product, "", h.get("event") or None)
     return picks
