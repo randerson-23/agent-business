@@ -363,6 +363,13 @@
   "venue_city": "Schaumburg",
   "venue_name": "Woodfield Mall"
  },
+ "https://www.chicagonorthwest.com/event/saturday-in-the-lounge-with-jack-byron/27734/": {
+  "lat": 42.0824102,
+  "lon": -87.9843886,
+  "read": "2026-12-25",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Hey Nonny"
+ },
  "https://www.chicagonorthwest.com/event/saturday-night-djs-at-drink/26825/": {
   "lat": 42.072155,
   "lon": -88.0575485,
@@ -405,12 +412,26 @@
   "venue_city": "Schaumburg",
   "venue_name": "IMPROV"
  },
+ "https://www.chicagonorthwest.com/event/the-jersey-girls-christmas-show/27719/": {
+  "lat": 41.968388,
+  "lon": -88.111539,
+  "read": "2026-12-25",
+  "venue_city": "Roselle",
+  "venue_name": "Villaggio Ristorante"
+ },
  "https://www.chicagonorthwest.com/event/the-jingle-bell-workshop/27620/": {
   "lat": 41.9880852,
   "lon": -88.1522205,
   "read": "2026-12-19",
   "venue_city": "Roselle",
   "venue_name": "Turner Park"
+ },
+ "https://www.chicagonorthwest.com/event/the-second-citys-nut-cracking-holiday-revue/14317/": {
+  "lat": 42.0827359,
+  "lon": -87.984773,
+  "read": "2026-12-25",
+  "venue_city": "Arlington Heights",
+  "venue_name": "Metropolis Performing Arts Centre"
  },
  "https://www.chicagonorthwest.com/event/the-winter-express-story-time-train-%5bsold-out%5d/12033/": {
   "lat": 42.0842868,

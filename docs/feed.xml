@@ -3,8 +3,24 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 43 of 52 configured sources. 2 sources are shown from their last update, up to 40 hours ago.</description>
-  <lastBuildDate>Fri, 25 Dec 2026 06:22:25 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 40 of 52 configured sources. 4 sources are shown from their last update, up to 48 hours ago.</description>
+  <lastBuildDate>Fri, 25 Dec 2026 14:01:28 +0000</lastBuildDate>
+  <item>
+    <title>Arlington Heights: DJ Night at Arlington Ale House</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-dj-night-at-arlington-ale-house-2026-12-25</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-dj-night-at-arlington-ale-house-2026-12-25</guid>
+    <description>Arlington Ale House (Arlington Heights) · ≈ 0 mi from Arlington Heights. Featuring DJ Don Carlo Official listing: https://www.chicagonorthwest.com/event/dj-night-at-arlington-ale-house/25650/</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/dj-night-at-arlington-ale-house/25650/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Meet Baby Evie at Peppa Pig World of Play!</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-25</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-25</guid>
+    <description>Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,… Official listing: https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/">Meet Chicago Northwest — events</source>
+  </item>
   <item>
     <title>Arlington Heights: Skate on Eastman Ice Rink</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-ice-rink-2026-12-25</link>
@@ -14,12 +30,20 @@
     <source url="https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/">Meet Chicago Northwest — events</source>
   </item>
   <item>
-    <title>Elk Grove Village: Live Music at Cefalù</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-25</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-25</guid>
-    <description>Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks… Official listing: https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/</description>
+    <title>Arlington Heights: The Christmas Schooner</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-the-christmas-schooner-2026-12-25</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-the-christmas-schooner-2026-12-25</guid>
+    <description>Metropolis Performing Arts Centre (Arlington Heights) · ≈ 0 mi from Arlington Heights. It is Christmastime in Manistique, Michigan, in the late 1880’s, and a… Official listing: https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/</description>
     <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/">Meet Chicago Northwest — events</source>
+    <source url="https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Carousel Rides at the Pavilion</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-25</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-25</guid>
+    <description>Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy… Official listing: https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Guided tours at The Schweikher House</title>
@@ -28,6 +52,22 @@
     <description>The Schweikher House (Schaumburg) · ≈ 4 mi from Elk Grove Village. Guests will be led through the House &amp; Studio by an expert docent and learn about the… Official listing: https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26477/</description>
     <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/guided-tours-at-the-schweikher-house/26477/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Karoake Night at At Work Sports Bar</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-karoake-night-at-at-work-sports-bar-2026-12-25</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-karoake-night-at-at-work-sports-bar-2026-12-25</guid>
+    <description>At Work Sports Bar (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. Join us every Friday at 8pm for karaoke night. Official listing: https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/25685/</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/25685/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Live Music at Cefalù</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-25</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-25</guid>
+    <description>Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks… Official listing: https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/</description>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Palatine: Cosmic Skate</title>
@@ -60,6 +100,14 @@
     <description>Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. The ultimate way to kick off the weekend with high-energy vibes and electrifying entertainment. Located… Official listing: https://www.chicagonorthwest.com/event/vip-friday-nights-at-drink/26824/</description>
     <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/vip-friday-nights-at-drink/26824/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Saturday in the Lounge with Jack Byron</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-saturday-in-the-lounge-with-jack-byron-2026-12-26</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-saturday-in-the-lounge-with-jack-byron-2026-12-26</guid>
+    <description>Hey Nonny (Arlington Heights) · ≈ 0 mi from Arlington Heights. Who says the night needs to end after dinner? Come on in and have your night topped off with… Official listing: https://www.chicagonorthwest.com/event/saturday-in-the-lounge-with-jack-byron/27734/</description>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/saturday-in-the-lounge-with-jack-byron/27734/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
@@ -103,6 +151,14 @@
  Search for hidden items in our wintry display case. Official listing: https://egvpl.libnet.info/event/17575395</description>
     <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17575395">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Palatine: Saturday Night DJs at Drink</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-saturday-night-djs-at-drink-2026-12-26</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-saturday-night-djs-at-drink-2026-12-26</guid>
+    <description>Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. Every Saturday, our resident DJs turn up the energy with expertly crafted sets that blend top hits,… Official listing: https://www.chicagonorthwest.com/event/saturday-night-djs-at-drink/26825/</description>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/saturday-night-djs-at-drink/26825/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Palatine: Crafty Kids</title>
@@ -153,6 +209,14 @@
  Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway… Official listing: https://desplaines.libnet.info/event/18036405</description>
     <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/18036405">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: The Jersey Girls Christmas Show</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-the-jersey-girls-christmas-show-2026-12-27</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-the-jersey-girls-christmas-show-2026-12-27</guid>
+    <description>Villaggio Ristorante (Roselle) · ≈ 8 mi from Elk Grove Village. Special Sunday performance with The Jersey Girls! Official listing: https://www.chicagonorthwest.com/event/the-jersey-girls-christmas-show/27719/</description>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/the-jersey-girls-christmas-show/27719/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
@@ -365,76 +429,6 @@ Alex 630-673-3987 Official listing: https://desplaines.libnet.info/event/1719061
  Bring your best dance moves to this storytime full of our favorite songs. Official listing: https://indiantrails.libnet.info/event/16979034</description>
     <pubDate>Tue, 29 Dec 2026 10:00:00 +0000</pubDate>
     <source url="https://indiantrails.libnet.info/event/16979034">Indian Trails Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: School's Out Drop-in Craft</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-school-s-out-drop-in-craft-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-school-s-out-drop-in-craft-2026-12-29</guid>
-    <description>Tuesday, December 29 2026 10:30am - 11:30am 
- Need something to do on your day off from school? Stop by the Program Room for a fun craft! All ages. No… Official listing: https://desplaines.libnet.info/event/17057210</description>
-    <pubDate>Tue, 29 Dec 2026 10:30:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17057210">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Coffee, Cake &amp; Coloring</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-coffee-cake-coloring-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-coffee-cake-coloring-2026-12-29</guid>
-    <description>Tuesday, December 29 2026 10:30am - 11:30am 
- Join us for adult coloring while enjoying a cup of coffee or tea, and coffee cake! Official listing: https://egvpl.libnet.info/event/16167280</description>
-    <pubDate>Tue, 29 Dec 2026 10:30:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/16167280">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Wheeling: Wildlife Connections</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-wildlife-connections-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-wildlife-connections-2026-12-29</guid>
-    <description>River Trail Nature Center (Northbrook) · ≈ 3 mi from Wheeling. Stop by the visitor center to learn about reptiles, mammals and birds from the residents of… Official listing: https://fpdcc.com/event/wildlife-connections/2026-12-29/</description>
-    <pubDate>Tue, 29 Dec 2026 10:30:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/wildlife-connections/2026-12-29/">Forest Preserves of Cook County — north</source>
-  </item>
-  <item>
-    <title>Des Plaines: $1 FILM SERIES - "Toy Story 5"</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-1-film-series-toy-story-5-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-1-film-series-toy-story-5-2026-12-29</guid>
-    <description>Join us for some family fun as we feature “Toy Story 5” on our huge video wall. Concessions will be available for purchase. Doors will open at 10AM | Movie… Official listing: https://desplainestheatre.com/event/1-film-series-toy-story-5/</description>
-    <pubDate>Tue, 29 Dec 2026 11:00:00 +0000</pubDate>
-    <source url="https://desplainestheatre.com/event/1-film-series-toy-story-5/">Des Plaines Theatre — Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Tuesday Tech Help</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-29</guid>
-    <description>Tuesday, December 29 2026 11:00am - 1:00pm 
- Got a technology question? Were here to help! Bring your device and question. Official listing: https://egvpl.libnet.info/event/17955205</description>
-    <pubDate>Tue, 29 Dec 2026 11:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17955205">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Book a Teen Librarian</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-12-29</guid>
-    <description>Tuesday, December 29 2026 5:00pm - 6:00pm 
- Come in and get to know your teen librarians! Official listing: https://desplaines.libnet.info/event/17867462</description>
-    <pubDate>Tue, 29 Dec 2026 17:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/17867462">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Winter Craft</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-winter-craft-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-winter-craft-2026-12-29</guid>
-    <description>Tuesday, December 29 2026 6:30pm - 7:30pm 
- Make a frosty winter craft with the help of art designer Krystyna Jaro?. Family members are welcome to attend, but… Official listing: https://egvpl.libnet.info/event/17731623</description>
-    <pubDate>Tue, 29 Dec 2026 18:30:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17731623">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Wheeling: Family LEGO® Club</title>
-    <link>https://withintenmiles.com/wheeling-60090/#ev-family-lego-club-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/wheeling-60090/#ev-family-lego-club-2026-12-29</guid>
-    <description>Tuesday, December 29 2026 6:30pm - 7:30pm 
- Bring your imagination and create with Legos. Official listing: https://indiantrails.libnet.info/event/17109145</description>
-    <pubDate>Tue, 29 Dec 2026 18:30:00 +0000</pubDate>
-    <source url="https://indiantrails.libnet.info/event/17109145">Indian Trails Public Library — Events</source>
   </item>
 </channel>
 </rss>

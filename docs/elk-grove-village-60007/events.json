@@ -2,17 +2,17 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Elk Grove Village — Within Ten",
-  "dateModified": "2026-12-25T06:22:25+00:00",
-  "numberOfItems": 51,
+  "dateModified": "2026-12-25T14:01:28+00:00",
+  "numberOfItems": 54,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "item": {
         "@type": "Event",
-        "name": "Live Music at Cefalù",
+        "name": "Carousel Rides at the Pavilion",
         "startDate": "2026-12-25",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-25",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-25",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -25,14 +25,14 @@
             "addressRegion": "IL"
           }
         },
-        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/",
+        "sameAs": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
         "organizer": {
           "@type": "Organization",
           "name": "Meet Chicago Northwest",
           "url": "https://www.chicagonorthwest.com"
         },
         "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks…"
+        "description": "Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy…"
       }
     },
     {
@@ -70,6 +70,66 @@
       "position": 3,
       "item": {
         "@type": "Event",
+        "name": "Karoake Night at At Work Sports Bar",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-karoake-night-at-at-work-sports-bar-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/25685/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "At Work Sports Bar (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. Join us every Friday at 8pm for karaoke night."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "Live Music at Cefalù",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Event",
         "name": "Jacquelyn Vale LIVE at Villaggio",
         "startDate": "2026-12-26",
         "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-jacquelyn-vale-live-at-villaggio-2026-12-26",
@@ -97,7 +157,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Live Music at Local Bar & Grille",
@@ -127,7 +187,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -157,7 +217,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -187,7 +247,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -217,7 +277,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 10,
+      "item": {
+        "@type": "Event",
+        "name": "The Jersey Girls Christmas Show",
+        "startDate": "2026-12-27",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-the-jersey-girls-christmas-show-2026-12-27",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/the-jersey-girls-christmas-show/27719/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Villaggio Ristorante (Roselle) · ≈ 8 mi from Elk Grove Village. Special Sunday performance with The Jersey Girls!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -247,7 +337,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -277,7 +367,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland)",
@@ -307,7 +397,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -337,7 +427,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -367,7 +457,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -397,7 +487,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Little Miss Ann",
@@ -427,7 +517,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Magician Trent James",
@@ -457,7 +547,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -487,7 +577,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -517,7 +607,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -547,7 +637,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Coffee, Cake & Coloring",
@@ -577,7 +667,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -607,7 +697,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Winter Craft",
@@ -637,7 +727,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -667,7 +757,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -697,7 +787,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -727,7 +817,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve",
@@ -757,7 +847,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "6-7 Escape Room",
@@ -787,7 +877,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -817,7 +907,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -847,7 +937,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -877,7 +967,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -907,7 +997,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Sketchbook Saturdays",
@@ -937,7 +1027,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -967,7 +1057,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -997,7 +1087,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Storybook Cinema",
@@ -1027,7 +1117,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Crochet Corner",
@@ -1057,7 +1147,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1087,7 +1177,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Smarty Pants Balloon School",
@@ -1117,7 +1207,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1147,7 +1237,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -1177,7 +1267,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -1207,7 +1297,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Elk Grove Village Board of Trustees Meeting",
@@ -1237,7 +1327,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1267,7 +1357,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1297,7 +1387,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Cartooning with Mark Anderson - Defrosted",
@@ -1327,7 +1417,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Board Game Squad",
@@ -1357,7 +1447,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1387,7 +1477,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1417,7 +1507,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -1447,7 +1537,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Thursday IBIV Matinee Movie",
@@ -1477,7 +1567,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Workshop Nights",
@@ -1507,7 +1597,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Tech Help",

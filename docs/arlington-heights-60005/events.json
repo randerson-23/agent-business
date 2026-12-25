@@ -2,12 +2,72 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Arlington Heights — Within Ten",
-  "dateModified": "2026-12-25T06:22:25+00:00",
-  "numberOfItems": 3,
+  "dateModified": "2026-12-25T14:01:28+00:00",
+  "numberOfItems": 7,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "DJ Night at Arlington Ale House",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-dj-night-at-arlington-ale-house-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/dj-night-at-arlington-ale-house/25650/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Arlington Ale House (Arlington Heights) · ≈ 0 mi from Arlington Heights. Featuring DJ Don Carlo"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Event",
+        "name": "Meet Baby Evie at Peppa Pig World of Play!",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Skate on Eastman Ice Rink",
@@ -37,7 +97,67 @@
     },
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "The Christmas Schooner",
+        "startDate": "2026-12-25",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-the-christmas-schooner-2026-12-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Metropolis Performing Arts Centre (Arlington Heights) · ≈ 0 mi from Arlington Heights. It is Christmastime in Manistique, Michigan, in the late 1880’s, and a…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Event",
+        "name": "Saturday in the Lounge with Jack Byron",
+        "startDate": "2026-12-26",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-saturday-in-the-lounge-with-jack-byron-2026-12-26",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/saturday-in-the-lounge-with-jack-byron/27734/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Hey Nonny (Arlington Heights) · ≈ 0 mi from Arlington Heights. Who says the night needs to end after dinner? Come on in and have your night topped off with…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "The Second City's Nut-Cracking Holiday Revue",
@@ -68,7 +188,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Bounce into the New Year",

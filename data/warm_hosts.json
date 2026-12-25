@@ -12,6 +12,11 @@
    {
     "date": "2026-12-24",
     "title": "Open Mic Night at Arlington Ale House"
+   },
+   {
+    "date": "2026-12-25",
+    "source": "Meet Chicago Northwest — events",
+    "title": "DJ Night at Arlington Ale House"
    }
   ],
   "name": "Arlington Ale House",
@@ -28,7 +33,8 @@
     "title": "Trivia Night at At Work Sports Bar"
    },
    {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
+    "source": "Meet Chicago Northwest — events",
     "title": "Karoake Night at At Work Sports Bar"
    }
   ],
@@ -996,6 +1002,11 @@
     "date": "2026-12-25",
     "source": "Meet Chicago Northwest — events",
     "title": "VIP Friday Nights at Drink"
+   },
+   {
+    "date": "2026-12-26",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Saturday Night DJs at Drink"
    }
   ],
   "name": "Drink",
@@ -1235,7 +1246,8 @@
  "peppa pig world of play": {
   "events": [
    {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
+    "source": "Meet Chicago Northwest — events",
     "title": "Meet Baby Evie at Peppa Pig World of Play!"
    }
   ],
