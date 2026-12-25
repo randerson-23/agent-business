@@ -16,8 +16,8 @@ At most 10, two per town, each with its reason and its email filled in, ready to
 | 4 | Royal Academy of Dance | Elk Grove Village | Dance: January sign-ups | New year, new class | <https://royaldance.net> |
 | 5 | Anytime Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
 | 6 | Kids Empire | Palatine | Birthday parties: families plan a month out | Weekly Spot: birthdays | <https://www.kidsempire.com/store-locator/kids-empire-palatine-deer-grove> |
-| 7 | Twin Lakes | Palatine | Already hosts public events: next, Winterfest at Twin Lakes (2027-01-16) | Event Promo | see the warm list below |
-| 8 | Breakaway Basketball | Mount Prospect | Camp providers | Starter: 3 weeks | see the warm list below |
+| 7 | Breakaway Basketball | Mount Prospect | Camp providers | Starter: 3 weeks | see the warm list below |
+| 8 | Downtown Palatine Business Association | Palatine | Downtown business associations | Holiday listing | see the warm list below |
 | 9 | Nicholas Sportsplex (Mt. Prospect Ice Arena) | Mount Prospect | Winter attractions (rinks, indoor play) | Weekly Spot | see the warm list below |
 
 <details><summary>1. Email to Russian School of Mathematics</summary>
@@ -28,6 +28,8 @@ Hi Russian School of Mathematics,
 January is when Wheeling families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Family newsletters in other suburbs charge $99 and up for a single feature. Here a week at the top of your town's list is $25.
 
 Reply with your first January session, and I'll set it up.
 ```
@@ -43,6 +45,8 @@ January is when Arlington Heights families sign up for something new, and Within
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
+Family newsletters in other suburbs charge $99 and up for a single feature. Here a week at the top of your town's list is $25.
+
 Reply with your first January session, and I'll set it up.
 ```
 
@@ -56,6 +60,8 @@ Hi Kumon,
 January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Family newsletters in other suburbs charge $99 and up for a single feature. Here a week at the top of your town's list is $25.
 
 Reply with your first January session, and I'll set it up.
 ```
@@ -71,6 +77,8 @@ January is when Elk Grove Village families sign up for something new, and Within
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
+Family newsletters in other suburbs charge $99 and up for a single feature. Here a week at the top of your town's list is $25.
+
 Reply with your first January session, and I'll set it up.
 ```
 
@@ -84,6 +92,8 @@ Hi Anytime Fitness,
 January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
+
+Family newsletters in other suburbs charge $99 and up for a single feature. Here a week at the top of your town's list is $25.
 
 Reply with your first January session, and I'll set it up.
 ```
@@ -104,21 +114,7 @@ Reply with the week you'd like to start, and I'll hold it.
 
 </details>
 
-<details><summary>7. Email to Twin Lakes</summary>
-
-```text
-Hi Twin Lakes,
-
-Your Winterfest on Sat Jan 16 could lead Palatine's section of Within Ten, the free weekly guide to what's on within ten miles. It's the free weekly guide families in Palatine use, so first place matters.
-
-An Event Promo puts your event first on the Palatine page and in Thursday morning's email, labelled "Presented by Twin Lakes", until the day itself. It's $20, and while our founding offer lasts your first one is free.
-
-Reply "yes" with the link you want it to open, and I'll set it up.
-```
-
-</details>
-
-<details><summary>8. Email to Breakaway Basketball</summary>
+<details><summary>7. Email to Breakaway Basketball</summary>
 
 ```text
 Hi Breakaway Basketball,
@@ -128,6 +124,20 @@ Families in Mount Prospect plan their weekends from Within Ten, the free weekly 
 The Starter is three Weekly Spots in a row: your name, two sentences and a link at the top of each Thursday issue, at 10% off the weekly rate. Three weeks is long enough to see which clicks it brings.
 
 Reply with the week you'd like to start, and I'll send the details.
+```
+
+</details>
+
+<details><summary>8. Email to Downtown Palatine Business Association</summary>
+
+```text
+Hi Downtown Palatine Business Association,
+
+Families in Palatine are planning December now, and Within Ten's Palatine holiday page lists the tree lightings, markets and Santa visits they're looking for.
+
+A holiday listing adds your shop under them: name, one line, address and link, live through Dec 31.
+
+Reply with the line you'd like, and I'll put it up.
 ```
 
 </details>
@@ -332,6 +342,8 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 
 ## Arlington Heights
 
+(from the Dec 25 run; today's refresh failed)
+
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -414,6 +426,8 @@ Commuter Fitness (Fitness studio), Flexx Personal Training (Fitness studio), Wil
 
 ## Des Plaines
 
+(from the Dec 25 run; today's refresh failed)
+
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -477,6 +491,8 @@ Move The Beat (Dance), R.C. Wahl Jewelers (Jeweller), Ania's Style Boutique (Clo
 
 ## Elk Grove Village
 
+(from the Dec 25 run; today's refresh failed)
+
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -518,6 +534,8 @@ Pavilion Dance Centre (Dance), CCSD59 Administration Building (Tutoring), Distri
 </details>
 
 ## Mount Prospect
+
+(from the Dec 25 run; today's refresh failed)
 
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
@@ -586,6 +604,8 @@ Gathered Boutique & Workshop (Gift shop), European Jewelry (Jeweller), Central C
 
 ## Palatine
 
+(from the Dec 25 run; today's refresh failed)
+
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -638,6 +658,8 @@ Move (Fitness studio), Building M (Swim school), Lakeshore Learning Store (Toy s
 </details>
 
 ## Wheeling
+
+(from the Dec 25 run; today's refresh failed)
 
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
