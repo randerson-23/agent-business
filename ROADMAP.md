@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **744 first** (Arlington Heights is empty in the Jan 7 issue; AHPD's source returns exactly 7 events every build; **before Mon Jan 4**), **745** (C.I.T.Y. of Support: REST first), **701**, then **746**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**740**~~, ~~**741**~~, ~~**743**~~ **DONE**, ~~**742**~~ **ANSWERED**, ~~**738**~~ **DONE** (2026-12-25; 739 waits on first-party locator patterns) (Des Plaines Park District's source is its website menu: switch to tribe_events so the Prairie Lakes New Year's Eve party reaches the Dec 30 issue; **before Mon Dec 28**), **741** (undated `html_events` items are never listed; Palatine Park District and Randhurst list menu links; **before Dec 28**), **701** (health counts dated items), then **742**, **743**, **738**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**737**~~, ~~**732**~~ **DONE** (2026-12-25) (the shortlist pitches Salt Creek's own Twin Lakes, a light show closing in early January, and an expired "Holiday listing"; **before Mon Jan 4**), **732**, ~~**733**~~ **DONE** (2026-12-25), then **738**, **739**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**734**~~, ~~**735**~~, ~~**736**~~ **DONE** (2026-12-24; 736's probes wait on first-party URLs) (the shortlist's #2 and #3 are a high-school booster club and Woodfield Mall; **before Mon Jan 4**), **735** (January rows: kids' programs before adult gyms, at most one gym; **before Jan 4**), **732**, **733**, then **736**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26709,6 +26710,69 @@ a dated event.
 
      Test: `/sponsor/` has no *"We list"* and no leading *"Fitness
      studios"*.
+
+#### Research pass 2026-12-25, evening (two-hundred-and-twenty-sixth pass)
+
+The build loop shipped 740, 741 and 743 (#603), then 738 (#604, merged 22:11).
+742 is answered: Palatine Park District has no route with dated events (Tribe
+REST 404, `?ical=1` serves HTML, WebTrac is a Cloudflare challenge), so it
+stays failed under 741. Des Plaines Park District now reads **11 dated
+events**, among them the *"Family New Year's Eve Party"* (Dec 31, 2 PM),
+which the Dec 30 preview lists. The previews (22:39) are later than the last
+merge (item 673). The Dec 30 issue has 15 ideas.
+
+This pass read the Jan 7 preview, the first ordinary issue of 2027.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Arlington Heights is empty in the first issue of 2027** (`docs/previews/2027-01-07/combined-email-preview.html`; `data/source_last_good/arlington-heights-60005__arlington-heights-park-district-events.json`; `source_health.json`; search: *"Arlington Heights IL events calendar January 2027"*) | Arlington Heights' block reads only *"Nothing new dated for this weekend yet, but worth knowing about:"* and two links. AHML is still 403, and **C.I.T.Y. of Support** has failed for 13 builds (`list_ics` 404, no saved copy). That leaves AHPD, whose source holds **exactly 7 items on every one of the last 10 builds**: *"Bounce into the New Year"* (Jan 3), then six events from Feb 6 to Feb 21, and nothing in January after the 3rd. AHPD's own site has more than that. Search shows `ahpd.org/events/list/page/2/` (*"Unplug Illinois"*) and a category view `ahpd.org/events/list/?F_c=781`, and in December the source carried museum and family programs (*"Family Gingerbread House Decorating"*, *"Winter Express Storytime Train"*). A count that never moves is the sign of a fixed page size or date window, not a quiet January. | Arlington Heights is the largest town covered, and in the first regular issue of the year, the one sponsors would see, its block says nothing is happening. |
+| **"Lunar New Year Party" on Jan 9 is real** (the Jan 7 preview, Mount Prospect; search: *"Mount Prospect Public Library Lunar New Year party"*) | It looked misdated, since Lunar New Year 2027 is Feb 6. But the library's own history shows its first party was **Sat Jan 4, 2025**, and 2026's was Sat Feb 7, both with lion dances. The Jan 9 date comes from the library's own feed. | No item. It's recorded so it isn't *"fixed"*. A real lion-dance party is a strong Mount Prospect pick for Jan 7. |
+| **The appendix's failure rows are mostly permanent (design/UX)** (the Jan 7 preview: *"Source failed, no saved copy: 9"*) | The nine are: AHML, **D25**, **D62**, **Village of Mount Prospect calendar**, **Experience Mount Prospect**, **Randhurst**, **Palatine Park District**, **CCSD 21** and C.I.T.Y. of Support. Six have failed for weeks or months with known causes recorded in their comments (403 blocks, JS-only pages, no route). Only C.I.T.Y. is a new failure. | A new breakage like C.I.T.Y. hides among six permanent ones. The appendix and the watchdog should show what changed. |
+
+#### P1 (new)
+
+744. **AHPD's source reads all of AHPD's calendar (before Mon Jan 4).**
+     The source is `tribe_events` (item 465: *"REST by date range, then
+     month exports, then this URL"*).
+     - **Find the cap.** Find why it returns exactly 7 every build, for
+       example a REST `per_page` default, a date window that ends early,
+       or a featured-only filter.
+     - **Fetch everything.** Request `per_page=50` and follow `next_rest_url`
+       (or `page=N`) until done, from today to 60 days ahead.
+     - **Check against the site.** Compare one build's count with
+       `ahpd.org/events/list/` and its page 2.
+
+     Tests: a paged REST fixture (two pages of 10) yields 20 items. A
+     rebuilt Jan 7 preview has at least one Arlington Heights event on
+     Jan 8–10, or the appendix says why not.
+
+#### P2 (new)
+
+745. **C.I.T.Y. of Support's REST route first.** Its source fails on
+     `list_ics` (404) every build since about Dec 21, although item 652's
+     log showed *"11 event(s) from the REST route"*. The fallback order
+     may have changed (465, 740). Make the REST route the first try for
+     this source, and record which route answered.
+
+     Test: a fixture where `list_ics` is 404 and REST answers yields the
+     REST events, not a failure.
+
+#### P3 (new)
+
+746. **Permanently dead sources are retired, not counted every week.** A
+     source with 200+ consecutive transport failures and a recorded cause
+     in its config comment moves to `retired_sources:` in its region
+     config, with that cause and date.
+     - Retired sources aren't fetched. The appendix shows them as one
+       folded line: *"6 sources retired (causes in config)"*. The
+       watchdog ignores them.
+     - New failures keep their own rows, as now.
+     - A retired source is re-probed monthly. If it answers, it's
+       restored.
+
+     Tests: a fixture with D25's failure history is retired; C.I.T.Y. of
+     Support at 13 failures is not. The appendix shows one retired line
+     and one failure row.
 
 ## Working agreements for autonomous iteration
 
