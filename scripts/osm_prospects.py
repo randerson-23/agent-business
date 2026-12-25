@@ -284,7 +284,22 @@ def fill_pitch(product: str, name: str, town: str, count: int | None, event: str
     for slot, value in (("[Your classes / your season]", "Your classes"), ("[Your shop / your season]", "Your shop"),
                         ("[your studio / your classes]", "your classes"), ("[a dentist / an agent / a mover]", "local services")):
         text = text.replace(slot, value)
+    if product == "january":  # item 733: the price anchor, when config sets one
+        anchor = price_anchor()
+        if anchor:
+            text = text.replace("\n\nReply ", f"\n\n{anchor}\n\nReply ", 1)
     return text.replace("[Business]", name).replace("[Town]", town)
+
+
+def price_anchor() -> str | None:
+    """Item 733: config/sponsors.yaml's price anchor with the live weekly price."""
+    try:
+        import yaml
+        import build_digest
+        cfg = yaml.safe_load((ROOT / "config" / "sponsors.yaml").read_text(encoding="utf-8")) or {}
+        return build_digest.price_anchor_line(cfg, build_digest.current_list_size())
+    except Exception:  # noqa: BLE001 - a pitch without the anchor is still a pitch
+        return None
 
 
 MIN_COUNT_TO_QUOTE = 10  # item 731: "we list 6 things" undersells; say what the guide is instead

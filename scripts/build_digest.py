@@ -5040,6 +5040,22 @@ def reader_rate_prices(rate: dict | None, list_size: int | None, override=None) 
             "line": str((rate or {}).get("line") or "")}
 
 
+def price_anchor_line(cfg: dict | None, list_size: int | None = None) -> str | None:
+    """ROADMAP.md item 733: config/sponsors.yaml's `price_anchor:`, with
+    {weekly_price} filled from the live Weekly Spot price (item 549's reader
+    rate, or `weekly_spot_price`). None when the line is empty or no price is
+    known, so the owner can remove it in one line."""
+    text = str((cfg or {}).get("price_anchor") or "").strip()
+    if not text:
+        return None
+    if "{weekly_price}" in text:
+        weekly = reader_rate_weekly((cfg or {}).get("reader_rate"), list_size, (cfg or {}).get("weekly_spot_price"))
+        if weekly is None:
+            return None
+        text = text.replace("{weekly_price}", f"${weekly}")
+    return text
+
+
 def apply_reader_rate(tiers: list[dict], prices: dict | None) -> None:
     if not prices:
         return
@@ -5091,6 +5107,7 @@ def render_sponsor_page(
     list_size: int | None = None,
     reader_rate: dict | None = None,
     weekly_spot_price=None,
+    price_anchor: str | None = None,
 ) -> str:
     env = get_template_env()
     template = env.get_template("sponsor.html.j2")
@@ -5113,6 +5130,7 @@ def render_sponsor_page(
         year_round_tiers=year_round,
         small_first=small_first,
         new_year_note=(today.month in (1, 2, 3) or (today.month == 12 and today.day >= 15)),  # item 623
+        price_anchor=price_anchor,  # item 733
         launch_line=launch_line,
         sample_holiday=SAMPLE_HOLIDAY_LISTING,
         founding=(dict(offer, mailto_url=build_contact_mailto_url(contact_email, "Founding Event Promo", FOUNDING_PROMO_FIELDS)) if (offer := founding_offer(founding_promos_used, today, founding_ends)) else None),
@@ -12937,6 +12955,7 @@ def main() -> None:
         list_size=current_list_size(),
         reader_rate=sponsors_cfg.get("reader_rate"),  # item 549
         weekly_spot_price=sponsors_cfg.get("weekly_spot_price"),
+        price_anchor=price_anchor_line(sponsors_cfg, current_list_size()),  # item 733
     )
     sponsor_dir = OUTPUT_DIR / "sponsor"
     sponsor_dir.mkdir(parents=True, exist_ok=True)

@@ -10189,3 +10189,25 @@ def test_share_note_picks_are_the_emails_picks():
     lib = {"title": "Family Storytime", "date_iso": "2027-01-09T10:00:00", "tags": ["kid_friendly", "indoor"], "attendable": True}
     picks = build_digest.weekly_share_picks([race, lib], 2)
     assert picks[0] == "Family Storytime" and picks[1] == "Warrior Rush"
+
+
+def test_price_anchor_renders_only_when_set():
+    # ROADMAP.md item 733.
+    cfg = {"price_anchor": "Family newsletters in other suburbs charge $99 and up for a single feature. Here a week at the top of your town's list is {weekly_price}.",
+           "reader_rate": {"per_thousand": 28, "round_to": 5, "floor": 25}}
+    line = build_digest.price_anchor_line(cfg, 10)
+    assert line.endswith("is $25.") and "{" not in line
+    assert build_digest.price_anchor_line(dict(cfg, price_anchor=""), 10) is None
+    now = datetime(2026, 12, 26, 18, tzinfo=timezone.utc)
+    assert line.replace("'", "&#39;") in build_digest.render_sponsor_page([], now, price_anchor=line)
+    assert "Family newsletters in other suburbs" not in build_digest.render_sponsor_page([], now)
+
+
+def test_january_pitch_carries_the_price_anchor(monkeypatch):
+    # ROADMAP.md item 733.
+    import osm_prospects as op
+    monkeypatch.setattr(op, "price_anchor", lambda: "Family newsletters charge $99 and up. Here a week is $25.")
+    text = op.fill_pitch("january", "Starlight Dance", "Palatine", 18)
+    assert "Family newsletters charge $99 and up. Here a week is $25.\n\nReply" in text
+    monkeypatch.setattr(op, "price_anchor", lambda: None)
+    assert "Family newsletters" not in op.fill_pitch("january", "Starlight Dance", "Palatine", 18)

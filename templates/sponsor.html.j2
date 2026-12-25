@@ -260,6 +260,7 @@
 
   <section class="block">
     <h2>Placements &amp; pricing</h2>
+    {% if price_anchor %}<p style="margin: 0 0 10px;"><strong>{{ price_anchor }}</strong></p>{% endif %}
     {% if small_first %}
     <p style="color: var(--muted); font-size: 13.5px; margin: 0 0 14px;">Start small: an Event Promo puts one event first for $20, a Starter runs three weeks, and a Welcome sponsor sits on your town's New to Town guide. Year-round memberships are at the end.</p>
     {% else %}
