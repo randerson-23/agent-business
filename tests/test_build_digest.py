@@ -10236,3 +10236,15 @@ def test_html_events_lists_only_dated_items_by_default(monkeypatch):
     assert any("Snow Parking Ban" in t for t in titles)
     assert any(v.get("exception_class") == "NoDatedItems" for v in details.values())
     assert build_digest.requires_dates({"type": "html_events"}) and not build_digest.requires_dates({"type": "html_events", "informational": True})
+
+
+def test_news_items_skip_the_date_conflict_check(monkeypatch):
+    # ROADMAP.md item 738: village "Update" posts mention other dates by nature.
+    monkeypatch.setattr(build_digest, "BUILD_EXCLUSIONS", [])
+    news = [{"title": f"Mount Prospect Update - December {d}, 2026", "url": f"https://x/news/{d}", "date": "2027-01-15",
+             "detail": "Holiday collection changes on December 24, 2026."} for d in (4, 11, 18, 25, 26)]
+    monkeypatch.setitem(build_digest.FETCHERS, "html_events", lambda url, **kw: [dict(n) for n in news])
+    cfg = {"region": REGION, "sources": [{"name": "Village — News", "type": "html_events", "url": "https://x/news", "section": "News", "require_dates": False, "enabled": True}]}
+    blocks = build_digest.fetch_region_sections(cfg)
+    assert not any(e.get("date_conflict") for b in blocks for e in b["events"])
+    assert not [r for r in build_digest.BUILD_EXCLUSIONS if r["rule"] == "date_conflict"]

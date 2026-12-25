@@ -1699,7 +1699,10 @@ def fetch_region_sections(
                 event["online"] = True  # item 558: stays on the town page with a badge, leaves weekend lists
             if is_registration_only(item.get("detail")):  # item 599: a chip, not a blurb
                 event.update(detail="", detail_long="", registration_required=True)
-            conflict = text_date_conflict(f"{item.get('title', '')} {item.get('detail', '')}", event["date_iso"], event["end_iso"])
+            # Item 738: a news item (an informational source, a news listing that opts out of
+            # dates, or an item read as informational) never enters the date-conflict check.
+            news = source.get("informational") or source.get("require_dates") is False or not attendable
+            conflict = None if news else text_date_conflict(f"{item.get('title', '')} {item.get('detail', '')}", event["date_iso"], event["end_iso"])
             if conflict and resolve_date_conflict(event, conflict, datetime.now(LOCAL_TZ).date(), source.get("calendar_page")):  # item 598
                 conflict = None
                 event["ics_href"] = build_ics_data_uri(event)
