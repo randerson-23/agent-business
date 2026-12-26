@@ -602,3 +602,10 @@ probes:
   # Items 740 and 742 answered and removed (probed 2026-12-25): dpparks.org's Tribe REST route and
   # list iCal both answer with dated events (now a tribe_events source); palatineparks.org has no
   # Tribe route (REST 404, ?ical=1 is HTML) and its WebTrac list is behind a Cloudflare challenge.
+  # Item 744 (2026-12-26): AHPD's own event list, to check one build's count (it was 7 every build).
+  - url: https://www.ahpd.org/events/list/
+    item: 744
+    purpose: Arlington Heights Park District - how many events the site's own list shows (page 1, and its next-page link)
+    patterns:
+      - '(?i)class="[^"]{0,60}tribe-events-calendar-list__event-title[^"]{0,40}"'
+      - '(?i)href="[^"]{0,120}/events/list/page/2/[^"]{0,40}"'

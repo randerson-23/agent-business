@@ -1157,7 +1157,8 @@ def test_tribe_events_reads_month_exports_first_across_the_year_end(mock_get):
     mock_get.side_effect = fake
     items = fetch_tribe_events("webcal://www.ahpd.org/events/?post_type=tribe_events&ical=1&eventDisplay=list", today=date(2099, 11, 7))
     assert [i["title"] for i in items] == ["Nov Show", "Frostival"] and items[1]["end_date"] == "20991212T123000"
-    assert calls == [f"https://www.ahpd.org/events/month/{m}/?ical=1" for m in ("2099-11", "2099-12", "2100-01")]  # no REST call needed
+    # Item 744: REST is tried first; here it answers no JSON, so the month exports follow.
+    assert "wp-json" in calls[0] and calls[1:] == [f"https://www.ahpd.org/events/month/{m}/?ical=1" for m in ("2099-11", "2099-12", "2100-01")]
 
 
 @patch("fetchers.requests.get")
@@ -1181,7 +1182,7 @@ def test_tribe_events_uses_the_rest_route_when_month_exports_are_refused(mock_ge
     items = fetch_tribe_events("https://www.ahpd.org/events/?ical=1", today=date(2026, 11, 7))
     rest_calls = [c.args[0] for c in mock_get.call_args_list if "wp-json" in c.args[0]]
     assert rest_calls[0].startswith("https://www.ahpd.org/wp-json/tribe/events/v1/events?start_date=2026-11-07&end_date=2027-01-21")
-    assert sum("/events/month/" in c.args[0] for c in mock_get.call_args_list) == 1  # a refused first month stops the month tries
+    assert sum("/events/month/" in c.args[0] for c in mock_get.call_args_list) == 0  # item 744: REST answers first, no month tries
     assert items[0] == {"title": "Frostival & Cocoa", "detail": "Visit with Santa", "url": "https://www.ahpd.org/event/frostival/", "date": "20261212T100000", "end_date": "20261212T123000"}
     assert items[1]["date"] == "20261221" and items[1]["end_date"] == "20261224"  # all day, exclusive end
 
@@ -1206,7 +1207,8 @@ def test_tribe_events_gives_an_unreachable_host_one_try_of_the_old_export_only(m
     info = {}
     assert fetch_tribe_events("https://www.mppd.org/?post_type=tribe_events&ical=1", failure_info=info, today=date(2026, 11, 7)) is None
     urls = [c.args[0] for c in mock_get.call_args_list]
-    assert not any("wp-json" in u for u in urls) and sum("/events/month/" in u for u in urls) == RETRY_ATTEMPTS
+    # Item 744: REST is tried first; a host that doesn't connect skips the month exports.
+    assert sum("wp-json" in u for u in urls) == RETRY_ATTEMPTS and not any("/events/month/" in u for u in urls)
     assert urls[-1] == "https://www.mppd.org/?post_type=tribe_events&ical=1" and info["exception_class"] == "ConnectTimeout"
 
 
@@ -1350,3 +1352,23 @@ def test_squarespace_events_reads_upcoming_items(monkeypatch):
     [e] = fetchers.fetch_squarespace_events(R.url)
     assert e["title"] == "Winter Fair" and e["url"] == "https://desplaineshistory.org/programs/calendar/2026-winter-fair"
     assert e["detail"] == "Crafts & cocoa." and e["date"].startswith("2025-12-13")
+
+
+@patch("fetchers.requests.get")
+def test_tribe_rest_reads_every_page_and_wins_over_a_404_list_export(mock_get):
+    """ROADMAP.md items 744/745: two REST pages of ten give twenty; the old export's 404 never matters."""
+    from fetchers import fetch_tribe_events
+    def page(n, nxt):
+        return {"events": [{"title": f"E{n}-{i}", "start_date": f"2027-01-{10 + i:02d} 10:00:00", "all_day": False, "url": f"https://cityofsupport.org/e/{n}{i}"} for i in range(10)],
+                **({"next_rest_url": nxt} if nxt else {})}
+    pages = iter([_json_response(page(1, "https://cityofsupport.org/wp-json/tribe/events/v1/events?page=2")), _json_response(page(2, None))])
+
+    def fake(url, **kw):
+        if "wp-json" in url:
+            return next(pages)
+        raise requests.HTTPError("404", response=Mock(status_code=404))
+
+    mock_get.side_effect = fake
+    info = {}
+    items = fetch_tribe_events("https://cityofsupport.org/all-events/?ical=1", failure_info=info, today=date(2027, 1, 2))
+    assert len(items) == 20 and info["route"] == "rest"
