@@ -1325,6 +1325,10 @@ def test_tribe_events_retries_once_after_a_connect_timeout(monkeypatch):
     calls, slept = [], []
     monkeypatch.setattr(fetchers, "_tribe_months", lambda base, today, limit: (None, {"exception_class": "ConnectTimeout", "status_code": None}))
 
+    def no_rest(base, today, limit):  # item 744: REST is tried first; never reach the real site
+        raise requests.ConnectTimeout("down")
+    monkeypatch.setattr(fetchers, "_tribe_rest", no_rest)
+
     def ics(url, limit, failure_info=None):
         calls.append(url)
         if len(calls) == 1:
