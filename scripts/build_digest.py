@@ -9885,6 +9885,51 @@ def select_new_programs(sections: list[dict], now: datetime, limit: int = 6, per
     return rows[:limit]
 
 
+NEXT_UP_DAYS = 14  # item 748
+
+
+def empty_town_entry(block: dict, sections: list[dict], now: datetime, winter_break: bool = False, busy_towns: list[str] | None = None) -> dict:
+    """ROADMAP.md item 748: an empty town's line says what's open, then what's
+    next, rather than linking its empty sources: its winter outdoors links
+    (sled hills, rinks) in season; its next dated event within 14 days ("Next
+    up in Arlington Heights: Mulberry Street, Sat Jan 16, Metropolis"); and,
+    when neither applies, the nearest town that has events this issue."""
+    name = block["region_name"]
+    sec = next((x for x in sections if x.get("region_name") == name), {})
+    open_links = winter_open_links(name, now) if (winter_break or winter_outdoors_season(now)) else []
+    delivery = email_delivery_time(now)
+    after = weekend_window(*weekend_dates(delivery.date()))[-1]
+    nxt = None
+    for e in sorted(sec.get("upcoming_events") or [], key=lambda e: e.get("date_iso") or "9999"):
+        try:
+            day = datetime.fromisoformat(e.get("date_iso") or "").date()
+        except ValueError:
+            continue
+        if not (after < day <= after + timedelta(days=NEXT_UP_DAYS)) or e.get("attendable") is False or e.get("online") \
+                or e.get("registration_notice") or e.get("run_end") or e.get("event_status") or not e.get("url"):
+            continue
+        nxt = {"title": display_title(e.get("title") or ""), "url": e["url"], "when": f"{day.strftime('%a %b')} {day.day}",
+               "venue": str(e.get("venue") or "").strip()}
+        break
+    nearest = None
+    if not open_links and not nxt and busy_towns:
+        here = next((t for t in TOWN_CENTRES if t["name"] == name), None)
+        others = [t for t in TOWN_CENTRES if t["name"] in busy_towns and t["name"] != name and t.get("lat") is not None]
+        if here and here.get("lat") is not None and others:
+            pick = nearest_town(here["lat"], here["lon"], others)
+            if pick:
+                nearest = {"name": pick[0], "anchor": "#town-" + re.sub(r"[^a-z0-9]+", "-", pick[0].lower()).strip("-")}
+    return {
+        "region_name": name,
+        "region_url": block["region_url"],
+        "highlight": [] if (open_links or nxt or nearest) else block.get("evergreen_highlights", [])[:1],
+        "open_links": open_links,
+        "open_label": "Open over the break" if winter_break else "Open now",
+        "next_up": nxt,
+        "nearest": nearest,
+    }
+
+
 def winter_open_links(town: str, now: datetime, limit: int = 3) -> list[dict]:
     """ROADMAP.md item 685: what's open over the break in a town with nothing
     dated, from links the site already holds (first-party only, nothing new):
@@ -10316,15 +10361,13 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         empty_regions_summary = {
             "names": _join_names([b["region_name"] for b in empty_candidates], conjunction="or"),
             "entries": [
-                {
-                    "region_name": b["region_name"],
-                    "region_url": b["region_url"],
-                    "highlight": b["evergreen_highlights"][:1],
-                    "open_links": winter_open_links(b["region_name"], now) if winter_break else [],  # item 685
-                }
+                empty_town_entry(b, sections, now, bool(winter_break), [x["region_name"] for x in region_blocks])  # items 685, 748
                 for b in empty_candidates
             ],
         }
+    for b in region_blocks:  # item 748: a single empty town's card says what's open and what's next
+        if not b.get("attendable_events") and not b.get("week_groups"):
+            b["empty_entry"] = empty_town_entry(b, sections, now, bool(winter_break), [x["region_name"] for x in region_blocks if x.get("attendable_events")])
     edition = email_edition(now)
     edition_block = build_email_edition_block(edition, halloween, holiday, now, halloween_extras)
     weather_line = build_email_weather_line(weather)

@@ -10248,3 +10248,20 @@ def test_news_items_skip_the_date_conflict_check(monkeypatch):
     blocks = build_digest.fetch_region_sections(cfg)
     assert not any(e.get("date_conflict") for b in blocks for e in b["events"])
     assert not [r for r in build_digest.BUILD_EXCLUSIONS if r["rule"] == "date_conflict"]
+
+
+def test_an_empty_town_shows_whats_next_or_the_nearest_town(monkeypatch):
+    # ROADMAP.md item 748.
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {})
+    monkeypatch.setattr(build_digest, "winter_open_links", lambda town, now, limit=3: [{"text": "Sledding hills and outdoor rinks", "url": "https://x/ah/winter-outdoors/"}] if town == "Arlington Heights" else [])
+    monkeypatch.setattr(build_digest, "winter_outdoors_season", lambda now: True)
+    monkeypatch.setattr(build_digest, "TOWN_CENTRES", [{"name": "Arlington Heights", "lat": 42.08, "lon": -87.98}, {"name": "Palatine", "lat": 42.11, "lon": -88.04},
+                                                      {"name": "Des Plaines", "lat": 42.03, "lon": -87.88}, {"name": "Wheeling", "lat": 42.14, "lon": -87.93}])
+    now = datetime(2027, 1, 5, 22, tzinfo=timezone.utc)  # the Jan 7 issue, weekend Jan 8-10
+    mulberry = {"title": "Mulberry Street, A Billy Joel Experience", "url": "https://metropolisarts.com/m", "date_iso": "2027-01-16T19:30:00", "venue": "Metropolis Performing Arts Centre", "attendable": True}
+    sections = [{"region_name": "Arlington Heights", "upcoming_events": [mulberry]}, {"region_name": "Wheeling", "upcoming_events": []}]
+    ah = build_digest.empty_town_entry({"region_name": "Arlington Heights", "region_url": "https://x/ah/", "evergreen_highlights": [{"title": "g", "url": "u"}]}, sections, now, False, ["Palatine", "Des Plaines"])
+    assert ah["open_links"][0]["text"].startswith("Sledding") and ah["open_label"] == "Open now"
+    assert ah["next_up"]["title"].startswith("Mulberry Street") and ah["next_up"]["when"] == "Sat Jan 16" and ah["highlight"] == []
+    wh = build_digest.empty_town_entry({"region_name": "Wheeling", "region_url": "https://x/wh/", "evergreen_highlights": []}, sections, now, False, ["Palatine", "Des Plaines"])
+    assert not wh["open_links"] and not wh["next_up"] and wh["nearest"]["name"] in ("Palatine", "Des Plaines")
