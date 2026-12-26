@@ -1376,3 +1376,23 @@ def test_tribe_rest_reads_every_page_and_wins_over_a_404_list_export(mock_get):
     info = {}
     items = fetch_tribe_events("https://cityofsupport.org/all-events/?ical=1", failure_info=info, today=date(2027, 1, 2))
     assert len(items) == 20 and info["route"] == "rest"
+
+
+@patch("fetchers.requests.get")
+def test_tribe_rest_follows_http_or_bare_host_next_links_and_total_pages(mock_get):
+    """Item 744 follow-up: AHPD came back with exactly ten."""
+    from fetchers import _tribe_rest
+    def page(n):
+        return {"events": [{"title": f"E{n}-{i}", "start_date": "2027-01-10 10:00:00", "all_day": False, "url": "u"} for i in range(10)]}
+    p1 = dict(page(1), next_rest_url="http://ahpd.org/wp-json/tribe/events/v1/events?page=2")
+    p2 = dict(page(2), total_pages=3)
+    p3 = page(3)
+    seen = []
+    resp = iter([_json_response(p1), _json_response(p2), _json_response(p3)])
+    mock_get.side_effect = lambda url, **kw: (seen.append(url), next(resp))[1]
+    items = _tribe_rest("https://www.ahpd.org", date(2027, 1, 2), 500)
+    assert len(items) == 30
+    assert seen[1] == "https://www.ahpd.org/wp-json/tribe/events/v1/events?page=2" and seen[2].endswith("&page=3")
+    mock_get.reset_mock()
+    mock_get.side_effect = lambda url, **kw: _json_response(dict(page(1), next_rest_url="https://evil.example/wp-json/x"))
+    assert len(_tribe_rest("https://www.ahpd.org", date(2027, 1, 2), 500)) == 10  # off-site next links stay ignored

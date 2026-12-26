@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **747 first** (one 5-minute owner step: ask AHML to let the guide read its calendar; Cloudflare's Bot Fight Mode can't be worked around from here; **before the Jan 7 issue**), **748** (an empty town shows what's open and what's next, not links to its empty sources; builds 214), **701**, then **746**, **749**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**747**~~ **DONE** (2026-12-26; the step is in the whole ask) (one 5-minute owner step: ask AHML to let the guide read its calendar; Cloudflare's Bot Fight Mode can't be worked around from here; **before the Jan 7 issue**), **748** (an empty town shows what's open and what's next, not links to its empty sources; builds 214), **701**, then **746**, **749**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**744**~~, ~~**745**~~ **DONE** (2026-12-26; count probe out) (Arlington Heights is empty in the Jan 7 issue; AHPD's source returns exactly 7 events every build; **before Mon Jan 4**), **745** (C.I.T.Y. of Support: REST first), **701**, then **746**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**740**~~, ~~**741**~~, ~~**743**~~ **DONE**, ~~**742**~~ **ANSWERED**, ~~**738**~~ **DONE** (2026-12-25; 739 waits on first-party locator patterns) (Des Plaines Park District's source is its website menu: switch to tribe_events so the Prairie Lakes New Year's Eve party reaches the Dec 30 issue; **before Mon Dec 28**), **741** (undated `html_events` items are never listed; Palatine Park District and Randhurst list menu links; **before Dec 28**), **701** (health counts dated items), then **742**, **743**, **738**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**737**~~, ~~**732**~~ **DONE** (2026-12-25) (the shortlist pitches Salt Creek's own Twin Lakes, a light show closing in early January, and an expired "Holiday listing"; **before Mon Jan 4**), **732**, ~~**733**~~ **DONE** (2026-12-25), then **738**, **739**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -333,7 +333,7 @@ Pick from the top unless the owner has flagged something else:
 
 > **Start here (item 615):** the open GitHub issue labelled `owner`, *"This week's one thing"*, shows just the next undone step below and is refreshed every Thursday. Tick its box when a step is done.
 
-**The whole ask (November 2026), about 55 minutes in total (items 399, 432).**
+**The whole ask (November 2026), about 60 minutes in total (items 399, 432, 747).**
 Do these five, in this order. Everything else in this section is
 reference, *not now*.
 
@@ -379,6 +379,10 @@ reference, *not now*.
    recorded 0 clicks because Buttondown's click tracking is opt-in; clicks
    are the number a sponsor will believe. If the sending domain is verified,
    withintenmiles.com can be the custom tracking domain.
+6. **Ask Arlington Heights Memorial Library to let the guide read its calendar (5 min, item 747).**
+   Email the library's web team, using the contact listed on ahml.info, this note:
+   "Within Ten is a free weekly guide to things to do in Arlington Heights and nearby, and we list the library's family programs with links back to each event. Since Dec 18 your site's Cloudflare protection blocks our calendar reader (User-Agent `WithinTen/1.0 (+https://withintenmiles.com/)`, under 20 requests a day). Could you allow it, or point us to an iCal or RSS feed of your events?"
+   When you tick this, the build loop re-probes AHML at the next build and records the answer.
 
 Everything below needs the owner to take an action outside this repo.
 **Cleaned up 2026-10-06 at Ryan's request:** stale and closed entries
@@ -26732,7 +26736,7 @@ This pass read the Jan 7 preview, the first ordinary issue of 2027.
 
 #### P1 (new)
 
-744. **DONE (2026-12-26, build loop. Cause: `fetch_tribe_events` tried the month iCal exports first and stopped when they answered, and AHPD's carry only 7 events. The paged REST route (per_page=50, following `next_rest_url`, today to 75 days ahead) is now the first try for every Events Calendar source; month exports and the list export follow when REST is refused or empty. A probe of ahpd.org/events/list/ is out to compare counts.)** **AHPD's source reads all of AHPD's calendar (before Mon Jan 4).**
+744. **DONE (2026-12-26, build loop. Cause: `fetch_tribe_events` tried the month iCal exports first and stopped when they answered, and AHPD's carry only 7 events. The paged REST route (per_page=50, following `next_rest_url`, today to 75 days ahead) is now the first try for every Events Calendar source; month exports and the list export follow when REST is refused or empty. A probe of ahpd.org/events/list/ is out to compare counts. Follow-up the same day: the first REST build gave exactly 10, Jan 3 to Mar 11, which fits one default-sized page. `_tribe_rest` now follows a next link written with http:// or without www, and uses `total_pages` when there's no next link. The ahpd.org list probe timed out.)** **AHPD's source reads all of AHPD's calendar (before Mon Jan 4).**
      The source is `tribe_events` (item 465: *"REST by date range, then
      month exports, then this URL"*).
      - **Find the cap.** Find why it returns exactly 7 every build, for
@@ -26796,7 +26800,7 @@ Arlington Heights' January family events actually are.
 
 #### P1 (new)
 
-747. **One owner step: ask AHML to let the guide read its calendar (5 min,
+747. **DONE (2026-12-26, build loop: step 6 of the whole ask, with the three-sentence note and the reader's User-Agent. `owner_issue.py` renders it from ROADMAP.md, leaving 5 open steps. When it's ticked, the next build loop firing re-probes ahml.info.)** **One owner step: ask AHML to let the guide read its calendar (5 min,
      before the Jan 7 issue).** Add a step to #529. It's within item 400's
      cap: 4 steps are left, so this makes 5.
      - The step: *"Email Arlington Heights Memorial Library's web team (the

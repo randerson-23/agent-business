@@ -534,11 +534,31 @@ def _tribe_rest(base: str, today: date, limit: int) -> list[dict] | None:
                     finish = (datetime.strptime(finish[:8], "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d")
                 item["end_date"] = finish
             items.append(item)
-        nxt = data.get("next_rest_url")
-        if not nxt or len(items) >= limit or not str(nxt).startswith(base + "/"):
+        nxt = _same_site_next(data.get("next_rest_url"), base)
+        page_no = _page + 1
+        if not nxt and isinstance(data.get("total_pages"), int) and data["total_pages"] > page_no:
+            # Item 744 follow-up: a site that reports total_pages but no next link.
+            first = f"{base}/wp-json/tribe/events/v1/events?start_date={today.isoformat()}&end_date={end.isoformat()}&per_page=50"
+            nxt = f"{first}&page={page_no + 1}"
+        if not nxt or len(items) >= limit:
             break
-        url = str(nxt)
+        url = nxt
     return items[:limit]
+
+
+def _same_site_next(nxt, base: str) -> str | None:
+    """Item 744 follow-up: the REST route's next page, followed when it is on
+    the same site even if the plugin wrote it with http:// or without www."""
+    if not nxt:
+        return None
+    try:
+        parts, own = urlsplit(str(nxt)), urlsplit(base)
+    except ValueError:
+        return None
+    host = lambda h: (h or "").lower().removeprefix("www.")  # noqa: E731
+    if host(parts.netloc) != host(own.netloc):
+        return None
+    return f"{base}{parts.path}" + (f"?{parts.query}" if parts.query else "")
 
 
 def _tribe_months(base: str, today: date, limit: int) -> tuple[list[dict] | None, dict | None]:
