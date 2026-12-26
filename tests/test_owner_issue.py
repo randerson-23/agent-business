@@ -20,7 +20,7 @@ class _FixedDatetime(datetime):
 
 def test_steps_parse_from_the_real_roadmap():
     steps = oi.parse_steps((ROOT / "ROADMAP.md").read_text(encoding="utf-8"), AS_OF)
-    assert [s["n"] for s in steps] == [1, 2, 3, 4, 5]
+    assert [s["n"] for s in steps] == [1, 2, 3, 4, 5, 6]  # item 747 adds step 6
     assert all(s["minutes"] > 0 for s in steps) and steps[0]["title"] == "Two secrets"
 
 
@@ -31,9 +31,9 @@ def test_step_4_detected_from_config_and_step_2_first_under_20_subscribers():
     assert not oi.auto_done(1, {}, {"HAS_BING_KEY": "false", "HAS_GOATCOUNTER_TOKEN": "true"})
     assert oi.auto_done(1, {}, {"HAS_BING_KEY": "true", "HAS_GOATCOUNTER_TOKEN": "true"})
     title, body = oi.build_issue(steps, set(), 1, [("palatine-60067", "https://withintenmiles.com/palatine-60067/weekly-summary.txt")])
-    assert title.startswith("This week's one thing (5 left") and "## Next: step 2" in body and "weekly-summary.txt" in body
+    assert title.startswith("This week's one thing (6 left") and "## Next: step 2" in body and "weekly-summary.txt" in body
     title, body = oi.build_issue(steps, {2, 4}, 25, [])
-    assert "(3 left" in title and "## Next: step 1" in body and "- [x] Step 4" in body
+    assert "(4 left" in title and "## Next: step 1" in body and "- [x] Step 4" in body
 
 
 def test_ticks_are_read_back_and_a_rerun_edits_the_same_issue(monkeypatch):
@@ -57,7 +57,7 @@ def test_ticks_are_read_back_and_a_rerun_edits_the_same_issue(monkeypatch):
     post = lambda url, **k: calls.append(("post", url, k["json"])) or R({"number": 531})  # noqa: E731
     assert oi.main({"GITHUB_REPOSITORY": "o/r", "GITHUB_TOKEN": "t"}, post=post, patch=patch, get=get) == 0
     assert [c[0] for c in calls] == ["patch"] and calls[0][1].endswith("/issues/530")
-    assert "- [x] Step 3" in calls[0][2]["body"] and "(4 left" in calls[0][2]["title"]
+    assert "- [x] Step 3" in calls[0][2]["body"] and "(5 left" in calls[0][2]["title"]
     calls.clear()
     assert oi.main({"GITHUB_REPOSITORY": "o/r", "GITHUB_TOKEN": "t"}, post=post, patch=patch, get=lambda url, **k: R([])) == 0
     assert calls[0][0] == "post" and calls[0][2]["labels"] == ["owner"]
@@ -67,13 +67,13 @@ def test_dated_asks_expire_and_links_read_town_names():
     # ROADMAP.md item 621.
     from datetime import date
     text = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
-    assert [s["n"] for s in oi.parse_steps(text, date(2026, 12, 5))] == [1, 2, 3, 4, 5]
+    assert [s["n"] for s in oi.parse_steps(text, date(2026, 12, 5))] == [1, 2, 3, 4, 5, 6]
     late = oi.parse_steps(text, date(2026, 12, 14))
-    assert [s["n"] for s in late] == [1, 2, 4, 5]  # the Meta test ran until Dec 13
+    assert [s["n"] for s in late] == [1, 2, 4, 5, 6]  # the Meta test ran until Dec 13
     step4 = {s["n"]: s for s in oi.parse_steps(text, date(2026, 12, 16))}[4]
     assert "Holiday listing" not in step4["text"] and "free first Event Promo." in step4["text"] and "<!--" not in step4["text"]
     title, body = oi.build_issue(late, set(), 1, [("Wheeling", "https://withintenmiles.com/wheeling-60090/weekly-summary.txt")])
-    assert "(4 left" in title and "- Wheeling: https://" in body
+    assert "(5 left" in title and "- Wheeling: https://" in body
     assert oi.town_names()["palatine-60067"] == "Palatine"
 
 
@@ -86,3 +86,15 @@ def test_step_two_gets_the_winter_break_line_over_the_break():
     assert "winter-break ideas now" in body
     _, body = owner_issue.build_issue(steps, set(), 3, [], today=_date(2027, 1, 5))
     assert "winter-break ideas" not in body
+
+
+def test_ahml_calendar_step_renders_with_its_note():
+    """ROADMAP.md item 747."""
+    import owner_issue
+    from datetime import date as _date
+    steps = owner_issue.parse_steps(owner_issue.ROADMAP.read_text(encoding="utf-8"), _date(2026, 12, 26))
+    ahml = next(s for s in steps if "Arlington Heights Memorial Library" in s["title"])
+    assert ahml["minutes"] == 5 and "WithinTen/1.0 (+https://withintenmiles.com/)" in ahml["text"] and "iCal or RSS feed" in ahml["text"]
+    _, body = owner_issue.build_issue(steps, {1}, 3, [], today=_date(2026, 12, 26))
+    assert "Ask Arlington Heights Memorial Library" in body
+    assert len([s for s in steps if s["n"] != 1]) <= 5
