@@ -44,7 +44,7 @@
  "bella napoli": {
   "events": [
    {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "source": "Meet Chicago Northwest — events",
     "title": "Live Bands at Bella Napoli"
    }
@@ -1201,7 +1201,7 @@
  "jameson": {
   "events": [
    {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "source": "Meet Chicago Northwest — events",
     "title": "Live Music at Jameson's"
    }
@@ -1226,6 +1226,11 @@
    {
     "date": "2026-12-24",
     "title": "Karaoke at Local Bar and Grille"
+   },
+   {
+    "date": "2026-12-30",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Hitmix Bingo at Local Bar and Grille"
    }
   ],
   "name": "Local Bar and Grille",
@@ -1393,7 +1398,7 @@
  "peppa pig world of play": {
   "events": [
    {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "source": "Meet Chicago Northwest — events",
     "title": "Meet Baby Evie at Peppa Pig World of Play!"
    }
@@ -1424,7 +1429,7 @@
  "the schweikher house": {
   "events": [
    {
-    "date": "2026-12-25",
+    "date": "2026-12-30",
     "source": "Meet Chicago Northwest — events",
     "title": "Guided tours at The Schweikher House"
    }
