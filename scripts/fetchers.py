@@ -590,30 +590,36 @@ def fetch_tribe_events(
 ) -> list[dict] | None:
     """Events from an Events Calendar site for the next few months.
 
-    Order (kept gentle after the first CI run, item 465): the month iCal
-    exports first - the same `?ical=1` family the site already serves us -
-    then the plugin's REST route only if the month exports were refused, then
-    the source's existing export. A host that fails to connect gets one try of
-    the existing export and nothing else, so a down site costs one retry cycle,
-    not five. None only when every route failed."""
+    Order (ROADMAP.md items 744/745): the plugin's REST route first, paged
+    (per_page=50, following next_rest_url) from today to TRIBE_WINDOW_DAYS
+    ahead: the month iCal exports gave Arlington Heights Park District exactly
+    7 events every build, and C.I.T.Y. of Support's fallback ended on a 404
+    export. Then the month exports (item 465's gentle order) when REST is
+    refused or empty, then the source's existing export. A host that fails to
+    connect gets one try of the existing export and nothing else, so a down
+    site costs one retry cycle, not five. None only when every route failed."""
     today = today or datetime.now(timezone.utc).date()
     base = _tribe_base(url)
-    items, err = _tribe_months(base, today, limit)
-    if items is not None:
-        logger.info("Events Calendar %s: %d event(s) from the month exports", base, len(items))
+    rest_err: dict = {}
+    try:
+        rest = _tribe_rest(base, today, limit)
+    except Exception as exc:  # noqa: BLE001 - fall through to the month exports
+        rest = None
+        rest_err = {"exception_class": type(exc).__name__, "status_code": getattr(getattr(exc, "response", None), "status_code", None)}
+        logger.info("Events Calendar REST route unavailable for %s: %s", base, exc)
+    if rest:
+        logger.info("Events Calendar %s: %d event(s) from the REST route", base, len(rest))
         if failure_info is not None:
-            failure_info["route"] = "month_ics"  # item 468
-        return items
-    if not _is_connection_failure(err):
-        try:
-            rest = _tribe_rest(base, today, limit)
-            if rest is not None:
-                logger.info("Events Calendar %s: %d event(s) from the REST route", base, len(rest))
-                if failure_info is not None:
-                    failure_info["route"] = "rest"
-                return rest
-        except Exception as exc:  # noqa: BLE001 - fall through to the existing export
-            logger.info("Events Calendar REST route unavailable for %s: %s", base, exc)
+            failure_info["route"] = "rest"
+        return rest
+    err = rest_err if _is_connection_failure(rest_err) else None
+    if err is None:
+        items, err = _tribe_months(base, today, limit)
+        if items is not None:
+            logger.info("Events Calendar %s: %d event(s) from the month exports", base, len(items))
+            if failure_info is not None:
+                failure_info["route"] = "month_ics"  # item 468
+            return items
     if failure_info is not None:
         failure_info["route"] = "list_ics"
     got = fetch_ics(url, limit, failure_info=failure_info)
