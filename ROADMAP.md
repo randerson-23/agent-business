@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **750 first** (Palatine library cards have no description or audience, so an untimed "Crafty Kids" beats a Paw Patrol movie for a Jan 7 pick; **before Mon Jan 4**), **698** (the Jan 7 subject should lead with the first pick, not "Teen Book Café"; **before Jan 4**), **751** (kids' franchise names tag kid-friendly), then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**747**~~ **DONE** (2026-12-26; the step is in the whole ask) (one 5-minute owner step: ask AHML to let the guide read its calendar; Cloudflare's Bot Fight Mode can't be worked around from here; **before the Jan 7 issue**), ~~**748**~~ **DONE** (2026-12-26) (an empty town shows what's open and what's next, not links to its empty sources; builds 214), **701**, then **746**, **749**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**744**~~, ~~**745**~~ **DONE** (2026-12-26; count probe out) (Arlington Heights is empty in the Jan 7 issue; AHPD's source returns exactly 7 events every build; **before Mon Jan 4**), **745** (C.I.T.Y. of Support: REST first), **701**, then **746**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**740**~~, ~~**741**~~, ~~**743**~~ **DONE**, ~~**742**~~ **ANSWERED**, ~~**738**~~ **DONE** (2026-12-25; 739 waits on first-party locator patterns) (Des Plaines Park District's source is its website menu: switch to tribe_events so the Prairie Lakes New Year's Eve party reaches the Dec 30 issue; **before Mon Dec 28**), **741** (undated `html_events` items are never listed; Palatine Park District and Randhurst list menu links; **before Dec 28**), **701** (health counts dated items), then **742**, **743**, **738**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26845,6 +26846,69 @@ Arlington Heights' January family events actually are.
 
      Test: the retired Meetup source isn't fetched on a normal build, and
      is fetched on the monthly re-probe.
+
+#### Research pass 2026-12-26, evening (two-hundred-and-twenty-eighth pass)
+
+The build loop shipped 747, the owner step asking AHML (#606), and 748 (#607,
+merged 22:13). The Jan 7 preview (22:39, after the merge, item 673) now
+gives Arlington Heights *"Nothing dated in Arlington Heights this weekend.
+Open now: Sledding hills and outdoor rinks. Next up in Arlington Heights:
+Mulberry Street, A Billy Joel Experience, Sat Jan 16, Metropolis Performing
+Arts Centre →"*, as intended. #529's title still reads *"4 left"*: it was
+last updated Dec 24 and will refresh on its next run.
+
+This pass read the Jan 7 issue's picks.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Palatine library events reach the email with no description and no tags** (Jan 7 preview, Palatine block and *"Don't miss"*; Palatine library's saved feed, dated since 700 from each event's link) | Don't miss's third pick is *"🎨 Crafty Kids · Palatine · Sat Jan 9"*, untimed, with no description: exactly what 730 meant to push behind other candidates. It wins because the other Palatine candidates carry no tag. *"Movie at the Branch: Paw Patrol: The Dino Movie"* (Fri 3:30 PM) and *"Ready, Set, Go!"* (Fri 10 AM) have **no description and no *Kid-friendly* tag**. Every Palatine library item has `detail: ""`, so the tagger has nothing to read. *"Crafty Kids"* only gets its tag from the word *"Kids"* in its title. | The picks filter starts from family tags, so an untagged Paw Patrol movie loses to an untimed craft hour. Palatine's library is the town's richest family source now, and none of its cards can say what they are or who they're for. |
+| **Kids' titles the tagger doesn't know** (`scripts/tagging.py` kid keywords; the same preview) | *"Paw Patrol"* is about as clear a kids' signal as a title can carry, and the tagger misses it. So do *"Bluey"*, *"PJ Masks"*, *"Pete the Cat"* (partly caught by 723's *"Family Series"*), *"LEGO"*, *"Pokémon"* and *"Minecraft"*, which libraries use constantly in program titles. | It's a cheap fix for any source whose items are thin, not only Palatine's. |
+| **MLK Day and Lunar New Year 2027, re-checked** (search: *"MLK Day 2027 January 18 family service …"*; *"Lunar New Year 2027 northwest suburbs …"*; AHML's news post on its Makerplace MLK Day of Service; MPPL's *"We have a dream"*; Palatine library's Lunar New Year pages) | Nothing for 2027 is posted yet. The pattern holds: AHML runs an MLK Day of Service at its Makerplace (about 100 volunteers one year), MPPL runs a family service event for children 11 and under, and Palatine's library runs storytime and crafts in English and Mandarin for Lunar New Year (Sat Feb 6, 2027). Item 21078's MLK reopening of `/give/` and 670's holiday-date rule already cover both. | No new item. Recorded so the next pass doesn't repeat the search. |
+
+#### P1 (new)
+
+750. **Palatine library cards get a description and an audience (before
+     Mon Jan 4).** Read each Palatine library event's own page
+     (`palatinelibrary.org/event/<slug>-<id>`) for its description and
+     audience (*Kids*, *Teens*, *Families*, *Adults*, age ranges). Use
+     704's pacing: at most 20 page reads a build, at least a second
+     apart, and cache each result for a week.
+     - The description fills `detail`. The audience feeds the tagger, so
+       *Kids* or *Families* means `kid_friendly`, and *Adults* vetoes it.
+     - If the pages answer 403 like the listing sometimes does (*"Source
+       flapping"*), record it and fall back to 751's title rules.
+
+     Tests: a fixture page for *"Movie at the Branch: Paw Patrol"* with
+     *"Audience: Kids"* yields a `kid_friendly` card with a description.
+     A rebuilt Jan 7 preview's Don't miss has no untimed, undescribed
+     pick when a timed, described one exists.
+
+#### P2 (new)
+
+751. **Kids' franchise names in a title mean kid-friendly.** Add to the
+     tagger's kid keywords, as whole words in titles only: *Paw Patrol*,
+     *Bluey*, *PJ Masks*, *Peppa*, *Pete the Cat*, *Dr. Seuss*, *Lorax*,
+     *LEGO*, *Pokémon*, *Minecraft*, *Mario*, *Disney*, *Pixar*, *Sesame*
+     and *Daniel Tiger*. An adult veto (*21+*, *Trivia Night*, *Adults*)
+     still wins.
+
+     Tests: *"Movie at the Branch: Paw Patrol: The Dino Movie"* gets
+     `kid_friendly`. *"Disney Trivia Night (21+)"* doesn't.
+
+#### P3 (new)
+
+752. **A library's own celebration can lead even when it comes before
+     the holiday.** 670 keeps holiday-named events far from their date out
+     of the subject and picks. That's right for a misdated item, but
+     MPPL's *"Lunar New Year Party"* on Jan 9 is the library's real,
+     scheduled celebration (pass 226: its first was Jan 4, 2025).
+     - Exempt an event from 670 when it comes from a library or park
+       district, has a time and a description, and is that source's only
+       event with that holiday name this season.
+
+     Test: the MPPL fixture (one *"Lunar New Year Party"*, Jan 9, timed
+     and described) can be picked. A second, same-named event in the
+     feed keeps 670's rule.
 
 ## Working agreements for autonomous iteration
 
