@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Des Plaines — Within Ten",
-  "dateModified": "2026-12-25T22:12:13+00:00",
-  "numberOfItems": 37,
+  "dateModified": "2026-12-26T06:15:55+00:00",
+  "numberOfItems": 45,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -73,7 +73,7 @@
       "position": 3,
       "item": {
         "@type": "Event",
-        "name": "Bourbon 'N Brass Speakeasy: LIVE JAZZ with DONNY DeMARCO & TUNE TOWN",
+        "name": "Bourbon ‘N Brass Speakeasy: LIVE JAZZ with DONNY DeMARCO & TUNE TOWN",
         "startDate": "2026-12-26T20:30:00-06:00",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-speakeasy-live-jazz-with-donny-demarco-tune-2026-12-26",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -392,7 +392,7 @@
       "position": 13,
       "item": {
         "@type": "Event",
-        "name": "$1 FILM SERIES - \"Toy Story 5\"",
+        "name": "$1 FILM SERIES – “Toy Story 5”",
         "startDate": "2026-12-29T11:00:00-06:00",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-1-film-series-toy-story-5-2026-12-29",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -455,6 +455,37 @@
       "position": 15,
       "item": {
         "@type": "Event",
+        "name": "$1 FILM SERIES – “Spider-Man: Brand New Day”",
+        "startDate": "2026-12-29T19:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-1-film-series-spider-man-brand-new-day-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/1-film-series-spider-man-brand-new-day/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Join us for some family fun as we feature “Spider-Man: Brand New Day” on our huge video wall. Concessions will be available for purchase. Doors will open at…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
         "startDate": "2026-12-30",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-30",
@@ -484,7 +515,38 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 17,
+      "item": {
+        "@type": "Event",
+        "name": "Bourbon ‘N Brass: New Year’s Eve – Lunch & Show with Vito Zatto",
+        "startDate": "2026-12-31T13:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-new-year-s-eve-lunch-show-with-vito-zatto-2026-12-31",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/bourbon-n-brass-new-years-eve-lunch-show-with-vito-zatto/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Ring in the New Year in our exquisite 1920s Speakeasy! We’ll be celebrating 2026 at our afternoon party in our Bourbon ‘N Brass Speakeasy, located on the 2nd…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Family New Year’s Eve Party",
@@ -514,7 +576,69 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 19,
+      "item": {
+        "@type": "Event",
+        "name": "A Rockin’ New Year’S Eve Party: ARRA with SPECIAL GUEST VOYAGE ROCKS",
+        "startDate": "2026-12-31T20:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-a-rockin-new-year-s-eve-party-arra-with-special-guest-voyage-2026-12-31",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/a-rockin-new-years-eve-party-with-arra-20261231/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Ring in the New Year at the Des Plaines Theatre! Food and drinks available for purchase all night! Doors at 6:30PM | Show starts at 8PM ARRA (American Rock…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "item": {
+        "@type": "Event",
+        "name": "Bourbon ‘N Brass: New Year’S Eve Swingin’ Bash with the Bootleggers 5-Piece Band Featuring Justyna Biala",
+        "startDate": "2026-12-31T20:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-new-year-s-eve-swingin-bash-with-the-bootleg-2026-12-31",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/bourbon-n-brass-new-years-eve-swingin-bash-with-the-bootleggers-5-piece-band-featuring-justyna-biala/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Say goodbye to 2026 and HELLO to 2027 in our intimate Speakeasy this New Year’s Eve! The Bootleggers 5-Piece Band featuring special guest Justyna Biala will…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "2027 New Year's Day Virtual 5K - Des Plaines",
@@ -543,7 +667,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -575,7 +699,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Polyglot Toastmasters (German Speaking Club)",
@@ -607,7 +731,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Life Drawing at the Library 2026",
@@ -639,10 +763,10 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 25,
       "item": {
         "@type": "Event",
-        "name": "THE CHAIN - TRIBUTE TO FLEETWOOD MAC with special guest NO LIMIT",
+        "name": "THE CHAIN – TRIBUTE TO FLEETWOOD MAC with special guest NO LIMIT",
         "startDate": "2027-01-02T20:00:00-06:00",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-the-chain-tribute-to-fleetwood-mac-with-special-guest-no-lim-2027-01-02",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -670,10 +794,10 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 26,
       "item": {
         "@type": "Event",
-        "name": "Bourbon 'N Brass: Live Jazz with the Bourbon 'N Brass Brian Patti Prohibition Dance Band - 20S & 30S Dance Hits",
+        "name": "Bourbon ‘N Brass: Live Jazz with the Bourbon ‘N Brass Brian Patti Prohibition Dance Band – 20S & 30S Dance Hits",
         "startDate": "2027-01-02T20:30:00-06:00",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-live-jazz-with-the-bourbon-n-brass-brian-pat-2027-01-02",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -701,7 +825,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -733,7 +857,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -765,7 +889,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Teen Take & Make",
@@ -797,7 +921,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -829,7 +953,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -861,7 +985,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Ring in the New Year Sound Bath",
@@ -891,7 +1015,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Makerspace Orientations: On-Zoom 2026-2027",
@@ -923,7 +1047,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Adult Board Game Night",
@@ -955,7 +1079,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Google: Drive y Gmail Principiantes (Spanish)",
@@ -987,7 +1111,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Foodies Unite!",
@@ -1019,7 +1143,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Wacky Wednesday",
@@ -1051,7 +1175,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Winter Tree ID",
@@ -1081,7 +1205,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Monthly Writing Meet Up",
@@ -1113,7 +1237,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Google: Google Drive and Gmail",
@@ -1145,10 +1269,10 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 41,
       "item": {
         "@type": "Event",
-        "name": "Bourbon 'N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
+        "name": "Bourbon ‘N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
         "startDate": "2027-01-07T19:30:00-06:00",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-speakeasy-live-blues-with-the-downtown-charl-2027-01-07",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -1172,6 +1296,132 @@
         },
         "image": "https://withintenmiles.com/og/des-plaines-60016.png",
         "description": "Join us in our intimate Bourbon ‘N Brass Speakeasy, located on the 2nd floor of the Des Plaines Theatre, for an evening of Blues with Downtown Charlie Brown…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 42,
+      "item": {
+        "@type": "Event",
+        "name": "Ain't Wii Got Fun!",
+        "startDate": "2027-01-08T10:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-ain-t-wii-got-fun-2027-01-08",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18244565",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Friday, January 08 2027 10:00am - 12:00pm \n Join us for fun, good company, and Wii U Bowling (Program for Seniors)"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 43,
+      "item": {
+        "@type": "Event",
+        "name": "Friday Night Films",
+        "startDate": "2027-01-08T18:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-friday-night-films-2027-01-08",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/17758263",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Friday, January 08 2027 6:30pm - 8:15pm \n A free screening of the independent film The Drama."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 44,
+      "item": {
+        "@type": "Event",
+        "name": "Pink Floyd Nite with Echoes of Pompeii – Playing 50Th Anniversary of Animals Album and Other Hits",
+        "startDate": "2027-01-08T20:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-pink-floyd-nite-with-echoes-of-pompeii-playing-50th-annivers-2027-01-08",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/pink-floyd-nite-with-echoes-of-pompeii-9/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "From Syd Barrett’s early psychedelia to the cinematic, synth-driven sound of The Division Bell , Echoes of Pompeii takes the scenic route through Pink Floyd’s…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 45,
+      "item": {
+        "@type": "Event",
+        "name": "Bourbon ‘N Brass Speakeasy: LIVE JAZZ, RAT PACK, 70s, 80s, MOTOWN & DANCE with CASEY MYLES & THE BOOTLEGGERS",
+        "startDate": "2027-01-08T20:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-speakeasy-live-jazz-rat-pack-70s-80s-motown-2027-01-08",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Theatre",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1476 Miner Street"
+          }
+        },
+        "sameAs": "https://desplainestheatre.com/event/bourbon-n-brass-speakeasy-live-jazz-rat-pack-70s-80s-motown-dance-with-casey-myles-the-bootleggers-2/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Theatre",
+          "url": "https://desplainestheatre.com"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Join us in our intimate Bourbon ‘N Brass Speakeasy, located on the 2nd floor of the Des Plaines Theatre, for an evening of Jazz with Casey Myles & The…"
       }
     }
   ]

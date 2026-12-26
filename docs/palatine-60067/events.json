@@ -2,132 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-25T22:12:13+00:00",
-  "numberOfItems": 27,
+  "dateModified": "2026-12-26T06:15:55+00:00",
+  "numberOfItems": 24,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Cosmic Skate",
-        "startDate": "2026-12-25",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-cosmic-skate-2026-12-25",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/cosmic-skate/26911/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "West Meadows Ice Arena (Rolling Meadows) · ≈ 1 mi from Palatine. As the lights go off the excitement level goes up! Our Cosmic Skate is every Friday Night…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Live Bands at Bella Napoli",
-        "startDate": "2026-12-25",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-live-bands-at-bella-napoli-2026-12-25",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Bella Napoli Woodfired Pizza & Bar (Schaumburg) · ≈ 4 mi from Palatine. Kick off the weekend with live music at Bella Napoli every Friday and Saturday night!…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Live Music at Jameson's",
-        "startDate": "2026-12-25",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-live-music-at-jameson-s-2026-12-25",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-jamesons/26654/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Jameson's Original Charhouse (Arlington Heights) · ≈ 3 mi from Palatine. Live music sets the mood at Jameson’s Charhouse—pair your favorite steak or seafood…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "VIP Friday Nights at Drink",
-        "startDate": "2026-12-25",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-vip-friday-nights-at-drink-2026-12-25",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/vip-friday-nights-at-drink/26824/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Drink Nightclub (Schaumburg) · ≈ 3 mi from Palatine. The ultimate way to kick off the weekend with high-energy vibes and electrifying entertainment. Located…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Saturday Night DJs at Drink",
@@ -157,36 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Crafty Kids",
-        "startDate": "2026-12-26",
-        "url": "https://withintenmiles.com/e/2026-12-26-crafty-kids/",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/crafty-kits-239261",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/e/2026-12-26-crafty-kids.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Let's Play S'more Bingo!",
@@ -215,7 +66,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "Branching Out: Calling All Crafty Teens!",
@@ -244,10 +95,10 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 4,
       "item": {
         "@type": "Event",
-        "name": "Noon Year's Eve Party",
+        "name": "Noon Year’s Eve Party",
         "startDate": "2026-12-31T10:45:00-06:00",
         "url": "https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31-2",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -274,7 +125,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -303,7 +154,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -332,7 +183,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -361,7 +212,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -390,7 +241,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -420,7 +271,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -449,7 +300,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -478,7 +329,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -507,7 +358,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Interview Clinic",
@@ -536,7 +387,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "ESL Conversation Club-Virtual",
@@ -565,7 +416,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -594,7 +445,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -618,7 +469,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Chair Yoga",
@@ -647,7 +498,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -676,7 +527,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "STEAM Playground: Slope Sleds",
@@ -705,7 +556,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Baby Storytime",
@@ -734,7 +585,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids/Manualidades Para Niños - Rand Road",
@@ -763,7 +614,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids- North Hoffman",
@@ -782,6 +633,64 @@
           }
         },
         "sameAs": "https://www.palatinelibrary.org/event/crafty-kids-north-hoffman-247283",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "item": {
+        "@type": "Event",
+        "name": "Ready, Set, Go!",
+        "startDate": "2027-01-08T10:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-ready-set-go-2027-01-08",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/ready-set-go-236513",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+        "@type": "Event",
+        "name": "Movie at the Branch: Paw Patrol: The Dino Movie",
+        "startDate": "2027-01-08T15:30:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-movie-at-the-branch-paw-patrol-the-dino-movie-2027-01-08",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/movie-branch-paw-patrol-dino-movie-244052",
         "organizer": {
           "@type": "Organization",
           "name": "Palatine Public Library District",

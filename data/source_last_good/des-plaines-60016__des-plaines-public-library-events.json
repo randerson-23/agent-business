@@ -1,24 +1,6 @@
 {
- "fetched_at": "2026-12-25T22:12:13+00:00",
+ "fetched_at": "2026-12-26T06:15:55+00:00",
  "items": [
-  {
-   "date": "Fri, 25 Dec 2026 00:00:00 +0000",
-   "detail": "Friday, December 25 2026 12:00am - 11:59pm \n Library Closed",
-   "title": "Library Closed",
-   "url": "https://desplaines.libnet.info/event/14793277"
-  },
-  {
-   "date": "Fri, 25 Dec 2026 00:00:00 +0000",
-   "detail": "Friday, December 25 2026 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway through December.",
-   "title": "D62 Winter Card Contest Exhibition",
-   "url": "https://desplaines.libnet.info/event/18036402"
-  },
-  {
-   "date": "Fri, 25 Dec 2026 09:00:00 +0000",
-   "detail": "Friday, December 25 2026 9:00am - 10:00am \n test",
-   "title": "test",
-   "url": "https://desplaines.libnet.info/event/17506891"
-  },
   {
    "date": "Sat, 26 Dec 2026 00:00:00 +0000",
    "detail": "Saturday, December 26 2026 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway through December.",
@@ -360,6 +342,24 @@
    "detail": "Saturday, January 16 2027 1:30pm - 3:55pm \n A free screening of the feature film Spider-Man: Brand New Day.",
    "title": "Film Screening",
    "url": "https://desplaines.libnet.info/event/18115472"
+  },
+  {
+   "date": "Mon, 18 Jan 2027 00:00:00 +0000",
+   "detail": "Monday, January 18 2027 12:00am - 11:59pm \n Take & Make Kits are fun crafts you can take home and make on your own time. Drop in to pick up your kit throughout the month! Available while supplies last. For teens in grades 7-12.",
+   "title": "Teen Take & Make",
+   "url": "https://desplaines.libnet.info/event/18219898"
+  },
+  {
+   "date": "Mon, 18 Jan 2027 10:30:00 +0000",
+   "detail": "Monday, January 18 2027 10:30am - 11:30am \n Need something to do on your day off from school? Stop by the Program Room for a fun craft! All ages. No registration required.",
+   "title": "School's Out Drop-in Craft",
+   "url": "https://desplaines.libnet.info/event/17889345"
+  },
+  {
+   "date": "Mon, 18 Jan 2027 16:00:00 +0000",
+   "detail": "Monday, January 18 2027 4:00pm - 5:00pm \n Need something to do on your day off from school? Stop by the Program Room for a fun craft! All ages. No registration required.",
+   "title": "School's Out Drop-in Craft",
+   "url": "https://desplaines.libnet.info/event/17889346"
   }
  ],
  "source": "Des Plaines Public Library — Events"

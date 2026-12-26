@@ -1,12 +1,11 @@
 {
- "fetched_at": "2026-12-25T22:12:13+00:00",
+ "fetched_at": "2026-12-26T06:15:55+00:00",
  "items": [
   {
    "date": "20270103T130000",
    "detail": "Wrap up winter break with an afternoon of high-flying fun! Bounce, climb and play on a variety of inflatable attractions and other games. For ages 3 and up.",
    "end_date": "20270103T160000",
    "title": "Bounce into the New Year",
-   "uid": "10000259-1798981200-1798992000@www.ahpd.org",
    "url": "https://www.ahpd.org/event/bounce-into-the-new-year/"
   },
   {
@@ -14,7 +13,6 @@
    "detail": "Enjoy a sweet afternoon with your favorite date. Join us in a relaxed celebration in the Historic Banta House, a century-old arts and crafts inspired home. Each registration includes steaming pots of tea, light refreshments and fun. Fee listed is per person fee. Please register each attendee. Register",
    "end_date": "20270206T140000",
    "title": "Sweetheart Tea",
-   "uid": "10000263-1801917000-1801922400@www.ahpd.org",
    "url": "https://www.ahpd.org/event/sweetheart-tea-2/"
   },
   {
@@ -22,7 +20,6 @@
    "detail": "Put on your brightest neon and join us for a glowing good time! Kids, bring your special grown-up and party the night away with DJ Jim spinning all your favorite hits under the glow of black lights. Enjoy great dancing, snacks, glowing giveaways and a night of unforgettable memories! Register",
    "end_date": "20270206T203000",
    "title": "Sweetheart Social",
-   "uid": "10000260-1801938600-1801945800@www.ahpd.org",
    "url": "https://www.ahpd.org/event/32548/"
   },
   {
@@ -30,23 +27,20 @@
    "detail": "Interested in learning more about our Preschool program? Meet our teachers and learn about the curriculum in our classrooms. Open Houses are at Camelot, Recreation and Pioneer Community Centers.",
    "end_date": "20270211T193000",
    "title": "Preschool Open House",
-   "uid": "10000262-1802368800-1802374200@www.ahpd.org",
    "url": "https://www.ahpd.org/event/preschool-open-house-3/"
   },
   {
    "date": "20270213T103000",
-   "detail": "It’s a Saturday morning dance party! We’re opening Club AHPD for the toddler crowd (ages 2-5 years) with Jim, the Disco DJ! We’ve got the music, snacks, and vibes, and you don’t want to miss out on the fun! All children must be accompanied by a registered adult. Registration is for a child/adult couple. To register additional Ravers and adults, please use code 102147. Because this is a one-day event with limited openings, refunds will only be issued for requests submitted via our website or in writing at least one week prior to the event. Register",
+   "detail": "It’s a Saturday morning dance party! We’re opening Club AHPD for the toddler crowd (ages 2-5 years) with Jim, the Disco DJ! We’ve got the music, snacks, and vibes, and you don’t want to miss out on the fun! All children must be accompanied by a registered adult. Registration is for a child/adult couple. To register additional Ravers and adults, please use code 102147 . Because this is a one-day event with limited openings, refunds will only be issued for requests submitted via our website or in writing at least one week prior to the event. Register",
    "end_date": "20270213T120000",
    "title": "Lil Ravers Dance Party",
-   "uid": "10000261-1802514600-1802520000@www.ahpd.org",
    "url": "https://www.ahpd.org/event/lil-ravers-dance-party-2/"
   },
   {
    "date": "20270219T190000",
    "detail": "Middle-schoolers, we’re opening the Arlington Ridge Center just for you! Build the ultimate night out with your friends as you bounce between open gym and open swim, grab a slice of pizza, or chill out with games and The Lego Movie. Enjoy a night stacked with fun from start to finish! Registration is required. Space is limited, so register early! Refunds will only be issued for requests submitted via our website or in writing at least one week prior to the event. Register",
    "end_date": "20270219T213000",
-   "title": "Teen Night - Everything is Awesome!",
-   "uid": "10000265-1803063600-1803072600@www.ahpd.org",
+   "title": "Teen Night – Everything is Awesome!",
    "url": "https://www.ahpd.org/event/teen-night-everything-is-awesome/"
   },
   {
@@ -54,8 +48,28 @@
    "detail": "Gather your team and join us for an evening of fun to test your knowledge on a variety of topics! Refreshments and snacks are provided and a cash bar is available. Register one person per team (team captain) – teams can have up to six players. This event supports the Arlington Heights Historical Society to preserve our community’s history. Register",
    "end_date": "20270221T190000",
    "title": "Team Trivia",
-   "uid": "10000266-1803225600-1803236400@www.ahpd.org",
    "url": "https://www.ahpd.org/event/team-trivia-2/"
+  },
+  {
+   "date": "20270302T100000",
+   "detail": "Start planning your camp adventures! Resident registration opens at 10AM. View the digital only Pre-Summer Playbook to find a variety of one day, half day and full day camps and everything in between. Non-Resident registration opens on Tuesday, March 9.",
+   "end_date": "20270302T100000",
+   "title": "Summer Camp Resident Registration",
+   "url": "https://www.ahpd.org/event/summer-camp-resident-registration-2/"
+  },
+  {
+   "date": "20270309T100000",
+   "detail": "Start planning your camp adventures! Registration opens for Non-Residents at 10AM. View the digital only Pre-Summer Playbook to find a variety of one day, half day and full day camps and everything in between.",
+   "end_date": "20270309T100000",
+   "title": "Summer Camp Non-Resident Registration",
+   "url": "https://www.ahpd.org/event/summer-camp-non-resident-registration-2/"
+  },
+  {
+   "date": "20270311T180000",
+   "detail": "In 1912, Juliette Gordon Low officially registered the organization’s first 18 members in Savannah, Georgia. Join us we celebrate the history and legacy of Girl Scouts with light refreshments and a fun activity! Register Here!",
+   "end_date": "20270311T190000",
+   "title": "National Girl Scout Day",
+   "url": "https://www.ahpd.org/event/national-girl-scout-day/"
   }
  ],
  "source": "Arlington Heights Park District — Events"
