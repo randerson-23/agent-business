@@ -390,6 +390,15 @@ DON'T MISS {% if winter_break %}OVER THE BREAK{% else %}THIS WEEKEND{% endif %}
 </tr>
 {% endfor %}
 {% endfor %}
+{% elif block.empty_entry and (block.empty_entry.open_links or block.empty_entry.next_up or block.empty_entry.nearest) %}
+{#- ROADMAP.md item 748: what's open, then what's next, not links to the town's empty sources. #}
+{% set ee = block.empty_entry %}
+<tr>
+<td class="wt-muted" style="font-family:{{ sans }}; font-size:14px; color:{{ muted }}; padding:12px 0 6px 0;">Nothing dated in {{ block.region_name }} this weekend.</td>
+</tr>
+{% if ee.open_links %}<tr><td style="padding:4px 0; font-family:{{ sans }}; font-size:15px;">{{ ee.open_label }}: {% for l in ee.open_links %}<a href="{{ l.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ l.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>{% endif %}
+{% if ee.next_up %}<tr><td style="padding:4px 0; font-family:{{ sans }}; font-size:15px;">Next up in {{ block.region_name }}: <a href="{{ ee.next_up.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ ee.next_up.title }}</a>, {{ ee.next_up.when }}{% if ee.next_up.venue %}, {{ ee.next_up.venue }}{% endif %} &rarr;</td></tr>{% endif %}
+{% if ee.nearest %}<tr><td style="padding:4px 0; font-family:{{ sans }}; font-size:15px;">Nearest town with things this weekend: <a href="{{ ee.nearest.anchor }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ ee.nearest.name }}</a> &rarr;</td></tr>{% endif %}
 {% elif block.evergreen_highlights %}
 <tr>
 <td class="wt-muted" style="font-family:{{ sans }}; font-size:14px; color:{{ muted }}; padding:12px 0 6px 0;">
@@ -489,7 +498,7 @@ Nothing dated yet in {{ empty_regions_summary.names }} — worth knowing about:
 {% for entry in empty_regions_summary.entries %}
 <tr>
 <td style="padding:6px 0; font-family:{{ sans }}; font-size:14px;">
-<a id="town-{{ entry.region_name|lower|replace(' ', '-')|replace('.', '') }}" href="{{ entry.region_url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ entry.region_name }}</a>{% if entry.highlight %} — <a href="{{ entry.highlight[0].url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none;">{{ entry.highlight[0].title }}</a>{% endif %}{% if entry.open_links %}<div class="wt-muted" style="color:{{ muted }}; font-size:13px; padding-top:3px;">Open over the break: {% for l in entry.open_links %}<a href="{{ l.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ l.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+<a id="town-{{ entry.region_name|lower|replace(' ', '-')|replace('.', '') }}" href="{{ entry.region_url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ entry.region_name }}</a>{% if entry.highlight %} — <a href="{{ entry.highlight[0].url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none;">{{ entry.highlight[0].title }}</a>{% endif %}{% if entry.open_links %}<div class="wt-muted" style="color:{{ muted }}; font-size:13px; padding-top:3px;">{{ entry.open_label or "Open over the break" }}: {% for l in entry.open_links %}<a href="{{ l.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ l.text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}{% if entry.next_up %}<div class="wt-muted" style="color:{{ muted }}; font-size:13px; padding-top:3px;">Next up in {{ entry.region_name }}: <a href="{{ entry.next_up.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ entry.next_up.title }}</a>, {{ entry.next_up.when }}{% if entry.next_up.venue %}, {{ entry.next_up.venue }}{% endif %} &rarr;</div>{% endif %}{% if entry.nearest %}<div class="wt-muted" style="color:{{ muted }}; font-size:13px; padding-top:3px;">Nearest town with things this week: <a href="{{ entry.nearest.anchor }}" class="wt-ink" style="color:{{ ink }}; text-decoration:underline;">{{ entry.nearest.name }}</a> &rarr;</div>{% endif %}
 </td>
 </tr>
 {% endfor %}
