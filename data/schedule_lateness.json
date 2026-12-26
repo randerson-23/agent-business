@@ -3,7 +3,7 @@
     "build-digest.yml",
     "send-watchdog.yml"
   ],
-  "measured_at": "2026-12-25T14:53:56Z",
+  "measured_at": "2026-12-26T14:17:24Z",
   "window_days": 7,
   "workflows": {
     "audience-snapshot.yml": {
@@ -110,7 +110,7 @@
       "flag_hours": 2.5,
       "flagged": true,
       "max_hours_late": 9.8,
-      "median_hours_late": 6.3,
+      "median_hours_late": 7.2,
       "missing": 1,
       "ran": 8
     },
