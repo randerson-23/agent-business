@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **747 first** (one 5-minute owner step: ask AHML to let the guide read its calendar; Cloudflare's Bot Fight Mode can't be worked around from here; **before the Jan 7 issue**), **748** (an empty town shows what's open and what's next, not links to its empty sources; builds 214), **701**, then **746**, **749**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**744**~~, ~~**745**~~ **DONE** (2026-12-26; count probe out) (Arlington Heights is empty in the Jan 7 issue; AHPD's source returns exactly 7 events every build; **before Mon Jan 4**), **745** (C.I.T.Y. of Support: REST first), **701**, then **746**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**740**~~, ~~**741**~~, ~~**743**~~ **DONE**, ~~**742**~~ **ANSWERED**, ~~**738**~~ **DONE** (2026-12-25; 739 waits on first-party locator patterns) (Des Plaines Park District's source is its website menu: switch to tribe_events so the Prairie Lakes New Year's Eve party reaches the Dec 30 issue; **before Mon Dec 28**), **741** (undated `html_events` items are never listed; Palatine Park District and Randhurst list menu links; **before Dec 28**), **701** (health counts dated items), then **742**, **743**, **738**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**737**~~, ~~**732**~~ **DONE** (2026-12-25) (the shortlist pitches Salt Creek's own Twin Lakes, a light show closing in early January, and an expired "Holiday listing"; **before Mon Jan 4**), **732**, ~~**733**~~ **DONE** (2026-12-25), then **738**, **739**, **698**, **724**, **692**, **684**, **701**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26773,6 +26774,73 @@ This pass read the Jan 7 preview, the first ordinary issue of 2027.
      Tests: a fixture with D25's failure history is retired; C.I.T.Y. of
      Support at 13 failures is not. The appendix shows one retired line
      and one failure row.
+
+#### Research pass 2026-12-26 (two-hundred-and-twenty-seventh pass)
+
+The build loop shipped 744 and 745 (#605, merged 06:15). Every Events
+Calendar source now reads the paged REST route first. AHPD went from 7 items
+to 10. The Dec 30 issue grew to **18 ideas**. The previews (06:19) are
+later than the merge (item 673).
+
+The cause of AHPD's 7 is fixed, but Arlington Heights is still empty for the
+Jan 7 issue. AHPD's calendar holds only special events (*"Bounce into the New
+Year"* Jan 3, then *"Sweetheart Tea"* Feb 6 and on). Its January programs
+live in registration, not the calendar. So this pass looks at where
+Arlington Heights' January family events actually are.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Arlington Heights' events are behind one Cloudflare wall** (`source_health.json` for all nine Arlington Heights sources; 704's probe answer, *"the 403 is a Cloudflare challenge, and the Meetup iCal is live but empty"*; Cloudflare's *Bot Fight Mode* documentation) | Of the town's sources, **AHML** (142 items) has returned 403 on every build since Dec 18, **AHML's Meetup** gives 0 items, **C.I.T.Y. of Support** is still failing, AHPD gives special events only, and Metropolis has no show Jan 8–10. Cloudflare's docs say Bot Fight Mode *"cannot be bypassed with custom rule Skip actions"*, so the library would have to turn it off, move to Super Bot Fight Mode with a skip rule, or publish a feed somewhere unchallenged. The site's fetcher already identifies itself politely (`WithinTen/1.0 (+https://withintenmiles.com/)`) and limits page reads to 20 per build (704). | No amount of building fixes this. The one remaining route is a short, specific request from the owner to the library, the only party that can change it. AHML is the largest family source in the largest town, and its absence leaves Arlington Heights empty in the first issue of the year. |
+| **The museum and the park district's programs, re-checked** (search: *"Arlington Heights Historical Museum events January 2027"*; AHPD's venue page `ahpd.org/venue/arlington-heights-historical-museum/`; AHPD's Issuu program guides) | The museum is run by AHPD, and its family programs (*"Little Historians"*, drop-in crafts) appear in AHPD's calendar when they're posted. None is posted for January yet. Its standing hours (Wed and Sun 1–4, Thu–Sat 10–4, Saturday tours 10:30 and 2:30) are in an older newsletter only. | No new source to add. It confirms the gap is AHML, and that the museum is worth a standing *"open this weekend"* line once its hours can be read first-party. |
+| **What an empty town's block offers (design/UX)** (the Jan 7 preview's Arlington Heights block) | *"Nothing new dated for this weekend yet, but worth knowing about: Arlington Heights Memorial Library · Arlington Heights Park District"*. These are links to the two sources that just yielded nothing. Meanwhile the config holds Arlington Heights' sled hills and six outdoor rinks (item 609), and Metropolis has *"Mulberry Street, A Billy Joel Experience"* on **Sat Jan 16**, the following weekend. Item 214 (*"When a town has nothing, point to the closest town that does"*) was never built or queued. | An empty block that sends readers to the sources that came up empty is the weakest possible answer. Something open this weekend, or the next dated event, gives an Arlington Heights reader a reason to keep reading. |
+
+#### P1 (new)
+
+747. **One owner step: ask AHML to let the guide read its calendar (5 min,
+     before the Jan 7 issue).** Add a step to #529. It's within item 400's
+     cap: 4 steps are left, so this makes 5.
+     - The step: *"Email Arlington Heights Memorial Library's web team (the
+       contact on ahml.info) the note below."*
+     - The pre-written note, three sentences, in `SHARE_NOTE.md` or the
+       issue body: *"Within Ten is a free weekly guide to things to do in
+       Arlington Heights and nearby, and we list the library's family
+       programs with links back to each event. Since Dec 18 your site's
+       Cloudflare protection blocks our calendar reader (User-Agent
+       `WithinTen/1.0 (+https://withintenmiles.com/)`, under 20 requests a
+       day). Could you allow it, or point us to an iCal or RSS feed of
+       your events?"*
+     - When it's ticked, the build loop re-probes AHML at the next build
+       and records the answer.
+
+     Owner time: about 5 minutes, once. Tests: `owner_issue.py` renders the
+     step and the note, and the step count stays at 5 or under.
+
+#### P2 (new)
+
+748. **An empty town's block shows what's open, then what's next.** In
+     the weekly email, when a town has nothing dated for the weekend,
+     replace the links to its sources with:
+     - **Open now.** The town's winter outdoors line (sled hills, rinks,
+       item 609) when in season.
+     - **Next up.** Its next dated event within 14 days: *"Next up in
+       Arlington Heights: Mulberry Street, A Billy Joel Experience, Sat Jan
+       16, Metropolis →"*.
+     - **Nearest town.** If neither applies, item 214's pointer to the
+       nearest town that has events.
+
+     Tests: the Jan 7 preview's Arlington Heights block names the sled
+     hills and Mulberry Street (Jan 16). A town with nothing in 14 days
+     and no winter line gets the nearest-town pointer.
+
+#### P3 (new)
+
+749. **AHML's empty Meetup source is retired to a monthly check.** The
+     Meetup iCal has been live but empty since Dec 19 (704). Move it to
+     746's `retired_sources:`, with that reason, so it's re-probed monthly
+     and doesn't count as a healthy source with 0 items.
+
+     Test: the retired Meetup source isn't fetched on a normal build, and
+     is fetched on the monthly re-probe.
 
 ## Working agreements for autonomous iteration
 
