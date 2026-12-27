@@ -10265,3 +10265,30 @@ def test_an_empty_town_shows_whats_next_or_the_nearest_town(monkeypatch):
     assert ah["next_up"]["title"].startswith("Mulberry Street") and ah["next_up"]["when"] == "Sat Jan 16" and ah["highlight"] == []
     wh = build_digest.empty_town_entry({"region_name": "Wheeling", "region_url": "https://x/wh/", "evergreen_highlights": []}, sections, now, False, ["Palatine", "Des Plaines"])
     assert not wh["open_links"] and not wh["next_up"] and wh["nearest"]["name"] in ("Palatine", "Des Plaines")
+
+
+def test_subject_leads_with_the_first_pick_even_a_series():
+    # ROADMAP.md item 698: the Jan 7 subject led "Teen Book Café" while Don't miss led The Lorax.
+    lorax = {"title": "Build and Watch: The Lorax", "url": "https://x/l", "date_iso": "2027-01-08T17:00:00", "recurring": True, "attendable": True, "tags": ["kid_friendly"], "pick_town": "Mount Prospect"}
+    cafe = {"title": "Teen Book Café", "url": "https://x/c", "date_iso": "2027-01-09T14:00:00", "attendable": True, "tags": []}
+    sections = [{"region_name": "Mount Prospect", "weekend_events": [lorax, cafe]}, {"region_name": "Palatine", "weekend_events": [dict(cafe, url="https://x/c2", title="Snow Day Crafts")]}]
+    subject = build_digest.build_combined_email_subject_line(sections, datetime(2027, 1, 5, 22, tzinfo=timezone.utc), [lorax])
+    assert subject.startswith("Build and Watch: The Lorax"), subject
+
+
+def test_kids_franchise_names_in_titles_mean_kid_friendly():
+    # ROADMAP.md item 751.
+    from tagging import infer_tags
+    assert "kid_friendly" in infer_tags("Movie at the Branch: Paw Patrol: The Dino Movie", "")
+    assert "kid_friendly" in infer_tags("Bluey Dance Party", "")
+    assert "kid_friendly" not in infer_tags("Disney Trivia Night (21+)", "")
+    assert "kid_friendly" not in infer_tags("Book club", "We discuss the Pixar story books of the 1990s.")  # titles only
+
+
+def test_a_long_first_pick_drops_its_series_label_to_lead_the_subject():
+    # Item 698: "Movie at the Branch: Paw Patrol: The Dino Movie" is too long whole.
+    paw = {"title": "Movie at the Branch: Paw Patrol: The Dino Movie", "url": "https://x/p", "date_iso": "2027-01-08T15:30:00", "attendable": True, "tags": ["kid_friendly"], "pick_town": "Palatine"}
+    cafe = {"title": "Teen Book Café", "url": "https://x/c", "date_iso": "2027-01-09T14:00:00", "attendable": True, "tags": []}
+    sections = [{"region_name": "Palatine", "weekend_events": [paw, cafe] + [dict(cafe, url=f"https://x/{i}", title=f"Thing {i}") for i in range(20)]}]
+    subject = build_digest.build_combined_email_subject_line(sections, datetime(2027, 1, 5, 22, tzinfo=timezone.utc), [paw])
+    assert subject.startswith("Paw Patrol: The Dino Movie") and len(subject) <= build_digest.SUBJECT_MAX_LEN, subject

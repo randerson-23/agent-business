@@ -163,6 +163,14 @@ def is_free_event(*text_parts: str) -> bool:
     return bool(_FREE_ADMISSION.search(" ".join(parts)))
 
 
+# ROADMAP.md item 751: kids' franchise names in a title mean kid-friendly (titles
+# only, whole words); an adult signal still wins.
+_KIDS_FRANCHISE = _re.compile(
+    r"\b(?:paw patrol|bluey|pj masks|peppa|pete the cat|dr\.? seuss|lorax|lego|pok[eé]mon|minecraft|mario|"
+    r"disney|pixar|sesame|daniel tiger)\b", _re.IGNORECASE)
+_ADULT_TITLE = _re.compile(r"\b21\s*\+|\btrivia night\b|\badults?\b|\bbeer\b|\bwine\b|\bcocktails?\b", _re.IGNORECASE)
+
+
 def infer_tags(*text_parts: str, section: str = "") -> list[str]:
     """Infer tags from the title and description (`text_parts`), plus the
     source's section name (`section`) for every tag except "outdoor": a
@@ -184,6 +192,9 @@ def infer_tags(*text_parts: str, section: str = "") -> list[str]:
             matched.add(tag)
     if is_free_event(*text_parts):  # item 728
         matched.add("free")
+    title = text_parts[0] if text_parts else ""
+    if title and _KIDS_FRANCHISE.search(title) and not _ADULT_TITLE.search(title):  # item 751
+        matched.add("kid_friendly")
     if SENSORY_FRIENDLY.search(text) or _CALM_SENSORY.search(text):  # item 502
         matched.add("sensory_friendly")
     # ROADMAP.md item 596: a named indoor venue beats a loose outdoor word

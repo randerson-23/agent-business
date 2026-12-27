@@ -609,3 +609,13 @@ probes:
     patterns:
       - '(?i)class="[^"]{0,60}tribe-events-calendar-list__event-title[^"]{0,40}"'
       - '(?i)href="[^"]{0,120}/events/list/page/2/[^"]{0,40}"'
+  # Item 750 (2026-12-27): a Palatine library event page - where its description and audience
+  # (Kids / Teens / Families / Adults, ages) sit in the markup, so the build can read them.
+  - url: https://www.palatinelibrary.org/event/bilingual-japanese-storytime-244059
+    item: 750
+    purpose: Palatine library event page - description and audience markup
+    patterns:
+      - '(?i)class="[^"]{0,80}(?:age|audience|program-type|categor)[^"]{0,60}"[^>]{0,120}>[^<]{0,120}'
+      - '(?i)class="[^"]{0,80}(?:description|body|summary)[^"]{0,60}"[^>]{0,80}>[^<]{0,160}'
+      - '(?i)(?:Age Group|Audience|Ages?)\s*:?\s*</[^>]{1,20}>[^<]{0,120}'
+      - '(?i)<meta[^>]{0,40}(?:property|name)="(?:og:)?description"[^>]{0,300}>'

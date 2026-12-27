@@ -8452,6 +8452,18 @@ def _occasion_score(event: dict) -> int:
     return score
 
 
+def subject_lead_form(title: str, total: int) -> str:
+    """Item 698: the first pick's title as the subject can carry it. When the
+    whole title doesn't fit with "and N more this weekend", a leading series
+    label is dropped ("Movie at the Branch: Paw Patrol: The Dino Movie" ->
+    "Paw Patrol: The Dino Movie"); the event's own name is never cut."""
+    suffix = f" and {max(total - 1, 0)} more this weekend"
+    if len(title) + len(suffix) <= SUBJECT_MAX_LEN or ": " not in title:
+        return title
+    rest = title.split(": ", 1)[1].strip()
+    return rest if len(rest.split()) >= 2 else title
+
+
 def _fit_subject(titles: list[str], total: int, lone_leads: list[str] | None = None, towns: int = 0) -> str:
     """'{A}, {B} and N more this weekend' within SUBJECT_MAX_LEN.
 
@@ -8472,6 +8484,8 @@ def _fit_subject(titles: list[str], total: int, lone_leads: list[str] | None = N
     leads = lone_leads if lone_leads is not None else titles
     candidates = [compose(titles[:2])] if len(titles) >= 2 else []
     candidates += [compose([t]) for t in leads]
+    if lone_leads and total > 1:  # item 698: the lead without the count, before another title takes its place
+        candidates += [f"{t} and more this weekend" for t in lone_leads]
     candidates += [compose([t]) for t in titles if t not in leads]
     if len(titles) >= 2:
         candidates.append(f"{titles[0]} and {titles[1]}")
@@ -8589,6 +8603,12 @@ def build_combined_email_subject_line(sections: list[dict], now: datetime | None
         ordered = chosen + [e for e in ranked if (e.get("title"), e.get("url")) not in keys]
     cleaned = [dict(e, title=display_title(_clean_subject_title(e["title"]))) for e in ordered]
     titles = _pick_preheader_titles(cleaned, limit=5)
+    if lead_first and cleaned and not cleaned[0].get("run_end"):
+        # ROADMAP.md item 698: the subject leads with the email's own first pick, even
+        # one the preheader filter would skip as a series ("Build and Watch: The Lorax").
+        lead = cleaned[0]["title"]
+        others = [t for t in titles if t != lead and not _is_near_duplicate_title(t, lead)]
+        titles = [subject_lead_form(lead, len(attendable))] + others[:4]
     if not titles:
         with_events = [s["region_name"] for s in sections if any(e.get("attendable", True) for e in s["weekend_events"])]
         return f"{len(attendable)} things to do this weekend in {len(with_events)} towns"
