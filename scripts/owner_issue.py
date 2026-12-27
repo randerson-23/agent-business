@@ -190,6 +190,9 @@ def main(env=os.environ, post=requests.post, patch=requests.patch, get=requests.
     if not (repo and token):
         print(title + "\n\n" + body)
         return 0
+    if existing and existing.get("title") == title and (existing.get("body") or "").strip() == body.strip():
+        print("Owner issue unchanged; nothing to post.")  # item 755: an unrelated roadmap edit costs nothing
+        return 0
     if existing:
         r = patch(f"{API}/repos/{repo}/issues/{existing['number']}", headers=_headers(token), json={"title": title, "body": body}, timeout=30)
     else:
