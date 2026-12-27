@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-26T22:14:24+00:00",
+ "fetched_at": "2026-12-27T06:16:29+00:00",
  "items": [
-  {
-   "date": "20261226T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261226T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-26/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261227T110000",
    "detail": "Drop in for family fun nature activities including pinecone bird feeders, walking sticks and more. Outdoor activities depend on conditions.",
@@ -145,17 +134,6 @@
    "venue_name": "River Trail Nature Center"
   },
   {
-   "date": "20270110T100000",
-   "detail": "Create your own masterpiece inspired by nature with step-by-step instruction. Ages 16 & up.",
-   "end_date": "20270110T100000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Winter Painting",
-   "url": "https://fpdcc.com/event/winter-painting/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
    "date": "20270110T120000",
    "detail": "Bring seeds or take some home at this free swap. Specialists available for guidance. Ages 13 & up. Drop-in.",
    "end_date": "20270110T140000",
@@ -165,28 +143,6 @@
    "url": "https://fpdcc.com/event/conservationhome-seed-swap/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270110T120000",
-   "detail": "Bring seeds or take some home at this free swap. Specialists available for guidance. Ages 13 & up. Drop-in.",
-   "end_date": "20270110T140000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Conservation@Home: Seed Swap",
-   "url": "https://fpdcc.com/event/conservationhome-seed-swap/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270110T130000",
-   "detail": "Create your own masterpiece inspired by nature with step-by-step instruction. Ages 16 & up.",
-   "end_date": "20270110T130000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Winter Painting",
-   "url": "https://fpdcc.com/event/winter-painting-2/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
   },
   {
    "date": "20270110T130000",
@@ -656,6 +612,50 @@
    "url": "https://fpdcc.com/event/mlk-jr-day-of-service/",
    "venue_city": "South Holland",
    "venue_name": "Sand Ridge Nature Center"
+  },
+  {
+   "date": "20270118T110000",
+   "detail": "Create new items for our ambassador animals then watch how enrichment is used as an important part of their care.",
+   "end_date": "20270118T110000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Animal Enrichment Studio",
+   "url": "https://fpdcc.com/event/animal-enrichment-studio-2/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270119T100000",
+   "detail": "Nature stories, crafts, and activities. Children ages 3-6 w/ adult.",
+   "end_date": "20270119T100000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Small Serendipity",
+   "url": "https://fpdcc.com/event/small-serendipity-3/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270119T100000",
+   "detail": "Nature stories, crafts, and activities. Children ages 3-6 w/ adult.",
+   "end_date": "20270119T100000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Small Serendipity",
+   "url": "https://fpdcc.com/event/small-serendipity-3/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270119T103000",
+   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
+   "end_date": "20270119T120000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Wildlife Connections",
+   "url": "https://fpdcc.com/event/wildlife-connections/2027-01-19/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"
