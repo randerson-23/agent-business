@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events across every region — Within Ten",
-  "dateModified": "2026-12-27T13:37:43+00:00",
-  "numberOfItems": 196,
+  "dateModified": "2026-12-27T14:04:01+00:00",
+  "numberOfItems": 184,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -12,7 +12,7 @@
         "@type": "Event",
         "name": "Meet Baby Evie at Peppa Pig World of Play!",
         "startDate": "2026-12-27",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-27",
+        "url": "https://withintenmiles.com/e/2026-12-27-meet-baby-evie-at-peppa-pig-world-of-play/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -31,7 +31,7 @@
           "name": "Meet Chicago Northwest",
           "url": "https://www.chicagonorthwest.com"
         },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-27-meet-baby-evie-at-peppa-pig-world-of-play.png",
         "description": "Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,…"
       }
     },
@@ -3455,35 +3455,6 @@
       "position": 114,
       "item": {
         "@type": "Event",
-        "name": "Interview Clinic",
-        "startDate": "2027-01-05T18:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-interview-clinic-2027-01-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/interview-clinic-240658",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 115,
-      "item": {
-        "@type": "Event",
         "name": "Google: Drive y Gmail Principiantes (Spanish)",
         "startDate": "2027-01-05T18:30:00-06:00",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-google-drive-y-gmail-principiantes-spanish-2027-01-05",
@@ -3513,36 +3484,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 116,
-      "item": {
-        "@type": "Event",
-        "name": "ESL Conversation Club-Virtual",
-        "startDate": "2027-01-05T18:30:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-esl-conversation-club-virtual-2027-01-05",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/esl-conversation-club-virtual-224283",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 117,
+      "position": 115,
       "item": {
         "@type": "Event",
         "name": "Writers Workshop",
@@ -3573,7 +3515,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 118,
+      "position": 116,
       "item": {
         "@type": "Event",
         "name": "Elk Grove Village Board of Trustees Meeting",
@@ -3603,7 +3545,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 119,
+      "position": 117,
       "item": {
         "@type": "Event",
         "name": "Sourdough Starters for Beginners",
@@ -3634,7 +3576,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 120,
+      "position": 118,
       "item": {
         "@type": "Event",
         "name": "Foodies Unite!",
@@ -3666,7 +3608,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 121,
+      "position": 119,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -3696,7 +3638,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 122,
+      "position": 120,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3726,7 +3668,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 123,
+      "position": 121,
       "item": {
         "@type": "Event",
         "name": "Wacky Wednesday",
@@ -3758,36 +3700,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 124,
-      "item": {
-        "@type": "Event",
-        "name": "Toddler Storytime",
-        "startDate": "2027-01-06T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-06",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/toddler-storytime-241018",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 125,
+      "position": 122,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -3811,7 +3724,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 126,
+      "position": 123,
       "item": {
         "@type": "Event",
         "name": "Wednesday Morning Book Group",
@@ -3842,36 +3755,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 127,
-      "item": {
-        "@type": "Event",
-        "name": "Chair Yoga",
-        "startDate": "2027-01-06T11:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-chair-yoga-2027-01-06",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/chair-yoga-233536",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 128,
+      "position": 124,
       "item": {
         "@type": "Event",
         "name": "Monogrammed Aprons",
@@ -3902,7 +3786,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 129,
+      "position": 125,
       "item": {
         "@type": "Event",
         "name": "An Offer You Can't Refuse",
@@ -3933,36 +3817,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 130,
-      "item": {
-        "@type": "Event",
-        "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
-        "startDate": "2027-01-06T15:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-cricut-activity-winter-candles-actividad-con-cricut-vela-de-2027-01-06",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/cricut-activity-winter-candles-actividad-con-cricut-vela-de-invierno-244776",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 131,
+      "position": 126,
       "item": {
         "@type": "Event",
         "name": "Cartooning with Mark Anderson - Defrosted",
@@ -3992,36 +3847,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 132,
-      "item": {
-        "@type": "Event",
-        "name": "STEAM Playground: Slope Sleds",
-        "startDate": "2027-01-06T16:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-steam-playground-slope-sleds-2027-01-06",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/steam-playground-slope-sleds-239118",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 133,
+      "position": 127,
       "item": {
         "@type": "Event",
         "name": "Build With LEGO",
@@ -4052,7 +3878,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 134,
+      "position": 128,
       "item": {
         "@type": "Event",
         "name": "Glow Painting",
@@ -4083,7 +3909,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 135,
+      "position": 129,
       "item": {
         "@type": "Event",
         "name": "Board Game Squad",
@@ -4113,7 +3939,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 136,
+      "position": 130,
       "item": {
         "@type": "Event",
         "name": "Crossing the Pond: Researching Eastern European Ancestors",
@@ -4144,7 +3970,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 137,
+      "position": 131,
       "item": {
         "@type": "Event",
         "name": "Intro to Word",
@@ -4175,7 +4001,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 138,
+      "position": 132,
       "item": {
         "@type": "Event",
         "name": "Library Board Workshop",
@@ -4206,7 +4032,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 139,
+      "position": 133,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -4236,7 +4062,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 140,
+      "position": 134,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -4266,7 +4092,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 141,
+      "position": 135,
       "item": {
         "@type": "Event",
         "name": "Family Storytime: American Sign Language",
@@ -4297,65 +4123,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 142,
-      "item": {
-        "@type": "Event",
-        "name": "Baby Storytime",
-        "startDate": "2027-01-07T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-baby-storytime-2027-01-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/baby-storytime-241006",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 143,
-      "item": {
-        "@type": "Event",
-        "name": "Crafty Kids/Manualidades Para Niños - Rand Road",
-        "startDate": "2027-01-07T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-crafty-kids-manualidades-para-ni-os-rand-road-2027-01-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/crafty-kidsmanualidades-para-ninos-rand-road-247219",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 144,
+      "position": 136,
       "item": {
         "@type": "Event",
         "name": "Village of Wheeling Social Workers at the Library",
@@ -4386,7 +4154,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 145,
+      "position": 137,
       "item": {
         "@type": "Event",
         "name": "Social Services | Servicios Sociales",
@@ -4417,7 +4185,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 146,
+      "position": 138,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -4447,7 +4215,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 147,
+      "position": 139,
       "item": {
         "@type": "Event",
         "name": "Conservatory Kids Storytime",
@@ -4478,7 +4246,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 148,
+      "position": 140,
       "item": {
         "@type": "Event",
         "name": "Winter Tree ID",
@@ -4508,36 +4276,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 149,
-      "item": {
-        "@type": "Event",
-        "name": "Crafty Kids- North Hoffman",
-        "startDate": "2027-01-07T11:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-crafty-kids-north-hoffman-2027-01-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/crafty-kids-north-hoffman-247283",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 150,
+      "position": 141,
       "item": {
         "@type": "Event",
         "name": "Thursday IBIV Matinee Movie",
@@ -4567,7 +4306,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 151,
+      "position": 142,
       "item": {
         "@type": "Event",
         "name": "Elected Officials Office Hours",
@@ -4598,7 +4337,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 152,
+      "position": 143,
       "item": {
         "@type": "Event",
         "name": "Winter Driving and Vehicle Maintenance",
@@ -4629,7 +4368,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 153,
+      "position": 144,
       "item": {
         "@type": "Event",
         "name": "Middle School Mayhem and Misadventures With Jeff Kinney",
@@ -4660,7 +4399,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 154,
+      "position": 145,
       "item": {
         "@type": "Event",
         "name": "Workshop Nights",
@@ -4690,7 +4429,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 155,
+      "position": 146,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Tech Help",
@@ -4720,7 +4459,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 156,
+      "position": 147,
       "item": {
         "@type": "Event",
         "name": "Tech Playground",
@@ -4751,7 +4490,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 157,
+      "position": 148,
       "item": {
         "@type": "Event",
         "name": "Career Coaching Appointment",
@@ -4782,7 +4521,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 158,
+      "position": 149,
       "item": {
         "@type": "Event",
         "name": "Coloring Club",
@@ -4813,7 +4552,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 159,
+      "position": 150,
       "item": {
         "@type": "Event",
         "name": "Night Owls",
@@ -4844,7 +4583,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 160,
+      "position": 151,
       "item": {
         "@type": "Event",
         "name": "Monthly Writing Meet Up",
@@ -4876,7 +4615,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 161,
+      "position": 152,
       "item": {
         "@type": "Event",
         "name": "Google: Google Drive and Gmail",
@@ -4908,7 +4647,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 162,
+      "position": 153,
       "item": {
         "@type": "Event",
         "name": "Drop-In Crochet and Knit Group",
@@ -4939,7 +4678,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 163,
+      "position": 154,
       "item": {
         "@type": "Event",
         "name": "Peer Jury",
@@ -4969,7 +4708,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 164,
+      "position": 155,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
@@ -5000,7 +4739,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 165,
+      "position": 156,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -5030,7 +4769,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 166,
+      "position": 157,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -5060,7 +4799,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 167,
+      "position": 158,
       "item": {
         "@type": "Event",
         "name": "Babytime!",
@@ -5091,7 +4830,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 168,
+      "position": 159,
       "item": {
         "@type": "Event",
         "name": "Ain't Wii Got Fun!",
@@ -5123,36 +4862,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 169,
-      "item": {
-        "@type": "Event",
-        "name": "Ready, Set, Go!",
-        "startDate": "2027-01-08T10:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-ready-set-go-2027-01-08",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/ready-set-go-236513",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 170,
+      "position": 160,
       "item": {
         "@type": "Event",
         "name": "Wonderful Walkers",
@@ -5183,36 +4893,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 171,
-      "item": {
-        "@type": "Event",
-        "name": "Movie at the Branch: Paw Patrol: The Dino Movie",
-        "startDate": "2027-01-08T15:30:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-movie-at-the-branch-paw-patrol-the-dino-movie-2027-01-08",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/movie-branch-paw-patrol-dino-movie-244052",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 172,
+      "position": 161,
       "item": {
         "@type": "Event",
         "name": "Teen Book Café",
@@ -5243,7 +4924,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 173,
+      "position": 162,
       "item": {
         "@type": "Event",
         "name": "Build and Watch: The Lorax",
@@ -5274,7 +4955,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 174,
+      "position": 163,
       "item": {
         "@type": "Event",
         "name": "ESL Tea & Talk",
@@ -5305,7 +4986,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 175,
+      "position": 164,
       "item": {
         "@type": "Event",
         "name": "Friday Night Films",
@@ -5337,7 +5018,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 176,
+      "position": 165,
       "item": {
         "@type": "Event",
         "name": "One Book, One Village Kick-off",
@@ -5367,7 +5048,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 177,
+      "position": 166,
       "item": {
         "@type": "Event",
         "name": "Pink Floyd Nite with Echoes of Pompeii – Playing 50Th Anniversary of Animals Album and Other Hits",
@@ -5398,7 +5079,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 178,
+      "position": 167,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass Speakeasy: LIVE JAZZ, RAT PACK, 70s, 80s, MOTOWN & DANCE with CASEY MYLES & THE BOOTLEGGERS",
@@ -5429,7 +5110,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 179,
+      "position": 168,
       "item": {
         "@type": "Event",
         "name": "Chili Open",
@@ -5459,7 +5140,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 180,
+      "position": 169,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -5489,7 +5170,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 181,
+      "position": 170,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -5519,36 +5200,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 182,
-      "item": {
-        "@type": "Event",
-        "name": "Crafty Kids",
-        "startDate": "2027-01-09",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-crafty-kids-2027-01-09",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/crafty-kids-247199",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 183,
+      "position": 171,
       "item": {
         "@type": "Event",
         "name": "Mt. Prospect Fitness Dri-Tri",
@@ -5578,7 +5230,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 184,
+      "position": 172,
       "item": {
         "@type": "Event",
         "name": "Prairie Lakes Fitness Open House",
@@ -5608,7 +5260,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 185,
+      "position": 173,
       "item": {
         "@type": "Event",
         "name": "Sewing Machine Basics- Learn to Sew Star Garlands!",
@@ -5640,7 +5292,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 186,
+      "position": 174,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -5670,7 +5322,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 187,
+      "position": 175,
       "item": {
         "@type": "Event",
         "name": "Lunar New Year Party",
@@ -5701,7 +5353,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 188,
+      "position": 176,
       "item": {
         "@type": "Event",
         "name": "Buckthorn Dye Workshop",
@@ -5731,7 +5383,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 189,
+      "position": 177,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -5761,7 +5413,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 190,
+      "position": 178,
       "item": {
         "@type": "Event",
         "name": "Foundation Used Book Sale",
@@ -5792,7 +5444,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 191,
+      "position": 179,
       "item": {
         "@type": "Event",
         "name": "Cafecito Y Libritos Fiesta",
@@ -5824,7 +5476,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 192,
+      "position": 180,
       "item": {
         "@type": "Event",
         "name": "Spanish Storytime - Tiempo De Cuento",
@@ -5854,7 +5506,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 193,
+      "position": 181,
       "item": {
         "@type": "Event",
         "name": "Office Hours w/ Cook County Clerk's Office",
@@ -5885,7 +5537,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 194,
+      "position": 182,
       "item": {
         "@type": "Event",
         "name": "Who Would Win? Animal Investigators",
@@ -5915,7 +5567,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 195,
+      "position": 183,
       "item": {
         "@type": "Event",
         "name": "Time Traveller – Tribute to the Moody Blues",
@@ -5946,7 +5598,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 196,
+      "position": 184,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: Live Blues with Dave Weld & the Imperial Flames",
