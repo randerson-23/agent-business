@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **755 first** (the owner issue still shows 4 steps and no AHML ask; refresh on step changes, **today**), **750** (probe answered → Palatine descriptions), **754** ("January with kids" per-town pages; window Dec 26 – Jan 31), **753** (partner list: three family publishers), then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. **750** **PROBING** (2026-12-27; page-markup probe out), ~~**698**~~, ~~**751**~~ **DONE** (2026-12-27) (Palatine library cards have no description or audience, so an untimed "Crafty Kids" beats a Paw Patrol movie for a Jan 7 pick; **before Mon Jan 4**), **698** (the Jan 7 subject should lead with the first pick, not "Teen Book Café"; **before Jan 4**), **751** (kids' franchise names tag kid-friendly), then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**747**~~ **DONE** (2026-12-26; the step is in the whole ask) (one 5-minute owner step: ask AHML to let the guide read its calendar; Cloudflare's Bot Fight Mode can't be worked around from here; **before the Jan 7 issue**), ~~**748**~~ **DONE** (2026-12-26) (an empty town shows what's open and what's next, not links to its empty sources; builds 214), **701**, then **746**, **749**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**744**~~, ~~**745**~~ **DONE** (2026-12-26; count probe out) (Arlington Heights is empty in the Jan 7 issue; AHPD's source returns exactly 7 events every build; **before Mon Jan 4**), **745** (C.I.T.Y. of Support: REST first), **701**, then **746**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26909,6 +26910,70 @@ This pass read the Jan 7 issue's picks.
      Test: the MPPL fixture (one *"Lunar New Year Party"*, Jan 9, timed
      and described) can be picked. A second, same-named event in the
      feed keeps 670's rule.
+
+#### Research pass 2026-12-27 (two-hundred-and-twenty-ninth pass)
+
+The build loop shipped 698 and 751 (#608, merged 06:15). 750 is probing for
+where a Palatine event page keeps its description. The Jan 7 subject now
+leads with the first pick, *"Paw Patrol: The Dino Movie and more this
+weekend"*, because 751 tags the Palatine movie kid-friendly. The previews
+(06:21) are later than the merge (item 673).
+
+With the issues in order, this pass looked at reach: who else writes for
+these parents, what January readers search for, and whether the owner sees
+the new ask.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **A suburban mom's monthly Chicago family newsletter** (search: *"Big Weekend Funletter"*; its beehiiv archive, `big-weekend-funletter.beehiiv.com`: issues from January to October, *"The Bougie Kid's Guide to Summer in Chicago"*; an October issue gated to subscribers) | The **Big Weekend Funletter** is a monthly newsletter by a mom of two in the Chicago suburbs, collecting kids' activities she'd otherwise save *"across Pinterest, Facebook groups, and Instagram"*. It's Chicago-wide, monthly and on beehiiv, and the newest indexed issue is from 2025. Within Ten is weekly, per town and automatic. The two don't overlap. | A monthly Chicago-wide newsletter and a weekly per-town one are natural partners for a recommendation swap (beehiiv *Recommendations*, or a line in each other's issue). Word of mouth is the top growth channel for local newsletters (pass 210). It's the kind of entry 680's partner list exists for, and 680 is still open. |
+| **"January with kids" is a recurring search, and nobody covers these towns** (search: *"first week of January family things to do suburbs"*; Mommy Poppins' *"Top Things To Do with Kids in NYC in January 2026"*, Northern Virginia Magazine's *"10 fun things to do with your kids in January every week"*, ParentMap, AJC's *"Top 10 kid-friendly activities in metro Atlanta this January"*; mykidlist's weekly west and northwest suburbs list) | Big family publishers each run an annual **"things to do with kids in January"** page, updated every year at the same URL. For these suburbs the only result is mykidlist's weekly list. The site has the January material already: MLK Day of Service (Mon Jan 18, no school), Salt Creek's Winterfest at Twin Lakes (Sat Jan 16), Mulberry Street at Metropolis (Jan 16), The Little Mermaid's run (Jan 27 – Feb 14), the sled hills and rinks, and January sign-ups. | A per-town month page at a stable URL (`/<town>/january/`) is the findability pattern the big publishers use. It's built from data the site already holds and earns links year after year, like the winter-break pages (720). |
+| **The owner won't see the new ask until Thursday (design/UX of the pipeline)** (issue #529, title still *"4 left, about 18 min"*, last updated Dec 24 20:49; the Owner issue workflow, cron `37 15 * * 4`, last push-triggered run Dec 22) | 747 added *"ask AHML"* as step 6 on Dec 26, *"leaving 5 open steps"*. But the issue only refreshes on Thursdays, or on a push to the paths that trigger it, and 747's push didn't. The owner's view still shows 4 steps and no AHML note. | The AHML step is the only one with a deadline (the Jan 7 issue, scheduled Mon Jan 4). If the issue refreshes Thursday Dec 31 and the owner acts on New Year's Day, there's no time left. An owner ask the owner can't see isn't really an ask. |
+
+#### P2 (new)
+
+753. **Partner list: three family publishers, and a swap note.** Under
+     680's partner list (`config/partners.yaml` or its section in
+     `OUTREACH_PROSPECTS.md`), add:
+     - The Big Weekend Funletter (beehiiv, monthly, Chicago-wide).
+     - mykidlist (weekly west and northwest suburbs list).
+     - Suburban Family magazine (free print, Chicago suburbs).
+
+     Each gets its URL and a two-sentence swap note: *"Within Ten is a
+     free weekly guide for five northwest suburbs, built from library and
+     park-district calendars. Would you recommend it to your readers if we
+     recommend yours? Ours goes to [N] families each Thursday."* The
+     count line is only shown once the list passes 50 (as `/sponsor/`
+     does). This is not added to #529, so it doesn't raise item 400's
+     count. It's there for when the owner has time.
+
+     Test: the partner section renders the three with their notes, and
+     no count line while subscribers are under 50.
+
+754. **A "January with kids" page per town, at a stable URL.** From Dec 26
+     to Jan 31, build `/<town>/january/`, titled *"Things to do with kids
+     in <Town> in January"*. It holds the town's January dated family
+     events (picked as the email picks them), the winter outdoors links,
+     January sign-ups (460) and the no-school days (MLK Day). Add it to
+     the sitemap and the town page.
+     - From Feb 1, the page goes off-season like 720's: *"January's guide
+       returns Dec 26"*, `noindex`, same URL.
+     - The pattern can extend to other months later, but only January is
+       built now.
+
+     Tests: a Jan 2 fixture build writes Palatine's January page with
+     Winterfest (Jan 16) and the sledding line. A Feb 2 build writes the
+     off-season page with `noindex`.
+
+#### P3 (new)
+
+755. **The owner issue refreshes when its steps change.** Add
+     `ROADMAP.md` and `scripts/owner_issue.py` to the Owner issue
+     workflow's `push: paths:`. It already skips the API call when the
+     rendered body is unchanged, so an unrelated roadmap edit costs
+     nothing.
+
+     Test: on a push that changes the rendered step list, the workflow
+     runs (verified once on main), and #529's title shows the new count.
 
 ## Working agreements for autonomous iteration
 
