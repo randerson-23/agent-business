@@ -10292,3 +10292,17 @@ def test_a_long_first_pick_drops_its_series_label_to_lead_the_subject():
     sections = [{"region_name": "Palatine", "weekend_events": [paw, cafe] + [dict(cafe, url=f"https://x/{i}", title=f"Thing {i}") for i in range(20)]}]
     subject = build_digest.build_combined_email_subject_line(sections, datetime(2027, 1, 5, 22, tzinfo=timezone.utc), [paw])
     assert subject.startswith("Paw Patrol: The Dino Movie") and len(subject) <= build_digest.SUBJECT_MAX_LEN, subject
+
+
+def test_january_with_kids_page_window_and_picks():
+    # ROADMAP.md item 754.
+    at = lambda y, m, d: datetime(y, m, d, 18, tzinfo=timezone.utc)  # noqa: E731
+    assert build_digest.january_season(at(2026, 12, 26)) and build_digest.january_season(at(2027, 1, 31))
+    assert not build_digest.january_season(at(2026, 12, 25)) and not build_digest.january_season(at(2027, 2, 2))
+    blocks = [{"section": "Park District Events", "events": [
+        {"title": "Winterfest at Twin Lakes", "url": "https://x/w", "date_iso": "2027-01-16T12:00:00", "attendable": True, "tags": ["outdoor"]},
+        {"title": "Adult Book Club", "url": "https://x/b", "date_iso": "2027-01-12T19:00:00", "attendable": True, "tags": []},
+        {"title": "Family Skate Night", "url": "https://x/s", "date_iso": "2027-02-05T18:00:00", "attendable": True, "tags": ["kid_friendly"]}]}]
+    assert [e["title"] for e in build_digest.january_events(blocks, 2027)] == ["Winterfest at Twin Lakes"]
+    off = build_digest.render_january_off_season({"name": "Palatine"}, "palatine-60067")
+    assert 'content="noindex, follow"' in off and "January's guide returns Dec 26." in off and "palatine-60067/january/" in off
