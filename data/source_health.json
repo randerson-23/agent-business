@@ -28,7 +28,7 @@
     7,
     7,
     7,
-    7,
+    10,
     10,
     10,
     10,
@@ -48,11 +48,11 @@
     11
   ],
   "arlington-heights-60005:Forest Preserves of Cook County \u2014 north": [
-    219,
     220,
     220,
     220,
     220,
+    225,
     225,
     225,
     225,
@@ -60,7 +60,6 @@
     225
   ],
   "arlington-heights-60005:Meet Chicago Northwest \u2014 events": [
-    21,
     20,
     20,
     18,
@@ -69,7 +68,8 @@
     18,
     18,
     18,
-    16
+    16,
+    17
   ],
   "arlington-heights-60005:Metropolis Performing Arts Centre \u2014 Shows": [
     15,
@@ -146,7 +146,7 @@
   "des-plaines-60016:Des Plaines Park District \u2014 Events": [
     20,
     20,
-    20,
+    11,
     11,
     11,
     11,
@@ -168,7 +168,6 @@
     500
   ],
   "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
-    46,
     45,
     45,
     45,
@@ -177,14 +176,15 @@
     54,
     54,
     54,
+    52,
     52
   ],
   "des-plaines-60016:Forest Preserves of Cook County \u2014 north": [
-    219,
     220,
     220,
     220,
     220,
+    225,
     225,
     225,
     225,
@@ -192,7 +192,6 @@
     225
   ],
   "des-plaines-60016:Meet Chicago Northwest \u2014 events": [
-    21,
     20,
     20,
     18,
@@ -201,7 +200,8 @@
     18,
     18,
     18,
-    16
+    16,
+    17
   ],
   "des-plaines-60016:RunSignup \u2014 races in Des Plaines": [
     1,
@@ -228,11 +228,11 @@
     500
   ],
   "elk-grove-village-60007:Forest Preserves of Cook County \u2014 north": [
-    219,
     220,
     220,
     220,
     220,
+    225,
     225,
     225,
     225,
@@ -240,7 +240,6 @@
     225
   ],
   "elk-grove-village-60007:Meet Chicago Northwest \u2014 events": [
-    21,
     20,
     20,
     18,
@@ -249,7 +248,8 @@
     18,
     18,
     18,
-    16
+    16,
+    17
   ],
   "elk-grove-village-60007:RunSignup \u2014 races in Elk Grove Village": [
     1,
@@ -283,11 +283,11 @@
     0
   ],
   "mount-prospect-60056:Forest Preserves of Cook County \u2014 north": [
-    219,
     220,
     220,
     220,
     220,
+    225,
     225,
     225,
     225,
@@ -295,7 +295,6 @@
     225
   ],
   "mount-prospect-60056:Meet Chicago Northwest \u2014 events": [
-    21,
     20,
     20,
     18,
@@ -304,7 +303,8 @@
     18,
     18,
     18,
-    16
+    16,
+    17
   ],
   "mount-prospect-60056:Mount Prospect Historical Society \u2014 Events": [
     0,
@@ -323,7 +323,7 @@
     20,
     20,
     20,
-    20,
+    22,
     22,
     22,
     22,
@@ -331,11 +331,11 @@
     22
   ],
   "mount-prospect-60056:Mount Prospect Public Library \u2014 Events": [
-    128,
     127,
     127,
     127,
     127,
+    126,
     126,
     126,
     126,
@@ -410,11 +410,11 @@
     24
   ],
   "palatine-60067:Forest Preserves of Cook County \u2014 north": [
-    219,
     220,
     220,
     220,
     220,
+    225,
     225,
     225,
     225,
@@ -430,11 +430,10 @@
     2,
     2,
     2,
-    2,
+    3,
     3
   ],
   "palatine-60067:Meet Chicago Northwest \u2014 events": [
-    21,
     20,
     20,
     18,
@@ -443,7 +442,8 @@
     18,
     18,
     18,
-    16
+    16,
+    17
   ],
   "palatine-60067:Palatine Park District \u2014 Events": [
     12,
@@ -506,11 +506,11 @@
     17
   ],
   "palatine-60067:Village of Palatine \u2014 Calendar": [
-    10,
     9,
     9,
     9,
     9,
+    8,
     8,
     8,
     8,
@@ -522,7 +522,7 @@
     3,
     3,
     3,
-    3,
+    2,
     2,
     2,
     2,
@@ -530,11 +530,11 @@
     2
   ],
   "wheeling-60090:Forest Preserves of Cook County \u2014 north": [
-    219,
     220,
     220,
     220,
     220,
+    225,
     225,
     225,
     225,
@@ -542,11 +542,11 @@
     225
   ],
   "wheeling-60090:Indian Trails Public Library \u2014 Events": [
-    408,
     407,
     407,
     407,
     407,
+    406,
     406,
     406,
     406,
@@ -554,7 +554,6 @@
     406
   ],
   "wheeling-60090:Meet Chicago Northwest \u2014 events": [
-    21,
     20,
     20,
     18,
@@ -563,7 +562,8 @@
     18,
     18,
     18,
-    16
+    16,
+    17
   ],
   "wheeling-60090:RunSignup \u2014 races in Wheeling": [
     0,
@@ -582,7 +582,7 @@
     155,
     155,
     155,
-    155,
+    154,
     154,
     154,
     154,

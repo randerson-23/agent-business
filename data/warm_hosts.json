@@ -36,6 +36,11 @@
     "date": "2026-12-25",
     "source": "Meet Chicago Northwest — events",
     "title": "Karoake Night at At Work Sports Bar"
+   },
+   {
+    "date": "2026-12-30",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Trivia Night at At Work Sports Bar"
    }
   ],
   "name": "At Work Sports Bar",
@@ -1154,6 +1159,11 @@
     "date": "2026-12-26",
     "source": "Meet Chicago Northwest — events",
     "title": "Saturday Night DJs at Drink"
+   },
+   {
+    "date": "2026-12-30",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Latin Wednesdays at Drink"
    }
   ],
   "name": "Drink",
@@ -1231,6 +1241,11 @@
     "date": "2026-12-30",
     "source": "Meet Chicago Northwest — events",
     "title": "Hitmix Bingo at Local Bar and Grille"
+   },
+   {
+    "date": "2026-12-31",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Karaoke at Local Bar and Grille"
    }
   ],
   "name": "Local Bar and Grille",
@@ -1398,7 +1413,7 @@
  "peppa pig world of play": {
   "events": [
    {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "source": "Meet Chicago Northwest — events",
     "title": "Meet Baby Evie at Peppa Pig World of Play!"
    }
