@@ -9426,7 +9426,7 @@ def is_recurring_programme(event: dict, series: set[str] | None = None) -> bool:
 TONIGHT_FROM = time(15, 0)
 TODAY_FROM = time(12, 0)  # item 707: a school-break delivery day, from noon
 _KID_TAGS = {"kid_friendly", "toddler", "elementary"}
-_FAMILY_WORDS = re.compile(r"\b(?:famil(?:y|ies)|kids?|children|party|storytimes?|story time|tweens?|lego|puppets?|magic|movie|christkindl\w*)\b", re.IGNORECASE)
+_FAMILY_WORDS = re.compile(r"\b(?:famil(?:y|ies)|kids?|children|party|storytimes?|story time|tweens?|lego|puppets?|magic|movie|christkindl\w*|\w+fest)\b", re.IGNORECASE)
 
 
 def is_family_pick(event: dict) -> bool:
