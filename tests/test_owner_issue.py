@@ -98,3 +98,29 @@ def test_ahml_calendar_step_renders_with_its_note():
     _, body = owner_issue.build_issue(steps, {1}, 3, [], today=_date(2026, 12, 26))
     assert "Ask Arlington Heights Memorial Library" in body
     assert len([s for s in steps if s["n"] != 1]) <= 5
+
+
+def test_an_unchanged_issue_is_not_edited_again(monkeypatch):
+    """ROADMAP.md item 755: the workflow now also runs on ROADMAP.md pushes."""
+    import owner_issue
+    monkeypatch.setattr(owner_issue, "subscriber_count", lambda: 3)
+    monkeypatch.setattr(owner_issue, "busiest_towns", lambda: [])
+    env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_TOKEN": "t"}
+
+    class Resp:
+        def __init__(self, data=None):
+            self.data = {"number": 529} if data is None else data
+            self.status_code = 200
+        def json(self):
+            return self.data
+        def raise_for_status(self):
+            return None
+    posted = []
+    owner_issue.main(env=env, post=lambda url, **k: posted.append(k["json"]) or Resp(), patch=lambda *a, **k: Resp(), get=lambda *a, **k: Resp([]))
+    existing = {"number": 529, "title": posted[0]["title"], "body": posted[0]["body"]}
+    calls = []
+    owner_issue.main(env=env, post=lambda *a, **k: calls.append("post") or Resp(), patch=lambda *a, **k: calls.append("patch") or Resp(),
+                     get=lambda *a, **k: Resp([existing]))
+    assert calls == []
+    wf = (owner_issue.ROOT / ".github" / "workflows" / "owner-issue.yml").read_text(encoding="utf-8")
+    assert '"ROADMAP.md"' in wf

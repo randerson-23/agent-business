@@ -13,6 +13,7 @@ on:
     paths:
       - "scripts/owner_issue.py"
       - ".github/workflows/owner-issue.yml"
+      - "ROADMAP.md"  # item 755: a new or changed step shows the day it lands (unchanged bodies skip the API call)
 
 permissions:
   contents: read
