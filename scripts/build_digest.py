@@ -6038,6 +6038,7 @@ def render_region_page(
         nye_in_season=nye_in_season(now.astimezone(LOCAL_TZ).date()),
         holiday_in_season=is_holiday_season(now),
         winter_in_season=winter_break_season(now),
+        january_in_season=january_season(now),  # item 754
         build_scope_end_iso=build_scope_end_iso,
         stale_empty_message=stale_empty_message,
         empty_follow_url=empty_follow_url,
@@ -7485,6 +7486,8 @@ def collect_sitemap_urls(region_summaries: list[dict], issues: list[dict] | None
             urls.append(base + "holiday/")
         if r.get("winter_break"):
             urls.append(base + "winter-break/")
+        if r.get("january"):  # item 754
+            urls.append(base + "january/")
         if r.get("winter_outdoors"):
             urls.append(base + "winter-outdoors/")
         if r.get("guide_slugs"):
@@ -9423,7 +9426,7 @@ def is_recurring_programme(event: dict, series: set[str] | None = None) -> bool:
 TONIGHT_FROM = time(15, 0)
 TODAY_FROM = time(12, 0)  # item 707: a school-break delivery day, from noon
 _KID_TAGS = {"kid_friendly", "toddler", "elementary"}
-_FAMILY_WORDS = re.compile(r"\b(?:famil(?:y|ies)|kids?|children|party|storytimes?|story time|tweens?|lego|puppets?|magic|movie|christkindl\w*)\b", re.IGNORECASE)
+_FAMILY_WORDS = re.compile(r"\b(?:famil(?:y|ies)|kids?|children|party|storytimes?|story time|tweens?|lego|puppets?|magic|movie|christkindl\w*|\w+fest)\b", re.IGNORECASE)
 
 
 def is_family_pick(event: dict) -> bool:
@@ -10586,6 +10589,53 @@ def prepare_winter_outdoors(region_cfg: dict, blocks: list[dict], today: date, l
 def winter_break_season(now: datetime) -> bool:
     today = now.astimezone(LOCAL_TZ).date()
     return today.month in (11, 12) or (today.month == 1 and today.day <= 3)  # item 720: off-season from Jan 4
+
+
+def january_season(now: datetime) -> bool:
+    """ROADMAP.md item 754: the "January with kids" page is live Dec 26 - Jan 31."""
+    today = now.astimezone(LOCAL_TZ).date()
+    return (today.month == 12 and today.day >= 26) or today.month == 1
+
+
+def january_events(blocks: list[dict], year: int, limit: int = 40) -> list[dict]:
+    """Item 754: a town's January family events, picked as the email picks
+    them (`is_family_pick`), soonest first; runs and notices left out."""
+    out = []
+    for b in blocks:
+        if "school" in (b.get("section") or "").lower():
+            continue
+        for e in b.get("events") or []:
+            try:
+                day = datetime.fromisoformat(e.get("date_iso") or "").date()
+            except ValueError:
+                continue
+            if day.year == year and day.month == 1 and e.get("attendable", True) and not e.get("run_end") and is_family_pick(e):
+                out.append(dict(e))
+    out.sort(key=lambda e: e.get("date_iso") or "")
+    return out[:limit]
+
+
+def render_january_off_season(region: dict, region_id: str) -> str:
+    """Item 754: from Feb 1 the January URL stays, honestly off-season,
+    noindex and out of the sitemap, like 720's winter-break page."""
+    name = escape(region["name"])
+    canonical = f"{SITE_BASE_URL}{region_id}/january/"
+    weekend = f"{SITE_BASE_URL}{region_id}/this-weekend/"
+    join = f"{SITE_BASE_URL}join/?utm_source=site&utm_campaign=january-offseason"
+    return (
+        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>January with kids in {name} | Within Ten</title>"
+        '<meta name="robots" content="noindex, follow">'
+        f'<link rel="canonical" href="{canonical}">'
+        "<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:32px 16px;"
+        "line-height:1.55;color:#1f1d1a;background:#fbfaf8}a{color:#b4471b}@media (prefers-color-scheme:dark){body{background:#181715;color:#ece8e2}a{color:#f08a5d}}</style>"
+        f"</head><body><h1>January with kids in {name}</h1>"
+        "<p>January's guide returns Dec 26.</p>"
+        f'<p><a href="{weekend}">What\'s on in {name} this weekend &rarr;</a></p>'
+        f'<p><a href="{join}">Get the free weekly email</a>: one email on Thursdays with the weekend in our towns.</p>'
+        "</body></html>\n"
+    )
 
 
 def render_winter_break_off_season(region: dict, region_id: str, today: date) -> str:
@@ -12734,6 +12784,32 @@ def main() -> None:
             logger.info("Wrote %s (%d camp%s, %d event%s over the break)", winter_dir / "index.html", len(winter_events), "" if len(winter_events) == 1 else "s",
                         winter_own - len(winter_events), "" if winter_own - len(winter_events) == 1 else "s")
 
+        # ROADMAP.md item 754: "Things to do with kids in <Town> in January", Dec 26 - Jan 31.
+        january_live = january_season(now)
+        jan_dir = region_dir / "january"
+        jan_dir.mkdir(parents=True, exist_ok=True)
+        if january_live:
+            jan_year = local_today.year + (1 if local_today.month == 12 else 0)
+            jan_sections = []
+            jan_events = january_events(blocks, jan_year)
+            if jan_events:
+                jan_sections.append({"section": "Family events in January", "events": jan_events})
+            jan_html = render_region_page(
+                region_cfg, jan_sections, sponsor, evergreen, now,
+                heading=f"Things to do with kids in {region['name']} in January",
+                subheading="January's dated library, park district and village events for kids and families, soonest first. Sledding and rinks when the weather allows.",
+                empty_message=f"No January family events posted for {region['name']} yet; we add them as the calendars publish them.",
+                nav_current="january",
+                og_title=f"Things to do with kids in {region['name']} in January"[:60],
+                canonical_suffix="january/",
+                guides_url=guides_url, directory_url=directory_url, things_to_do_url=things_to_do_url,
+                newsletter=newsletter, analytics=analytics,
+            )
+            (jan_dir / "index.html").write_text(jan_html, encoding="utf-8")
+            logger.info("Wrote %s (%d January event%s)", jan_dir / "index.html", len(jan_events), "" if len(jan_events) == 1 else "s")
+        else:
+            (jan_dir / "index.html").write_text(render_january_off_season(region, region_id), encoding="utf-8")
+
         # ROADMAP.md item 311: Winter outdoors, Dec 1 - Feb 28, for a town with configured data.
         winter_outdoors = prepare_winter_outdoors(region_cfg, blocks, local_today, live_status) if winter_outdoors_season(now) else None
         if winter_outdoors:
@@ -12806,6 +12882,7 @@ def main() -> None:
                 "guide_slugs": [g["slug"] for g in guides],
                 "holiday": holiday_live,
                 "winter_break": winter_live,
+                "january": january_live,  # item 754
                 "winter_outdoors": bool(winter_outdoors),  # item 311
                 "guides": [{"slug": g["slug"], "title": g["title"]} for g in guides],
             }
