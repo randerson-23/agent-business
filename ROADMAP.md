@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **759 first** (no-school lines name the day: "MLK Day: no school (D57, D15, D211)", not "Non Attendance/Buildings Closed"), **760** (D214 as a first-party days-off source; Arlington Heights has no Jan 18 line), **761**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**756**~~, ~~**757**~~, ~~**758**~~ **DONE** (2026-12-28) (January pages leave out The Little Mermaid's run, MLK Day and the outdoors; **before Thu Dec 31**), **757**, **758**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**755**~~ **DONE**, ~~**750**~~ **ANSWERED** (2026-12-27) (the owner issue still shows 4 steps and no AHML ask; refresh on step changes, **today**), **750** (probe answered → Palatine descriptions), ~~**754**~~ **DONE** (2026-12-27) ("January with kids" per-town pages; window Dec 26 – Jan 31), **753** (partner list: three family publishers), then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. **750** **PROBING** (2026-12-27; page-markup probe out), ~~**698**~~, ~~**751**~~ **DONE** (2026-12-27) (Palatine library cards have no description or audience, so an untimed "Crafty Kids" beats a Paw Patrol movie for a Jan 7 pick; **before Mon Jan 4**), **698** (the Jan 7 subject should lead with the first pick, not "Teen Book Café"; **before Jan 4**), **751** (kids' franchise names tag kid-friendly), then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27031,6 +27032,70 @@ January"*. This pass read them as a parent would.
 
      Test: a Jan 7 fixture email has the link in each town block, and a
      Feb 4 fixture doesn't.
+
+#### Research pass 2026-12-28 (two-hundred-and-thirty-first pass)
+
+The build loop shipped 756, 757 and 758 (#611, merged 06:04). Arlington
+Heights' January page now lists *"Disney's The Little Mermaid · Jan 27 – Feb
+14"* and *"The Christmas Schooner · Dec 28 – Jan 3"* alongside *"Bounce into the
+New Year"*. The Mount Prospect and Palatine pages carry a Jan 18 no-school
+line, and every page links its sled hills.
+
+The Dec 30 issue was scheduled on Dec 27 (*"New Year's Eve & the long
+weekend: 21 ideas"*) and refreshed at 06:08. The previews (06:27) are later
+than the merge (item 673).
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The no-school lines quote the districts' raw titles (design/UX)** (Mount Prospect's and Palatine's January pages) | Mount Prospect: *"Mon Jan 18, **Student and Staff Non Attendance/Buildings Closed**: D57"*. Palatine: *"Mon Jan 18, **No School \| Holiday - Martin Luther King, Jr. Day**: D15, D211"*. Both are MLK Day, but one never says so and the other repeats the district's markup. The email's back-to-school line (687) already writes these as dates and district names, not raw titles. | A parent scanning for *"Is there school Monday the 18th?"* has to decode *"Non Attendance/Buildings Closed"*. Naming the day, *"MLK Day: no school"*, answers it at a glance, and holiday names are what people search for (*"MLK Day things to do with kids"*). |
+| **Arlington Heights has no no-school line at all** (Arlington Heights' January page; `config/url_probes.yaml`, the D214 probe under item 300; search: *"d214.org 2026-27 calendar January 18 2027"*) | Arlington Heights' elementary district, D25, has returned 403 on every build since the source was added. Its high-school district, **D214** (Hersey, Prospect, Buffalo Grove, Rolling Meadows, Elk Grove, Wheeling high schools), isn't a source. It's only a URL probe of `d214.org/calendar` (item 300). Search finds D214's 2026–27 calendar only on an aggregator, which lists *"January 18, 2027 Martin Luther King Jr. Day"* as a day off. That counts as a hint, not a source, under item 478. | The largest town's January page is the one missing the month's one no-school Monday. D214 also covers Mount Prospect, Wheeling and Elk Grove Village teens, so the gap is wider than one town. |
+| **MLK Day of Service 2027, re-checked** (search: *"MLK Day 2027 Day of Service"* for the three libraries; AHML's news post: volunteers preparing meals for a **PADS** shelter in the Makerplace kitchen; MPPL's event listings) | Still nothing posted for 2027. MPPL's past listing (*"a Monday drop-in session"*) and AHML's Makerplace meal prep for PADS are the patterns. Libraries typically post these in early January. | No item. 21078's `/give/` MLK window and the January pages will pick them up once they're posted. |
+
+#### P2 (new)
+
+759. **No-school lines name the day, not the district's title.** In
+     `january_answer_box` and the email's days-off line, normalise each
+     closure title:
+     - **Holiday name.** When the date is a federal school holiday (MLK
+       Day, the third Monday of January; Presidents' Day, the third
+       Monday of February), or the title names it, write *"Mon Jan 18,
+       MLK Day: no school (D57)"*.
+     - **Plain wording.** Read *"Non Attendance"*, *"Buildings Closed"*,
+       *"No School"* and *"Holiday"* as *"no school"*, and drop the rest
+       of the raw title.
+     - **Merge by date.** Districts closed on the same day share one
+       line: *"Mon Jan 18, MLK Day: no school (D57, D15, D211)"*.
+
+     Tests: the D57 and D15 fixtures render *"MLK Day: no school"*. An
+     institute day keeps its own word: *"Mon Jan 4: no school (institute
+     day, D57)"*.
+
+760. **D214's calendar as a first-party source.** Spend one probe on
+     d214.org's calendar for a feed (an iCal link on `/calendar`, or the
+     platform's export, as item 287 found for others). If one answers,
+     add *"Township High School District 214 — Calendar"* as an `ics`
+     source for Arlington Heights, Mount Prospect, Wheeling and Elk Grove
+     Village, used for days off only, as item 300 uses D211's.
+     - If not, and only if the probe's own text from d214.org gives the
+       date, put Jan 18 into `days_off:` (item 554). The aggregator alone
+       never sets it (item 478).
+
+     Tests: a D214 iCal fixture with an MLK Day entry adds *"D214"* to
+     the Jan 18 line on the Arlington Heights page. With no feed and no
+     first-party text, no D214 date appears.
+
+#### P3 (new)
+
+761. **Theatre descriptions skip box-office text.** In 723's
+     `tidy_ticketed_item`, when there's no *"ABOUT THE SHOW:"*, drop a
+     leading sentence that is only prices or box-office notes (*"Tickets:
+     Regular $49, Students $25"*, *"Group Rate: …"*, *"Call 847… or come
+     in person to the Box Office"*). Start at the first sentence that
+     describes the show.
+
+     Test: The Little Mermaid fixture's description doesn't start with
+     *"Tickets:"*. A show whose only text is prices keeps an empty
+     description rather than the price line.
 
 ## Working agreements for autonomous iteration
 
