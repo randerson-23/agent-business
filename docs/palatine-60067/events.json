@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2026-12-27T22:13:07+00:00",
+  "dateModified": "2026-12-28T06:05:10+00:00",
   "numberOfItems": 25,
   "itemListElement": [
     {
@@ -100,7 +100,7 @@
         "@type": "Event",
         "name": "Noon Year’s Eve Party",
         "startDate": "2026-12-31T10:45:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31-2",
+        "url": "https://withintenmiles.com/e/2026-12-31-noon-year-s-eve-party/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -119,7 +119,7 @@
           "name": "Salt Creek Rural Park District",
           "url": "https://www.saltcreekpd.com"
         },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
+        "image": "https://withintenmiles.com/og/e/2026-12-31-noon-year-s-eve-party.png",
         "description": "Ring in the New Year early at our Noon Year’s celebration located at the Sports Center. Come dressed in your favorite pajamas! There will be a bounce house,…"
       }
     },
@@ -130,7 +130,7 @@
         "@type": "Event",
         "name": "Noon Year's Eve Party",
         "startDate": "2026-12-31T11:30:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31",
+        "url": "https://withintenmiles.com/e/2026-12-31-noon-year-s-eve-party/",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -149,7 +149,7 @@
           "name": "Palatine Public Library District",
           "url": "https://www.palatinelibrary.org"
         },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
+        "image": "https://withintenmiles.com/og/e/2026-12-31-noon-year-s-eve-party.png"
       }
     },
     {

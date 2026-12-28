@@ -7,7 +7,7 @@ Paste into a text or an email. Plain text; the link carries `utm_source=friend&u
 ## If you're writing to someone in Arlington Heights
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Arlington Heights: Bounce into the New Year Sun 1 PM and The Second City's Nut-Cracking Holiday Revue Sun 7:30 PM. Here it is: https://withintenmiles.com/arlington-heights-60005/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Arlington Heights: Bounce into the New Year Sun 1 PM. Here it is: https://withintenmiles.com/arlington-heights-60005/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Des Plaines
@@ -19,7 +19,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Warrior Rush: Wrath of Boreas 5K - 10K - Half Marathon 13.1 (Chicagoland) Sun 9:30 AM and Tic-Tac-Snow! Youth Winter Reading Program Mon. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Mon and Little Miss Ann Mon 11 AM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
 ```
 
 ## If you're writing to someone in Mount Prospect

@@ -1,28 +1,6 @@
 {
- "fetched_at": "2026-12-27T22:13:07+00:00",
+ "fetched_at": "2026-12-28T06:05:10+00:00",
  "items": [
-  {
-   "date": "20261227T110000",
-   "detail": "Drop in for family fun nature activities including pinecone bird feeders, walking sticks and more. Outdoor activities depend on conditions.",
-   "end_date": "20261227T140000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Winter Nature Day",
-   "url": "https://fpdcc.com/event/winter-nature-day/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20261227T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20261227T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2026-12-27/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261229T103000",
    "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
@@ -143,28 +121,6 @@
    "url": "https://fpdcc.com/event/conservationhome-seed-swap/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270110T130000",
-   "detail": "Feathers are more than beautiful plumage. Dive deep into the wonders of bird feathers.",
-   "end_date": "20270110T130000",
-   "lat": 41.68926677,
-   "lon": -87.92571427,
-   "title": "Feathers, Flight and Fancy",
-   "url": "https://fpdcc.com/event/feathers-flight-and-fancy/",
-   "venue_city": "Lemont",
-   "venue_name": "Sagawau Environmental Learning Center"
-  },
-  {
-   "date": "20270110T130000",
-   "detail": "Listen to a story, make a craft and play a game with “snowballs.” Ages 2-5 w/ adult.",
-   "end_date": "20270110T130000",
-   "lat": 41.60593301,
-   "lon": -87.56574946,
-   "title": "Wee Wonders: Snow",
-   "url": "https://fpdcc.com/event/wee-wonders-snow/",
-   "venue_city": "South Holland",
-   "venue_name": "Sand Ridge Nature Center"
   },
   {
    "date": "20270110T150000",
@@ -656,6 +612,50 @@
    "url": "https://fpdcc.com/event/wildlife-connections/2027-01-19/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270119T103000",
+   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
+   "end_date": "20270119T120000",
+   "lat": 42.09501105,
+   "lon": -87.88484528,
+   "title": "Wildlife Connections",
+   "url": "https://fpdcc.com/event/wildlife-connections/2027-01-19/",
+   "venue_city": "Northbrook",
+   "venue_name": "River Trail Nature Center"
+  },
+  {
+   "date": "20270119T130000",
+   "detail": "An afternoon book club for adults at beautiful Crabtree Nature Center. Join Barrington Area Librarians and Crabtree Naturalists to discuss What an Owl Knows: The New Science of the World’s Most Enigmatic Birds by Jennifer Ackerman.",
+   "end_date": "20270119T143000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Prairie Pages Book Club",
+   "url": "https://fpdcc.com/event/prairie-pages-book-club/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270120T090000",
+   "detail": "Fitness Hikes are for those looking to get some exercise outdoors. Fitness hikes will be faster paced with little to no stopping or interpretation. 1 mile. Led by University of Illinois Master Naturalist Roberta Jannsen. Ages 55 & up.",
+   "end_date": "20270120T090000",
+   "lat": 41.89585788,
+   "lon": -87.83089023,
+   "title": "Senior Fitness Walk",
+   "url": "https://fpdcc.com/event/fitness-hike-5/",
+   "venue_city": "",
+   "venue_name": "Thatcher Woods"
+  },
+  {
+   "date": "20270120T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20270120T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves-5/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

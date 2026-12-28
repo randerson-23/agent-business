@@ -90,10 +90,6 @@
  "des plaines theatre": {
   "events": [
    {
-    "date": "2026-10-28",
-    "title": "RESCHEDULED FOR 2/28/27: ROCKY™ IN CONCERT"
-   },
-   {
     "date": "2026-10-29",
     "title": "WORLD PREMIERE FILM SCREENING: YAKUZA PLAYS \"THE GOLEM\" - A CONCERT FILM"
    },
@@ -1354,6 +1350,12 @@
     "date": "2027-01-17",
     "source": "Metropolis Performing Arts Centre — Shows",
     "title": "Hello Again: Eric Gutman Sings Neil Diamond",
+    "venue": "Metropolis Performing Arts Centre"
+   },
+   {
+    "date": "2027-01-27",
+    "source": "Metropolis Performing Arts Centre — Shows",
+    "title": "Disney's The Little Mermaid",
     "venue": "Metropolis Performing Arts Centre"
    }
   ],
