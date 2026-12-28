@@ -1,6 +1,6 @@
 # Outreach prospects (OpenStreetMap)
 
-Generated 2026-12-25 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
+Generated 2026-12-28 by `scripts/osm_prospects.py` (ROADMAP.md item 306).
 
 > Data (c) OpenStreetMap contributors, available under the Open Database Licence (ODbL). **For outreach use only; never share or republish this file.** Names and websites only: no emails or phone numbers are kept, even where OSM has them. Order is the likelihood of buying a holiday listing (gifts, toys and books first, restaurants last); from Dec 1 to Jan 31, fitness, swim, dance, music and tutoring businesses lead each town (item 657). OSM coverage is volunteer-made: treat a missing shop as unknown, not as closed, and check the business's own site or a visit before writing to it.
 
@@ -10,9 +10,9 @@ At most 10, two per town, each with its reason and its email filled in, ready to
 
 | # | Name | Town | Why | Pitch | Website |
 |---|---|---|---|---|---|
-| 1 | Russian School of Mathematics | Wheeling | Franchise location: required local marketing budget | New year, new class | <https://www.mathschool.com/locations/wheeling> |
-| 2 | School of Rock | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: School of Rock Arlington Heights](https://duckduckgo.com/?q=School+of+Rock+Arlington+Heights+IL) |
-| 3 | Kumon | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: Kumon Arlington Heights](https://duckduckgo.com/?q=Kumon+Arlington+Heights+IL) |
+| 1 | Peppa Pig World of Play! | Arlington Heights | Already hosts public events: next, Meet Baby Evie at Peppa Pig World of Play! (2026-12-30) | Event Promo | see the warm list below |
+| 2 | Russian School of Mathematics | Wheeling | Franchise location: required local marketing budget | New year, new class | <https://www.mathschool.com/locations/wheeling> |
+| 3 | School of Rock | Arlington Heights | Franchise location: required local marketing budget | New year, new class | [search: School of Rock Arlington Heights](https://duckduckgo.com/?q=School+of+Rock+Arlington+Heights+IL) |
 | 4 | Royal Academy of Dance | Elk Grove Village | Dance: January sign-ups | New year, new class | <https://royaldance.net> |
 | 5 | Anytime Fitness | Des Plaines | Franchise location: required local marketing budget | New year, new class | <https://www.anytimefitness.com/gyms/4010/des-plaines-il-60016/> |
 | 6 | Kids Empire | Palatine | Birthday parties: families plan a month out | Weekly Spot: birthdays | <https://www.kidsempire.com/store-locator/kids-empire-palatine-deer-grove> |
@@ -20,12 +20,26 @@ At most 10, two per town, each with its reason and its email filled in, ready to
 | 8 | Downtown Palatine Business Association | Palatine | Downtown business associations | Holiday listing | see the warm list below |
 | 9 | Nicholas Sportsplex (Mt. Prospect Ice Arena) | Mount Prospect | Winter attractions (rinks, indoor play) | Weekly Spot | see the warm list below |
 
-<details><summary>1. Email to Russian School of Mathematics</summary>
+<details><summary>1. Email to Peppa Pig World of Play!</summary>
+
+```text
+Hi Peppa Pig World of Play!,
+
+Your next event could lead Arlington Heights's section of Within Ten, the free weekly guide to what's on within ten miles. It's the free weekly guide families in Arlington Heights use, so first place matters.
+
+An Event Promo puts your event first on the Arlington Heights page and in Thursday morning's email, labelled "Presented by Peppa Pig World of Play!", until the day itself. It's $20, and while our founding offer lasts your first one is free.
+
+Reply "yes" with the link you want it to open, and I'll set it up.
+```
+
+</details>
+
+<details><summary>2. Email to Russian School of Mathematics</summary>
 
 ```text
 Hi Russian School of Mathematics,
 
-January is when Wheeling families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
+January is when Wheeling families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in Wheeling use.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -36,28 +50,12 @@ Reply with your first January session, and I'll set it up.
 
 </details>
 
-<details><summary>2. Email to School of Rock</summary>
+<details><summary>3. Email to School of Rock</summary>
 
 ```text
 Hi School of Rock,
 
-January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
-
-A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
-
-Family newsletters in other suburbs charge $99 and up for a single feature. Here a week at the top of your town's list is $25.
-
-Reply with your first January session, and I'll set it up.
-```
-
-</details>
-
-<details><summary>3. Email to Kumon</summary>
-
-```text
-Hi Kumon,
-
-January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
+January is when Arlington Heights families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in Arlington Heights use.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -73,7 +71,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Royal Academy of Dance,
 
-January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list 10 things to do in Elk Grove Village this week.
+January is when Elk Grove Village families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in Elk Grove Village use.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -89,7 +87,7 @@ Reply with your first January session, and I'll set it up.
 ```text
 Hi Anytime Fitness,
 
-January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list .
+January is when Des Plaines families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in Des Plaines use.
 
 A Weekly Spot or the three-week Starter puts your classes at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -342,8 +340,6 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 
 ## Arlington Heights
 
-(from the Dec 25 run; today's refresh failed)
-
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -353,7 +349,7 @@ Franchise locations lead: each owner is required to spend a local marketing budg
 ```text
 Hi [Business],
 
-January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in [Town] use.
 
 A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -426,8 +422,6 @@ Commuter Fitness (Fitness studio), Flexx Personal Training (Fitness studio), Wil
 
 ## Des Plaines
 
-(from the Dec 25 run; today's refresh failed)
-
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -437,7 +431,7 @@ Franchise locations lead: each owner is required to spend a local marketing budg
 ```text
 Hi [Business],
 
-January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in [Town] use.
 
 A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -491,8 +485,6 @@ Move The Beat (Dance), R.C. Wahl Jewelers (Jeweller), Ania's Style Boutique (Clo
 
 ## Elk Grove Village
 
-(from the Dec 25 run; today's refresh failed)
-
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -502,7 +494,7 @@ Franchise locations lead: each owner is required to spend a local marketing budg
 ```text
 Hi [Business],
 
-January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in [Town] use.
 
 A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -535,8 +527,6 @@ Pavilion Dance Centre (Dance), CCSD59 Administration Building (Tutoring), Distri
 
 ## Mount Prospect
 
-(from the Dec 25 run; today's refresh failed)
-
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -546,7 +536,7 @@ Franchise locations lead: each owner is required to spend a local marketing budg
 ```text
 Hi [Business],
 
-January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in [Town] use.
 
 A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -604,8 +594,6 @@ Gathered Boutique & Workshop (Gift shop), European Jewelry (Jeweller), Central C
 
 ## Palatine
 
-(from the Dec 25 run; today's refresh failed)
-
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -615,7 +603,7 @@ Franchise locations lead: each owner is required to spend a local marketing budg
 ```text
 Hi [Business],
 
-January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in [Town] use.
 
 A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
@@ -659,8 +647,6 @@ Move (Fitness studio), Building M (Swim school), Lakeshore Learning Store (Toy s
 
 ## Wheeling
 
-(from the Dec 25 run; today's refresh failed)
-
 ### New year, new class: pitch a Weekly Spot or the Starter 3 weeks for January
 
 Franchise locations lead: each owner is required to spend a local marketing budget, so a $25 Weekly Spot or the Starter is an easy local line item. Company-owned chains come last: their budgets are usually central.
@@ -670,7 +656,7 @@ Franchise locations lead: each owner is required to spend a local marketing budg
 ```text
 Hi [Business],
 
-January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. We list [N] things to do in [Town] this week.
+January is when [Town] families sign up for something new, and Within Ten's January issues carry a "Start something new" block of programs starting soon. It's the free weekly guide families in [Town] use.
 
 A Weekly Spot or the three-week Starter puts [your studio / your classes] at the top of those Thursday issues, with a link to your schedule, while families are choosing.
 
