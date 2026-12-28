@@ -10356,3 +10356,13 @@ def test_theatre_descriptions_skip_box_office_text():
          "to the Box Office to purchase your discounted tickets. Content Advisory: Death of a fictional character Age Recommendation: All ages")
     assert not build_digest.strip_box_office(t).startswith("Tickets") and build_digest.strip_box_office(t).startswith("Content Advisory")
     assert build_digest.strip_box_office("Tickets: $40") == ""
+
+
+def test_d214_mlk_day_comes_from_its_own_site():
+    # ROADMAP.md item 760: d214.org's own calendar text, entered as days_off for its towns.
+    for town in ("arlington-heights-60005", "mount-prospect-60056", "wheeling-60090", "elk-grove-village-60007"):
+        cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / f"{town}.yaml")
+        d214 = [r for r in cfg.get("days_off") or [] if r.get("district") == "D214"]
+        assert [r["date"] for r in d214] == ["2027-01-18"] and d214[0]["source_url"].startswith("https://www.d214.org")
+        box = build_digest.january_answer_box([], cfg, datetime(2026, 12, 28, 12, tzinfo=timezone.utc), 2027)
+        assert any(l["text"] == "Mon Jan 18, MLK Day: no school (D214)" for l in box), town

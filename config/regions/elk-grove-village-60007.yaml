@@ -123,3 +123,12 @@ winter_outdoors:
       where: "241 Wellington Ave."
       note: "Dawn to dusk; no attendant on duty; don't sled on the back side of the hill."
       url: "https://www.elkgroveparks.org/location/roosevelt-park/"
+
+# ROADMAP.md item 300: board-approved days off entered by hand where no feed works.
+days_off:
+  # ROADMAP.md item 760 (probed 2026-12-28): d214.org's own home page calendar lists
+  # "Martin Luther King, Jr. Day (All Buildings Closed)" on 2027-01-18.
+  - date: "2027-01-18"
+    district: "D214"
+    reason: "Martin Luther King, Jr. Day (All Buildings Closed)"
+    source_url: "https://www.d214.org/"

@@ -625,3 +625,12 @@ winter_outdoors:
     parking_url: "https://www.mountprospect.org/community/parking-information"
     parking_confirmed_via: "search, 2026-12-02 (mountprospect.org Parking Information and overnight parking request pages)"
   status_name: "Mt. Prospect Park District"
+
+# ROADMAP.md item 300: board-approved days off entered by hand where no feed works.
+days_off:
+  # ROADMAP.md item 760 (probed 2026-12-28): d214.org's own home page calendar lists
+  # "Martin Luther King, Jr. Day (All Buildings Closed)" on 2027-01-18.
+  - date: "2027-01-18"
+    district: "D214"
+    reason: "Martin Luther King, Jr. Day (All Buildings Closed)"
+    source_url: "https://www.d214.org/"
