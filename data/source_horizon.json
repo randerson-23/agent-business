@@ -95,13 +95,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-26",
-   "horizon_days": null,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 0,
    "date": "2026-12-27",
    "horizon_days": null,
    "route": "ics",
@@ -124,6 +117,13 @@
   {
    "count": 0,
    "date": "2026-12-27",
+   "horizon_days": null,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-28",
    "horizon_days": null,
    "route": "ics",
    "type": "ics"
@@ -145,13 +145,6 @@
  ],
  "arlington-heights-60005:Arlington Heights Park District \u2014 Events": [
   {
-   "count": 7,
-   "date": "2026-12-25",
-   "horizon_days": 58,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
    "count": 10,
    "date": "2026-12-26",
    "horizon_days": 75,
@@ -197,6 +190,13 @@
    "count": 10,
    "date": "2026-12-27",
    "horizon_days": 74,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 11,
+   "date": "2026-12-28",
+   "horizon_days": 75,
    "route": "rest",
    "type": "tribe_events"
   },
@@ -311,13 +311,6 @@
   },
   {
    "count": 225,
-   "date": "2026-12-26",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
-   "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
    "route": "tribe_venues",
@@ -341,6 +334,13 @@
    "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 223,
+   "date": "2026-12-28",
+   "horizon_days": 59,
    "route": "tribe_venues",
    "type": "tribe_venues"
   },
@@ -360,13 +360,6 @@
   }
  ],
  "arlington-heights-60005:Meet Chicago Northwest \u2014 events": [
-  {
-   "count": 18,
-   "date": "2026-12-26",
-   "horizon_days": 1,
-   "route": "simpleview_rss",
-   "type": "simpleview_rss"
-  },
   {
    "count": 18,
    "date": "2026-12-26",
@@ -418,6 +411,13 @@
   },
   {
    "count": 16,
+   "date": "2026-12-28",
+   "horizon_days": 3,
+   "route": "simpleview_rss",
+   "type": "simpleview_rss"
+  },
+  {
+   "count": 18,
    "date": "2026-12-28",
    "horizon_days": 3,
    "route": "simpleview_rss",
@@ -455,13 +455,6 @@
   },
   {
    "count": 15,
-   "date": "2026-12-26",
-   "horizon_days": 149,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 15,
    "date": "2026-12-27",
    "horizon_days": 148,
    "route": "ics",
@@ -485,6 +478,13 @@
    "count": 15,
    "date": "2026-12-27",
    "horizon_days": 148,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 14,
+   "date": "2026-12-28",
+   "horizon_days": 147,
    "route": "ics",
    "type": "ics"
   },
@@ -527,13 +527,6 @@
   },
   {
    "count": 1,
-   "date": "2026-12-26",
-   "horizon_days": 52,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 1,
    "date": "2026-12-27",
    "horizon_days": 51,
    "route": "runsignup",
@@ -557,6 +550,13 @@
    "count": 1,
    "date": "2026-12-27",
    "horizon_days": 51,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 1,
+   "date": "2026-12-28",
+   "horizon_days": 50,
    "route": "runsignup",
    "type": "runsignup"
   },
@@ -599,13 +599,6 @@
   },
   {
    "count": 10,
-   "date": "2026-12-26",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
    "date": "2026-12-27",
    "horizon_days": null,
    "route": "html_events",
@@ -628,6 +621,13 @@
   {
    "count": 10,
    "date": "2026-12-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -671,13 +671,6 @@
   },
   {
    "count": 10,
-   "date": "2026-12-26",
-   "horizon_days": null,
-   "route": "html_events",
-   "type": "html_events"
-  },
-  {
-   "count": 10,
    "date": "2026-12-27",
    "horizon_days": null,
    "route": "html_events",
@@ -700,6 +693,13 @@
   {
    "count": 10,
    "date": "2026-12-27",
+   "horizon_days": null,
+   "route": "html_events",
+   "type": "html_events"
+  },
+  {
+   "count": 10,
+   "date": "2026-12-28",
    "horizon_days": null,
    "route": "html_events",
    "type": "html_events"
@@ -815,13 +815,6 @@
   },
   {
    "count": 2,
-   "date": "2026-12-26",
-   "horizon_days": 25,
-   "route": "squarespace_events",
-   "type": "squarespace_events"
-  },
-  {
-   "count": 2,
    "date": "2026-12-27",
    "horizon_days": 24,
    "route": "squarespace_events",
@@ -845,6 +838,13 @@
    "count": 2,
    "date": "2026-12-27",
    "horizon_days": 24,
+   "route": "squarespace_events",
+   "type": "squarespace_events"
+  },
+  {
+   "count": 2,
+   "date": "2026-12-28",
+   "horizon_days": 23,
    "route": "squarespace_events",
    "type": "squarespace_events"
   },
@@ -866,13 +866,6 @@
  "des-plaines-60016:Des Plaines Park District \u2014 Events": [
   {
    "count": 11,
-   "date": "2026-12-25",
-   "horizon_days": 57,
-   "route": "rest",
-   "type": "tribe_events"
-  },
-  {
-   "count": 11,
    "date": "2026-12-26",
    "horizon_days": 56,
    "route": "rest",
@@ -917,6 +910,13 @@
    "count": 11,
    "date": "2026-12-27",
    "horizon_days": 55,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 11,
+   "date": "2026-12-28",
+   "horizon_days": 54,
    "route": "rest",
    "type": "tribe_events"
   },
@@ -936,13 +936,6 @@
   }
  ],
  "des-plaines-60016:Des Plaines Public Library \u2014 Events": [
-  {
-   "count": 500,
-   "date": "2026-12-26",
-   "horizon_days": 273,
-   "route": "rss",
-   "type": "rss"
-  },
   {
    "count": 500,
    "date": "2026-12-26",
@@ -1005,6 +998,13 @@
    "horizon_days": 270,
    "route": "rss",
    "type": "rss"
+  },
+  {
+   "count": 500,
+   "date": "2026-12-28",
+   "horizon_days": 266,
+   "route": "rss",
+   "type": "rss"
   }
  ],
  "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
@@ -1030,37 +1030,37 @@
    "type": "tribe_events"
   },
   {
-   "count": 54,
-   "date": "2026-12-26",
+   "count": 52,
+   "date": "2026-12-27",
+   "horizon_days": 74,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 52,
+   "date": "2026-12-27",
+   "horizon_days": 74,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 52,
+   "date": "2026-12-27",
+   "horizon_days": 74,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 52,
+   "date": "2026-12-27",
+   "horizon_days": 74,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 53,
+   "date": "2026-12-28",
    "horizon_days": 75,
-   "route": "rest",
-   "type": "tribe_events"
-  },
-  {
-   "count": 52,
-   "date": "2026-12-27",
-   "horizon_days": 74,
-   "route": "rest",
-   "type": "tribe_events"
-  },
-  {
-   "count": 52,
-   "date": "2026-12-27",
-   "horizon_days": 74,
-   "route": "rest",
-   "type": "tribe_events"
-  },
-  {
-   "count": 52,
-   "date": "2026-12-27",
-   "horizon_days": 74,
-   "route": "rest",
-   "type": "tribe_events"
-  },
-  {
-   "count": 52,
-   "date": "2026-12-27",
-   "horizon_days": 74,
    "route": "rest",
    "type": "tribe_events"
   },
@@ -1103,13 +1103,6 @@
   },
   {
    "count": 225,
-   "date": "2026-12-26",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
-   "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
    "route": "tribe_venues",
@@ -1133,6 +1126,13 @@
    "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 223,
+   "date": "2026-12-28",
+   "horizon_days": 59,
    "route": "tribe_venues",
    "type": "tribe_venues"
   },
@@ -1152,13 +1152,6 @@
   }
  ],
  "des-plaines-60016:Meet Chicago Northwest \u2014 events": [
-  {
-   "count": 18,
-   "date": "2026-12-26",
-   "horizon_days": 1,
-   "route": "simpleview_rss",
-   "type": "simpleview_rss"
-  },
   {
    "count": 18,
    "date": "2026-12-26",
@@ -1210,6 +1203,13 @@
   },
   {
    "count": 16,
+   "date": "2026-12-28",
+   "horizon_days": 3,
+   "route": "simpleview_rss",
+   "type": "simpleview_rss"
+  },
+  {
+   "count": 18,
    "date": "2026-12-28",
    "horizon_days": 3,
    "route": "simpleview_rss",
@@ -1247,13 +1247,6 @@
   },
   {
    "count": 1,
-   "date": "2026-12-26",
-   "horizon_days": 6,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 1,
    "date": "2026-12-27",
    "horizon_days": 5,
    "route": "runsignup",
@@ -1277,6 +1270,13 @@
    "count": 1,
    "date": "2026-12-27",
    "horizon_days": 5,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 1,
+   "date": "2026-12-28",
+   "horizon_days": 4,
    "route": "runsignup",
    "type": "runsignup"
   },
@@ -1319,13 +1319,6 @@
   },
   {
    "count": 500,
-   "date": "2026-12-26",
-   "horizon_days": 127,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
-   "count": 500,
    "date": "2026-12-27",
    "horizon_days": 132,
    "route": "rss",
@@ -1349,6 +1342,13 @@
    "count": 500,
    "date": "2026-12-27",
    "horizon_days": 132,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 500,
+   "date": "2026-12-28",
+   "horizon_days": 142,
    "route": "rss",
    "type": "rss"
   },
@@ -1391,13 +1391,6 @@
   },
   {
    "count": 225,
-   "date": "2026-12-26",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
-   "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
    "route": "tribe_venues",
@@ -1421,6 +1414,13 @@
    "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 223,
+   "date": "2026-12-28",
+   "horizon_days": 59,
    "route": "tribe_venues",
    "type": "tribe_venues"
   },
@@ -1440,13 +1440,6 @@
   }
  ],
  "elk-grove-village-60007:Meet Chicago Northwest \u2014 events": [
-  {
-   "count": 18,
-   "date": "2026-12-26",
-   "horizon_days": 1,
-   "route": "simpleview_rss",
-   "type": "simpleview_rss"
-  },
   {
    "count": 18,
    "date": "2026-12-26",
@@ -1498,6 +1491,13 @@
   },
   {
    "count": 16,
+   "date": "2026-12-28",
+   "horizon_days": 3,
+   "route": "simpleview_rss",
+   "type": "simpleview_rss"
+  },
+  {
+   "count": 18,
    "date": "2026-12-28",
    "horizon_days": 3,
    "route": "simpleview_rss",
@@ -1535,13 +1535,6 @@
   },
   {
    "count": 1,
-   "date": "2026-12-26",
-   "horizon_days": 1,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 1,
    "date": "2026-12-27",
    "horizon_days": 0,
    "route": "runsignup",
@@ -1565,6 +1558,13 @@
    "count": 1,
    "date": "2026-12-27",
    "horizon_days": 0,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-28",
+   "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
   },
@@ -1623,13 +1623,6 @@
   },
   {
    "count": 225,
-   "date": "2026-12-26",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
-   "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
    "route": "tribe_venues",
@@ -1653,6 +1646,13 @@
    "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 223,
+   "date": "2026-12-28",
+   "horizon_days": 59,
    "route": "tribe_venues",
    "type": "tribe_venues"
   },
@@ -1672,13 +1672,6 @@
   }
  ],
  "mount-prospect-60056:Meet Chicago Northwest \u2014 events": [
-  {
-   "count": 18,
-   "date": "2026-12-26",
-   "horizon_days": 1,
-   "route": "simpleview_rss",
-   "type": "simpleview_rss"
-  },
   {
    "count": 18,
    "date": "2026-12-26",
@@ -1730,6 +1723,13 @@
   },
   {
    "count": 16,
+   "date": "2026-12-28",
+   "horizon_days": 3,
+   "route": "simpleview_rss",
+   "type": "simpleview_rss"
+  },
+  {
+   "count": 18,
    "date": "2026-12-28",
    "horizon_days": 3,
    "route": "simpleview_rss",
@@ -1767,13 +1767,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-26",
-   "horizon_days": null,
-   "route": "list_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 0,
    "date": "2026-12-27",
    "horizon_days": null,
    "route": "list_ics",
@@ -1796,6 +1789,13 @@
   {
    "count": 0,
    "date": "2026-12-27",
+   "horizon_days": null,
+   "route": "list_ics",
+   "type": "tribe_events"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-28",
    "horizon_days": null,
    "route": "list_ics",
    "type": "tribe_events"
@@ -1817,13 +1817,6 @@
  ],
  "mount-prospect-60056:Mount Prospect Park District \u2014 Events": [
   {
-   "count": 20,
-   "date": "2026-12-25",
-   "horizon_days": 61,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
    "count": 22,
    "date": "2026-12-26",
    "horizon_days": 69,
@@ -1869,6 +1862,13 @@
    "count": 22,
    "date": "2026-12-27",
    "horizon_days": 68,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 22,
+   "date": "2026-12-28",
+   "horizon_days": 67,
    "route": "rest",
    "type": "tribe_events"
   },
@@ -1911,13 +1911,6 @@
   },
   {
    "count": 126,
-   "date": "2026-12-26",
-   "horizon_days": 370,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
-   "count": 126,
    "date": "2026-12-27",
    "horizon_days": 369,
    "route": "rss",
@@ -1941,6 +1934,13 @@
    "count": 126,
    "date": "2026-12-27",
    "horizon_days": 369,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 126,
+   "date": "2026-12-28",
+   "horizon_days": 368,
    "route": "rss",
    "type": "rss"
   },
@@ -1983,13 +1983,6 @@
   },
   {
    "count": 46,
-   "date": "2026-12-26",
-   "horizon_days": 173,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 46,
    "date": "2026-12-27",
    "horizon_days": 172,
    "route": "ics",
@@ -2013,6 +2006,13 @@
    "count": 46,
    "date": "2026-12-27",
    "horizon_days": 172,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 46,
+   "date": "2026-12-28",
+   "horizon_days": 171,
    "route": "ics",
    "type": "ics"
   },
@@ -2127,13 +2127,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-26",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-12-27",
    "horizon_days": null,
    "route": "runsignup",
@@ -2156,6 +2149,13 @@
   {
    "count": 0,
    "date": "2026-12-27",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-28",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -2199,13 +2199,6 @@
   },
   {
    "count": 51,
-   "date": "2026-12-26",
-   "horizon_days": -3,
-   "route": "revize_news_json",
-   "type": "revize_news_json"
-  },
-  {
-   "count": 51,
    "date": "2026-12-27",
    "horizon_days": -4,
    "route": "revize_news_json",
@@ -2229,6 +2222,13 @@
    "count": 51,
    "date": "2026-12-27",
    "horizon_days": -4,
+   "route": "revize_news_json",
+   "type": "revize_news_json"
+  },
+  {
+   "count": 51,
+   "date": "2026-12-28",
+   "horizon_days": -5,
    "route": "revize_news_json",
    "type": "revize_news_json"
   },
@@ -2271,13 +2271,6 @@
   },
   {
    "count": 24,
-   "date": "2026-12-26",
-   "horizon_days": 165,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 24,
    "date": "2026-12-27",
    "horizon_days": 164,
    "route": "ics",
@@ -2301,6 +2294,13 @@
    "count": 24,
    "date": "2026-12-27",
    "horizon_days": 164,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 24,
+   "date": "2026-12-28",
+   "horizon_days": 163,
    "route": "ics",
    "type": "ics"
   },
@@ -2343,13 +2343,6 @@
   },
   {
    "count": 225,
-   "date": "2026-12-26",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
-   "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
    "route": "tribe_venues",
@@ -2373,6 +2366,13 @@
    "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 223,
+   "date": "2026-12-28",
+   "horizon_days": 59,
    "route": "tribe_venues",
    "type": "tribe_venues"
   },
@@ -2414,13 +2414,6 @@
    "type": "localist"
   },
   {
-   "count": 2,
-   "date": "2026-12-26",
-   "horizon_days": 38,
-   "route": "localist",
-   "type": "localist"
-  },
-  {
    "count": 3,
    "date": "2026-12-27",
    "horizon_days": 44,
@@ -2445,6 +2438,13 @@
    "count": 3,
    "date": "2026-12-27",
    "horizon_days": 44,
+   "route": "localist",
+   "type": "localist"
+  },
+  {
+   "count": 3,
+   "date": "2026-12-28",
+   "horizon_days": 43,
    "route": "localist",
    "type": "localist"
   },
@@ -2464,13 +2464,6 @@
   }
  ],
  "palatine-60067:Meet Chicago Northwest \u2014 events": [
-  {
-   "count": 18,
-   "date": "2026-12-26",
-   "horizon_days": 1,
-   "route": "simpleview_rss",
-   "type": "simpleview_rss"
-  },
   {
    "count": 18,
    "date": "2026-12-26",
@@ -2522,6 +2515,13 @@
   },
   {
    "count": 16,
+   "date": "2026-12-28",
+   "horizon_days": 3,
+   "route": "simpleview_rss",
+   "type": "simpleview_rss"
+  },
+  {
+   "count": 18,
    "date": "2026-12-28",
    "horizon_days": 3,
    "route": "simpleview_rss",
@@ -2703,13 +2703,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-26",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-12-27",
    "horizon_days": null,
    "route": "runsignup",
@@ -2732,6 +2725,13 @@
   {
    "count": 0,
    "date": "2026-12-27",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-28",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -2754,13 +2754,6 @@
  "palatine-60067:Salt Creek Rural Park District \u2014 Events": [
   {
    "count": 8,
-   "date": "2026-12-25",
-   "horizon_days": 63,
-   "route": "month_ics",
-   "type": "tribe_events"
-  },
-  {
-   "count": 8,
    "date": "2026-12-26",
    "horizon_days": 62,
    "route": "rest",
@@ -2805,6 +2798,13 @@
    "count": 8,
    "date": "2026-12-27",
    "horizon_days": 61,
+   "route": "rest",
+   "type": "tribe_events"
+  },
+  {
+   "count": 8,
+   "date": "2026-12-28",
+   "horizon_days": 60,
    "route": "rest",
    "type": "tribe_events"
   },
@@ -2847,13 +2847,6 @@
   },
   {
    "count": 17,
-   "date": "2026-12-26",
-   "horizon_days": 269,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 17,
    "date": "2026-12-27",
    "horizon_days": 268,
    "route": "ics",
@@ -2877,6 +2870,13 @@
    "count": 17,
    "date": "2026-12-27",
    "horizon_days": 268,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 17,
+   "date": "2026-12-28",
+   "horizon_days": 267,
    "route": "ics",
    "type": "ics"
   },
@@ -2919,13 +2919,6 @@
   },
   {
    "count": 8,
-   "date": "2026-12-26",
-   "horizon_days": 112,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 8,
    "date": "2026-12-27",
    "horizon_days": 111,
    "route": "ics",
@@ -2949,6 +2942,13 @@
    "count": 8,
    "date": "2026-12-27",
    "horizon_days": 111,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 8,
+   "date": "2026-12-28",
+   "horizon_days": 110,
    "route": "ics",
    "type": "ics"
   },
@@ -2991,13 +2991,6 @@
   },
   {
    "count": 2,
-   "date": "2026-12-26",
-   "horizon_days": -25,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
-   "count": 2,
    "date": "2026-12-27",
    "horizon_days": -26,
    "route": "rss",
@@ -3035,6 +3028,13 @@
    "count": 2,
    "date": "2026-12-28",
    "horizon_days": -27,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 4,
+   "date": "2026-12-28",
+   "horizon_days": 0,
    "route": "rss",
    "type": "rss"
   }
@@ -3063,13 +3063,6 @@
   },
   {
    "count": 225,
-   "date": "2026-12-26",
-   "horizon_days": 60,
-   "route": "tribe_venues",
-   "type": "tribe_venues"
-  },
-  {
-   "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
    "route": "tribe_venues",
@@ -3093,6 +3086,13 @@
    "count": 225,
    "date": "2026-12-27",
    "horizon_days": 60,
+   "route": "tribe_venues",
+   "type": "tribe_venues"
+  },
+  {
+   "count": 223,
+   "date": "2026-12-28",
+   "horizon_days": 59,
    "route": "tribe_venues",
    "type": "tribe_venues"
   },
@@ -3135,13 +3135,6 @@
   },
   {
    "count": 406,
-   "date": "2026-12-26",
-   "horizon_days": 753,
-   "route": "rss",
-   "type": "rss"
-  },
-  {
-   "count": 406,
    "date": "2026-12-27",
    "horizon_days": 752,
    "route": "rss",
@@ -3165,6 +3158,13 @@
    "count": 406,
    "date": "2026-12-27",
    "horizon_days": 752,
+   "route": "rss",
+   "type": "rss"
+  },
+  {
+   "count": 406,
+   "date": "2026-12-28",
+   "horizon_days": 751,
    "route": "rss",
    "type": "rss"
   },
@@ -3184,13 +3184,6 @@
   }
  ],
  "wheeling-60090:Meet Chicago Northwest \u2014 events": [
-  {
-   "count": 18,
-   "date": "2026-12-26",
-   "horizon_days": 1,
-   "route": "simpleview_rss",
-   "type": "simpleview_rss"
-  },
   {
    "count": 18,
    "date": "2026-12-26",
@@ -3242,6 +3235,13 @@
   },
   {
    "count": 16,
+   "date": "2026-12-28",
+   "horizon_days": 3,
+   "route": "simpleview_rss",
+   "type": "simpleview_rss"
+  },
+  {
+   "count": 18,
    "date": "2026-12-28",
    "horizon_days": 3,
    "route": "simpleview_rss",
@@ -3279,13 +3279,6 @@
   },
   {
    "count": 0,
-   "date": "2026-12-26",
-   "horizon_days": null,
-   "route": "runsignup",
-   "type": "runsignup"
-  },
-  {
-   "count": 0,
    "date": "2026-12-27",
    "horizon_days": null,
    "route": "runsignup",
@@ -3308,6 +3301,13 @@
   {
    "count": 0,
    "date": "2026-12-27",
+   "horizon_days": null,
+   "route": "runsignup",
+   "type": "runsignup"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-28",
    "horizon_days": null,
    "route": "runsignup",
    "type": "runsignup"
@@ -3351,13 +3351,6 @@
   },
   {
    "count": 154,
-   "date": "2026-12-26",
-   "horizon_days": 1108,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 154,
    "date": "2026-12-27",
    "horizon_days": 1107,
    "route": "ics",
@@ -3381,6 +3374,13 @@
    "count": 154,
    "date": "2026-12-27",
    "horizon_days": 1107,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 154,
+   "date": "2026-12-28",
+   "horizon_days": 1106,
    "route": "ics",
    "type": "ics"
   },
@@ -3474,13 +3474,6 @@
  "wheeling-60090:Wheeling Park District \u2014 Events": [
   {
    "count": 0,
-   "date": "2026-12-25",
-   "horizon_days": null,
-   "route": "ics",
-   "type": "ics"
-  },
-  {
-   "count": 0,
    "date": "2026-12-26",
    "horizon_days": null,
    "route": "ics",
@@ -3524,6 +3517,13 @@
   {
    "count": 0,
    "date": "2026-12-27",
+   "horizon_days": null,
+   "route": "ics",
+   "type": "ics"
+  },
+  {
+   "count": 0,
+   "date": "2026-12-28",
    "horizon_days": null,
    "route": "ics",
    "type": "ics"

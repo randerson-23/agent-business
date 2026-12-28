@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 43 of 52 configured sources.</description>
-  <lastBuildDate>Mon, 28 Dec 2026 14:06:46 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 42 of 52 configured sources. 1 source is shown from its last update, up to 3 hours ago.</description>
+  <lastBuildDate>Mon, 28 Dec 2026 16:57:09 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Meet Baby Evie at Peppa Pig World of Play!</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-28</link>
@@ -96,6 +96,14 @@
  Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program. Official listing: https://egvpl.libnet.info/event/17586493</description>
     <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17586493">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Palatine: Free Textile Recycling for Residents</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-free-textile-recycling-for-residents-2026-12-28</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-free-textile-recycling-for-residents-2026-12-28</guid>
+    <description>Official listing: https://www.palatine.il.us/CivicAlerts.aspx?aid=521</description>
+    <pubDate>Mon, 28 Dec 2026 09:47:00 +0000</pubDate>
+    <source url="https://www.palatine.il.us/CivicAlerts.aspx?aid=521">Village of Palatine — News</source>
   </item>
   <item>
     <title>Elk Grove Village: Little Miss Ann</title>
@@ -426,15 +434,6 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
     <description>At Work Sports Bar (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. Ready to grab the mic and show off your favorite songs? Join us for an unforgettable… Official listing: https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/27090/</description>
     <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/27090/">Meet Chicago Northwest — events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Word of the Week</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-31</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-31</guid>
-    <description>Thursday, December 31 2026 12:00am - 11:59pm 
- Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it… Official listing: https://egvpl.libnet.info/event/17354470</description>
-    <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17354470">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
