@@ -612,3 +612,14 @@ probes:
   # Item 750 answered and removed (probed 2026-12-27): a Palatine library event page answers the
   # runner with 403, so descriptions and audiences can't be read from it; 751's title rules and
   # 730's thin-pick ranking are the fallback, as the item planned.
+  # Item 760 (2026-12-28): Township High School District 214's calendar - a first-party feed for days off?
+  # d214.org/calendar answers 404 (item 300's probe), so this reads the home page for the calendar's
+  # real path and any feed link, with MLK Day / Jan 18 text if the page carries it.
+  - url: https://www.d214.org/
+    item: 760
+    purpose: D214 home page - the calendar's own link, iCal/RSS export links, MLK Day / Jan 18 text
+    patterns:
+      - '(?i)href="[^"]{0,160}calendar[^"]{0,120}"'
+      - '(?i)href="[^"]{0,200}(?:\.ics|ical|webcal:|/feed|rss)[^"]{0,120}"'
+      - '(?i)[^<]{0,80}(?:martin luther king|mlk)[^<]{0,80}'
+      - '(?i)[^<]{0,60}jan(?:uary)?\.? 18[^<]{0,60}'

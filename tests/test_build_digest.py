@@ -10327,7 +10327,7 @@ def test_january_answer_box_has_no_school_days_and_outdoors(monkeypatch):
     blocks = [{"section": "School District 25", "events": [{"title": "No School - MLK Day", "date_iso": "2027-01-18T00:00:00", "source": "Arlington Heights School District 25 — Calendar", "url": "https://x/d"}]}]
     cfg = {"region": {"id": "arlington-heights-60005", "name": "Arlington Heights"}}
     box = build_digest.january_answer_box(blocks, cfg, datetime(2026, 12, 28, 12, tzinfo=timezone.utc), 2027)
-    assert box[0]["label"] == "No school" and box[0]["text"].startswith("Mon Jan 18, No School - MLK Day")
+    assert box[0]["label"] == "No school" and box[0]["text"] == "Mon Jan 18, MLK Day: no school (D25)"  # item 759
     assert any(l["label"] == "Outdoors" and "Sledding" in l["text"] for l in box)
 
 
@@ -10340,3 +10340,19 @@ def test_january_issues_link_each_towns_january_page(monkeypatch):
     assert "All of January in Palatine" in jan and "palatine-60067/january/" in jan
     feb = build_digest.render_combined_email_digest(secs, "Feb 5–7", datetime(2027, 2, 2, 22, tzinfo=timezone.utc))
     assert "All of January in" not in feb
+
+
+def test_no_school_lines_name_the_day_not_the_districts_title():
+    # ROADMAP.md item 759.
+    mlk = build_digest.no_school_text(date(2027, 1, 18), [{"district": "D57", "reason": "Non Attendance/Buildings Closed"}, {"district": "D15", "reason": "No School | Holiday"}])
+    assert mlk == "Mon Jan 18, MLK Day: no school (D57, D15)"
+    assert build_digest.no_school_text(date(2027, 1, 4), [{"district": "D57", "reason": "Teacher Institute - No Classes"}]) == "Mon Jan 4: no school (institute day, D57)"
+    assert build_digest.no_school_text(date(2027, 2, 15), [{"district": "D211", "reason": "Holiday"}]).startswith("Mon Feb 15, Presidents' Day: no school")
+
+
+def test_theatre_descriptions_skip_box_office_text():
+    # ROADMAP.md item 761.
+    t = ("Tickets: Regular $49, Students $25 Group Rate: Groups of 8 or more are eligible for a discount. Call 847.577.2121 or come in person "
+         "to the Box Office to purchase your discounted tickets. Content Advisory: Death of a fictional character Age Recommendation: All ages")
+    assert not build_digest.strip_box_office(t).startswith("Tickets") and build_digest.strip_box_office(t).startswith("Content Advisory")
+    assert build_digest.strip_box_office("Tickets: $40") == ""

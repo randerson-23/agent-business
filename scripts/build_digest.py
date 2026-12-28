@@ -1831,6 +1831,22 @@ def settle_shared_dates(items: list[dict], today: date, source_name: str = "") -
     return items
 
 
+_BOX_OFFICE = re.compile(
+    r"^\s*(?:Tickets?:\s*[^:]*?(?=\s+[A-Z][a-z]+(?: [A-Z][a-z]+)?:|$)|Group Rate:.*?Box Office[^.]*\.?|"
+    r"Call \d[\d.\- ]+.*?Box Office[^.]*\.?|Box Office[^.]*\.)\s*",
+    re.IGNORECASE | re.DOTALL)
+
+
+def strip_box_office(text: str) -> str:
+    """ROADMAP.md item 761: a theatre description starts at the show, not at
+    "Tickets: Regular $49, Students $25", "Group Rate: ..." or "Call 847... or
+    come in person to the Box Office". Text that is only prices becomes ""."""
+    prev = None
+    while prev != text:
+        prev, text = text, _BOX_OFFICE.sub("", text, count=1)
+    return text.strip()
+
+
 def tidy_ticketed_item(item: dict, today: date) -> dict:
     """ROADMAP.md item 723: a theatre listing whose text opens "Purchase
     Tickets" (Metropolis). A leading "<Month D[, YYYY]> – <Month D, YYYY>" is a
@@ -1859,6 +1875,7 @@ def tidy_ticketed_item(item: dict, today: date) -> dict:
         clean = text[about.end():] if about else re.sub(r"^\s*Purchase Tickets\s*", "", text).replace(m.group(0), " ")
         if not about:  # drop the run's trailing performance notes ("American Sign Language interpreted performance: ...")
             clean = re.sub(r"^\s*(?:[A-Z][\w ]{0,60}performance:\s*[^.]*?\d{4},?\s*[\d:]*\s*(?:[ap]\.?m\.?)?\s*)+", "", clean)
+            clean = strip_box_office(clean)  # item 761
         item["display_detail"] = re.sub(r"\s+", " ", clean).strip()
     return item
 
@@ -10654,6 +10671,36 @@ def january_events(blocks: list[dict], year: int, limit: int = 40) -> list[dict]
     return result[:limit]
 
 
+def _nth_weekday(year: int, month: int, weekday: int, n: int) -> date:
+    first = date(year, month, 1)
+    return first + timedelta(days=(weekday - first.weekday()) % 7 + 7 * (n - 1))
+
+
+def school_holiday_name(day: date, title: str = "") -> str | None:
+    """Item 759: MLK Day (third Monday of January), Presidents' Day (third
+    Monday of February), by date or by the title naming it."""
+    t = title.lower()
+    if day == _nth_weekday(day.year, 1, 0, 3) or "martin luther king" in t or re.search(r"\bmlk\b", t):
+        return "MLK Day"
+    if day == _nth_weekday(day.year, 2, 0, 3) or "presidents" in t or "president's" in t:
+        return "Presidents' Day"
+    return None
+
+
+def no_school_text(day: date, reasons: list[dict]) -> str:
+    """ROADMAP.md item 759: "Mon Jan 18, MLK Day: no school (D57, D15, D211)",
+    or "Mon Jan 4: no school (institute day, D57)". A district's raw title
+    ("Non Attendance/Buildings Closed") is never shown."""
+    when = f"{day.strftime('%a %b')} {day.day}"
+    districts = list(dict.fromkeys(r["district"] for r in reasons if r.get("district")))
+    titles = " ".join(r.get("reason") or "" for r in reasons)
+    holiday = school_holiday_name(day, titles)
+    kind = None if holiday else ("institute day" if re.search(r"institute", titles, re.IGNORECASE)
+                                  else "conferences" if re.search(r"conference", titles, re.IGNORECASE) else None)
+    inside = ", ".join(([kind] if kind else []) + districts)
+    return f"{when}{', ' + holiday if holiday else ''}: no school" + (f" ({inside})" if inside else "")
+
+
 def january_answer_box(blocks: list[dict], region_cfg: dict, now: datetime, year: int) -> list[dict]:
     """ROADMAP.md item 756: the January page's at-a-glance lines: each no-school
     day from the districts' own feeds and `days_off:` ("Mon Jan 18, MLK Day:
@@ -10664,9 +10711,7 @@ def january_answer_box(blocks: list[dict], region_cfg: dict, now: datetime, year
     for row in rows:
         if row["date"].month != 1 or row["date"].year != year:
             continue
-        reason = row["reasons"][0]["reason"] if row.get("reasons") else "No school"
-        districts = ", ".join(dict.fromkeys(r["district"] for r in row.get("reasons") or [] if r.get("district")))
-        lines.append({"label": "No school", "text": f"{row['date'].strftime('%a %b')} {row['date'].day}, {reason}" + (f": {districts}" if districts else ""),
+        lines.append({"label": "No school", "text": no_school_text(row["date"], row.get("reasons") or []),
                       "url": SITE_BASE_URL + region["id"] + "/#days-off"})
     for link in winter_open_links(region["name"], now):
         lines.append({"label": "Outdoors", "text": link["text"], "url": link["url"]})
