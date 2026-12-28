@@ -10306,3 +10306,37 @@ def test_january_with_kids_page_window_and_picks():
     assert [e["title"] for e in build_digest.january_events(blocks, 2027)] == ["Winterfest at Twin Lakes"]
     off = build_digest.render_january_off_season({"name": "Palatine"}, "palatine-60067")
     assert 'content="noindex, follow"' in off and "January's guide returns Dec 26." in off and "palatine-60067/january/" in off
+
+
+def test_january_page_lists_runs_once_and_groups_series():
+    # ROADMAP.md items 756/757.
+    blocks = [{"section": "Arts", "events": [
+        {"title": "Disney's The Little Mermaid", "url": "https://x/m", "date_iso": "2026-12-28T00:00:00", "run_end": "2027-02-14", "attendable": True, "tags": ["kid_friendly"], "venue": "Metropolis"},
+        {"title": "Winterfest", "url": "https://x/w1", "date_iso": "2027-01-16T12:00:00", "attendable": True, "tags": [], "venue": "Twin Lakes"},
+        {"title": "Winterfest", "url": "https://x/w2", "date_iso": "2027-01-17T12:00:00", "attendable": True, "tags": [], "venue": "Twin Lakes"}]}]
+    evs = build_digest.january_events(blocks, 2027)
+    mermaid = [e for e in evs if "Mermaid" in e["title"]]
+    assert len(mermaid) == 1 and mermaid[0]["date"] == "Dec 28 \u2013 Feb 14"
+    wf = [e for e in evs if e["title"] == "Winterfest"]
+    assert len(wf) == 1 and wf[0]["recurrence_note"] == "\U0001F501 2 dates in January: Sat Jan 16, Sun Jan 17"
+
+
+def test_january_answer_box_has_no_school_days_and_outdoors(monkeypatch):
+    # ROADMAP.md item 756.
+    monkeypatch.setattr(build_digest, "winter_open_links", lambda town, now, limit=3: [{"text": "Sledding hills and outdoor rinks", "url": "https://x/ah/winter-outdoors/"}])
+    blocks = [{"section": "School District 25", "events": [{"title": "No School - MLK Day", "date_iso": "2027-01-18T00:00:00", "source": "Arlington Heights School District 25 — Calendar", "url": "https://x/d"}]}]
+    cfg = {"region": {"id": "arlington-heights-60005", "name": "Arlington Heights"}}
+    box = build_digest.january_answer_box(blocks, cfg, datetime(2026, 12, 28, 12, tzinfo=timezone.utc), 2027)
+    assert box[0]["label"] == "No school" and box[0]["text"].startswith("Mon Jan 18, No School - MLK Day")
+    assert any(l["label"] == "Outdoors" and "Sledding" in l["text"] for l in box)
+
+
+def test_january_issues_link_each_towns_january_page(monkeypatch):
+    # ROADMAP.md item 758.
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {})
+    ev = {"title": "Family Skate", "url": "https://x/s", "date_iso": "2027-01-09T10:00:00", "tags": ["kid_friendly"], "attendable": True, "detail": "d"}
+    secs = [{"region_name": "Palatine", "region_url": "https://withintenmiles.com/palatine-60067/", "weekend_events": [ev], "upcoming_events": [ev], "evergreen": []}]
+    jan = build_digest.render_combined_email_digest(secs, "Jan 8–10", datetime(2027, 1, 5, 22, tzinfo=timezone.utc))
+    assert "All of January in Palatine" in jan and "palatine-60067/january/" in jan
+    feb = build_digest.render_combined_email_digest(secs, "Feb 5–7", datetime(2027, 2, 2, 22, tzinfo=timezone.utc))
+    assert "All of January in" not in feb

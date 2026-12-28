@@ -10388,6 +10388,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
                 for b in empty_candidates
             ],
         }
+    if email_delivery_time(now).month == 1:  # item 758: the January issues link each town's January page
+        for b in all_blocks:
+            b["january_url"] = b["region_url"].split("?")[0].rstrip("/") + "/january/?utm_source=email&utm_campaign=january"
     for b in region_blocks:  # item 748: a single empty town's card says what's open and what's next
         if not b.get("attendable_events") and not b.get("week_groups"):
             b["empty_entry"] = empty_town_entry(b, sections, now, bool(winter_break), [x["region_name"] for x in region_blocks if x.get("attendable_events")])
@@ -10609,10 +10612,65 @@ def january_events(blocks: list[dict], year: int, limit: int = 40) -> list[dict]
                 day = datetime.fromisoformat(e.get("date_iso") or "").date()
             except ValueError:
                 continue
-            if day.year == year and day.month == 1 and e.get("attendable", True) and not e.get("run_end") and is_family_pick(e):
+            if e.get("run_end"):  # item 756: a run that overlaps January, listed once with its span
+                try:
+                    end = date.fromisoformat(str(e["run_end"])[:10])
+                except ValueError:
+                    continue
+                if day <= date(year, 1, 31) and end >= date(year, 1, 1) and e.get("attendable", True) and is_family_pick(e) \
+                        and not any(o.get("title") == e.get("title") and o.get("run_end") for o in out):
+                    span = f"{day.strftime('%b')} {day.day} \u2013 {end.strftime('%b')} {end.day}"
+                    out.append(dict(e, date=span, run_label=span))
+                continue
+            if day.year == year and day.month == 1 and e.get("attendable", True) and is_family_pick(e):
                 out.append(dict(e))
     out.sort(key=lambda e: e.get("date_iso") or "")
-    return out[:limit]
+    # Item 757: a series (same title, same venue) is one card listing its January dates.
+    grouped, order = {}, []
+    for e in out:
+        if e.get("run_end"):
+            order.append(e)
+            continue
+        key = (re.sub(r"\s+", " ", (e.get("title") or "").strip().lower()), str(e.get("venue") or "").strip().lower())
+        if key in grouped:
+            grouped[key].append(e)
+        else:
+            grouped[key] = [e]
+            order.append(e)
+    result = []
+    for e in order:
+        if e.get("run_end"):
+            result.append(e)
+            continue
+        key = (re.sub(r"\s+", " ", (e.get("title") or "").strip().lower()), str(e.get("venue") or "").strip().lower())
+        dates = grouped[key]
+        if len(dates) > 1:
+            days = []
+            for d in dates:
+                dt = datetime.fromisoformat(d["date_iso"])
+                days.append(f"{dt.strftime('%a %b')} {dt.day}")
+            e = dict(e, recurrence_note=f"\U0001F501 {len(dates)} dates in January: {', '.join(dict.fromkeys(days))}")
+        result.append(e)
+    return result[:limit]
+
+
+def january_answer_box(blocks: list[dict], region_cfg: dict, now: datetime, year: int) -> list[dict]:
+    """ROADMAP.md item 756: the January page's at-a-glance lines: each no-school
+    day from the districts' own feeds and `days_off:` ("Mon Jan 18, MLK Day:
+    D57, CCSD 15"), then the town's winter outdoors links."""
+    lines = []
+    region = region_cfg["region"]
+    rows = build_days_off(blocks, date(year, 1, 1), window=30, ideas_per_day=0, official=region_cfg.get("days_off"))
+    for row in rows:
+        if row["date"].month != 1 or row["date"].year != year:
+            continue
+        reason = row["reasons"][0]["reason"] if row.get("reasons") else "No school"
+        districts = ", ".join(dict.fromkeys(r["district"] for r in row.get("reasons") or [] if r.get("district")))
+        lines.append({"label": "No school", "text": f"{row['date'].strftime('%a %b')} {row['date'].day}, {reason}" + (f": {districts}" if districts else ""),
+                      "url": SITE_BASE_URL + region["id"] + "/#days-off"})
+    for link in winter_open_links(region["name"], now):
+        lines.append({"label": "Outdoors", "text": link["text"], "url": link["url"]})
+    return lines
 
 
 def render_january_off_season(region: dict, region_id: str) -> str:
@@ -12804,6 +12862,7 @@ def main() -> None:
                 canonical_suffix="january/",
                 guides_url=guides_url, directory_url=directory_url, things_to_do_url=things_to_do_url,
                 newsletter=newsletter, analytics=analytics,
+                answer_box=january_answer_box(blocks, region_cfg, now, jan_year),  # item 756
             )
             (jan_dir / "index.html").write_text(jan_html, encoding="utf-8")
             logger.info("Wrote %s (%d January event%s)", jan_dir / "index.html", len(jan_events), "" if len(jan_events) == 1 else "s")
