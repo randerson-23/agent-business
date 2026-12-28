@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **756 first** (January pages leave out The Little Mermaid's run, MLK Day and the outdoors; **before Thu Dec 31**), **757**, **758**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**756**~~, ~~**757**~~, ~~**758**~~ **DONE** (2026-12-28) (January pages leave out The Little Mermaid's run, MLK Day and the outdoors; **before Thu Dec 31**), **757**, **758**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**755**~~ **DONE**, ~~**750**~~ **ANSWERED** (2026-12-27) (the owner issue still shows 4 steps and no AHML ask; refresh on step changes, **today**), **750** (probe answered → Palatine descriptions), ~~**754**~~ **DONE** (2026-12-27) ("January with kids" per-town pages; window Dec 26 – Jan 31), **753** (partner list: three family publishers), then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. **750** **PROBING** (2026-12-27; page-markup probe out), ~~**698**~~, ~~**751**~~ **DONE** (2026-12-27) (Palatine library cards have no description or audience, so an untimed "Crafty Kids" beats a Paw Patrol movie for a Jan 7 pick; **before Mon Jan 4**), **698** (the Jan 7 subject should lead with the first pick, not "Teen Book Café"; **before Jan 4**), **751** (kids' franchise names tag kid-friendly), then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**747**~~ **DONE** (2026-12-26; the step is in the whole ask) (one 5-minute owner step: ask AHML to let the guide read its calendar; Cloudflare's Bot Fight Mode can't be worked around from here; **before the Jan 7 issue**), ~~**748**~~ **DONE** (2026-12-26) (an empty town shows what's open and what's next, not links to its empty sources; builds 214), **701**, then **746**, **749**, **739**, **698**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -26993,7 +26993,7 @@ January"*. This pass read them as a parent would.
 
 #### P1 (new)
 
-756. **January pages include runs, the no-school days and the outdoors
+756. **DONE (2026-12-28, build loop: `january_events` lists a run that overlaps January once, with its span ("Dec 28 – Feb 14"). `january_answer_box` puts each January no-school day, from the districts' feeds and `days_off:` ("Mon Jan 18, No School | Holiday - Martin…: D211"), and the winter outdoors links in the page's at-a-glance box. Arlington Heights has no no-school line while D25's calendar is blocked.)** **January pages include runs, the no-school days and the outdoors
      (before Thu Dec 31).** In `january_events` and the January page:
      - **Runs.** Include `run_end` events whose run overlaps January,
        listed once with their span: *"Disney's The Little Mermaid · Jan
@@ -27012,7 +27012,7 @@ January"*. This pass read them as a parent would.
 
 #### P2 (new)
 
-757. **A series is one card on the January page.** Group same-title,
+757. **DONE (2026-12-28, build loop: on the January page, same-title, same-venue dates are one card with "🔁 N dates in January: Sat Jan 2, Sat Jan 9".)** **A series is one card on the January page.** Group same-title,
      same-venue dates (item 521's rule) into one card with *"🔁 N dates in
      January: Sat Jan 16, …"*.
 
@@ -27021,7 +27021,7 @@ January"*. This pass read them as a parent would.
 
 #### P3 (new)
 
-758. **The January issues link each town's January page.** In the Jan 7,
+758. **DONE (2026-12-28, build loop: issues delivered in January add "All of January in <Town> →" next to each town's "See everything". The town page's footer links the page from Dec 26 to Jan 31 (754).)** **The January issues link each town's January page.** In the Jan 7,
      14, 21 and 28 issues, end each town block with *"All of January in
      <Town> →"* (`/<town>/january/`) next to *"See everything"*, and put
      the same link on each town page in January. It gives readers a
