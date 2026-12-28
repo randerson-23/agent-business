@@ -1,6 +1,26 @@
 {
- "fetched_at": "2026-12-28T06:05:10+00:00",
+ "fetched_at": "2026-12-28T14:06:46+00:00",
  "items": [
+  {
+   "date": "2026-12-28",
+   "detail": "The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N' Jiggles play area adjacent to",
+   "lat": 42.0018819,
+   "lon": -88.0108918,
+   "title": "Carousel Rides at the Pavilion",
+   "url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "Carousel Grove"
+  },
+  {
+   "date": "2026-12-28",
+   "detail": "Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie, at her all-new meet and greet. Giggles, smiles, and snorts are the perfect welcome for Baby Evie! Meet Baby Evie",
+   "lat": 42.0457591,
+   "lon": -88.0373778,
+   "title": "Meet Baby Evie at Peppa Pig World of Play!",
+   "url": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Peppa Pig World of Play Chicago"
+  },
   {
    "date": "2026-12-28",
    "detail": "The Arlington Heights Park District and the Village of Arlington Heights are proud to announce a new partnership bringing Skate on Eastman at North School Park—a brand-new outdoor ice-skating",
@@ -12,28 +32,6 @@
    "url": "https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/",
    "venue_city": "Arlington Heights",
    "venue_name": "North School Park"
-  },
-  {
-   "date": "2026-12-28",
-   "detail": "It is Christmastime in Manistique, Michigan, in the late 1880’s, and a German-American family is preparing their home for the holidays. They receive a fateful letter from a cousin in Chicago, who",
-   "end_date": "2027-01-03",
-   "lat": 42.0828339,
-   "lon": -87.9840392,
-   "run_end": "2027-01-03",
-   "title": "The Christmas Schooner",
-   "url": "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/",
-   "venue_city": "Arlington Heights",
-   "venue_name": "Metropolis Performing Arts Centre"
-  },
-  {
-   "date": "2026-12-28",
-   "detail": "The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N' Jiggles play area adjacent to",
-   "lat": 42.0018819,
-   "lon": -88.0108918,
-   "title": "Carousel Rides at the Pavilion",
-   "url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
-   "venue_city": "Elk Grove Village",
-   "venue_name": "Carousel Grove"
   },
   {
    "date": "2026-12-28",
@@ -70,6 +68,30 @@
    "url": "https://www.chicagonorthwest.com/event/countdown-to-fun%3a-a-new-year%e2%80%99s-eve-party/26748/",
    "venue_city": "Wood Dale",
    "venue_name": "Wood Dale Park District"
+  },
+  {
+   "date": "2026-12-28",
+   "detail": "It is Christmastime in Manistique, Michigan, in the late 1880’s, and a German-American family is preparing their home for the holidays. They receive a fateful letter from a cousin in Chicago, who",
+   "end_date": "2027-01-03",
+   "lat": 42.0828339,
+   "lon": -87.9840392,
+   "run_end": "2027-01-03",
+   "title": "The Christmas Schooner",
+   "url": "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Metropolis Performing Arts Centre"
+  },
+  {
+   "date": "2026-12-28",
+   "detail": "Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks and lively performances come together for a memorable night out. Grab a table, settle in and enjoy the sounds of featured",
+   "end_date": "2026-12-31",
+   "lat": 41.9938216,
+   "lon": -88.0307363,
+   "run_end": "2026-12-31",
+   "title": "Live Music at Cefalù",
+   "url": "https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "Cefalù Seaside Sicilian"
   },
   {
    "date": "2026-12-29",
@@ -166,6 +188,16 @@
    "url": "https://www.chicagonorthwest.com/event/karaoke-at-local-bar-and-grille/25694/",
    "venue_city": "Wood Dale",
    "venue_name": "Local Bar and Grille"
+  },
+  {
+   "date": "2026-12-31",
+   "detail": "Ready to grab the mic and show off your favorite songs? Join us for an unforgettable Karaoke Night at At Work Sports Bar in Elk Grove Village! Bring your friends, enjoy great drinks, and sing your",
+   "lat": 42.026131,
+   "lon": -87.968047,
+   "title": "Karoake Night at At Work Sports Bar",
+   "url": "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/27090/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "At Work Sports Bar"
   }
  ],
  "source": "Meet Chicago Northwest — events"

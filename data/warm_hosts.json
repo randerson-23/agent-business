@@ -33,14 +33,14 @@
     "title": "Trivia Night at At Work Sports Bar"
    },
    {
-    "date": "2026-12-25",
-    "source": "Meet Chicago Northwest — events",
-    "title": "Karoake Night at At Work Sports Bar"
-   },
-   {
     "date": "2026-12-30",
     "source": "Meet Chicago Northwest — events",
     "title": "Trivia Night at At Work Sports Bar"
+   },
+   {
+    "date": "2026-12-31",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Karoake Night at At Work Sports Bar"
    }
   ],
   "name": "At Work Sports Bar",
@@ -60,7 +60,7 @@
  "cefal": {
   "events": [
    {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "source": "Meet Chicago Northwest — events",
     "title": "Live Music at Cefalù"
    }
