@@ -464,3 +464,12 @@ winter_outdoors:
     parking: "No overnight parking on village streets from 2 to 5 AM without permission (request form, or the police desk at 847-368-5300). No street parking after 2 inches of snow, and no overnight requests are granted then."
     parking_url: "https://www.vah.com/residents/parking.php"
     parking_confirmed_via: "search, 2026-12-02 (vah.com Parking and Winter pages)"
+
+# ROADMAP.md item 300: board-approved days off entered by hand where no feed works.
+days_off:
+  # ROADMAP.md item 760 (probed 2026-12-28): d214.org's own home page calendar lists
+  # "Martin Luther King, Jr. Day (All Buildings Closed)" on 2027-01-18.
+  - date: "2027-01-18"
+    district: "D214"
+    reason: "Martin Luther King, Jr. Day (All Buildings Closed)"
+    source_url: "https://www.d214.org/"
