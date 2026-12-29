@@ -170,7 +170,7 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 | Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-17); Santa Photo Experience at Woodfield Mall (2026-12-24) |
 | At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Trivia Night at At Work Sports Bar (2026-12-23); Trivia Night at At Work Sports Bar (2026-12-30); +1 more |
 | Cefalù | Elk Grove Village | Live Music at Cefalù (2026-12-29) |
-| Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17); Music Bingo at Fox & Turtle (2026-12-24) |
+| Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17); Music Bingo at Fox & Turtle (2026-12-24); Music Bingo at Fox & Turtle (2026-12-31) |
 | Local Bar & Grille | Elk Grove Village | Live Music at Local Bar & Grille (2026-12-19); Live Music at Local Bar & Grille (2026-12-26) |
 | Local Bar and Grille | Elk Grove Village | Hitmix Bingo at Local Bar and Grille (2026-12-16); Karaoke at Local Bar and Grille (2026-12-17); Hitmix Bingo at Local Bar and Grille (2026-12-23); +3 more |
 | Pollyanna | Elk Grove Village | Music Bingo at Pollyanna (2026-12-16) |

@@ -2,12 +2,42 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events across every region — Within Ten",
-  "dateModified": "2026-12-29T06:15:40+00:00",
-  "numberOfItems": 208,
+  "dateModified": "2026-12-29T14:04:40+00:00",
+  "numberOfItems": 209,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "Meet Baby Evie at Peppa Pig World of Play!",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Skate on Eastman Ice Rink",
@@ -37,7 +67,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 3,
       "item": {
         "@type": "Event",
         "name": "The Imperial Sound",
@@ -67,7 +97,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Bitter & Sweet Mid-Week Indoor Market",
@@ -97,7 +127,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "The Christmas Schooner",
@@ -127,7 +157,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -159,7 +189,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 7,
+      "item": {
+        "@type": "Event",
+        "name": "Carousel Rides at the Pavilion",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Countdown to Fun: A New Year’s Eve Party",
@@ -189,7 +249,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Live Music at Cefalù",
@@ -219,7 +279,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -249,7 +309,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -279,7 +339,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -309,7 +369,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Dance Party!",
@@ -340,7 +400,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "School's Out Drop-in Craft",
@@ -372,7 +432,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Coffee, Cake & Coloring",
@@ -402,7 +462,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Wildlife Connections",
@@ -432,7 +492,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "$1 FILM SERIES – “Toy Story 5”",
@@ -463,7 +523,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -493,7 +553,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -525,7 +585,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Winter Craft",
@@ -555,7 +615,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Family LEGO® Club",
@@ -586,7 +646,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "$1 FILM SERIES – “Spider-Man: Brand New Day”",
@@ -617,7 +677,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Phillip Michael Scales",
@@ -647,7 +707,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -679,7 +739,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Guided tours at The Schweikher House",
@@ -709,7 +769,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Hitmix Bingo at Local Bar and Grille",
@@ -739,7 +799,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Trivia Night at At Work Sports Bar",
@@ -769,7 +829,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -799,7 +859,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -829,7 +889,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -859,7 +919,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Latin Wednesdays at Drink",
@@ -889,7 +949,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve",
@@ -919,7 +979,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "6-7 Escape Room",
@@ -949,7 +1009,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Countdown to Fun: New Years Eve Party",
@@ -979,7 +1039,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Karaoke at Local Bar and Grille",
@@ -1009,7 +1069,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Karoake Night at At Work Sports Bar",
@@ -1039,7 +1099,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 37,
+      "item": {
+        "@type": "Event",
+        "name": "Music Bingo at Fox & Turtle",
+        "startDate": "2026-12-31",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-music-bingo-at-fox-turtle-2026-12-31",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Fox & Turtle (Itasca) · ≈ 3 mi from Elk Grove Village. Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting.…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1069,7 +1159,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1099,7 +1189,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Noon Year’s Eve Party",
@@ -1129,7 +1219,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -1158,7 +1248,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: New Year’s Eve – Lunch & Show with Vito Zatto",
@@ -1189,7 +1279,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Family New Year’s Eve Party",
@@ -1219,7 +1309,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "A Rockin’ New Year’s Eve Party: ARRA with SPECIAL GUEST VOYAGE ROCKS",
@@ -1250,7 +1340,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: New Year’S Eve Swingin’ Bash with the Bootleggers 5-Piece Band Featuring Justyna Biala",
@@ -1281,7 +1371,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "2027 New Year's Day Virtual 5K - Des Plaines",
@@ -1310,7 +1400,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1342,7 +1432,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1372,7 +1462,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -1401,7 +1491,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -1430,7 +1520,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -1459,7 +1549,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Personal Hygiene Items Donation Drive",
@@ -1490,7 +1580,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -1520,7 +1610,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Polyglot Toastmasters (German Speaking Club)",
@@ -1552,7 +1642,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -1582,7 +1672,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "Sketchbook Saturdays",
@@ -1612,7 +1702,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Life Drawing at the Library 2026",
@@ -1644,7 +1734,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -1674,7 +1764,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "What’s On The Menu?",
@@ -1704,7 +1794,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "THE CHAIN – TRIBUTE TO FLEETWOOD MAC with special guest NO LIMIT",
@@ -1735,7 +1825,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: Live Jazz with the Bourbon ‘N Brass Brian Patti Prohibition Dance Band – 20S & 30S Dance Hits",
@@ -1766,7 +1856,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1798,7 +1888,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1828,7 +1918,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "Storybook Cinema",
@@ -1858,7 +1948,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 65,
       "item": {
         "@type": "Event",
         "name": "Bounce into the New Year",
@@ -1888,7 +1978,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 66,
       "item": {
         "@type": "Event",
         "name": "Crochet Corner",
@@ -1918,7 +2008,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 67,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1950,7 +2040,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 68,
       "item": {
         "@type": "Event",
         "name": "Teen Take & Make",
@@ -1982,7 +2072,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 69,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2012,69 +2102,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
-      "item": {
-        "@type": "Event",
-        "name": "Crafts-to-Go Kits",
-        "startDate": "2027-01-04",
-        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-crafts-to-go-kits-2027-01-04",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Mount Prospect Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Mount Prospect",
-            "addressRegion": "IL",
-            "streetAddress": "125 S Emerson St"
-          }
-        },
-        "sameAs": "https://mppl.libnet.info/event/18075471",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Mount Prospect Public Library",
-          "url": "https://mppl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
-        "description": "Monday, January 04 2027 12:00am - 11:59pm \n Stop by the Youth desk and pick up a fun DIY craft to make at home!"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 68,
-      "item": {
-        "@type": "Event",
-        "name": "High School Volunteer Kits",
-        "startDate": "2027-01-04T09:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-high-school-volunteer-kits-2027-01-04",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/18091041",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, January 04 2027 9:00am - 9:00pm \n Bag pickup: 9 am-9 pm \nComplete and return a volunteer craft kit by the end of the month to count towards one hour…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 69,
+      "position": 70,
       "item": {
         "@type": "Event",
         "name": "Family Fun: Curious About Animals",
@@ -2105,7 +2133,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 71,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -2134,7 +2162,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 72,
       "item": {
         "@type": "Event",
         "name": "Smarty Pants Balloon School",
@@ -2164,7 +2192,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 73,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -2195,7 +2223,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 74,
       "item": {
         "@type": "Event",
         "name": "Drop-In Tech Help",
@@ -2226,7 +2254,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 75,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance / Assistencia de Tech",
@@ -2257,7 +2285,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 76,
       "item": {
         "@type": "Event",
         "name": "Bookworms Book Club | Grades 4-5",
@@ -2288,7 +2316,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 77,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -2320,7 +2348,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 78,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -2352,7 +2380,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 79,
       "item": {
         "@type": "Event",
         "name": "Ring in the New Year Sound Bath",
@@ -2382,7 +2410,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 79,
+      "position": 80,
       "item": {
         "@type": "Event",
         "name": "Village Board Regular Meeting",
@@ -2412,7 +2440,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 80,
+      "position": 81,
       "item": {
         "@type": "Event",
         "name": "Night Off? Game On!",
@@ -2443,7 +2471,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 81,
+      "position": 82,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2473,7 +2501,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 82,
+      "position": 83,
       "item": {
         "@type": "Event",
         "name": "Makerspace Orientations: On-Zoom 2026-2027",
@@ -2505,7 +2533,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 83,
+      "position": 84,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -2534,7 +2562,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 84,
+      "position": 85,
       "item": {
         "@type": "Event",
         "name": "Small Serendipity",
@@ -2564,7 +2592,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 85,
+      "position": 86,
       "item": {
         "@type": "Event",
         "name": "Mini Matinee",
@@ -2595,7 +2623,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 86,
+      "position": 87,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -2625,7 +2653,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 87,
+      "position": 88,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -2655,7 +2683,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 88,
+      "position": 89,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -2684,7 +2712,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 89,
+      "position": 90,
       "item": {
         "@type": "Event",
         "name": "Play and Learn",
@@ -2715,7 +2743,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 90,
+      "position": 91,
       "item": {
         "@type": "Event",
         "name": "Job Fair",
@@ -2745,7 +2773,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 91,
+      "position": 92,
       "item": {
         "@type": "Event",
         "name": "Adult Board Game Night",
@@ -2777,7 +2805,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 92,
+      "position": 93,
       "item": {
         "@type": "Event",
         "name": "Interview Clinic",
@@ -2806,7 +2834,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 93,
+      "position": 94,
       "item": {
         "@type": "Event",
         "name": "Google: Drive y Gmail Principiantes (Spanish)",
@@ -2838,7 +2866,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 94,
+      "position": 95,
       "item": {
         "@type": "Event",
         "name": "ESL Conversation Club-Virtual",
@@ -2867,7 +2895,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 95,
+      "position": 96,
       "item": {
         "@type": "Event",
         "name": "Writers Workshop",
@@ -2898,7 +2926,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 96,
+      "position": 97,
       "item": {
         "@type": "Event",
         "name": "Elk Grove Village Board of Trustees Meeting",
@@ -2928,7 +2956,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 97,
+      "position": 98,
       "item": {
         "@type": "Event",
         "name": "Sourdough Starters for Beginners",
@@ -2959,7 +2987,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 98,
+      "position": 99,
       "item": {
         "@type": "Event",
         "name": "Registration Opens for Stuffed Animal Workshop Kit",
@@ -2991,7 +3019,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 99,
+      "position": 100,
       "item": {
         "@type": "Event",
         "name": "Foodies Unite!",
@@ -3023,7 +3051,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 100,
+      "position": 101,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -3053,7 +3081,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 101,
+      "position": 102,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3083,7 +3111,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 102,
+      "position": 103,
       "item": {
         "@type": "Event",
         "name": "Wacky Wednesday",
@@ -3115,7 +3143,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 103,
+      "position": 104,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -3144,7 +3172,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 104,
+      "position": 105,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -3168,7 +3196,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 105,
+      "position": 106,
       "item": {
         "@type": "Event",
         "name": "Wednesday Morning Book Group",
@@ -3199,7 +3227,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 106,
+      "position": 107,
       "item": {
         "@type": "Event",
         "name": "Chair Yoga",
@@ -3228,7 +3256,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 107,
+      "position": 108,
       "item": {
         "@type": "Event",
         "name": "Monogrammed Aprons",
@@ -3259,7 +3287,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 108,
+      "position": 109,
       "item": {
         "@type": "Event",
         "name": "An Offer You Can't Refuse",
@@ -3290,7 +3318,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 109,
+      "position": 110,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -3319,7 +3347,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 110,
+      "position": 111,
       "item": {
         "@type": "Event",
         "name": "Cartooning with Mark Anderson - Defrosted",
@@ -3349,7 +3377,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 111,
+      "position": 112,
       "item": {
         "@type": "Event",
         "name": "STEAM Playground: Slope Sleds",
@@ -3378,7 +3406,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 112,
+      "position": 113,
       "item": {
         "@type": "Event",
         "name": "Build With LEGO",
@@ -3409,7 +3437,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 113,
+      "position": 114,
       "item": {
         "@type": "Event",
         "name": "Glow Painting",
@@ -3440,7 +3468,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 114,
+      "position": 115,
       "item": {
         "@type": "Event",
         "name": "Board Game Squad",
@@ -3470,7 +3498,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 115,
+      "position": 116,
       "item": {
         "@type": "Event",
         "name": "Crossing the Pond: Researching Eastern European Ancestors",
@@ -3501,7 +3529,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 116,
+      "position": 117,
       "item": {
         "@type": "Event",
         "name": "Intro to Word",
@@ -3532,7 +3560,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 117,
+      "position": 118,
       "item": {
         "@type": "Event",
         "name": "Library Board Workshop",
@@ -3563,7 +3591,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 118,
+      "position": 119,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -3593,7 +3621,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 119,
+      "position": 120,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3623,7 +3651,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 120,
+      "position": 121,
       "item": {
         "@type": "Event",
         "name": "Family Storytime: American Sign Language",
@@ -3654,7 +3682,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 121,
+      "position": 122,
       "item": {
         "@type": "Event",
         "name": "Baby Storytime",
@@ -3683,7 +3711,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 122,
+      "position": 123,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids/Manualidades Para Niños - Rand Road",
@@ -3712,7 +3740,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 123,
+      "position": 124,
       "item": {
         "@type": "Event",
         "name": "Village of Wheeling Social Workers at the Library",
@@ -3743,7 +3771,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 124,
+      "position": 125,
       "item": {
         "@type": "Event",
         "name": "Social Services | Servicios Sociales",
@@ -3774,7 +3802,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 125,
+      "position": 126,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -3804,7 +3832,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 126,
+      "position": 127,
       "item": {
         "@type": "Event",
         "name": "Conservatory Kids Storytime",
@@ -3835,7 +3863,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 127,
+      "position": 128,
       "item": {
         "@type": "Event",
         "name": "Winter Tree ID",
@@ -3865,7 +3893,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 128,
+      "position": 129,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids- North Hoffman",
@@ -3894,7 +3922,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 129,
+      "position": 130,
       "item": {
         "@type": "Event",
         "name": "Thursday IBIV Matinee Movie",
@@ -3924,7 +3952,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 130,
+      "position": 131,
       "item": {
         "@type": "Event",
         "name": "Elected Officials Office Hours",
@@ -3955,7 +3983,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 131,
+      "position": 132,
       "item": {
         "@type": "Event",
         "name": "Winter Driving and Vehicle Maintenance",
@@ -3986,7 +4014,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 132,
+      "position": 133,
       "item": {
         "@type": "Event",
         "name": "Middle School Mayhem and Misadventures With Jeff Kinney",
@@ -4017,7 +4045,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 133,
+      "position": 134,
       "item": {
         "@type": "Event",
         "name": "Workshop Nights",
@@ -4047,7 +4075,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 134,
+      "position": 135,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Tech Help",
@@ -4077,7 +4105,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 135,
+      "position": 136,
       "item": {
         "@type": "Event",
         "name": "Tech Playground",
@@ -4108,7 +4136,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 136,
+      "position": 137,
       "item": {
         "@type": "Event",
         "name": "Career Coaching Appointment",
@@ -4139,7 +4167,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 137,
+      "position": 138,
       "item": {
         "@type": "Event",
         "name": "Coloring Club",
@@ -4170,7 +4198,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 138,
+      "position": 139,
       "item": {
         "@type": "Event",
         "name": "Night Owls",
@@ -4201,7 +4229,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 139,
+      "position": 140,
       "item": {
         "@type": "Event",
         "name": "Monthly Writing Meet Up",
@@ -4233,7 +4261,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 140,
+      "position": 141,
       "item": {
         "@type": "Event",
         "name": "Google: Google Drive and Gmail",
@@ -4265,7 +4293,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 141,
+      "position": 142,
       "item": {
         "@type": "Event",
         "name": "Drop-In Crochet and Knit Group",
@@ -4296,7 +4324,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 142,
+      "position": 143,
       "item": {
         "@type": "Event",
         "name": "Peer Jury",
@@ -4326,7 +4354,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 143,
+      "position": 144,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
@@ -4357,7 +4385,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 144,
+      "position": 145,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -4387,7 +4415,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 145,
+      "position": 146,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -4417,7 +4445,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 146,
+      "position": 147,
       "item": {
         "@type": "Event",
         "name": "Babytime!",
@@ -4448,7 +4476,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 147,
+      "position": 148,
       "item": {
         "@type": "Event",
         "name": "Ain't Wii Got Fun!",
@@ -4480,7 +4508,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 148,
+      "position": 149,
       "item": {
         "@type": "Event",
         "name": "Ready, Set, Go!",
@@ -4509,7 +4537,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 149,
+      "position": 150,
       "item": {
         "@type": "Event",
         "name": "Wonderful Walkers",
@@ -4540,7 +4568,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 150,
+      "position": 151,
       "item": {
         "@type": "Event",
         "name": "Movie at the Branch: Paw Patrol: The Dino Movie",
@@ -4569,7 +4597,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 151,
+      "position": 152,
       "item": {
         "@type": "Event",
         "name": "Teen Book Café",
@@ -4600,7 +4628,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 152,
+      "position": 153,
       "item": {
         "@type": "Event",
         "name": "Build and Watch: The Lorax",
@@ -4631,7 +4659,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 153,
+      "position": 154,
       "item": {
         "@type": "Event",
         "name": "ESL Tea & Talk",
@@ -4662,7 +4690,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 154,
+      "position": 155,
       "item": {
         "@type": "Event",
         "name": "Friday Night Films",
@@ -4694,7 +4722,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 155,
+      "position": 156,
       "item": {
         "@type": "Event",
         "name": "One Book, One Village Kick-off",
@@ -4724,7 +4752,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 156,
+      "position": 157,
       "item": {
         "@type": "Event",
         "name": "Pink Floyd Nite with Echoes of Pompeii – Playing 50Th Anniversary of Animals Album and Other Hits",
@@ -4755,7 +4783,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 157,
+      "position": 158,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass Speakeasy: LIVE JAZZ, RAT PACK, 70s, 80s, MOTOWN & DANCE with CASEY MYLES & THE BOOTLEGGERS",
@@ -4786,7 +4814,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 158,
+      "position": 159,
       "item": {
         "@type": "Event",
         "name": "Chili Open",
@@ -4816,7 +4844,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 159,
+      "position": 160,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -4846,7 +4874,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 160,
+      "position": 161,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -4876,7 +4904,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 161,
+      "position": 162,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -4905,7 +4933,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 162,
+      "position": 163,
       "item": {
         "@type": "Event",
         "name": "Mt. Prospect Fitness Dri-Tri",
@@ -4935,7 +4963,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 163,
+      "position": 164,
       "item": {
         "@type": "Event",
         "name": "Prairie Lakes Fitness Open House",
@@ -4965,7 +4993,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 164,
+      "position": 165,
       "item": {
         "@type": "Event",
         "name": "Sewing Machine Basics - Learn to Sew Star Garlands!",
@@ -4997,7 +5025,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 165,
+      "position": 166,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -5027,7 +5055,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 166,
+      "position": 167,
       "item": {
         "@type": "Event",
         "name": "Lunar New Year Party",
@@ -5058,7 +5086,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 167,
+      "position": 168,
       "item": {
         "@type": "Event",
         "name": "Buckthorn Dye Workshop",
@@ -5088,7 +5116,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 168,
+      "position": 169,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -5118,7 +5146,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 169,
+      "position": 170,
       "item": {
         "@type": "Event",
         "name": "Foundation Used Book Sale",
@@ -5149,7 +5177,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 170,
+      "position": 171,
       "item": {
         "@type": "Event",
         "name": "Cafecito Y Libritos Fiesta",
@@ -5181,7 +5209,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 171,
+      "position": 172,
       "item": {
         "@type": "Event",
         "name": "Spanish Storytime - Tiempo De Cuento",
@@ -5211,7 +5239,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 172,
+      "position": 173,
       "item": {
         "@type": "Event",
         "name": "Office Hours w/ Cook County Clerk's Office",
@@ -5242,7 +5270,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 173,
+      "position": 174,
       "item": {
         "@type": "Event",
         "name": "Who Would Win? Animal Investigators",
@@ -5272,7 +5300,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 174,
+      "position": 175,
       "item": {
         "@type": "Event",
         "name": "Time Traveller – Tribute to the Moody Blues",
@@ -5303,7 +5331,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 175,
+      "position": 176,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: Live Blues with Dave Weld & the Imperial Flames",
@@ -5334,7 +5362,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 176,
+      "position": 177,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -5364,7 +5392,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 177,
+      "position": 178,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -5394,7 +5422,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 178,
+      "position": 179,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -5424,7 +5452,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 179,
+      "position": 180,
       "item": {
         "@type": "Event",
         "name": "Conservation@Home: Seed Swap",
@@ -5454,7 +5482,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 180,
+      "position": 181,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance",
@@ -5485,7 +5513,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 181,
+      "position": 182,
       "item": {
         "@type": "Event",
         "name": "Tech en el Forum (Spanish)",
@@ -5517,7 +5545,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 182,
+      "position": 183,
       "item": {
         "@type": "Event",
         "name": "Teen Take & Make",
@@ -5549,7 +5577,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 183,
+      "position": 184,
       "item": {
         "@type": "Event",
         "name": "One Book One Village Birding Challenge",
@@ -5579,7 +5607,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 184,
+      "position": 185,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -5609,7 +5637,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 185,
+      "position": 186,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -5639,7 +5667,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 186,
+      "position": 187,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -5670,7 +5698,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 187,
+      "position": 188,
       "item": {
         "@type": "Event",
         "name": "Cast the Book!",
@@ -5700,7 +5728,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 188,
+      "position": 189,
       "item": {
         "@type": "Event",
         "name": "Spice Club",
@@ -5729,7 +5757,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 189,
+      "position": 190,
       "item": {
         "@type": "Event",
         "name": "Teen Mini Art Gallery",
@@ -5758,7 +5786,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 190,
+      "position": 191,
       "item": {
         "@type": "Event",
         "name": "AARP Classes",
@@ -5788,7 +5816,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 191,
+      "position": 192,
       "item": {
         "@type": "Event",
         "name": "Baby Tales",
@@ -5818,7 +5846,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 192,
+      "position": 193,
       "item": {
         "@type": "Event",
         "name": "Wiggle and Giggle Storytime",
@@ -5849,7 +5877,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 193,
+      "position": 194,
       "item": {
         "@type": "Event",
         "name": "Baby Book Time",
@@ -5881,7 +5909,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 194,
+      "position": 195,
       "item": {
         "@type": "Event",
         "name": "Intro to PowerPoint",
@@ -5912,7 +5940,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 195,
+      "position": 196,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -5941,7 +5969,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 196,
+      "position": 197,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Community Partners Meeting",
@@ -5973,7 +6001,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 197,
+      "position": 198,
       "item": {
         "@type": "Event",
         "name": "Career & Job Counseling @ the library",
@@ -6005,7 +6033,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 198,
+      "position": 199,
       "item": {
         "@type": "Event",
         "name": "Resin Bookmarks",
@@ -6034,7 +6062,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 199,
+      "position": 200,
       "item": {
         "@type": "Event",
         "name": "A Traditional Chinese Tea Demonstration",
@@ -6065,7 +6093,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 200,
+      "position": 201,
       "item": {
         "@type": "Event",
         "name": "K9 Reading Buddies",
@@ -6096,7 +6124,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 201,
+      "position": 202,
       "item": {
         "@type": "Event",
         "name": "Canvas Kids",
@@ -6126,7 +6154,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 202,
+      "position": 203,
       "item": {
         "@type": "Event",
         "name": "My First Book Club",
@@ -6157,7 +6185,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 203,
+      "position": 204,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -6189,7 +6217,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 204,
+      "position": 205,
       "item": {
         "@type": "Event",
         "name": "Teen Volunteering",
@@ -6220,7 +6248,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 205,
+      "position": 206,
       "item": {
         "@type": "Event",
         "name": "Custom Jigsaw Puzzle",
@@ -6251,7 +6279,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 206,
+      "position": 207,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -6283,7 +6311,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 207,
+      "position": 208,
       "item": {
         "@type": "Event",
         "name": "Middle Grade Book Club",
@@ -6313,7 +6341,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 208,
+      "position": 209,
       "item": {
         "@type": "Event",
         "name": "Monday Night Book Group",

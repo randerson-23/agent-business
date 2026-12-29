@@ -1,6 +1,26 @@
 {
- "fetched_at": "2026-12-29T06:15:40+00:00",
+ "fetched_at": "2026-12-29T14:04:40+00:00",
  "items": [
+  {
+   "date": "2026-12-29",
+   "detail": "The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N' Jiggles play area adjacent to",
+   "lat": 42.0018819,
+   "lon": -88.0108918,
+   "title": "Carousel Rides at the Pavilion",
+   "url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "Carousel Grove"
+  },
+  {
+   "date": "2026-12-29",
+   "detail": "Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie, at her all-new meet and greet. Giggles, smiles, and snorts are the perfect welcome for Baby Evie! Meet Baby Evie",
+   "lat": 42.0457591,
+   "lon": -88.0373778,
+   "title": "Meet Baby Evie at Peppa Pig World of Play!",
+   "url": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Peppa Pig World of Play Chicago"
+  },
   {
    "date": "2026-12-29",
    "detail": "The Arlington Heights Park District and the Village of Arlington Heights are proud to announce a new partnership bringing Skate on Eastman at North School Park—a brand-new outdoor ice-skating",
@@ -178,6 +198,28 @@
    "url": "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/27090/",
    "venue_city": "Elk Grove Village",
    "venue_name": "At Work Sports Bar"
+  },
+  {
+   "date": "2026-12-31",
+   "detail": "Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting. Each round features familiar hits, good laughs, and a chance to unwind after the week. Thursday",
+   "lat": 41.971977,
+   "lon": -88.009632,
+   "title": "Music Bingo at Fox & Turtle",
+   "url": "https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/",
+   "venue_city": "Itasca",
+   "venue_name": "Fox & Turtle"
+  },
+  {
+   "date": "2026-12-31",
+   "detail": "New Year's Eve 2026 in Arlington Heights: dinner, 4-hour premium open bar, live DJ, champagne toast & balloon drop at Metropolis Ballroom. Ring in 2027 at Metropolis Ballroom! Celebrate New Year's",
+   "end_date": "2026-12-31",
+   "lat": 42.082753,
+   "lon": -87.984153,
+   "run_end": "2026-12-31",
+   "title": "New Year's Eve",
+   "url": "https://www.chicagonorthwest.com/event/new-years-eve/27737/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Metropolis Ballroom"
   }
  ],
  "source": "Meet Chicago Northwest — events"
