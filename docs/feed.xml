@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 43 of 52 configured sources.</description>
-  <lastBuildDate>Tue, 29 Dec 2026 15:13:45 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 38 of 52 configured sources. 4 sources are shown from their last update, up to 7 hours ago.</description>
+  <lastBuildDate>Tue, 29 Dec 2026 22:12:04 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Meet Baby Evie at Peppa Pig World of Play!</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-29</link>
@@ -104,6 +104,14 @@
  Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program. Official listing: https://egvpl.libnet.info/event/17586494</description>
     <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17586494">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Mount Prospect: Police Sergeant Graduates from Northwestern Center for Public Safety</title>
+    <link>https://withintenmiles.com/mount-prospect-60056/#ev-police-sergeant-graduates-from-northwestern-center-for-publi-2026-12-29</link>
+    <guid isPermaLink="true">https://withintenmiles.com/mount-prospect-60056/#ev-police-sergeant-graduates-from-northwestern-center-for-publi-2026-12-29</guid>
+    <description>Official listing: https://www.mountprospect.org/articles/Police-Sergeant-Graduates-from-Northwestern-Center-for-Public-Safety-240.php</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.mountprospect.org/articles/Police-Sergeant-Graduates-from-Northwestern-Center-for-Public-Safety-240.php">Village of Mount Prospect — News</source>
   </item>
   <item>
     <title>Wheeling: Dance Party!</title>
@@ -417,14 +425,6 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
     <description>Official listing: https://www.palatinelibrary.org/event/donate-community-toy-closet-through-110-238931</description>
     <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/donate-community-toy-closet-through-110-238931">Palatine Public Library District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Monthly Scavenger Hunt - Winter Fun Hunt</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-monthly-scavenger-hunt-winter-fun-hunt-2027-01-02</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-monthly-scavenger-hunt-winter-fun-hunt-2027-01-02</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/monthly-scavenger-hunt-winter-fun-hunt-245325</description>
-    <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/monthly-scavenger-hunt-winter-fun-hunt-245325">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>

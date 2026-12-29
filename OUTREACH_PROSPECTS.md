@@ -336,7 +336,7 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 |---|---|---|
 | Metropolis Performing Arts Centre | Arlington Heights | The Rock N' Horror Halloween Concert (2026-10-30); The Lightning Thief: The Percy Jackson Musical (2026-11-05); Myths and Mayhem (2026-11-05); +14 more |
 | Des Plaines History Center | Des Plaines | Rising Up from Indian Country Coffee Talk (2026-12-16); Women and the Holocaust: Subversive Resisters (2027-01-20) |
-| Des Plaines Theatre | Des Plaines | BOURBON 'N BRASS: LIVE DELTA BLUES WITH THE DOWNTOWN CHARLIE BROWN DUO, DONNA HERULA & FRIENDS (2026-10-30); THE VAMPIRE CIRCUS: TIM BURTON meets CIRQUE DU SOLEIL (2026-10-31); BOURBON 'N BRASS SPEAKEASY: LIVE "Halloween" JAZZ with THE BOURBON 'N BRASS PROHIBITION BAND (2026-10-31); +165 more |
+| Des Plaines Theatre | Des Plaines | BOURBON 'N BRASS: LIVE DELTA BLUES WITH THE DOWNTOWN CHARLIE BROWN DUO, DONNA HERULA & FRIENDS (2026-10-30); THE VAMPIRE CIRCUS: TIM BURTON meets CIRQUE DU SOLEIL (2026-10-31); BOURBON 'N BRASS SPEAKEASY: LIVE "Halloween" JAZZ with THE BOURBON 'N BRASS PROHIBITION BAND (2026-10-31); +166 more |
 
 ## Arlington Heights
 

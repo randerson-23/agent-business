@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Des Plaines</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 15 of 19 configured sources.</description>
-  <lastBuildDate>Tue, 29 Dec 2026 15:13:45 +0000</lastBuildDate>
+  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 13 of 19 configured sources. 2 sources are shown from their last update, up to 7 hours ago.</description>
+  <lastBuildDate>Tue, 29 Dec 2026 22:12:04 +0000</lastBuildDate>
   <item>
     <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-29</link>
@@ -256,6 +256,15 @@
     <source url="https://fpdcc.com/event/winter-tree-id/">Forest Preserves of Cook County — north</source>
   </item>
   <item>
+    <title>Des Plaines: Book a Teen Librarian</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2027-01-07</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2027-01-07</guid>
+    <description>Thursday, January 07 2027 5:00pm - 6:00pm 
+ Come in and get to know your teen librarians! Official listing: https://desplaines.libnet.info/event/18132306</description>
+    <pubDate>Thu, 07 Jan 2027 17:00:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/18132306">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
     <title>Des Plaines: Monthly Writing Meet Up</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-monthly-writing-meet-up-2027-01-07</link>
     <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-monthly-writing-meet-up-2027-01-07</guid>
@@ -428,15 +437,6 @@ Meet with a career expert for resume help,… Official listing: https://desplain
  Want some career, college, or scholarship advice? Need some book recommendations? Maybe sit back, relax, and play… Official listing: https://desplaines.libnet.info/event/18244488</description>
     <pubDate>Mon, 11 Jan 2027 17:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/18244488">Des Plaines Public Library — Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: Des Plaines Shambhala Meditation Group</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2027-01-11</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2027-01-11</guid>
-    <description>Monday, January 11 2027 6:30pm - 8:30pm 
- For more information, please call 773-743-8147 Official listing: https://desplaines.libnet.info/event/18259377</description>
-    <pubDate>Mon, 11 Jan 2027 18:30:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/18259377">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>
