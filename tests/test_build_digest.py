@@ -10421,3 +10421,18 @@ def test_to_go_kits_are_services():
     # ROADMAP.md item 767.
     assert build_digest.is_service_hours("Crafts-to-Go Kits") and build_digest.is_service_hours("Winter Crafts To Go Kit")
     assert not build_digest.is_service_hours("Kits for Kids Workshop")
+
+
+def test_source_health_counts_dated_items(monkeypatch):
+    # ROADMAP.md item 701: AHML kept 142 items while every one lost its date.
+    monkeypatch.setattr(build_digest, "SOURCE_DATED", {})
+    monkeypatch.setattr(build_digest, "DATED_EXEMPT", set())
+    for _ in range(5):
+        build_digest.record_dated("r:Library", [{"date": "2027-01-10"}] * 25)
+    build_digest.record_dated("r:Library", [{"date": None}] * 25)
+    assert [k.split(":")[0] for k in build_digest.detect_dated_drops(build_digest.SOURCE_DATED)] == ["r"]
+    for _ in range(6):
+        build_digest.record_dated("r:News", [{"date": None}] * 10, exempt=True)
+    assert not any("News" in line for line in build_digest.detect_dated_drops(build_digest.SOURCE_DATED, build_digest.DATED_EXEMPT))
+    steady = {"r:Steady": [20, 21, 19, 22, 18]}
+    assert build_digest.detect_dated_drops(steady) == []

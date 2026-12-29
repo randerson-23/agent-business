@@ -842,6 +842,46 @@ def detect_short_horizons(horizons: dict) -> list[str]:
     return flagged
 
 
+SOURCE_DATED_PATH = ROOT / "data" / "source_dated.json"
+SOURCE_DATED_KEEP = 84  # item 701: about four weeks at three builds a day
+SOURCE_DATED: dict[str, list[int]] = {}  # item 701: {source key: [dated item counts, oldest first]}
+DATED_EXEMPT: set[str] = set()  # item 701: news listings and informational sources, undated by design
+
+
+def record_dated(source_key: str, items: list[dict], exempt: bool = False) -> None:
+    """ROADMAP.md item 701: how many of a source's items carry a date, per
+    build. A total can look healthy while every item lost its date (AHML: 142
+    items, 0 dated)."""
+    if exempt:
+        DATED_EXEMPT.add(source_key)
+    history = SOURCE_DATED.setdefault(source_key, [])
+    history.append(sum(1 for it in items if parse_event_date_iso(it.get("date"))))
+    del history[:-SOURCE_DATED_KEEP]
+
+
+def detect_dated_drops(dated: dict[str, list[int]], exempt: set[str] | None = None) -> list[str]:
+    """Item 701: sources whose latest dated count fell to zero, or below half
+    their median over the stored history, from a positive median. Exempt
+    sources (undated by design) are never flagged."""
+    flagged = []
+    for key, history in sorted(dated.items()):
+        if key in (exempt or set()) or len(history) < 4:
+            continue
+        *prior, current = history
+        median = statistics.median(prior)
+        if median > 0 and (current == 0 or current < median / 2):
+            flagged.append(f"{key}: {current} dated item(s), against a median of {median:g}")
+    return flagged
+
+
+def load_source_dated() -> dict:
+    try:
+        data = json.loads(SOURCE_DATED_PATH.read_text(encoding="utf-8"))
+        return {k: [int(x) for x in v] for k, v in data.items() if isinstance(v, list)} if isinstance(data, dict) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
 def load_source_horizons() -> dict:
     try:
         data = json.loads(SOURCE_HORIZON_PATH.read_text(encoding="utf-8"))
@@ -1583,6 +1623,8 @@ def fetch_region_sections(
                     {"name": source["name"], "url": safe_http_url(source.get("calendar_page") or source["url"])})
             if health is not None and not transport_failed:
                 update_source_health(health, source_key, len(raw_items))
+            if not transport_failed and horizons is not None:  # item 701: dated counts beside the totals
+                record_dated(source_key, raw_items, exempt=bool(source.get("informational") or source.get("require_dates") is False))
             if horizons is not None and not transport_failed:  # item 468
                 update_source_horizon(horizons, source_key, source_type=source["type"], count=len(raw_items),
                                       horizon_days=source_horizon_days(raw_items, horizon_today or datetime.now(timezone.utc).date()),
@@ -12312,6 +12354,9 @@ def main() -> None:
 
     source_health = load_source_health()
     source_horizons = load_source_horizons()  # item 468
+    SOURCE_DATED.clear()
+    SOURCE_DATED.update(load_source_dated())  # item 701
+    DATED_EXEMPT.clear()
     transport_failures = load_transport_failures()
     failure_window = load_failure_window()
     transport_failure_details = load_transport_failure_details()
@@ -13557,6 +13602,10 @@ def main() -> None:
 
     save_source_health(source_health)
     save_source_horizons(source_horizons)
+    for line in detect_dated_drops(SOURCE_DATED, DATED_EXEMPT):  # item 701: logged, never fails the build
+        logger.warning("Source lost its dates: %s", line)
+    if not os.environ.get(AS_OF_ENV, "").strip():
+        SOURCE_DATED_PATH.write_text(json.dumps(SOURCE_DATED, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     for line in detect_short_horizons(source_horizons):  # item 468: logged, never fails the build
         logger.warning("Source horizon short: %s", line)
     save_transport_failures(transport_failures)
