@@ -6913,6 +6913,22 @@ _SMALL_WORDS = frozenset({"a", "an", "and", "as", "at", "but", "by", "for", "in"
 _TITLE_WORD = re.compile(r"[A-Za-z][A-Za-z']*")
 
 
+def cap_word(word: str) -> str:
+    """ROADMAP.md item 764: one word in title case: the first letter capital,
+    a letter after an apostrophe lower-case ("Year's", "Rockin'", "Don't"),
+    except after a single leading capital ("O'Brien")."""
+    low = word.lower()
+    m = re.search(r"[a-z]", low)
+    if not m:
+        return word
+    out = low[:m.start()] + low[m.start()].upper() + low[m.start() + 1:]
+    om = re.match(r"^(\W*)([a-z])(['\u2019])([a-z])", low)
+    if om and len(low) > 3:  # O'Brien, D'Angelo
+        i = len(om.group(1)) + 2
+        out = out[:i] + out[i].upper() + out[i + 1:]
+    return out
+
+
 def display_title(title: str | None) -> str:
     """Title case for a shouting title: more than 70% of its letters are
     capitals and it is longer than 12 characters. Known acronyms stay."""
@@ -6935,7 +6951,7 @@ def display_title(title: str | None) -> str:
             elif core.lower() in _SMALL_WORDS and i:
                 words.append(w.lower())
             else:
-                words.append(re.sub(r"[A-Za-z]+", lambda m: m.group(0)[0].upper() + m.group(0)[1:].lower(), w, count=1))
+                words.append(cap_word(w))  # item 764: "Year's", not "Year'S"
         return " ".join(words) + sep + tail
     letters = [c for c in title if c.isalpha()]
     if len(title) <= 12 or not letters or sum(c.isupper() for c in letters) / len(letters) <= 0.7:
@@ -6949,7 +6965,7 @@ def display_title(title: str | None) -> str:
         if word.upper() in _KEEP_UPPER or (word.isupper() and len(word) <= 4 and not re.search(r"[AEIOUY]", word)):  # item 529: an unlisted short acronym
             return word.upper()
         low = word.lower()
-        return low if low in _SMALL_WORDS and not is_first else low[0].upper() + low[1:]
+        return low if low in _SMALL_WORDS and not is_first else cap_word(word)  # item 764: O'Brien's, Year's
 
     return _TITLE_WORD.sub(fix, title)
 
@@ -10061,6 +10077,16 @@ def build_schedule_line(now: datetime, overrides: dict[date, datetime] | None = 
     return f"{lead}Next: {', '.join(names)}, then Thursdays again from {back}."
 
 
+def is_family_dont_miss(event: dict) -> bool:
+    """ROADMAP.md item 762: Don't miss takes family picks only, as Today/Tonight
+    does (707): `is_family_pick`, and a ticketed show only with a kid tag
+    (723's family-series shows). Adult theatre and concert nights stay in
+    their town lists and Night out."""
+    if not is_family_pick(event):
+        return False
+    return not is_ticketed_show(event) or bool(_KID_TAGS & set(event.get("tags") or []))
+
+
 def is_thin_pick(event: dict) -> bool:
     """ROADMAP.md item 730: a Don't miss pick needs a start time or a description
     of at least 40 characters; a thin one is chosen only when nothing else is."""
@@ -10078,7 +10104,8 @@ def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2,
     least two towns with something to pick, or the section is skipped."""
     candidates, spare = [], []
     for block in blocks:
-        pool = [e for e in (block.get("pick_pool") or block.get("attendable_events") or []) if not e.get("sponsored_by") and (is_pick_worthy(e) or is_headliner(e, _pick_today(e)))]
+        pool = [e for e in (block.get("pick_pool") or block.get("attendable_events") or []) if not e.get("sponsored_by") and (is_pick_worthy(e) or is_headliner(e, _pick_today(e)))
+                and is_family_dont_miss(e)]  # item 762
         if not pool:
             continue  # item 380: a town with nothing good contributes no pick
         series = block.get("series") or set()
@@ -11177,7 +11204,7 @@ def drop_closed_day_events(blocks: list[dict], closures: list[dict]) -> list[dic
 
 
 _BARE_HOLIDAY = re.compile(
-    r"^\s*(?:christmas(?: eve| day)?|new year['\u2019]?s(?: eve| day)?|thanksgiving(?: day)?|memorial day|labor day|"
+    r"^\s*(?:happy new year!?|merry christmas!?|happy thanksgiving!?|happy holidays!?|christmas(?: eve| day)?|new year['\u2019]?s(?: eve| day)?|thanksgiving(?: day)?|memorial day|labor day|"
     r"independence day|fourth of july|july 4(?:th)?|veterans day|presidents['\u2019]? day|juneteenth|good friday|easter|"
     r"(?:dr\.? )?martin luther king,? jr\.? day|mlk day)(?:\s*\((?:observed|holiday)\))?\s*[.!]?\s*$",
     re.IGNORECASE,
@@ -11195,7 +11222,7 @@ def is_holiday_marker(event: dict) -> bool:
     if len(iso) > 10 and not iso[10:].startswith("T00:00") and (event.get("detail") or "").strip():
         return False  # item 714: a timed marker counts only with no description
     source = (event.get("source") or "").lower()
-    return "library" in source or "park district" in source
+    return any(k in source for k in ("library", "park district", "village of", "city of"))  # item 763: village and city too
 
 
 def marker_time(iso: str | None) -> str:
@@ -11218,11 +11245,16 @@ _SERVICE_HOURS = re.compile(
 _SERVICE_ACTIVITY = re.compile(r"\b(?:craft|lego|art|story|storytime|game|games|play|music|movie|science|stem|build|bingo|yoga|class|workshop)\b", re.IGNORECASE)
 
 
+_TAKE_HOME = re.compile(r"\bsubscription bag\b|\bgrab (?:&|and|n) go\b|^\s*take (?:&|and|n) make\b|\btake[- ]home kit\b|\bbook bundle\b", re.IGNORECASE)  # item 763
+
+
 def is_service_hours(title: str | None) -> bool:
     """ROADMAP.md item 729: "Curbside Pickup" (x15), "Referral Services Drop-In
     Hours-Rand Rd": a venue's service hours, not an event. A programme with an
     activity ("School's Out Drop-in Craft", "Drop-in LEGO") is not."""
     t = title or ""
+    if _TAKE_HOME.search(t):  # item 763: a pickup kit is a service whatever its activity word
+        return True
     return bool(_SERVICE_HOURS.search(t)) and not _SERVICE_ACTIVITY.search(t)
 
 
@@ -11240,6 +11272,14 @@ def split_closures(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
         for e in block.get("events", []):
             if is_service_hours(e.get("title")):  # item 729: listed nowhere
                 note_exclusion("service_hours", e.get("title"), "", e.get("source") or "", e.get("date_iso") or "")
+                continue
+            if is_holiday_marker(e) and re.search(r"\b(?:village of|city of)\b", e.get("source") or "", re.IGNORECASE):
+                # Item 763: a village or city greeting ("Happy New Year") is its closure notice when
+                # its text says closed ("Palatine village offices: closed Fri"); otherwise it's dropped.
+                if re.search(r"\bclosed\b", f"{e.get('title') or ''} {e.get('detail') or ''}", re.IGNORECASE):
+                    removed.append(dict(e, _section=block.get("section") or "", title="Offices Closed"))
+                else:
+                    logger.info("Greeting dropped: %r (%s)", e.get("title"), e.get("source"))
                 continue
             if is_holiday_marker(e):  # item 708
                 removed.append(dict(e, _section=block.get("section") or "", holiday_marker=True))
