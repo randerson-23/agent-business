@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **765 first** (an open-bar $75 lunch show sits in the New Year's Eve section between three children's parties; one family guard for every headline section; **before the Dec 30 refresh**), **766** (the adult veto reads descriptions), **767** ("Next up" is a family pick, not a pickup kit), then **753**, **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**762**~~, ~~**763**~~, ~~**764**~~ **DONE** (2026-12-29) (an 8 PM ticketed rock show leads the New Year's family issue's Don't miss; **before the Dec 30 refresh**), **763** ("Happy New Year" village closure and "Adult Subscription Bag" listed as events; **before Dec 30**), **764** ("New Year'S"), then **753**, **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**759**~~, ~~**761**~~ **DONE**, ~~**760**~~ **DONE** (2026-12-28) (no-school lines name the day: "MLK Day: no school (D57, D15, D211)", not "Non Attendance/Buildings Closed"), **760** (D214 as a first-party days-off source; Arlington Heights has no Jan 18 line), **761**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**756**~~, ~~**757**~~, ~~**758**~~ **DONE** (2026-12-28) (January pages leave out The Little Mermaid's run, MLK Day and the outdoors; **before Thu Dec 31**), **757**, **758**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27157,6 +27158,59 @@ chances to change it. The preview (22:08, after the merge, item 673) has
 
      Tests: *"A ROCKIN' NEW YEAR'S EVE PARTY"* gives *"A Rockin' New
      Year's Eve Party"*. *"O'BRIEN'S"* gives *"O'Brien's"*.
+
+#### Research pass 2026-12-29 (two-hundred-and-thirty-third pass)
+
+The build loop shipped 762, 763 and 764 (#614, merged 06:14). The scheduled
+New Year's issue was refreshed at 06:18 (*"20 ideas"*). Its Don't miss now
+reads *"Bounce into the New Year"* (Arlington Heights, Sun Jan 3), *"Palatine
+Winter Farmers' Market"* and *"Crafty Kids"*. The rock concert is gone, and
+so are *"Happy New Year"* and the subscription bag. It goes out **Wed Dec 30,
+13:00 UTC**. Today's build-loop run, and the early-Wednesday refresh after
+it, are the last chances to change it. The preview (06:18) is later than
+the merge (item 673).
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **The New Year's Eve section still carries an open-bar lunch show (design/UX)** (the Dec 30 preview's *"Thursday: New Year's Eve"*; search: *"Bourbon N Brass Des Plaines Theatre New Year's Eve lunch show Vito Zatto"*, Daily Herald listings for 2024 and 2025) | The section lists, in order: Salt Creek's Noon Year's Eve Party (10:45), Palatine library's (11:30), ***"Bourbon 'N Brass: New Year's Eve – Lunch & Show with Vito Zatto"*** (Des Plaines, 1 PM), then Des Plaines Park District's *"Family New Year's Eve Party"* (2 PM). Past listings describe the Bourbon 'N Brass show as **$75**, with *"lunch and dessert buffets, **open bar**, party favors, champagne toast"*, in the theatre's speakeasy. 762's family rule covers Don't miss, but this section has its own selector (item 446, *"adults-only excluded"*), and its adult test doesn't catch an open bar. | It's the issue's headline section, and an open-bar show sits between three children's parties. The Night out slot exists for exactly this. |
+| **Adult signals live in descriptions, not titles** (the same item; the tagger's adult veto, 751) | 751's veto reads titles (*"21+"*, *"Trivia Night"*, *"Adults"*, beer, wine). The Bourbon 'N Brass title has none. *"Open bar"*, *"champagne toast"*, *"cash bar"*, *"21 and over"* and *"must be 21"* appear only in its text. | Without a description check, every speakeasy, brewery and wine night can enter a family slot whenever its title is neutral. |
+| **"Next up" offers a take-home kit** (Dec 30 preview, Mount Prospect's empty block, from 748) | *"Next up in Mount Prospect: **Crafts-to-Go Kits**, Mon Jan 4, Mount Prospect Public Library →"*. That's a pickup kit, like 763's *"Take & Make"*, but named *"…-to-Go"*, which 763's list misses. Five days later the same library holds its **Lunar New Year Party** (Sat Jan 9, lion dance, kid-tagged), a far better *"next up"*. | The empty-town line exists to give a reason to come back. A pickup kit doesn't. |
+| **AHML's events reach a third-party aggregator** (search for AHML's calendar platform; mykidlist's AHML venue page with *"Stay and Play"* and *"LEGO Club"*) | mykidlist lists AHML's programs, so the library's events do get out, either submitted by the library or read from a route Cloudflare doesn't challenge. The site can't use mykidlist (item 478), and search names no calendar platform or feed for ahml.info. | No new item. It strengthens 747's note: the library already shares its calendar with an aggregator, so asking for the same access is a small request. |
+
+#### P1 (new)
+
+765. **Every headline section uses the family guard (before the Dec 30
+     refresh).** Make 762's `is_family_dont_miss` the single test for every
+     headline section: the holiday-day section (*"Thursday: New Year's
+     Eve"*), Today/Tonight, *"Winter break, both weeks"* and Don't miss.
+     - A ticketed or adult event moves to its town list, or to Night out
+       if it qualifies there.
+
+     Tests: the Dec 30 fixture's New Year's Eve section holds the three
+     children's parties and no Bourbon 'N Brass. A grep-style test over
+     all headline sections of each special-edition fixture finds no
+     ticketed adult show.
+
+#### P2 (new)
+
+766. **The adult veto reads descriptions too.** Extend 751's adult veto to
+     the description, case-insensitive: *"open bar"*, *"cash bar"*,
+     *"champagne toast"*, *"21 and over"*, *"21+"*, *"must be 21"*, *"ID
+     required"*, *"cocktail"* and *"wine tasting"*. A vetoed event loses
+     `kid_friendly` and can't be a family pick.
+
+     Tests: the Bourbon 'N Brass fixture (open bar) isn't a family pick.
+     *"Family Movie Night: popcorn and juice bar"* isn't vetoed.
+
+767. **"Next up" is the next family pick, and "to-go" kits are services.**
+     - In `empty_town_entry`, take the next event that passes
+       `is_family_pick` and isn't service hours.
+     - Add *"…-to-Go"*, *"To Go Kit"* and *"Kits"* (as the title's last
+       word) to 729 and 763's service list.
+
+     Tests: Mount Prospect's Dec 30 block names *"Lunar New Year Party,
+     Sat Jan 9"*, not *"Crafts-to-Go Kits"*. A *"Kits for Kids Workshop"*
+     at 2 PM isn't dropped, because it isn't titled as a kit.
 
 ## Working agreements for autonomous iteration
 
