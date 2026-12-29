@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 38 of 52 configured sources. 4 sources are shown from their last update, up to 8 hours ago.</description>
-  <lastBuildDate>Tue, 29 Dec 2026 14:04:40 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 43 of 52 configured sources.</description>
+  <lastBuildDate>Tue, 29 Dec 2026 15:13:45 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Meet Baby Evie at Peppa Pig World of Play!</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-29</link>
@@ -147,15 +147,6 @@
     <description>Join us for some family fun as we feature “Toy Story 5” on our huge video wall. Concessions will be available for purchase. Doors will open at 10AM | Movie… Official listing: https://desplainestheatre.com/event/1-film-series-toy-story-5/</description>
     <pubDate>Tue, 29 Dec 2026 11:00:00 +0000</pubDate>
     <source url="https://desplainestheatre.com/event/1-film-series-toy-story-5/">Des Plaines Theatre — Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Tuesday Tech Help</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-29</guid>
-    <description>Tuesday, December 29 2026 11:00am - 1:00pm 
- Got a technology question? Were here to help! Bring your device and question. Official listing: https://egvpl.libnet.info/event/17955205</description>
-    <pubDate>Tue, 29 Dec 2026 11:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17955205">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
     <title>Des Plaines: Book a Teen Librarian</title>
@@ -426,6 +417,14 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
     <description>Official listing: https://www.palatinelibrary.org/event/donate-community-toy-closet-through-110-238931</description>
     <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/donate-community-toy-closet-through-110-238931">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Monthly Scavenger Hunt - Winter Fun Hunt</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-monthly-scavenger-hunt-winter-fun-hunt-2027-01-02</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-monthly-scavenger-hunt-winter-fun-hunt-2027-01-02</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/monthly-scavenger-hunt-winter-fun-hunt-245325</description>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/monthly-scavenger-hunt-winter-fun-hunt-245325">Palatine Public Library District — Events</source>
   </item>
 </channel>
 </rss>

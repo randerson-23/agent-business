@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Elk Grove Village</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 17 of 23 configured sources. 2 sources are shown from their last update, up to 8 hours ago.</description>
-  <lastBuildDate>Tue, 29 Dec 2026 14:04:40 +0000</lastBuildDate>
+  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 19 of 23 configured sources.</description>
+  <lastBuildDate>Tue, 29 Dec 2026 15:13:45 +0000</lastBuildDate>
   <item>
     <title>Elk Grove Village: Carousel Rides at the Pavilion</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-29</link>
@@ -64,15 +64,6 @@
  Join us for adult coloring while enjoying a cup of coffee or tea, and coffee cake! Official listing: https://egvpl.libnet.info/event/16167280</description>
     <pubDate>Tue, 29 Dec 2026 10:30:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/16167280">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Tuesday Tech Help</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-29</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-tuesday-tech-help-2026-12-29</guid>
-    <description>Tuesday, December 29 2026 11:00am - 1:00pm 
- Got a technology question? Were here to help! Bring your device and question. Official listing: https://egvpl.libnet.info/event/17955205</description>
-    <pubDate>Tue, 29 Dec 2026 11:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17955205">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
     <title>Elk Grove Village: Winter Craft</title>
@@ -445,6 +436,15 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
  Discover the shapes and patterns in photographs of actual snowflakes during our Snowflake Match game. Official listing: https://egvpl.libnet.info/event/17576696</description>
     <pubDate>Sat, 09 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17576696">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-09</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-09</guid>
+    <description>Saturday, January 09 2027 12:00am - 11:59pm 
+ Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program. Official listing: https://egvpl.libnet.info/event/17586505</description>
+    <pubDate>Sat, 09 Jan 2027 00:00:00 +0000</pubDate>
+    <source url="https://egvpl.libnet.info/event/17586505">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
