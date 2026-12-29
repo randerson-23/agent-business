@@ -2,47 +2,17 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events across every region — Within Ten",
-  "dateModified": "2026-12-28T22:03:38+00:00",
-  "numberOfItems": 199,
+  "dateModified": "2026-12-29T06:15:40+00:00",
+  "numberOfItems": 208,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "item": {
         "@type": "Event",
-        "name": "Meet Baby Evie at Peppa Pig World of Play!",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
         "name": "Skate on Eastman Ice Rink",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-ice-rink-2026-12-28",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-ice-rink-2026-12-29",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -67,586 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Bitter & Sweet Mid-Week Indoor Market",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-bitter-sweet-mid-week-indoor-market-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/bitter-%26-sweet-mid-week-indoor-market/27586/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Bitter & Sweet Cocktails Boutique (Arlington Heights) · ≈ 0 mi from Arlington Heights. Indoor Market Mid-Week Market: 11/25: FlaRa Bakery, Hugs 'N Quiches,…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "The Christmas Schooner",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-the-christmas-schooner-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Arlington Heights, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Arlington Heights",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
-        "description": "Metropolis Performing Arts Centre (Arlington Heights) · ≈ 0 mi from Arlington Heights. It is Christmastime in Manistique, Michigan, in the late 1880’s, and a…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "D62 Winter Card Contest Exhibition",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/18036406",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Monday, December 28 2026 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Carousel Rides at the Pavilion",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "Countdown to Fun: A New Year’s Eve Party",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-countdown-to-fun-a-new-year-s-eve-party-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/countdown-to-fun%3a-a-new-year%e2%80%99s-eve-party/26748/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Wood Dale Park District · ≈ 2 mi from Elk Grove Village. Why wait until midnight to have fun? Come to the Wood Dale Park District to party the evening away…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "item": {
-        "@type": "Event",
-        "name": "Live Music at Cefalù",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 9,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17354467",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Monday, December 28 2026 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 10,
-      "item": {
-        "@type": "Event",
-        "name": "Winter Wonderland Seek and Find",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-winter-wonderland-seek-and-find-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17575397",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Monday, December 28 2026 12:00am - 11:59pm \n Search for hidden items in our wintry display case."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 11,
-      "item": {
-        "@type": "Event",
-        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
-        "startDate": "2026-12-28",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17586493",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Monday, December 28 2026 12:00am - 11:59pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 12,
-      "item": {
-        "@type": "Event",
-        "name": "Free Textile Recycling for Residents",
-        "startDate": "2026-12-28T09:47:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-free-textile-recycling-for-residents-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/CivicAlerts.aspx?aid=521",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "isAccessibleForFree": true
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 13,
-      "item": {
-        "@type": "Event",
-        "name": "Little Miss Ann",
-        "startDate": "2026-12-28T11:00:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-little-miss-ann-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17579902",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Monday, December 28 2026 11:00am - 11:45am \n Come and have a great time with Little Miss Ann! She brings upbeat, interactive music to performances combining…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 14,
-      "item": {
-        "@type": "Event",
-        "name": "Let's Play S'more Bingo!",
-        "startDate": "2026-12-28T13:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-let-s-play-s-more-bingo-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/lets-play-smore-bingo-238530",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 15,
-      "item": {
-        "@type": "Event",
-        "name": "Magician Trent James",
-        "startDate": "2026-12-28T14:00:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-magician-trent-james-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17579983",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Monday, December 28 2026 2:00pm - 3:00pm \n If youre looking for a fast paced, mindboggling magic show thats filled with humor, youve found it! Join us and…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 16,
-      "item": {
-        "@type": "Event",
-        "name": "Branching Out: Calling All Crafty Teens!",
-        "startDate": "2026-12-28T15:00:00-06:00",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-branching-out-calling-all-crafty-teens-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine Public Library District",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatinelibrary.org/event/branching-out-calling-all-crafty-teens-245016",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Palatine Public Library District",
-          "url": "https://www.palatinelibrary.org"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 17,
-      "item": {
-        "@type": "Event",
-        "name": "Craftapalooza",
-        "startDate": "2026-12-28T15:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-craftapalooza-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17138842",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Monday, December 28 2026 3:00pm - 3:45pm \n Get crafty and creative with this hodgepodge event. There will be an assortment of crafts available to choose from.…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 18,
-      "item": {
-        "@type": "Event",
-        "name": "Happy Spinsters",
-        "startDate": "2026-12-28T16:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-happy-spinsters-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/17190613",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Monday, December 28 2026 4:00pm - 8:45pm \n Yarn Spinning Group \nAlex 630-673-3987"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 19,
-      "item": {
-        "@type": "Event",
-        "name": "Book a Teen Librarian",
-        "startDate": "2026-12-28T17:00:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/15509806",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Monday, December 28 2026 5:00pm - 6:00pm \n Want some career, college, or scholarship advice? Need some book recommendations? Maybe sit back, relax, and play…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 20,
-      "item": {
-        "@type": "Event",
-        "name": "Des Plaines Shambhala Meditation Group",
-        "startDate": "2026-12-28T18:30:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/17253019",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Monday, December 28 2026 6:30pm - 8:30pm \n For more information, please call 773-743-8147"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 21,
-      "item": {
-        "@type": "Event",
-        "name": "Horror Book Club",
-        "startDate": "2026-12-28T18:30:00-06:00",
-        "url": "https://withintenmiles.com/des-plaines-60016/#ev-horror-book-club-2026-12-28",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Des Plaines Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Des Plaines",
-            "addressRegion": "IL",
-            "streetAddress": "1501 Ellinwood Street",
-            "postalCode": "60016"
-          }
-        },
-        "sameAs": "https://desplaines.libnet.info/event/17829474",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Des Plaines Public Library",
-          "url": "https://desplaines.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
-        "description": "Monday, December 28 2026 6:30pm - 8:30pm \n dphorrorclub@gmail.com"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 22,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "The Imperial Sound",
@@ -676,7 +67,67 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "Bitter & Sweet Mid-Week Indoor Market",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-bitter-sweet-mid-week-indoor-market-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/bitter-%26-sweet-mid-week-indoor-market/27586/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Bitter & Sweet Cocktails Boutique (Arlington Heights) · ≈ 0 mi from Arlington Heights. Indoor Market Mid-Week Market: 11/25: FlaRa Bakery, Hugs 'N Quiches,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "The Christmas Schooner",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/arlington-heights-60005/#ev-the-christmas-schooner-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Arlington Heights, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Arlington Heights",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/the-christmas-schooner/27335/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/arlington-heights-60005.png",
+        "description": "Metropolis Performing Arts Centre (Arlington Heights) · ≈ 0 mi from Arlington Heights. It is Christmastime in Manistique, Michigan, in the late 1880’s, and a…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -708,7 +159,67 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 6,
+      "item": {
+        "@type": "Event",
+        "name": "Countdown to Fun: A New Year’s Eve Party",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-countdown-to-fun-a-new-year-s-eve-party-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/countdown-to-fun%3a-a-new-year%e2%80%99s-eve-party/26748/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Wood Dale Park District · ≈ 2 mi from Elk Grove Village. Why wait until midnight to have fun? Come to the Wood Dale Park District to party the evening away…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "Event",
+        "name": "Live Music at Cefalù",
+        "startDate": "2026-12-29",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-29",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -738,7 +249,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -768,7 +279,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -798,7 +309,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Dance Party!",
@@ -829,7 +340,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "School's Out Drop-in Craft",
@@ -861,7 +372,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Coffee, Cake & Coloring",
@@ -891,7 +402,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Wildlife Connections",
@@ -921,7 +432,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "$1 FILM SERIES – “Toy Story 5”",
@@ -952,7 +463,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -982,7 +493,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -1014,7 +525,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Winter Craft",
@@ -1044,7 +555,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Family LEGO® Club",
@@ -1075,7 +586,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "$1 FILM SERIES – “Spider-Man: Brand New Day”",
@@ -1106,7 +617,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Phillip Michael Scales",
@@ -1136,7 +647,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1168,7 +679,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Guided tours at The Schweikher House",
@@ -1198,7 +709,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Hitmix Bingo at Local Bar and Grille",
@@ -1228,7 +739,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Trivia Night at At Work Sports Bar",
@@ -1258,7 +769,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1288,7 +799,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Winter Wonderland Seek and Find",
@@ -1318,7 +829,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1348,7 +859,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Latin Wednesdays at Drink",
@@ -1378,7 +889,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve",
@@ -1408,7 +919,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "6-7 Escape Room",
@@ -1438,7 +949,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Countdown to Fun: New Years Eve Party",
@@ -1468,7 +979,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Karaoke at Local Bar and Grille",
@@ -1498,7 +1009,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Karoake Night at At Work Sports Bar",
@@ -1528,7 +1039,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1558,7 +1069,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1588,7 +1099,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Noon Year’s Eve Party",
@@ -1618,7 +1129,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Noon Year's Eve Party",
@@ -1647,7 +1158,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: New Year’s Eve – Lunch & Show with Vito Zatto",
@@ -1678,7 +1189,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Family New Year’s Eve Party",
@@ -1708,10 +1219,10 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 41,
       "item": {
         "@type": "Event",
-        "name": "A Rockin’ New Year’S Eve Party: ARRA with SPECIAL GUEST VOYAGE ROCKS",
+        "name": "A Rockin’ New Year’s Eve Party: ARRA with SPECIAL GUEST VOYAGE ROCKS",
         "startDate": "2026-12-31T20:00:00-06:00",
         "url": "https://withintenmiles.com/des-plaines-60016/#ev-a-rockin-new-year-s-eve-party-arra-with-special-guest-voyage-2026-12-31",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -1739,7 +1250,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: New Year’S Eve Swingin’ Bash with the Bootleggers 5-Piece Band Featuring Justyna Biala",
@@ -1770,7 +1281,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "2027 New Year's Day Virtual 5K - Des Plaines",
@@ -1799,37 +1310,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
-      "item": {
-        "@type": "Event",
-        "name": "Happy New Year",
-        "startDate": "2027-01-01",
-        "url": "https://withintenmiles.com/palatine-60067/#ev-happy-new-year-2027-01-01",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Palatine, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Palatine",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.palatine.il.us/CivicAlerts.aspx?aid=522",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Village of Palatine",
-          "url": "https://www.palatine.il.us"
-        },
-        "image": "https://withintenmiles.com/og/palatine-60067.png",
-        "description": "Village offices closed Friday, January 1, 2027"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 61,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -1861,7 +1342,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1891,7 +1372,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -1920,7 +1401,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Donate to the Community Toy Closet - through 1/10",
@@ -1949,7 +1430,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Monthly Scavenger Hunt - Winter Fun Hunt",
@@ -1978,7 +1459,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Personal Hygiene Items Donation Drive",
@@ -2009,7 +1490,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Palatine Winter Farmers' Market",
@@ -2039,38 +1520,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
-      "item": {
-        "@type": "Event",
-        "name": "Adult Subscription Bag",
-        "startDate": "2027-01-02T09:00:00-06:00",
-        "url": "https://withintenmiles.com/wheeling-60090/#ev-adult-subscription-bag-2027-01-02",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Indian Trails Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Wheeling",
-            "addressRegion": "IL",
-            "streetAddress": "355 Schoenbeck Rd."
-          }
-        },
-        "sameAs": "https://indiantrails.libnet.info/event/17533556",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Indian Trails Public Library",
-          "url": "https://indiantrails.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/wheeling-60090.png",
-        "description": "Saturday, January 02 2027 9:00am - 9:00pm \n Enjoy a customized subscription bag that includes 2 books and themed goodies. Our theme will focus on authors and…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 69,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Polyglot Toastmasters (German Speaking Club)",
@@ -2102,7 +1552,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -2132,7 +1582,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Sketchbook Saturdays",
@@ -2162,7 +1612,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Life Drawing at the Library 2026",
@@ -2194,7 +1644,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -2224,7 +1674,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "What’s On The Menu?",
@@ -2254,7 +1704,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "THE CHAIN – TRIBUTE TO FLEETWOOD MAC with special guest NO LIMIT",
@@ -2285,7 +1735,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: Live Jazz with the Bourbon ‘N Brass Brian Patti Prohibition Dance Band – 20S & 30S Dance Hits",
@@ -2316,7 +1766,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2348,7 +1798,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2378,7 +1828,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 79,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Storybook Cinema",
@@ -2408,7 +1858,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 80,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "Bounce into the New Year",
@@ -2438,7 +1888,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 81,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Crochet Corner",
@@ -2468,7 +1918,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 82,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "D62 Winter Card Contest Exhibition",
@@ -2500,7 +1950,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 83,
+      "position": 65,
       "item": {
         "@type": "Event",
         "name": "Teen Take & Make",
@@ -2532,7 +1982,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 84,
+      "position": 66,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2562,7 +2012,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 85,
+      "position": 67,
       "item": {
         "@type": "Event",
         "name": "Crafts-to-Go Kits",
@@ -2593,7 +2043,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 86,
+      "position": 68,
       "item": {
         "@type": "Event",
         "name": "High School Volunteer Kits",
@@ -2624,7 +2074,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 87,
+      "position": 69,
       "item": {
         "@type": "Event",
         "name": "Family Fun: Curious About Animals",
@@ -2655,7 +2105,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 88,
+      "position": 70,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -2684,7 +2134,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 89,
+      "position": 71,
       "item": {
         "@type": "Event",
         "name": "Smarty Pants Balloon School",
@@ -2714,7 +2164,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 90,
+      "position": 72,
       "item": {
         "@type": "Event",
         "name": "Stitch Together Meet-Up",
@@ -2745,7 +2195,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 91,
+      "position": 73,
       "item": {
         "@type": "Event",
         "name": "Drop-In Tech Help",
@@ -2776,7 +2226,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 92,
+      "position": 74,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance / Assistencia de Tech",
@@ -2807,7 +2257,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 93,
+      "position": 75,
       "item": {
         "@type": "Event",
         "name": "Bookworms Book Club | Grades 4-5",
@@ -2838,7 +2288,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 94,
+      "position": 76,
       "item": {
         "@type": "Event",
         "name": "Book a Teen Librarian",
@@ -2870,7 +2320,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 95,
+      "position": 77,
       "item": {
         "@type": "Event",
         "name": "Des Plaines Shambhala Meditation Group",
@@ -2902,7 +2352,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 96,
+      "position": 78,
       "item": {
         "@type": "Event",
         "name": "Ring in the New Year Sound Bath",
@@ -2932,7 +2382,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 97,
+      "position": 79,
       "item": {
         "@type": "Event",
         "name": "Village Board Regular Meeting",
@@ -2962,7 +2412,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 98,
+      "position": 80,
       "item": {
         "@type": "Event",
         "name": "Night Off? Game On!",
@@ -2993,7 +2443,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 99,
+      "position": 81,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3023,7 +2473,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 100,
+      "position": 82,
       "item": {
         "@type": "Event",
         "name": "Makerspace Orientations: On-Zoom 2026-2027",
@@ -3055,7 +2505,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 101,
+      "position": 83,
       "item": {
         "@type": "Event",
         "name": "Preschool Storytime",
@@ -3084,7 +2534,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 102,
+      "position": 84,
       "item": {
         "@type": "Event",
         "name": "Small Serendipity",
@@ -3114,7 +2564,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 103,
+      "position": 85,
       "item": {
         "@type": "Event",
         "name": "Mini Matinee",
@@ -3145,7 +2595,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 104,
+      "position": 86,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -3175,7 +2625,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 105,
+      "position": 87,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -3205,7 +2655,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 106,
+      "position": 88,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -3234,7 +2684,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 107,
+      "position": 89,
       "item": {
         "@type": "Event",
         "name": "Play and Learn",
@@ -3265,7 +2715,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 108,
+      "position": 90,
       "item": {
         "@type": "Event",
         "name": "Job Fair",
@@ -3295,7 +2745,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 109,
+      "position": 91,
       "item": {
         "@type": "Event",
         "name": "Adult Board Game Night",
@@ -3327,7 +2777,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 110,
+      "position": 92,
       "item": {
         "@type": "Event",
         "name": "Interview Clinic",
@@ -3356,7 +2806,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 111,
+      "position": 93,
       "item": {
         "@type": "Event",
         "name": "Google: Drive y Gmail Principiantes (Spanish)",
@@ -3388,7 +2838,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 112,
+      "position": 94,
       "item": {
         "@type": "Event",
         "name": "ESL Conversation Club-Virtual",
@@ -3417,7 +2867,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 113,
+      "position": 95,
       "item": {
         "@type": "Event",
         "name": "Writers Workshop",
@@ -3448,7 +2898,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 114,
+      "position": 96,
       "item": {
         "@type": "Event",
         "name": "Elk Grove Village Board of Trustees Meeting",
@@ -3478,7 +2928,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 115,
+      "position": 97,
       "item": {
         "@type": "Event",
         "name": "Sourdough Starters for Beginners",
@@ -3509,7 +2959,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 116,
+      "position": 98,
       "item": {
         "@type": "Event",
         "name": "Registration Opens for Stuffed Animal Workshop Kit",
@@ -3541,7 +2991,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 117,
+      "position": 99,
       "item": {
         "@type": "Event",
         "name": "Foodies Unite!",
@@ -3573,7 +3023,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 118,
+      "position": 100,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -3603,7 +3053,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 119,
+      "position": 101,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -3633,7 +3083,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 120,
+      "position": 102,
       "item": {
         "@type": "Event",
         "name": "Wacky Wednesday",
@@ -3665,7 +3115,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 121,
+      "position": 103,
       "item": {
         "@type": "Event",
         "name": "Toddler Storytime",
@@ -3694,7 +3144,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 122,
+      "position": 104,
       "item": {
         "@type": "Event",
         "name": "D15 Job Fair",
@@ -3718,7 +3168,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 123,
+      "position": 105,
       "item": {
         "@type": "Event",
         "name": "Wednesday Morning Book Group",
@@ -3749,7 +3199,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 124,
+      "position": 106,
       "item": {
         "@type": "Event",
         "name": "Chair Yoga",
@@ -3778,7 +3228,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 125,
+      "position": 107,
       "item": {
         "@type": "Event",
         "name": "Monogrammed Aprons",
@@ -3809,7 +3259,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 126,
+      "position": 108,
       "item": {
         "@type": "Event",
         "name": "An Offer You Can't Refuse",
@@ -3840,7 +3290,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 127,
+      "position": 109,
       "item": {
         "@type": "Event",
         "name": "Cricut Activity: Winter Candles / Actividad Con Cricut: Vela de Invierno",
@@ -3869,7 +3319,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 128,
+      "position": 110,
       "item": {
         "@type": "Event",
         "name": "Cartooning with Mark Anderson - Defrosted",
@@ -3899,7 +3349,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 129,
+      "position": 111,
       "item": {
         "@type": "Event",
         "name": "STEAM Playground: Slope Sleds",
@@ -3928,7 +3378,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 130,
+      "position": 112,
       "item": {
         "@type": "Event",
         "name": "Build With LEGO",
@@ -3959,7 +3409,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 131,
+      "position": 113,
       "item": {
         "@type": "Event",
         "name": "Glow Painting",
@@ -3990,7 +3440,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 132,
+      "position": 114,
       "item": {
         "@type": "Event",
         "name": "Board Game Squad",
@@ -4020,7 +3470,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 133,
+      "position": 115,
       "item": {
         "@type": "Event",
         "name": "Crossing the Pond: Researching Eastern European Ancestors",
@@ -4051,7 +3501,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 134,
+      "position": 116,
       "item": {
         "@type": "Event",
         "name": "Intro to Word",
@@ -4082,7 +3532,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 135,
+      "position": 117,
       "item": {
         "@type": "Event",
         "name": "Library Board Workshop",
@@ -4113,7 +3563,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 136,
+      "position": 118,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -4143,7 +3593,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 137,
+      "position": 119,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -4173,7 +3623,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 138,
+      "position": 120,
       "item": {
         "@type": "Event",
         "name": "Family Storytime: American Sign Language",
@@ -4204,7 +3654,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 139,
+      "position": 121,
       "item": {
         "@type": "Event",
         "name": "Baby Storytime",
@@ -4233,7 +3683,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 140,
+      "position": 122,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids/Manualidades Para Niños - Rand Road",
@@ -4262,7 +3712,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 141,
+      "position": 123,
       "item": {
         "@type": "Event",
         "name": "Village of Wheeling Social Workers at the Library",
@@ -4293,7 +3743,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 142,
+      "position": 124,
       "item": {
         "@type": "Event",
         "name": "Social Services | Servicios Sociales",
@@ -4324,7 +3774,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 143,
+      "position": 125,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -4354,7 +3804,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 144,
+      "position": 126,
       "item": {
         "@type": "Event",
         "name": "Conservatory Kids Storytime",
@@ -4385,7 +3835,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 145,
+      "position": 127,
       "item": {
         "@type": "Event",
         "name": "Winter Tree ID",
@@ -4415,7 +3865,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 146,
+      "position": 128,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids- North Hoffman",
@@ -4444,7 +3894,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 147,
+      "position": 129,
       "item": {
         "@type": "Event",
         "name": "Thursday IBIV Matinee Movie",
@@ -4474,7 +3924,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 148,
+      "position": 130,
       "item": {
         "@type": "Event",
         "name": "Elected Officials Office Hours",
@@ -4505,7 +3955,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 149,
+      "position": 131,
       "item": {
         "@type": "Event",
         "name": "Winter Driving and Vehicle Maintenance",
@@ -4536,7 +3986,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 150,
+      "position": 132,
       "item": {
         "@type": "Event",
         "name": "Middle School Mayhem and Misadventures With Jeff Kinney",
@@ -4567,7 +4017,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 151,
+      "position": 133,
       "item": {
         "@type": "Event",
         "name": "Workshop Nights",
@@ -4597,7 +4047,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 152,
+      "position": 134,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Tech Help",
@@ -4627,7 +4077,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 153,
+      "position": 135,
       "item": {
         "@type": "Event",
         "name": "Tech Playground",
@@ -4658,7 +4108,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 154,
+      "position": 136,
       "item": {
         "@type": "Event",
         "name": "Career Coaching Appointment",
@@ -4689,7 +4139,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 155,
+      "position": 137,
       "item": {
         "@type": "Event",
         "name": "Coloring Club",
@@ -4720,7 +4170,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 156,
+      "position": 138,
       "item": {
         "@type": "Event",
         "name": "Night Owls",
@@ -4751,7 +4201,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 157,
+      "position": 139,
       "item": {
         "@type": "Event",
         "name": "Monthly Writing Meet Up",
@@ -4783,7 +4233,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 158,
+      "position": 140,
       "item": {
         "@type": "Event",
         "name": "Google: Google Drive and Gmail",
@@ -4815,7 +4265,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 159,
+      "position": 141,
       "item": {
         "@type": "Event",
         "name": "Drop-In Crochet and Knit Group",
@@ -4846,7 +4296,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 160,
+      "position": 142,
       "item": {
         "@type": "Event",
         "name": "Peer Jury",
@@ -4876,7 +4326,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 161,
+      "position": 143,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass Speakeasy: LIVE BLUES with the DOWNTOWN CHARLIE BROWN BAND",
@@ -4907,7 +4357,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 162,
+      "position": 144,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -4937,7 +4387,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 163,
+      "position": 145,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -4967,7 +4417,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 164,
+      "position": 146,
       "item": {
         "@type": "Event",
         "name": "Babytime!",
@@ -4998,7 +4448,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 165,
+      "position": 147,
       "item": {
         "@type": "Event",
         "name": "Ain't Wii Got Fun!",
@@ -5030,7 +4480,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 166,
+      "position": 148,
       "item": {
         "@type": "Event",
         "name": "Ready, Set, Go!",
@@ -5059,7 +4509,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 167,
+      "position": 149,
       "item": {
         "@type": "Event",
         "name": "Wonderful Walkers",
@@ -5090,7 +4540,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 168,
+      "position": 150,
       "item": {
         "@type": "Event",
         "name": "Movie at the Branch: Paw Patrol: The Dino Movie",
@@ -5119,7 +4569,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 169,
+      "position": 151,
       "item": {
         "@type": "Event",
         "name": "Teen Book Café",
@@ -5150,7 +4600,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 170,
+      "position": 152,
       "item": {
         "@type": "Event",
         "name": "Build and Watch: The Lorax",
@@ -5181,7 +4631,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 171,
+      "position": 153,
       "item": {
         "@type": "Event",
         "name": "ESL Tea & Talk",
@@ -5212,7 +4662,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 172,
+      "position": 154,
       "item": {
         "@type": "Event",
         "name": "Friday Night Films",
@@ -5244,7 +4694,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 173,
+      "position": 155,
       "item": {
         "@type": "Event",
         "name": "One Book, One Village Kick-off",
@@ -5274,7 +4724,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 174,
+      "position": 156,
       "item": {
         "@type": "Event",
         "name": "Pink Floyd Nite with Echoes of Pompeii – Playing 50Th Anniversary of Animals Album and Other Hits",
@@ -5305,7 +4755,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 175,
+      "position": 157,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass Speakeasy: LIVE JAZZ, RAT PACK, 70s, 80s, MOTOWN & DANCE with CASEY MYLES & THE BOOTLEGGERS",
@@ -5336,7 +4786,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 176,
+      "position": 158,
       "item": {
         "@type": "Event",
         "name": "Chili Open",
@@ -5366,7 +4816,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 177,
+      "position": 159,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -5396,7 +4846,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 178,
+      "position": 160,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -5426,7 +4876,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 179,
+      "position": 161,
       "item": {
         "@type": "Event",
         "name": "Crafty Kids",
@@ -5455,7 +4905,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 180,
+      "position": 162,
       "item": {
         "@type": "Event",
         "name": "Mt. Prospect Fitness Dri-Tri",
@@ -5485,7 +4935,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 181,
+      "position": 163,
       "item": {
         "@type": "Event",
         "name": "Prairie Lakes Fitness Open House",
@@ -5515,7 +4965,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 182,
+      "position": 164,
       "item": {
         "@type": "Event",
         "name": "Sewing Machine Basics - Learn to Sew Star Garlands!",
@@ -5547,7 +4997,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 183,
+      "position": 165,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -5577,7 +5027,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 184,
+      "position": 166,
       "item": {
         "@type": "Event",
         "name": "Lunar New Year Party",
@@ -5608,7 +5058,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 185,
+      "position": 167,
       "item": {
         "@type": "Event",
         "name": "Buckthorn Dye Workshop",
@@ -5638,7 +5088,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 186,
+      "position": 168,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -5668,7 +5118,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 187,
+      "position": 169,
       "item": {
         "@type": "Event",
         "name": "Foundation Used Book Sale",
@@ -5699,7 +5149,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 188,
+      "position": 170,
       "item": {
         "@type": "Event",
         "name": "Cafecito Y Libritos Fiesta",
@@ -5731,7 +5181,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 189,
+      "position": 171,
       "item": {
         "@type": "Event",
         "name": "Spanish Storytime - Tiempo De Cuento",
@@ -5761,7 +5211,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 190,
+      "position": 172,
       "item": {
         "@type": "Event",
         "name": "Office Hours w/ Cook County Clerk's Office",
@@ -5792,7 +5242,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 191,
+      "position": 173,
       "item": {
         "@type": "Event",
         "name": "Who Would Win? Animal Investigators",
@@ -5822,7 +5272,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 192,
+      "position": 174,
       "item": {
         "@type": "Event",
         "name": "Time Traveller – Tribute to the Moody Blues",
@@ -5853,7 +5303,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 193,
+      "position": 175,
       "item": {
         "@type": "Event",
         "name": "Bourbon ‘N Brass: Live Blues with Dave Weld & the Imperial Flames",
@@ -5884,7 +5334,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 194,
+      "position": 176,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -5914,7 +5364,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 195,
+      "position": 177,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -5944,7 +5394,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 196,
+      "position": 178,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -5974,7 +5424,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 197,
+      "position": 179,
       "item": {
         "@type": "Event",
         "name": "Conservation@Home: Seed Swap",
@@ -6004,7 +5454,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 198,
+      "position": 180,
       "item": {
         "@type": "Event",
         "name": "Tech Assistance",
@@ -6035,7 +5485,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 199,
+      "position": 181,
       "item": {
         "@type": "Event",
         "name": "Tech en el Forum (Spanish)",
@@ -6063,6 +5513,833 @@
         },
         "image": "https://withintenmiles.com/og/des-plaines-60016.png",
         "description": "Sunday, January 10 2027 1:30pm - 3:30pm \n ¿Tiene alguna pregunta sobre tecnología o sobre cómo usar los servicios de la biblioteca? La asistencia se brinda…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 182,
+      "item": {
+        "@type": "Event",
+        "name": "Teen Take & Make",
+        "startDate": "2027-01-11",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-teen-take-make-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18219897",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Monday, January 11 2027 12:00am - 11:59pm \n Take & Make Kits are fun crafts you can take home and make on your own time. Drop in to pick up your kit…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 183,
+      "item": {
+        "@type": "Event",
+        "name": "One Book One Village Birding Challenge",
+        "startDate": "2027-01-11",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-one-book-one-village-birding-challenge-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17968751",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 12:00am - 11:59pm \n Channel Fred Sharp from The Road to Tender Hearts and follow along with our Birding Log Challenge! Record at least…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 184,
+      "item": {
+        "@type": "Event",
+        "name": "Snowflake Match",
+        "startDate": "2027-01-11",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-snowflake-match-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17576698",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 12:00am - 11:59pm \n Discover the shapes and patterns in photographs of actual snowflakes during our Snowflake Match game."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 185,
+      "item": {
+        "@type": "Event",
+        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
+        "startDate": "2027-01-11",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17586507",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 12:00am - 11:59pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 186,
+      "item": {
+        "@type": "Event",
+        "name": "Hibernate with a Good Book",
+        "startDate": "2027-01-11",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-hibernate-with-a-good-book-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17713371",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 12:00am - 11:59pm \n When the weather outside is too cold to bear, curl up with a good book. Read three books for a chance to win a…",
+        "registrationOpens": "2027-01-10"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 187,
+      "item": {
+        "@type": "Event",
+        "name": "Cast the Book!",
+        "startDate": "2027-01-11",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-cast-the-book-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17866092",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 12:00am - 11:59pm \n Stop by our interactive display in the Commons to vote for which actors you'd cast in the movie version of The…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 188,
+      "item": {
+        "@type": "Event",
+        "name": "Spice Club",
+        "startDate": "2027-01-11",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-spice-club-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/spice-club-244986",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 189,
+      "item": {
+        "@type": "Event",
+        "name": "Teen Mini Art Gallery",
+        "startDate": "2027-01-11T09:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-teen-mini-art-gallery-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/teen-mini-art-gallery-238421",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 190,
+      "item": {
+        "@type": "Event",
+        "name": "AARP Classes",
+        "startDate": "2027-01-11T09:30:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-aarp-classes-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17711984",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 9:30am - 1:30pm \n The AARP Smart Driver course is the nations first and largest refresher course designed specifically for drivers…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 191,
+      "item": {
+        "@type": "Event",
+        "name": "Baby Tales",
+        "startDate": "2027-01-11T09:30:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-baby-tales-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17653360",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 9:30am - 10:15am \n Bond with your little one and meet new friends at a lap-sit storytime full of bounces, tickles, songs, and giggles."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 192,
+      "item": {
+        "@type": "Event",
+        "name": "Wiggle and Giggle Storytime",
+        "startDate": "2027-01-11T09:30:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-wiggle-and-giggle-storytime-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL",
+            "streetAddress": "125 S Emerson St"
+          }
+        },
+        "sameAs": "https://mppl.libnet.info/event/17097309",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Public Library",
+          "url": "https://mppl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Monday, January 11 2027 9:30am - 10:00am \n Little learners will thrive in this action-packed storytime full of music, movement, playful books, and fun!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 193,
+      "item": {
+        "@type": "Event",
+        "name": "Baby Book Time",
+        "startDate": "2027-01-11T10:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-baby-book-time-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/16432578",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Monday, January 11 2027 10:00am - 11:00am \n To register, please contact Irene Tripkos at 847-789-5623. Verbal confirmation from Irene Tripkos is needed in…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 194,
+      "item": {
+        "@type": "Event",
+        "name": "Intro to PowerPoint",
+        "startDate": "2027-01-11T10:00:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-intro-to-powerpoint-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL",
+            "streetAddress": "125 S Emerson St"
+          }
+        },
+        "sameAs": "https://mppl.libnet.info/event/17485171",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Public Library",
+          "url": "https://mppl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Monday, January 11 2027 10:00am - 11:00am \n Curious about Microsoft PowerPoint? This beginner friendly program will get you making slides with ease."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 195,
+      "item": {
+        "@type": "Event",
+        "name": "Toddler Storytime",
+        "startDate": "2027-01-11T10:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-toddler-storytime-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/toddler-storytime-241019",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 196,
+      "item": {
+        "@type": "Event",
+        "name": "Des Plaines Community Partners Meeting",
+        "startDate": "2027-01-11T13:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-community-partners-meeting-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/17695954",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Monday, January 11 2027 1:00pm - 2:00pm \n Des Plaines Community Partners Meeting"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 197,
+      "item": {
+        "@type": "Event",
+        "name": "Career & Job Counseling @ the library",
+        "startDate": "2027-01-11T13:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-career-job-counseling-the-library-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/17995595",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Monday, January 11 2027 1:00pm - 4:00pm \n Career & Job Counseling @ the library-One-on-one in-person appointments\n\nMeet with a career expert for resume help,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 198,
+      "item": {
+        "@type": "Event",
+        "name": "Resin Bookmarks",
+        "startDate": "2027-01-11T13:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-resin-bookmarks-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/resin-bookmarks-242837",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 199,
+      "item": {
+        "@type": "Event",
+        "name": "A Traditional Chinese Tea Demonstration",
+        "startDate": "2027-01-11T13:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-a-traditional-chinese-tea-demonstration-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17631251",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Monday, January 11 2027 1:00pm - 2:30pm \n Join intercultural consultant and educator Yvonne Wolf to explore Chinese tea traditions, tea handling and proper…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 200,
+      "item": {
+        "@type": "Event",
+        "name": "K9 Reading Buddies",
+        "startDate": "2027-01-11T16:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-k9-reading-buddies-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17795881",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Monday, January 11 2027 4:00pm - 4:15pm \n Read a story to a licensed therapy dog in the library. A signed waiver is required to participate."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 201,
+      "item": {
+        "@type": "Event",
+        "name": "Canvas Kids",
+        "startDate": "2027-01-11T16:15:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-canvas-kids-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17743774",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 4:15pm - 5:00pm \n Join us for a two-session art class where kids can create a themed craft. Bring your imagination and come ready to…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 202,
+      "item": {
+        "@type": "Event",
+        "name": "My First Book Club",
+        "startDate": "2027-01-11T16:30:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-my-first-book-club-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL",
+            "streetAddress": "125 S Emerson St"
+          }
+        },
+        "sameAs": "https://mppl.libnet.info/event/17280679",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Public Library",
+          "url": "https://mppl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Monday, January 11 2027 4:30pm - 5:15pm \n This introductory book club is made special for growing readers! We'll explore a picture book with friends and enjoy…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 203,
+      "item": {
+        "@type": "Event",
+        "name": "Book a Teen Librarian",
+        "startDate": "2027-01-11T17:00:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-book-a-teen-librarian-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18244488",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Monday, January 11 2027 5:00pm - 6:00pm \n Want some career, college, or scholarship advice? Need some book recommendations? Maybe sit back, relax, and play…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 204,
+      "item": {
+        "@type": "Event",
+        "name": "Teen Volunteering",
+        "startDate": "2027-01-11T17:00:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-teen-volunteering-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL",
+            "streetAddress": "125 S Emerson St"
+          }
+        },
+        "sameAs": "https://mppl.libnet.info/event/17366322",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Public Library",
+          "url": "https://mppl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Monday, January 11 2027 5:00pm - 6:00pm \n Give back to the community and earn volunteer hours at the same time."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 205,
+      "item": {
+        "@type": "Event",
+        "name": "Custom Jigsaw Puzzle",
+        "startDate": "2027-01-11T17:30:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-custom-jigsaw-puzzle-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17600355",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Monday, January 11 2027 5:30pm - 6:30pm \n Design a custom jigsaw puzzle to be created with the sublimation printer."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 206,
+      "item": {
+        "@type": "Event",
+        "name": "Des Plaines Shambhala Meditation Group",
+        "startDate": "2027-01-11T18:30:00-06:00",
+        "url": "https://withintenmiles.com/des-plaines-60016/#ev-des-plaines-shambhala-meditation-group-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Des Plaines Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Des Plaines",
+            "addressRegion": "IL",
+            "streetAddress": "1501 Ellinwood Street",
+            "postalCode": "60016"
+          }
+        },
+        "sameAs": "https://desplaines.libnet.info/event/18259377",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Des Plaines Public Library",
+          "url": "https://desplaines.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/des-plaines-60016.png",
+        "description": "Monday, January 11 2027 6:30pm - 8:30pm \n For more information, please call 773-743-8147"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 207,
+      "item": {
+        "@type": "Event",
+        "name": "Middle Grade Book Club",
+        "startDate": "2027-01-11T18:30:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-middle-grade-book-club-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17744046",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 6:30pm - 7:30pm \n Discuss books, movies, and everything in between!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 208,
+      "item": {
+        "@type": "Event",
+        "name": "Monday Night Book Group",
+        "startDate": "2027-01-11T19:00:00-06:00",
+        "url": "https://withintenmiles.com/mount-prospect-60056/#ev-monday-night-book-group-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Mount Prospect Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Mount Prospect",
+            "addressRegion": "IL",
+            "streetAddress": "125 S Emerson St"
+          }
+        },
+        "sameAs": "https://mppl.libnet.info/event/16466201",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mount Prospect Public Library",
+          "url": "https://mppl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/mount-prospect-60056.png",
+        "description": "Monday, January 11 2027 7:00pm - 8:00pm \n Join us for a discussion of \"Kin\" by Tayari Jones."
       }
     }
   ]

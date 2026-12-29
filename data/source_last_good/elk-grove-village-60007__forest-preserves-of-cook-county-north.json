@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T22:03:38+00:00",
+ "fetched_at": "2026-12-29T06:15:40+00:00",
  "items": [
   {
    "date": "20261229T103000",
@@ -119,17 +119,6 @@
    "lon": -87.88484528,
    "title": "Conservation@Home: Seed Swap",
    "url": "https://fpdcc.com/event/conservationhome-seed-swap/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
-   "date": "20270110T150000",
-   "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
-   "end_date": "20270110T150000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "What’s On The Menu?",
-   "url": "https://fpdcc.com/event/whats-on-the-menu/2027-01-10/",
    "venue_city": "Northbrook",
    "venue_name": "River Trail Nature Center"
   },
@@ -645,6 +634,17 @@
    "url": "https://fpdcc.com/event/fitness-hike-5/",
    "venue_city": "",
    "venue_name": "Thatcher Woods"
+  },
+  {
+   "date": "20270120T093000",
+   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
+   "end_date": "20270120T104500",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Yoga in the Preserves",
+   "url": "https://fpdcc.com/event/yoga-in-the-preserves-5/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
   },
   {
    "date": "20270120T093000",

@@ -19,7 +19,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Mon and Little Miss Ann Mon 11 AM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Tue and Winter Craft Tue 6:30 PM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
 ```
 
 ## If you're writing to someone in Mount Prospect
@@ -31,11 +31,11 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Palatine
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Branching Out: Calling All Crafty Teens! Mon 3 PM and Noon Year’s Eve Party Thu 10:45 AM. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Noon Year’s Eve Party Thu 10:45 AM and Crafty Kids Sat. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Wheeling
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Wheeling: Craftapalooza Mon 3 PM and Dance Party! Tue 10 AM. Here it is: https://withintenmiles.com/wheeling-60090/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Wheeling: Dance Party! Tue 10 AM and Family LEGO® Club Tue 6:30 PM. Here it is: https://withintenmiles.com/wheeling-60090/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```

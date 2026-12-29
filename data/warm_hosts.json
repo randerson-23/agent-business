@@ -60,7 +60,7 @@
  "cefal": {
   "events": [
    {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "source": "Meet Chicago Northwest — events",
     "title": "Live Music at Cefalù"
    }
@@ -89,14 +89,6 @@
  },
  "des plaines theatre": {
   "events": [
-   {
-    "date": "2026-10-29",
-    "title": "WORLD PREMIERE FILM SCREENING: YAKUZA PLAYS \"THE GOLEM\" - A CONCERT FILM"
-   },
-   {
-    "date": "2026-10-29",
-    "title": "BOURBON 'N BRASS: LIVE BLUES SHOW WITH MILES MINOR \"ROCKIN THE BLUES\""
-   },
    {
     "date": "2026-10-30",
     "time": "20:30",
@@ -856,6 +848,13 @@
    {
     "date": "2026-12-31",
     "source": "Des Plaines Theatre — Events",
+    "time": "20:00",
+    "title": "A Rockin’ New Year’S Eve Party: ARRA with SPECIAL GUEST VOYAGE ROCKS",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2026-12-31",
+    "source": "Des Plaines Theatre — Events",
     "time": "13:00",
     "title": "Bourbon ‘N Brass: New Year’s Eve – Lunch & Show with Vito Zatto",
     "venue": "Des Plaines Theatre"
@@ -864,7 +863,7 @@
     "date": "2026-12-31",
     "source": "Des Plaines Theatre — Events",
     "time": "20:00",
-    "title": "A Rockin’ New Year’S Eve Party: ARRA with SPECIAL GUEST VOYAGE ROCKS",
+    "title": "A Rockin’ New Year’s Eve Party: ARRA with SPECIAL GUEST VOYAGE ROCKS",
     "venue": "Des Plaines Theatre"
    },
    {
@@ -1129,6 +1128,13 @@
     "source": "Des Plaines Theatre — Events",
     "time": "17:00",
     "title": "The Docksiders – Yacht Rock Experience",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-28",
+    "source": "Des Plaines Theatre — Events",
+    "time": "19:30",
+    "title": "Bourbon ‘N Brass: Live Blues Show with Miles Minor “Rockin the Blues”",
     "venue": "Des Plaines Theatre"
    }
   ],
