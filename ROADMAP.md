@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **762 first** (an 8 PM ticketed rock show leads the New Year's family issue's Don't miss; **before the Dec 30 refresh**), **763** ("Happy New Year" village closure and "Adult Subscription Bag" listed as events; **before Dec 30**), **764** ("New Year'S"), then **753**, **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. ~~**762**~~, ~~**763**~~, ~~**764**~~ **DONE** (2026-12-29) (an 8 PM ticketed rock show leads the New Year's family issue's Don't miss; **before the Dec 30 refresh**), **763** ("Happy New Year" village closure and "Adult Subscription Bag" listed as events; **before Dec 30**), **764** ("New Year'S"), then **753**, **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**759**~~, ~~**761**~~ **DONE**, ~~**760**~~ **DONE** (2026-12-28) (no-school lines name the day: "MLK Day: no school (D57, D15, D211)", not "Non Attendance/Buildings Closed"), **760** (D214 as a first-party days-off source; Arlington Heights has no Jan 18 line), **761**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**756**~~, ~~**757**~~, ~~**758**~~ **DONE** (2026-12-28) (January pages leave out The Little Mermaid's run, MLK Day and the outdoors; **before Thu Dec 31**), **757**, **758**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**755**~~ **DONE**, ~~**750**~~ **ANSWERED** (2026-12-27) (the owner issue still shows 4 steps and no AHML ask; refresh on step changes, **today**), **750** (probe answered → Palatine descriptions), ~~**754**~~ **DONE** (2026-12-27) ("January with kids" per-town pages; window Dec 26 – Jan 31), **753** (partner list: three family publishers), then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27118,7 +27118,7 @@ chances to change it. The preview (22:08, after the merge, item 673) has
 
 #### P1 (new)
 
-762. **Don't miss takes family picks only, like Today/Tonight (before the
+762. **DONE (2026-12-29, build loop: `is_family_dont_miss` means a Don't miss candidate must pass `is_family_pick`, and a ticketed show also needs a kid tag. A local AS_OF Dec 30 build's Don't miss reads Bounce into the New Year, the Winter Farmers' Market, Crafty Kids. No ARRA concert.)** **Don't miss takes family picks only, like Today/Tonight (before the
      Dec 30 refresh).** In the picks selector, apply 707's rule:
      - A candidate must pass `is_family_pick`.
      - It must not be `is_ticketed_show` unless it has a kid tag (723's
@@ -27130,7 +27130,7 @@ chances to change it. The preview (22:08, after the merge, item 673) has
      *"Family New Year's Eve Party"* (Des Plaines, 2 PM). Disney's The
      Little Mermaid (kid-tagged, ticketed) can still be picked.
 
-763. **Village closure notices and take-home bags aren't events (before
+763. **DONE (2026-12-29, build loop: greeting titles (Happy New Year, Merry Christmas, Happy Thanksgiving, Happy Holidays) join the holiday markers, and village and city sources count. A village or city greeting whose text says closed becomes "<Town> village offices: closed <day>"; one that doesn't is dropped. Subscription bags, Grab & Go, Take & Make, take-home kits and book bundles are services whatever their activity word (`_TAKE_HOME`).)** **Village closure notices and take-home bags aren't events (before
      the Dec 30 refresh).**
      - Extend 708's holiday-marker rule to village and city sources, and
        to greeting titles (*"Happy New Year"*, *"Merry Christmas"*,
@@ -27148,7 +27148,7 @@ chances to change it. The preview (22:08, after the merge, item 673) has
 
 #### P3 (new)
 
-764. **Title-casing keeps contractions lower-case.** In the title
+764. **DONE (2026-12-29, build loop: `cap_word` keeps a letter after an apostrophe lower-case (Year's, Rockin', Don't), except after a single leading capital (O'Brien's). Both title-casing paths use it; the series-prefix path was writing "Year'S".)** **Title-casing keeps contractions lower-case.** In the title
      normaliser, never capitalise a letter that follows an apostrophe
      (straight or curly) within a word. The fix covers *"Year's"*,
      *"Rockin'"*, *"Don't"*, *"O'Brien"* (keep the *B*: after an

@@ -6476,7 +6476,7 @@ def test_picks_have_a_quality_floor_and_a_weak_town_gives_its_slot_away():
     titles = [p["title"] for p in picks]
     assert "CPR Class" not in titles and "Quiet Evening" not in titles and "A" not in [p["pick_town"] for p in picks[:3]]
     assert titles[:3] == ["Trunk Night", "Fall Fest", "Hayride"] and len(picks) <= 6
-    assert "Pumpkin Run" in titles  # a spare strong event fills a slot a weak town gave up
+    assert "Pumpkin Run" not in titles  # item 762: no kid tag or family word, so not a Don't miss pick
     assert build_digest.pick_email_top_picks(blocks[:1] + blocks[1:2][:0], limit=3) == []
 
 
@@ -10366,3 +10366,35 @@ def test_d214_mlk_day_comes_from_its_own_site():
         assert [r["date"] for r in d214] == ["2027-01-18"] and d214[0]["source_url"].startswith("https://www.d214.org")
         box = build_digest.january_answer_box([], cfg, datetime(2026, 12, 28, 12, tzinfo=timezone.utc), 2027)
         assert any(l["text"] == "Mon Jan 18, MLK Day: no school (D214)" for l in box), town
+
+
+def test_dont_miss_takes_family_picks_only():
+    # ROADMAP.md item 762: an 8 PM rock show led the New Year's issue's Don't miss.
+    arra = {"title": "ARRA: The Ultimate ABBA Experience", "url": "https://www.metropolisarts.com/event/arra/", "date_iso": "2026-12-31T20:00:00", "tags": ["art_culture"], "attendable": True, "detail": "A concert."}
+    party = {"title": "Family New Year's Eve Party", "url": "https://www.dpparks.org/event/p/", "date_iso": "2026-12-31T14:00:00", "tags": ["kid_friendly"], "attendable": True, "detail": "Ring in 2027 with the whole family."}
+    mermaid = {"title": "Disney's The Little Mermaid", "url": "https://www.metropolisarts.com/event/mermaid/", "date_iso": "2027-01-29T19:00:00", "tags": ["kid_friendly", "art_culture"], "attendable": True, "detail": "The musical."}
+    assert not build_digest.is_family_dont_miss(arra) and build_digest.is_family_dont_miss(party) and build_digest.is_family_dont_miss(mermaid)
+    picks = build_digest.pick_email_top_picks([{"region_name": "Arlington Heights", "attendable_events": [arra]}, {"region_name": "Des Plaines", "attendable_events": [party]}], min_towns=1)
+    assert [p["title"] for p in picks] == ["Family New Year's Eve Party"]
+
+
+def test_village_greetings_and_take_home_kits_are_not_events():
+    # ROADMAP.md item 763.
+    v = "Village of Palatine — News"
+    closed = {"title": "Happy New Year", "url": "https://x/h", "date_iso": "2027-01-01T00:00:00", "source": v, "detail": "Village offices will be closed."}
+    greet = {"title": "Merry Christmas", "url": "https://x/m", "date_iso": "2026-12-25T00:00:00", "source": v, "detail": "From all of us."}
+    bag = {"title": "Adult Subscription Bag", "url": "https://x/b", "date_iso": "2027-01-02T10:00:00", "source": "Palatine Public Library District — Events"}
+    take = {"title": "Take & Make Craft", "url": "https://x/t", "date_iso": "2027-01-02T10:00:00", "source": "Palatine Public Library District — Events"}
+    workshop = {"title": "Make & Take Craft Workshop", "url": "https://x/w", "date_iso": "2027-01-02T14:00:00", "source": "Palatine Public Library District — Events"}
+    blocks, removed = build_digest.split_closures([{"section": "Village News", "events": [closed, greet]}, {"section": "Library Events", "events": [bag, take, workshop]}])
+    assert [e["title"] for b in blocks for e in b["events"]] == ["Make & Take Craft Workshop"]
+    closures = build_digest.build_closures(blocks, date(2026, 12, 29), removed)
+    line = build_digest.build_closures_email_line([{"region_name": "Palatine", "region_url": "https://x/p/", "closures": closures}], datetime(2026, 12, 29, 22, tzinfo=timezone.utc))
+    assert "Palatine village offices: closed Fri" in line["text"]
+
+
+def test_title_case_keeps_contractions_lower_case():
+    # ROADMAP.md item 764.
+    assert build_digest.display_title("A ROCKIN' NEW YEAR'S EVE PARTY") == "A Rockin' New Year's Eve Party"
+    assert build_digest.cap_word("O'BRIEN'S") == "O'Brien's" and build_digest.cap_word("DON'T") == "Don't"
+    assert build_digest.display_title("HAPPY NEW YEAR'S EVE BASH: a party").startswith("Happy New Year's Eve Bash")
