@@ -9469,6 +9469,9 @@ def is_family_pick(event: dict) -> bool:
     title = event.get("title") or ""
     if family_relevance(event) < 0:
         return False
+    from tagging import ADULT_TEXT
+    if ADULT_TEXT.search(f"{title} {event.get('detail') or ''} {event.get('detail_long') or ''}"):  # item 766: open bar, 21+...
+        return False
     return bool(_KID_TAGS & set(event.get("tags") or []) or _FAMILY_WORDS.search(title) or _OCCASION_WORDS.search(title)
                 or event.get("celebration") or TREE_LIGHTING_TITLE.search(title))
 
@@ -9502,7 +9505,7 @@ def select_tonight(sections: list[dict], now: datetime, limit: int = 3, school_b
             if is_ticketed_show(e) or e.get("online"):  # the CI preview: a cover-band concert at a theatre is not a family "Tonight"
                 continue
             tree = bool(TREE_LIGHTING_TITLE.search(e.get("title") or ""))
-            if not is_family_pick(e):  # item 707
+            if not is_family_dont_miss(e):  # items 707/765: the one family guard for headline sections
                 continue
             key = (sec["region_name"], (e.get("title") or "").strip().lower())
             if key in seen:
@@ -9541,6 +9544,8 @@ def select_new_years_eve(sections: list[dict], now: datetime, limit: int = 4) ->
                 if not party:
                     continue
             if not party and (start.time() < TONIGHT_FROM or family_relevance(e) < 0 or NYE_ADULT.search(text)):
+                continue
+            if not is_family_dont_miss(e):  # item 765: a ticketed or adult show stays in its town list
                 continue
             key = (sec["region_name"], (e.get("title") or "").strip().lower())
             if key in seen:
@@ -9963,6 +9968,8 @@ def empty_town_entry(block: dict, sections: list[dict], now: datetime, winter_br
             continue
         if not (after < day <= after + timedelta(days=NEXT_UP_DAYS)) or e.get("attendable") is False or e.get("online") \
                 or e.get("registration_notice") or e.get("run_end") or e.get("event_status") or not e.get("url"):
+            continue
+        if not is_family_pick(e) or is_service_hours(e.get("title")):  # item 767
             continue
         nxt = {"title": display_title(e.get("title") or ""), "url": e["url"], "when": f"{day.strftime('%a %b')} {day.day}",
                "venue": str(e.get("venue") or "").strip()}
@@ -11245,7 +11252,8 @@ _SERVICE_HOURS = re.compile(
 _SERVICE_ACTIVITY = re.compile(r"\b(?:craft|lego|art|story|storytime|game|games|play|music|movie|science|stem|build|bingo|yoga|class|workshop)\b", re.IGNORECASE)
 
 
-_TAKE_HOME = re.compile(r"\bsubscription bag\b|\bgrab (?:&|and|n) go\b|^\s*take (?:&|and|n) make\b|\btake[- ]home kit\b|\bbook bundle\b", re.IGNORECASE)  # item 763
+_TAKE_HOME = re.compile(r"\bsubscription bag\b|\bgrab (?:&|and|n) go\b|^\s*take (?:&|and|n) make\b|\btake[- ]home kit\b|\bbook bundle\b|"
+                        r"-to-go\b|\bto[- ]go kits?\b|\bkits\s*$", re.IGNORECASE)  # items 763, 767
 
 
 def is_service_hours(title: str | None) -> bool:

@@ -133,7 +133,13 @@ ADULT_SIGNALS: tuple[str, ...] = (
     "brewery", "happy hour", "bar crawl", "adults only",
     # ROADMAP.md item 610: a stated adult rating ("Recommended for ages 17+").
     "17+", "18+", "ages 17", "ages 18", "adult language", "innuendo", "mature audiences", "mature content",
+    # ROADMAP.md item 766: description phrases that mark an adult event.
+    "open bar", "cash bar", "champagne toast", "21 and over", "must be 21", "id required",
 )
+# Item 766: the same signals, for the family test of titles and descriptions.
+ADULT_TEXT = _re.compile(r"21\s*\+|\b21 and over\b|\bmust be 21\b|\bages? 21\b|\bopen bar\b|\bcash bar\b|\bchampagne toast\b|"
+                         r"\bid required\b|\bcocktails?\b|\bwine tasting\b|\bbeer tasting\b|\bhappy hour\b|\bbar crawl\b|\badults only\b|\bspeakeasy\b|\bbourbon\b",
+                         _re.IGNORECASE)
 
 
 # ROADMAP.md item 354: "park" means a place outdoors only as a word of its own,

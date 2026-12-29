@@ -10258,11 +10258,12 @@ def test_an_empty_town_shows_whats_next_or_the_nearest_town(monkeypatch):
     monkeypatch.setattr(build_digest, "TOWN_CENTRES", [{"name": "Arlington Heights", "lat": 42.08, "lon": -87.98}, {"name": "Palatine", "lat": 42.11, "lon": -88.04},
                                                       {"name": "Des Plaines", "lat": 42.03, "lon": -87.88}, {"name": "Wheeling", "lat": 42.14, "lon": -87.93}])
     now = datetime(2027, 1, 5, 22, tzinfo=timezone.utc)  # the Jan 7 issue, weekend Jan 8-10
-    mulberry = {"title": "Mulberry Street, A Billy Joel Experience", "url": "https://metropolisarts.com/m", "date_iso": "2027-01-16T19:30:00", "venue": "Metropolis Performing Arts Centre", "attendable": True}
-    sections = [{"region_name": "Arlington Heights", "upcoming_events": [mulberry]}, {"region_name": "Wheeling", "upcoming_events": []}]
+    mulberry = {"title": "Family Skate Party", "url": "https://ahpd.org/skate", "date_iso": "2027-01-16T13:30:00", "venue": "Arlington Lakes", "attendable": True, "tags": ["kid_friendly"]}  # item 767: a family pick
+    kits = {"title": "Crafts-to-Go Kits", "url": "https://x/k", "date_iso": "2027-01-12T10:00:00", "attendable": True, "tags": ["kid_friendly"]}
+    sections = [{"region_name": "Arlington Heights", "upcoming_events": [kits, mulberry]}, {"region_name": "Wheeling", "upcoming_events": []}]
     ah = build_digest.empty_town_entry({"region_name": "Arlington Heights", "region_url": "https://x/ah/", "evergreen_highlights": [{"title": "g", "url": "u"}]}, sections, now, False, ["Palatine", "Des Plaines"])
     assert ah["open_links"][0]["text"].startswith("Sledding") and ah["open_label"] == "Open now"
-    assert ah["next_up"]["title"].startswith("Mulberry Street") and ah["next_up"]["when"] == "Sat Jan 16" and ah["highlight"] == []
+    assert ah["next_up"]["title"] == "Family Skate Party" and ah["next_up"]["when"] == "Sat Jan 16" and ah["highlight"] == []
     wh = build_digest.empty_town_entry({"region_name": "Wheeling", "region_url": "https://x/wh/", "evergreen_highlights": []}, sections, now, False, ["Palatine", "Des Plaines"])
     assert not wh["open_links"] and not wh["next_up"] and wh["nearest"]["name"] in ("Palatine", "Des Plaines")
 
@@ -10398,3 +10399,25 @@ def test_title_case_keeps_contractions_lower_case():
     assert build_digest.display_title("A ROCKIN' NEW YEAR'S EVE PARTY") == "A Rockin' New Year's Eve Party"
     assert build_digest.cap_word("O'BRIEN'S") == "O'Brien's" and build_digest.cap_word("DON'T") == "Don't"
     assert build_digest.display_title("HAPPY NEW YEAR'S EVE BASH: a party").startswith("Happy New Year's Eve Bash")
+
+
+def test_every_headline_section_uses_the_family_guard(monkeypatch):
+    # ROADMAP.md items 765/766: an open-bar lunch show sat among three children's parties.
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {date(2026, 12, 31): datetime(2026, 12, 30, 7, 0)})
+    def ev(title, iso, detail="", tags=(), url=None):
+        return {"title": title, "url": url or "https://x/" + title.replace(" ", "-"), "date_iso": iso, "detail": detail, "tags": list(tags), "attendable": True}
+    bourbon = ev("Bourbon 'N Brass Speakeasy: New Year's Eve Lunch", "2026-12-31T12:00:00", "Live jazz, lunch and an open bar. $75.", ("art_culture",),
+                 "https://www.desplainestheatre.com/events/bnb")
+    parties = [ev("Noon Year's Eve Party", "2026-12-31T10:45:00", "For kids.", ("kid_friendly",)), ev("Family New Year's Eve Party", "2026-12-31T14:00:00", "Families.", ("kid_friendly",))]
+    secs = [{"region_name": "Des Plaines", "upcoming_events": [bourbon] + parties}]
+    nye = build_digest.select_new_years_eve(secs, datetime(2026, 12, 29, 22, tzinfo=timezone.utc))
+    titles = [e["title"] for e in nye["events"]]
+    assert "Noon Year's Eve Party" in titles and not any("Bourbon" in t for t in titles)
+    assert not build_digest.is_family_pick(ev("New Year's Party", "2026-12-31T19:00:00", "Champagne toast at midnight, 21 and over."))
+    assert build_digest.is_family_pick(ev("Family Movie Night", "2027-01-08T18:00:00", "Popcorn and a juice bar."))
+
+
+def test_to_go_kits_are_services():
+    # ROADMAP.md item 767.
+    assert build_digest.is_service_hours("Crafts-to-Go Kits") and build_digest.is_service_hours("Winter Crafts To Go Kit")
+    assert not build_digest.is_service_hours("Kits for Kids Workshop")
