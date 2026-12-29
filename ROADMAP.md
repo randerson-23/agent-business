@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **768 first** ("New Year'S Eve Swingin' Bash" still ships in the New Year's issue; route every title-caser through `cap_word`, test every saved title), **769** (the New Year's edition lost its Night out before Dec 28), **770** (space requests to shared park-district hosts; 701 records failed builds), then **771**, **753**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**765**~~, ~~**766**~~, ~~**767**~~ **DONE** (2026-12-29) (an open-bar $75 lunch show sits in the New Year's Eve section between three children's parties; one family guard for every headline section; **before the Dec 30 refresh**), **766** (the adult veto reads descriptions), **767** ("Next up" is a family pick, not a pickup kit), then **753**, ~~**701**~~ **DONE** (2026-12-29), **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**762**~~, ~~**763**~~, ~~**764**~~ **DONE** (2026-12-29) (an 8 PM ticketed rock show leads the New Year's family issue's Don't miss; **before the Dec 30 refresh**), **763** ("Happy New Year" village closure and "Adult Subscription Bag" listed as events; **before Dec 30**), **764** ("New Year'S"), then **753**, **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**759**~~, ~~**761**~~ **DONE**, ~~**760**~~ **DONE** (2026-12-28) (no-school lines name the day: "MLK Day: no school (D57, D15, D211)", not "Non Attendance/Buildings Closed"), **760** (D214 as a first-party days-off source; Arlington Heights has no Jan 18 line), **761**, **753**, then **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27211,6 +27212,76 @@ the merge (item 673).
      Tests: Mount Prospect's Dec 30 block names *"Lunar New Year Party,
      Sat Jan 9"*, not *"Crafts-to-Go Kits"*. A *"Kits for Kids Workshop"*
      at 2 PM isn't dropped, because it isn't titled as a kit.
+
+#### Research pass 2026-12-29, evening (two-hundred-and-thirty-fourth pass)
+
+The build loop shipped 765, 766 and 767 (#615), then 701 (#616, merged 22:11).
+The New Year's issue's headline sections are now all family events: Salt
+Creek's and Palatine library's Noon Year's parties and Des Plaines' *"Family
+New Year's Eve Party"* under *"Thursday: New Year's Eve"*. Mount Prospect's
+*"Next up"* is *"Family Fun: Curious About Animals, Mon Jan 4"*. The issue
+was refreshed at 22:25 and goes out **Wed Dec 30, 13:00 UTC**. Its last
+refresh comes before the next build-loop run, so what follows is for the
+Jan 7 issue onward. The previews (22:47) are later than the last merge
+(item 673).
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **"New Year'S" is still in the issue (design/UX)** (Dec 30 preview, Des Plaines list) | 764 fixed the casing in *"A Rockin' New Year's Eve Party"*. But the same issue still lists ***"Bourbon 'N Brass: New Year'S Eve Swingin' Bash with the Bootleggers 5-Piece Band"***, so a third title-casing path (or the curly apostrophe after a straight one) slips past `cap_word`. | It goes out tomorrow with the typo, in the issue's busiest town list. |
+| **The New Year's issue has no Night out** (the Dec 30 preview at every build since at least Dec 28 17:24, `night out` count 0; the Dec 17 build had *"NIGHT OUT · The Chain - Tribute to Fleetwood Mac, Sat Jan 2"*) | The Jan 7 preview still has its Night out, but the New Year's edition lost it some time before Dec 28. Des Plaines Theatre has three New Year's Eve shows (the ARRA concert, the Bourbon 'N Brass lunch, the Swingin' Bash), which are the natural Night out picks, and 762 and 765 rely on adult shows *"moving to Night out"*. | Night out is the adults' slot in a family guide. Without it, 765's *"move to Night out"* has nowhere to go, and parents looking for their own New Year's Eve plans get nothing. |
+| **Five park districts time out together** (`source_failure_window.json`: Arlington Heights PD, Des Plaines PD, Mount Prospect PD, Salt Creek PD and Wheeling PD fail on the same 3 of the last 12 builds, `ConnectTimeout` on `list_ics_retry`, including the latest; item 622's *"network blip"* retry; `data/source_dated.json` from 701, which skips failed builds and so has no rows for these five) | 622 concluded these were network blips and added one 20-second retry. They still fail together, including the build that fed tonight's refresh. Four of them were shown from saved copies, so readers lost little. 701's new dated-item record has no entry for these sources because it only counts builds that fetched, so the health record can't track the very sources most prone to failing. | Failing together points to a shared host or platform throttling a burst from one runner. Staggering requests is cheap and would remove most of these. 701's blind spot leaves the new check unable to see the problem. |
+| **Google's event experience, re-checked** (search: Google Search Central, Event structured data; *Structured data carousels (beta)*) | No change. Google still supports pages that focus on a single event, *"Each event must have a unique URL (a leaf page)"*. The site's `/e/` pages meet that. Carousels are still beta and need ItemList. | No action. Recorded. |
+
+#### P1 (new)
+
+768. **No title-casing path writes "'S" (before the Jan 7 issue).** Find
+     the path that writes *"New Year'S Eve Swingin' Bash"*: a third caser,
+     or a curly apostrophe after a straight one. Route every title-casing
+     call through `cap_word`. Add a test that runs every saved title from
+     `data/source_last_good/` through the display path, and fails on any
+     `['’][A-Z]` that isn't an O'/D'/L'-style name.
+
+     Tests: *"BOURBON 'N BRASS: NEW YEAR’S EVE SWINGIN’ BASH"* gives
+     *"New Year’s Eve Swingin’ Bash"*. The all-titles test passes on main.
+
+769. **The New Year's edition gets its Night out back (before Dec 31
+     archive, and for future special editions).** Find which change
+     removed Night out from the New Year's edition (before Dec 28; check
+     668's routing, 689/691's pick changes and the special-edition
+     template). Restore it, so it takes the issue's best adult ticketed
+     show, as on ordinary weeks. Night out must never pass through the
+     family guard.
+
+     Tests: the Dec 30 fixture has a Night out naming a Des Plaines
+     Theatre New Year's Eve show. The Jan 7 fixture is unchanged. A test
+     asserts `is_family_dont_miss` is never applied to Night out.
+
+#### P2 (new)
+
+770. **Requests to a shared host are spaced, and the host is logged.** In
+     CI, log each source's resolved IP and server header once per build.
+     Group sources by IP, or by the WordPress host when IPs differ behind
+     a CDN, and fetch each group's members at least 5 seconds apart,
+     before 622's retry.
+     - Record the groups in `source_transport_failure_details.json`, so
+       the next lockstep failure shows whether they share a host.
+     - Make 701's dated-item record include a row for failed builds too
+       (`dated: null, failed: true`), so failing sources show up there.
+
+     Tests: a fixture with three sources on one IP fetches them 5 seconds
+     apart, measured with a fake clock. A failed fetch writes a `failed:
+     true` row.
+
+#### P3 (new)
+
+771. **C.I.T.Y. of Support's failure records every route tried.** It has
+     failed on all 12 recent builds, and `failure_info` keeps only the
+     last route (`list_ics`, 404). Record each route's status in order
+     (REST, month iCal, list export), so the next fix knows whether REST
+     is refused, empty or moved. If REST answers 404 too, probe the site
+     once for its current Events Calendar path.
+
+     Test: a fixture where REST is 404 and list_ics is 404 records both.
 
 ## Working agreements for autonomous iteration
 
