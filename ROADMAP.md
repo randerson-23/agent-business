@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **770 first** (space requests to shared park-district hosts; 701 records failed builds), **772** (free local-offer submissions as an inbound sponsor-lead path), **774**, **771**, **753**, then **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**. (773 is skipped: job board and paid tier wait for 500 subscribers.)
 0. ~~**768**~~, ~~**769**~~ **DONE** (2026-12-30) ("New Year'S Eve Swingin' Bash" still ships in the New Year's issue; route every title-caser through `cap_word`, test every saved title), **769** (the New Year's edition lost its Night out before Dec 28), **770** (space requests to shared park-district hosts; 701 records failed builds), then **771**, **753**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**765**~~, ~~**766**~~, ~~**767**~~ **DONE** (2026-12-29) (an open-bar $75 lunch show sits in the New Year's Eve section between three children's parties; one family guard for every headline section; **before the Dec 30 refresh**), **766** (the adult veto reads descriptions), **767** ("Next up" is a family pick, not a pickup kit), then **753**, ~~**701**~~ **DONE** (2026-12-29), **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**762**~~, ~~**763**~~, ~~**764**~~ **DONE** (2026-12-29) (an 8 PM ticketed rock show leads the New Year's family issue's Don't miss; **before the Dec 30 refresh**), **763** ("Happy New Year" village closure and "Adult Subscription Bag" listed as events; **before Dec 30**), **764** ("New Year'S"), then **753**, **701**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27282,6 +27283,63 @@ Jan 7 issue onward. The previews (22:47) are later than the last merge
      once for its current Events Calendar path.
 
      Test: a fixture where REST is 404 and list_ics is 404 records both.
+
+#### Research pass 2026-12-30 (two-hundred-and-thirty-fifth pass)
+
+The build loop shipped 768 and 769 (#617, merged 06:04), and both reached
+the New Year's issue's last refresh (06:18), which sends at 13:00 UTC today.
+It reads *"21 ideas"*, has no *"Year'S"*, and its Night out is back: *"A
+Rockin' New Year's Eve Party: ARRA … at Des Plaines Theatre, Thu Dec 31,
+8:00 PM"*. The cause was that `pick_night_out` only took Friday and Saturday
+evenings, and New Year's Eve is a Thursday.
+
+With the holiday run finished, this pass returns to the business plan's
+question: besides $20–$175 sponsor slots, what earns a local events
+newsletter money, and what fits a site with one subscriber and an owner
+with no spare time?
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Local job boards** (Local Media HQ, *"This local job board makes money in its sleep"*: Wichita Life on Niceboard; Nieman Lab and Press Gazette on hyperlocal revenue mixes) | Wichita Life pays about **$179 a month** for a Niceboard job board, charges **$99 a listing ($199 featured)**, and reports *"thousands annually"*, but only after seeding it until employers saw it wasn't empty. Naptown Scoop (Annapolis, about 40,000 people) is put at **$200K a year** across sponsorships, classifieds and events. A UK hyperlocal is *"on track to hit £85,000"* in under two years. | It doesn't fit yet. A job board costs about $179 a month before any listing sells, needs seeding and sales, and is worth nothing until employers believe someone reads it, which they can't with 1 subscriber. It's recorded as skipped, with the condition for revisiting, so it isn't proposed again. |
+| **Free local offers, as a lead source** (Community Impact's free *"CI Deals"* site, where *"100% of the dollars … stays with the local business"*; Digiday on newspapers' deal sections; Nieman Lab 2010 on deal brokering; the Twin Cities Daily Planet's deals pilot, which out-earned ads for two weeks, then didn't justify the effort) | Commission deal brokering hurt merchants and needs a salesperson. A **free** offers listing, where a business posts *"first class free"* or *"20% off January sessions"*, costs the business nothing. It gives the publisher a reason to hear from local businesses, and each one that posts becomes a warm sponsor lead. | The owner hasn't sent any outreach, so every sponsor lead has to come in by itself. The site already has a submission path: the *"Submit a local event"* Issue Form, which `event-submission.yml` turns into a PR. A free offer uses the same path, and each one is an inbound sponsor lead. |
+| **Paid tiers with member discounts** (beehiiv's local newsletter guide; Press Gazette on a Margate newsletter at £4 a month with subscriber-only local discounts) | It works for established local titles with paying readers. | It doesn't fit with 1 subscriber. It's recorded as skipped with the job board. |
+
+#### P2 (new)
+
+772. **Free "local offer" submissions, so businesses come to the site.**
+     Reuse the event-submission Issue Form and its workflow:
+     - Add a *"Local offer"* choice with fields for business, town, offer
+       (≤ 120 characters), valid-until date and link.
+     - A merged offer shows in one *"Local offers"* line on its town page,
+       and in the email's town block while it's valid, labelled *"Offer"*.
+       It's never a pick.
+     - The PR body for every offer includes the sponsor kit link and a
+       line noting the submitter as a warm lead for `OUTREACH_PROSPECTS.md`.
+
+     Owner time: one PR merge per offer, as for event submissions. `/sponsor/`
+     and the January pitch mention *"Post a free offer"* as the zero-cost
+     first step. Tests: a fixture offer renders on its town page and in the
+     email until its date, then disappears. The PR template includes the
+     kit link.
+
+#### P3 (new)
+
+773. **skipped — a local job board and a paid member tier, until the
+     audience exists.** A job board costs about $179 a month (Niceboard)
+     before any listing sells, and needs seeding and employer sales. A paid
+     tier needs readers who already value the free one. With 1 subscriber,
+     neither can earn its cost. Revisit when the list passes 500, or when
+     a local employer asks.
+
+774. **The offer path appears where businesses look.** Add one line, *"Have
+     an offer for local families? Post it free →"*, linking the form's
+     *"Local offer"* choice:
+     - on `/sponsor/`, above the tiers;
+     - in the email footer, next to *"Sponsor this spot"*;
+     - in `SPONSOR_KIT.md`.
+
+     Test: all three render the link. The link opens the Issue Form with
+     the offer template.
 
 ## Working agreements for autonomous iteration
 
