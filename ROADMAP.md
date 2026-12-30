@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **776 first** (previews refetch every source minutes after the build, so they fail differently from the send and double the load on shared hosts; read the build's fresh copies), **775** (retire C.I.T.Y. of Support: all three routes 404), **746**, then **777**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**770**~~, ~~**771**~~ **DONE** (2026-12-30) (space requests to shared park-district hosts; 701 records failed builds), ~~**772**~~, ~~**774**~~ **DONE** (2026-12-30) (free local-offer submissions as an inbound sponsor-lead path), **771**, **753**, then **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**. (773 is skipped: job board and paid tier wait for 500 subscribers.)
 0. ~~**768**~~, ~~**769**~~ **DONE** (2026-12-30) ("New Year'S Eve Swingin' Bash" still ships in the New Year's issue; route every title-caser through `cap_word`, test every saved title), **769** (the New Year's edition lost its Night out before Dec 28), **770** (space requests to shared park-district hosts; 701 records failed builds), then **771**, **753**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**765**~~, ~~**766**~~, ~~**767**~~ **DONE** (2026-12-29) (an open-bar $75 lunch show sits in the New Year's Eve section between three children's parties; one family guard for every headline section; **before the Dec 30 refresh**), **766** (the adult veto reads descriptions), **767** ("Next up" is a family pick, not a pickup kit), then **753**, ~~**701**~~ **DONE** (2026-12-29), **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27340,6 +27341,60 @@ with no spare time?
 
      Test: all three render the link. The link opens the Issue Form with
      the offer template.
+
+#### Research pass 2026-12-30, evening (two-hundred-and-thirty-sixth pass)
+
+The build loop shipped 770 and 771 (#618), then 772 and 774 (#619, merged
+22:14). The New Year's issue went out at 13:00 UTC. The Jan 7 preview (22:28)
+now carries *"Have an offer for local families? Post it free →"* in its
+footer. 771's route log answers C.I.T.Y. of Support: **REST 404, month
+iCal 404, list export 404**, all on host 141.193.213.11.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **C.I.T.Y. of Support no longer runs an online events calendar** (`source_transport_failure_details.json` → `routes`; search: *"C.I.T.Y. of Support Arlington Heights events calendar"*) | All three Events Calendar routes return 404, so the plugin is gone or has moved. The organisation's calendar turns up as a **2025 PDF on Issuu** (*"2025 Calendar"*). Its inclusive developmental playgroups run at, and are listed by, **AHML**, per a mykidlist listing of the library's programs. | The source has failed on every recent build with no saved copy, and it's one of the *"no saved copy"* rows in every preview. It won't come back by retrying. |
+| **Previews fetch everything again, minutes after the build** (`scripts/build_preview.py` line 212 runs the full `build_digest.py` with `AS_OF` set; the Jan 7 preview's appendix: four park districts *"shown from its saved copy"* at 22:28, while the 22:14 build fetched them) | Each build is followed by a preview run that fetches every source again, for each upcoming delivery. So the same WordPress hosts get two or three bursts within about 15 minutes. 770 spaces requests within one build, but not across the build and its previews. Many of December's preview-only faults came from the preview's own fetch failing while the build's had succeeded: 682 (Salt Creek), 699 (AHML), and tonight's four park districts. | The previews are how problems get caught before a send. A preview that fails differently from the send build gives false alarms, and the extra bursts are the likeliest trigger for the park districts' shared timeouts. |
+| **How many asks the footer can carry (design/UX)** (the Jan 7 preview's footer; Campaign Monitor's own test, *"the more links, the higher the click rate"* up to about 11; its knowledge base's *"single CTA"* advice, citing an unsourced 371%; MarketingSherpa: *"if you're going to have several calls-to-action, it's better to have them after the main call-to-action"*) | The footer now asks six things, in this order: *"Sponsor this spot"*, *"Post it free"*, *"Get your own"*, *"Text this week's picks to a friend"*, *"Hit reply"*, *"add us as a preferred source on Google"*. The evidence on the number of links conflicts, so there's no case for cutting any. The order is a different matter: the business's bottleneck is readers (1 subscriber), and the two reader-growth asks come third and fourth. | Reorder, don't cut. The forwarding ask is the one tied most directly to word of mouth, which every source names as the top growth channel (pass 210). |
+
+#### P2 (new)
+
+775. **Retire C.I.T.Y. of Support's source, and check it monthly.** Set
+     `enabled: false` with the 771 route evidence and date in its comment.
+     Add `cityofsupport.org/events/` to `url_probes.yaml` with a monthly
+     cadence, and restore the source if the probe finds the calendar again.
+     Its playgroups reach readers through AHML once that's readable (747).
+     If 746's `retired_sources:` lands first, use that.
+
+     Test: a disabled source isn't fetched and doesn't appear in the
+     appendix's failure rows.
+
+776. **Previews reuse the build's fresh fetch.** In `build_preview.py`,
+     pass a `PREVIEW_CACHE_FIRST=1` environment flag. With it,
+     `build_digest.py` reads each source from `data/source_last_good/`
+     when that copy is under 2 hours old, by the real clock (682), and
+     fetches live only when it's older or missing.
+     - The send build stays live-first.
+     - The preview appendix marks cache-read sources as *"from this
+       build's fetch"*, not as failures.
+
+     Tests: with a 30-minute-old saved copy, the preview run makes no
+     request for that source, verified with a fake transport. With a
+     3-hour-old copy it fetches live. A rebuilt Jan 7 preview shows no
+     *"shown from its saved copy"* rows for sources the build just
+     fetched.
+
+#### P3 (new)
+
+777. **The footer puts reader-growth asks first.** Reorder the email
+     footer to: *"Forwarded this? Get your own"*, *"Text this week's picks
+     to a friend"*, *"Hit reply"*, then *"Sponsor this spot"* and *"Post a
+     free offer"*, then *"preferred source"*. Keep every link, since the
+     evidence on link count conflicts. When the list passes 50
+     subscribers, revisit the order with the click data 331 already
+     records.
+
+     Test: the rendered footer's first link is the subscribe link, and
+     the sponsor link follows the reply line.
 
 ## Working agreements for autonomous iteration
 
