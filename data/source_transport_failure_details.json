@@ -9,7 +9,7 @@
   },
   "arlington-heights-60005:C.I.T.Y. of Support \u2014 Events": {
     "exception_class": "HTTPError",
-    "host_group": "141.193.213.10",
+    "host_group": "141.193.213.11",
     "route": "list_ics",
     "routes": [
       {

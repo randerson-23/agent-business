@@ -1,6 +1,14 @@
 {
- "fetched_at": "2026-12-30T14:12:57+00:00",
+ "fetched_at": "2026-12-30T22:14:54+00:00",
  "items": [
+  {
+   "date": "20270110T073000",
+   "detail": "https://www.palatine.il.us/calendar.aspx?EID=2414",
+   "end_date": "20270110T133000",
+   "title": "Knights of Columbus Blood Drive",
+   "uid": "2414",
+   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
   {
    "date": "20270116T090000",
    "detail": "Palatine Winter Farmers' Market: Feeding you through the off season https://www.palatine.il.us/calendar.aspx?EID=2226",
@@ -10,11 +18,27 @@
    "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {
+   "date": "20270118",
+   "detail": "Martin Luther King Jr. Day (Village offices closed, but the regularly scheduled Village council meeting will be held at 7 pm) https://www.palatine.il.us/calendar.aspx?EID=2412",
+   "end_date": "20270118",
+   "title": "Martin Luther King Jr. Day - Village Offices Closed",
+   "uid": "2412",
+   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
    "date": "20270206T090000",
    "detail": "Palatine Winter Farmers' Market: Feeding you through the off season https://www.palatine.il.us/calendar.aspx?EID=2227",
    "end_date": "20270206T130000",
    "title": "Palatine Winter Farmers' Market",
    "uid": "2227",
+   "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20270215",
+   "detail": "Presidents' Day (Village Offices Closed) https://www.palatine.il.us/calendar.aspx?EID=2413",
+   "end_date": "20270215",
+   "title": "Presidents' Day (Village Offices Closed)",
+   "uid": "2413",
    "url": "https://www.palatine.il.us/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   },
   {
