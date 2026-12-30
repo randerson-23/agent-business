@@ -1396,3 +1396,14 @@ def test_tribe_rest_follows_http_or_bare_host_next_links_and_total_pages(mock_ge
     mock_get.reset_mock()
     mock_get.side_effect = lambda url, **kw: _json_response(dict(page(1), next_rest_url="https://evil.example/wp-json/x"))
     assert len(_tribe_rest("https://www.ahpd.org", date(2027, 1, 2), 500)) == 10  # off-site next links stay ignored
+
+
+@patch("fetchers.requests.get")
+def test_tribe_failure_records_every_route_tried(mock_get):
+    """ROADMAP.md item 771: C.I.T.Y. of Support kept only its last route (list_ics, 404)."""
+    from fetchers import fetch_tribe_events
+    mock_get.side_effect = lambda url, **kw: (_ for _ in ()).throw(requests.HTTPError("404", response=Mock(status_code=404)))
+    info = {}
+    assert fetch_tribe_events("https://cityofsupport.org/all-events/?ical=1", failure_info=info, today=date(2027, 1, 2)) is None
+    assert [r["route"] for r in info["routes"]] == ["rest", "month_ics", "list_ics"]
+    assert info["routes"][0]["status_code"] == 404 and info["routes"][-1]["status_code"] == 404
