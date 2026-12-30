@@ -335,12 +335,26 @@
   "venue_city": "Schaumburg",
   "venue_name": "IMPROV"
  },
+ "https://www.chicagonorthwest.com/event/new-years-eve-with-sam-sanchez-band/27718/": {
+  "lat": 41.968388,
+  "lon": -88.111539,
+  "read": "2026-12-30",
+  "venue_city": "Roselle",
+  "venue_name": "Villaggio Ristorante"
+ },
  "https://www.chicagonorthwest.com/event/new-years-eve/27737/": {
   "lat": 42.082753,
   "lon": -87.984153,
   "read": "2026-12-29",
   "venue_city": "Arlington Heights",
   "venue_name": "Metropolis Ballroom"
+ },
+ "https://www.chicagonorthwest.com/event/noon-years-eve/27470/": {
+  "lat": 42.0709803,
+  "lon": -88.0203338,
+  "read": "2026-12-30",
+  "venue_city": "Rolling Meadows",
+  "venue_name": "Rolling Meadows Community Center"
  },
  "https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/": {
   "lat": 42.0827359,

@@ -3,16 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 38 of 52 configured sources. 4 sources are shown from their last update, up to 15 hours ago.</description>
-  <lastBuildDate>Wed, 30 Dec 2026 06:05:02 +0000</lastBuildDate>
-  <item>
-    <title>Arlington Heights: Skate on Eastman Ice Rink</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-ice-rink-2026-12-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-ice-rink-2026-12-30</guid>
-    <description>North School Park (Arlington Heights) · ≈ 0 mi from Arlington Heights. The Arlington Heights Park District and the Village of Arlington Heights are proud to… Official listing: https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/</description>
-    <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/">Meet Chicago Northwest — events</source>
-  </item>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 43 of 52 configured sources.</description>
+  <lastBuildDate>Wed, 30 Dec 2026 14:12:57 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Bitter &amp; Sweet Mid-Week Indoor Market</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-bitter-sweet-mid-week-indoor-market-2026-12-30</link>
@@ -22,12 +14,28 @@
     <source url="https://www.chicagonorthwest.com/event/bitter-%26-sweet-mid-week-indoor-market/27586/">Meet Chicago Northwest — events</source>
   </item>
   <item>
+    <title>Arlington Heights: Meet Baby Evie at Peppa Pig World of Play!</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-30</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-meet-baby-evie-at-peppa-pig-world-of-play-2026-12-30</guid>
+    <description>Peppa Pig World of Play Chicago (Schaumburg) · ≈ 4 mi from Arlington Heights. Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie,… Official listing: https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/</description>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
     <title>Arlington Heights: Phillip Michael Scales</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-phillip-michael-scales-2026-12-30</link>
     <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-phillip-michael-scales-2026-12-30</guid>
     <description>Hey Nonny (Arlington Heights) · ≈ 0 mi from Arlington Heights. Phillip-Michael was born in Michigan, forged in Chicago, and polished in Nashville, TN. He grew… Official listing: https://www.chicagonorthwest.com/event/phillip-michael-scales/26537/</description>
     <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/phillip-michael-scales/26537/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Arlington Heights: Skate on Eastman Ice Rink</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-ice-rink-2026-12-30</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-skate-on-eastman-ice-rink-2026-12-30</guid>
+    <description>North School Park (Arlington Heights) · ≈ 0 mi from Arlington Heights. The Arlington Heights Park District and the Village of Arlington Heights are proud to… Official listing: https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/</description>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/skate-on-eastman-ice-rink/27694/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Arlington Heights: The Christmas Schooner</title>
@@ -45,6 +53,14 @@
  Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway… Official listing: https://desplaines.libnet.info/event/18036408</description>
     <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/18036408">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Carousel Rides at the Pavilion</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-30</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-30</guid>
+    <description>Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy… Official listing: https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</description>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Guided tours at The Schweikher House</title>
@@ -133,12 +149,12 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
     <source url="https://egvpl.libnet.info/event/17587028">Elk Grove Village Public Library - Events</source>
   </item>
   <item>
-    <title>Arlington Heights: Bar Bingo at Moretti's</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-31</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-31</guid>
-    <description>Moretti's Ristorante &amp; Pizzeria (Schaumburg) · ≈ 3 mi from Arlington Heights. Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot… Official listing: https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/</description>
+    <title>Arlington Heights: Noon Year's Eve</title>
+    <link>https://withintenmiles.com/arlington-heights-60005/#ev-noon-year-s-eve-2026-12-31</link>
+    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-noon-year-s-eve-2026-12-31</guid>
+    <description>Rolling Meadows Community Center · ≈ 2 mi from Arlington Heights. Ring in the new year as a family with Rolling Meadows Park District. Give 2026 the perfect… Official listing: https://www.chicagonorthwest.com/event/noon-years-eve/27470/</description>
     <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/">Meet Chicago Northwest — events</source>
+    <source url="https://www.chicagonorthwest.com/event/noon-years-eve/27470/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Countdown to Fun: New Years Eve Party</title>
@@ -171,6 +187,14 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
     <description>Fox &amp; Turtle (Itasca) · ≈ 3 mi from Elk Grove Village. Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting.… Official listing: https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/</description>
     <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: New Years Eve with Sam Sanchez Band</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-new-years-eve-with-sam-sanchez-band-2026-12-31</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-new-years-eve-with-sam-sanchez-band-2026-12-31</guid>
+    <description>Villaggio Ristorante (Roselle) · ≈ 8 mi from Elk Grove Village. Get ready for an unforgettable New Year's Eve Celebration filled with incredible Italian… Official listing: https://www.chicagonorthwest.com/event/new-years-eve-with-sam-sanchez-band/27718/</description>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/new-years-eve-with-sam-sanchez-band/27718/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
@@ -400,32 +424,6 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
  No registration requiredjust drop in and watch classic storybooks come to life on screen! Videos will loop… Official listing: https://egvpl.libnet.info/event/17569744</description>
     <pubDate>Sun, 03 Jan 2027 12:30:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17569744">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Arlington Heights: Bounce into the New Year</title>
-    <link>https://withintenmiles.com/arlington-heights-60005/#ev-bounce-into-the-new-year-2027-01-03</link>
-    <guid isPermaLink="true">https://withintenmiles.com/arlington-heights-60005/#ev-bounce-into-the-new-year-2027-01-03</guid>
-    <description>Wrap up winter break with an afternoon of high-flying fun! Bounce, climb and play on a variety of inflatable attractions and other games. For ages 3 and up. Official listing: https://www.ahpd.org/event/bounce-into-the-new-year/</description>
-    <pubDate>Sun, 03 Jan 2027 13:00:00 +0000</pubDate>
-    <source url="https://www.ahpd.org/event/bounce-into-the-new-year/">Arlington Heights Park District — Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Crochet Corner</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-crochet-corner-2027-01-03</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-crochet-corner-2027-01-03</guid>
-    <description>Sunday, January 03 2027 2:00pm - 3:00pm 
- Drop in to the Sunday Crochet Corner where you can work on personal projects with your own supplies, or work with… Official listing: https://egvpl.libnet.info/event/17933650</description>
-    <pubDate>Sun, 03 Jan 2027 14:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17933650">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2027-01-04</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2027-01-04</guid>
-    <description>Monday, January 04 2027 12:00am - 11:59pm 
- Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway through… Official listing: https://desplaines.libnet.info/event/18036413</description>
-    <pubDate>Mon, 04 Jan 2027 00:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/18036413">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>

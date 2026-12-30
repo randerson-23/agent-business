@@ -3,8 +3,16 @@
 <channel>
   <title>Within Ten — Upcoming events in Elk Grove Village</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 17 of 23 configured sources. 2 sources are shown from their last update, up to 15 hours ago.</description>
-  <lastBuildDate>Wed, 30 Dec 2026 06:05:02 +0000</lastBuildDate>
+  <description>Upcoming events in Elk Grove Village, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 19 of 23 configured sources.</description>
+  <lastBuildDate>Wed, 30 Dec 2026 14:12:57 +0000</lastBuildDate>
+  <item>
+    <title>Elk Grove Village: Carousel Rides at the Pavilion</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-30</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-30</guid>
+    <description>Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy… Official listing: https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/</description>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/">Meet Chicago Northwest — events</source>
+  </item>
   <item>
     <title>Elk Grove Village: Guided tours at The Schweikher House</title>
     <link>https://withintenmiles.com/elk-grove-village-60007/#ev-guided-tours-at-the-schweikher-house-2026-12-30</link>
@@ -114,6 +122,14 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
     <description>Fox &amp; Turtle (Itasca) · ≈ 3 mi from Elk Grove Village. Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting.… Official listing: https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/</description>
     <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
     <source url="https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/">Meet Chicago Northwest — events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: New Years Eve with Sam Sanchez Band</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-new-years-eve-with-sam-sanchez-band-2026-12-31</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-new-years-eve-with-sam-sanchez-band-2026-12-31</guid>
+    <description>Villaggio Ristorante (Roselle) · ≈ 8 mi from Elk Grove Village. Get ready for an unforgettable New Year's Eve Celebration filled with incredible Italian… Official listing: https://www.chicagonorthwest.com/event/new-years-eve-with-sam-sanchez-band/27718/</description>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    <source url="https://www.chicagonorthwest.com/event/new-years-eve-with-sam-sanchez-band/27718/">Meet Chicago Northwest — events</source>
   </item>
   <item>
     <title>Elk Grove Village: Word of the Week</title>
@@ -429,24 +445,6 @@ Use the "add guest" button. Official listing: https://egvpl.libnet.info/event/17
  Discover the shapes and patterns in photographs of actual snowflakes during our Snowflake Match game. Official listing: https://egvpl.libnet.info/event/17576697</description>
     <pubDate>Sun, 10 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17576697">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-10</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-10</guid>
-    <description>Sunday, January 10 2027 12:00am - 11:59pm 
- Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program. Official listing: https://egvpl.libnet.info/event/17586506</description>
-    <pubDate>Sun, 10 Jan 2027 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17586506">Elk Grove Village Public Library - Events</source>
-  </item>
-  <item>
-    <title>Elk Grove Village: Hibernate with a Good Book</title>
-    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-hibernate-with-a-good-book-2027-01-10</link>
-    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-hibernate-with-a-good-book-2027-01-10</guid>
-    <description>Sunday, January 10 2027 12:00am - 11:59pm 
- When the weather outside is too cold to bear, curl up with a good book. Read three books for a chance to win a… Official listing: https://egvpl.libnet.info/event/17713370</description>
-    <pubDate>Sun, 10 Jan 2027 00:00:00 +0000</pubDate>
-    <source url="https://egvpl.libnet.info/event/17713370">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
