@@ -13,13 +13,13 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Des Plaines
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines: School's Out Drop-in Craft Tue 10:30 AM and Family New Year’s Eve Party Thu 2 PM. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines: Family New Year’s Eve Party Thu 2 PM and 2027 New Year's Day Virtual 5K - Des Plaines Fri. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Tue and Winter Craft Tue 6:30 PM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Wed and Noon Year's Eve Wed 11 AM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
 ```
 
 ## If you're writing to someone in Mount Prospect
@@ -37,5 +37,5 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Wheeling
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Wheeling: Dance Party! Tue 10 AM and Family LEGO® Club Tue 6:30 PM. Here it is: https://withintenmiles.com/wheeling-60090/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Wheeling: Personal Hygiene Items Donation Drive Sat. Here it is: https://withintenmiles.com/wheeling-60090/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```

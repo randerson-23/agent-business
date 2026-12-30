@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-29T22:12:04+00:00",
+ "fetched_at": "2026-12-30T06:05:02+00:00",
  "items": [
-  {
-   "date": "20261229T103000",
-   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
-   "end_date": "20261229T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Wildlife Connections",
-   "url": "https://fpdcc.com/event/wildlife-connections/2026-12-29/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
   {
    "date": "20261230T093000",
    "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
@@ -134,28 +123,6 @@
    "venue_name": "River Trail Nature Center"
   },
   {
-   "date": "20270112T100000",
-   "detail": "Explore nature’s soundscape through sensory activities and sound‑making. Ages 2-6 w/ adult. Siblings welcome.",
-   "end_date": "20270112T100000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Little Sprouts Sound Lab",
-   "url": "https://fpdcc.com/event/little-sprouts-sound-lab-5/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20270112T103000",
-   "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
-   "end_date": "20270112T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Wildlife Connections",
-   "url": "https://fpdcc.com/event/wildlife-connections/2027-01-12/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
-  },
-  {
    "date": "20270112T103000",
    "detail": "Stop by the visitor center to learn about reptiles, mammals and birds from the residents of Misericordia – Heart of Mercy. All ages.",
    "end_date": "20270112T120000",
@@ -176,28 +143,6 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves-4/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270113T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20270113T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves-4/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270113T140000",
-   "detail": "Join us for a hike. Ages 18 & up.",
-   "end_date": "20270113T140000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "2 miles at 2",
-   "url": "https://fpdcc.com/event/2-miles-at-2-2/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
   },
   {
    "date": "20270113T170000",
@@ -656,6 +601,61 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves-5/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270120T100000",
+   "detail": "Fitness Hikes are for those looking to get some exercise outdoors. Fitness hikes will be faster paced with little to no stopping or interpretation. 6 miles.",
+   "end_date": "20270120T100000",
+   "lat": 41.8432179,
+   "lon": -87.8783121,
+   "title": "Fitness Hike",
+   "url": "https://fpdcc.com/event/fitness-hike-8/",
+   "venue_city": "",
+   "venue_name": "Brezina Woods"
+  },
+  {
+   "date": "20270120T150000",
+   "detail": "Join us to explore the grounds before or after hours to capture nature. Meet at exhibit building.",
+   "end_date": "20270120T150000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Crabtree Photography",
+   "url": "https://fpdcc.com/event/crabtree-photography-2/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270121T093000",
+   "detail": "Join us for nature-themed interactive songs and stories. Ages 0-23 months w/ adult. Tickets on a first-come, first-serve basis.",
+   "end_date": "20270121T093000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Baby Buds",
+   "url": "https://fpdcc.com/event/baby-buds-5/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270121T103000",
+   "detail": "Explore the wild side of creativity! Kids ages 3–6 with an adult can enjoy hands-on nature-inspired art and activities. Supplies provided.",
+   "end_date": "20270121T103000",
+   "lat": 41.70896743,
+   "lon": -87.87715272,
+   "title": "Nature’s Art Box",
+   "url": "https://fpdcc.com/event/natures-art-box-5/",
+   "venue_city": "Willow Springs",
+   "venue_name": "Little Red Schoolhouse Nature Center"
+  },
+  {
+   "date": "20270121T160000",
+   "detail": "Scale the indoor climbing wall! Participants must be over 40lbs. Adult supervision and waivers required. Accessible climbing equipment available. Open 4 to 8 pm.",
+   "end_date": "20270121T200000",
+   "lat": 41.62547112,
+   "lon": -87.7875399,
+   "title": "Winter Open Climb",
+   "url": "https://fpdcc.com/event/winter-open-climb-3/",
+   "venue_city": "Oak Forest",
+   "venue_name": "Camp Sullivan"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

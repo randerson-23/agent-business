@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Palatine</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 33 of 45 configured sources. 4 sources are shown from their last update, up to 7 hours ago.</description>
-  <lastBuildDate>Tue, 29 Dec 2026 22:12:04 +0000</lastBuildDate>
+  <description>Upcoming events in Palatine, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 33 of 45 configured sources. 4 sources are shown from their last update, up to 15 hours ago.</description>
+  <lastBuildDate>Wed, 30 Dec 2026 06:05:02 +0000</lastBuildDate>
   <item>
     <title>Palatine: Latin Wednesdays at Drink</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-latin-wednesdays-at-drink-2026-12-30</link>
@@ -230,14 +230,6 @@
     <source url="https://www.palatinelibrary.org/event/esl-conversation-club-225571">Palatine Public Library District — Events</source>
   </item>
   <item>
-    <title>Palatine: Little Sprouts Sound Lab</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-little-sprouts-sound-lab-2027-01-12</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-little-sprouts-sound-lab-2027-01-12</guid>
-    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Explore nature’s soundscape through sensory activities and sound‑making. Ages 2-6 w/ adult.… Official listing: https://fpdcc.com/event/little-sprouts-sound-lab-5/</description>
-    <pubDate>Tue, 12 Jan 2027 10:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/little-sprouts-sound-lab-5/">Forest Preserves of Cook County — north</source>
-  </item>
-  <item>
     <title>Palatine: Preschool Storytime</title>
     <link>https://withintenmiles.com/palatine-60067/#ev-preschool-storytime-2027-01-12</link>
     <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-preschool-storytime-2027-01-12</guid>
@@ -276,14 +268,6 @@
     <description>Official listing: https://www.palatinelibrary.org/event/esl-read-together-238760</description>
     <pubDate>Wed, 13 Jan 2027 13:00:00 +0000</pubDate>
     <source url="https://www.palatinelibrary.org/event/esl-read-together-238760">Palatine Public Library District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: 2 miles at 2</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-2-miles-at-2-2027-01-13</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-2-miles-at-2-2027-01-13</guid>
-    <description>Crabtree Nature Center (Barrington Hills) · ≈ 7 mi from Palatine. Join us for a hike. Ages 18 &amp; up. Also Wed Jan 27, Wed Feb 10, Wed Feb 24. Official listing: https://fpdcc.com/event/2-miles-at-2-2/</description>
-    <pubDate>Wed, 13 Jan 2027 14:00:00 +0000</pubDate>
-    <source url="https://fpdcc.com/event/2-miles-at-2-2/">Forest Preserves of Cook County — north</source>
   </item>
   <item>
     <title>Palatine: Crime Readers Book Group</title>
@@ -404,6 +388,22 @@
     <description>1st and 3rd Saturdays, 9 a.m. to noon, at the Palatine Train Station parking lot, November through April. Official listing: https://www.palatine.il.us/217/Farmers-Market</description>
     <pubDate>Sat, 16 Jan 2027 09:00:00 +0000</pubDate>
     <source url="https://www.palatine.il.us/217/Farmers-Market">Palatine</source>
+  </item>
+  <item>
+    <title>Palatine: 80's Babies Singalong</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-80-s-babies-singalong-2027-01-16</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-80-s-babies-singalong-2027-01-16</guid>
+    <description>Official listing: https://www.palatinelibrary.org/event/80s-babies-singalong-236252</description>
+    <pubDate>Sat, 16 Jan 2027 10:00:00 +0000</pubDate>
+    <source url="https://www.palatinelibrary.org/event/80s-babies-singalong-236252">Palatine Public Library District — Events</source>
+  </item>
+  <item>
+    <title>Palatine: Winterfest at Twin Lakes</title>
+    <link>https://withintenmiles.com/palatine-60067/#ev-winterfest-at-twin-lakes-2027-01-16</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-winterfest-at-twin-lakes-2027-01-16</guid>
+    <description>Snow or no snow, bring the family out to enjoy a day of winter fun at Twin Lakes. Make sure to see the dog sled demonstrations during the event and you can… Official listing: https://www.saltcreekpd.com/event/winterfest-at-twin-lakes/</description>
+    <pubDate>Sat, 16 Jan 2027 12:00:00 +0000</pubDate>
+    <source url="https://www.saltcreekpd.com/event/winterfest-at-twin-lakes/">Salt Creek Rural Park District — Events</source>
   </item>
 </channel>
 </rss>
