@@ -846,6 +846,13 @@
   </section>
   {% endif %}
   {% endif %}
+  {% if local_offers %}
+  {# ROADMAP.md item 772: free local offers, merged by a person, until their end date. Never picks. #}
+  <section class="local-offers" aria-label="Local offers">
+    <p><strong>Local offers:</strong> {% for o in local_offers %}<a href="{{ o.url }}" rel="noopener nofollow">{{ o.business }}</a>: {{ o.offer }} (until {{ o.until_label }}){% if not loop.last %} · {% endif %}{% endfor %}
+    · <a href="{{ offer_form_url }}" rel="noopener">Post yours free</a></p>
+  </section>
+  {% endif %}
   {% if answer_box %}
   {# ROADMAP.md item 604: the seasonal answer at a glance. #}
   <section class="answer-box holiday-answer" aria-label="At a glance">

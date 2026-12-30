@@ -1,0 +1,6 @@
+# ROADMAP.md item 772: free local offers from businesses, added by
+# scripts/parse_local_offer.py from the "Post a free local offer" Issue Form,
+# always through a pull request a person reviews. An offer shows on its town's
+# page and in the Thursday email's town block until `until`; it is never a pick.
+# Each submitter is a warm sponsor lead (OUTREACH_PROSPECTS.md).
+offers: []

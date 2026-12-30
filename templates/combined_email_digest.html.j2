@@ -473,6 +473,7 @@ Indoor ideas, anytime this week:
 
 <tr>
 <td style="padding-top:14px; font-family:{{ sans }}; font-size:14px; font-weight:600;">
+{% if block.offers %}{% for o in block.offers %}<div style="font-family:{{ sans }}; font-size:13px; padding:0 0 6px 0;"><span class="wt-accent" style="color:{{ accent }}; font-weight:600;">Offer</span> &nbsp;·&nbsp; <a href="{{ o.url }}" class="wt-ink" style="color:{{ ink }}; text-decoration:none; font-weight:600;">{{ o.business }}</a>: {{ o.offer }} <span class="wt-muted" style="color:{{ muted }};">(until {{ o.until_label }})</span></div>{% endfor %}{% endif %}
 <a href="{{ block.region_url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">{% if block.capped_total %}See all {{ block.capped_total }} in {{ block.region_name }}{% else %}See everything in {{ block.region_name }}{% endif %} &rarr;</a>{% if block.january_url %} &nbsp;·&nbsp; <a href="{{ block.january_url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none;">All of January in {{ block.region_name }} &rarr;</a>{% endif %}
 </td>
 </tr>
@@ -523,6 +524,10 @@ Nothing dated yet in {{ empty_regions_summary.names }} — worth knowing about:
 </table>
 </td>
 </tr>
+{% endif %}
+{% if offer_form_url %}
+{#- ROADMAP.md item 774: the free-offer path, beside the sponsor spot. #}
+<tr><td class="wt-muted" style="font-family:{{ sans }}; font-size:13px; color:{{ muted }}; padding:0 4px 14px 4px;">Have an offer for local families? <a href="{{ offer_form_url }}" class="wt-brand" style="color:{{ accent }}; text-decoration:none; font-weight:600;">Post it free &rarr;</a></td></tr>
 {% endif %}
 
 {# Footer #}
