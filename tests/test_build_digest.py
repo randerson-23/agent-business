@@ -10436,3 +10436,29 @@ def test_source_health_counts_dated_items(monkeypatch):
     assert not any("News" in line for line in build_digest.detect_dated_drops(build_digest.SOURCE_DATED, build_digest.DATED_EXEMPT))
     steady = {"r:Steady": [20, 21, 19, 22, 18]}
     assert build_digest.detect_dated_drops(steady) == []
+
+
+def test_no_saved_title_comes_out_with_a_capital_after_an_apostrophe():
+    # ROADMAP.md item 768: "New Year'S Eve Swingin' Bash" shipped in the New Year's issue.
+    assert build_digest.display_title("BOURBON 'N BRASS: NEW YEAR\u2019S EVE SWINGIN\u2019 BASH").endswith("New Year\u2019s Eve Swingin\u2019 Bash")
+    bad = []
+    name = re.compile(r"(?:^|[\s(\-\u2013])[OoDdLl]['\u2019][A-Z]")  # O'Brien, D'Angelo, L'Oreal
+    for path in sorted((build_digest.ROOT / "data" / "source_last_good").glob("*.json")):
+        for item in json.loads(path.read_text(encoding="utf-8")).get("items") or []:
+            out = build_digest.display_title(item.get("title") or "")
+            for m in re.finditer(r"[a-z]['\u2019][A-Z]", out):  # a caser's mistake, not a shouted word left as is
+                if not name.search(out[max(0, m.start() - 1):m.end()]):
+                    bad.append((path.name, out))
+    assert not bad, bad[:5]
+
+
+def test_new_years_edition_gets_its_night_out_back():
+    # ROADMAP.md item 769: Night out took only Fri/Sat evenings, and New Year's Eve is a Thursday.
+    show = {"title": "New Year's Eve with the Rat Pack", "url": "https://www.desplainestheatre.com/events/nye", "date_iso": "2026-12-31T20:00:00",
+            "tags": ["art_culture"], "attendable": True, "venue": "Des Plaines Theatre"}
+    blocks = [{"region_name": "Des Plaines", "attendable_events": [show]}]
+    assert build_digest.pick_night_out(blocks, []) is None  # an ordinary week still means Friday or Saturday
+    got = build_digest.pick_night_out(blocks, [], any_evening=True)
+    assert got and got["title"].startswith("New Year's Eve") and got["town"] == "Des Plaines"
+    import inspect
+    assert "is_family_dont_miss" not in inspect.getsource(build_digest.pick_night_out)  # Night out never passes the family guard
