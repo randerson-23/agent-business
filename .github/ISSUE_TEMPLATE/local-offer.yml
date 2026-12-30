@@ -1,0 +1,53 @@
+name: Post a free local offer
+description: A local business's offer for families (a discount, a free trial class, an open house). Free; a person reviews it first.
+title: "[Offer] "
+labels: ["local-offer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Offers are free to post. A person reviews every one before it goes
+        live: this opens a pull request, it doesn't publish automatically. A merged
+        offer shows on its town's page and in the Thursday email until its end date.
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      description: Which town is the offer for?
+      options:
+        - "Mount Prospect (60056)"
+        - "Arlington Heights (60005)"
+        - "Des Plaines (60016)"
+        - "Palatine (60067)"
+        - "Wheeling (60090)"
+    validations:
+      required: true
+  - type: input
+    id: business
+    attributes:
+      label: Business name
+      placeholder: "Starlight Dance Studio"
+    validations:
+      required: true
+  - type: input
+    id: offer
+    attributes:
+      label: Offer (120 characters or fewer)
+      placeholder: "First dance class free for new students, ages 4-12"
+    validations:
+      required: true
+  - type: input
+    id: until
+    attributes:
+      label: Valid until (YYYY-MM-DD)
+      placeholder: "2027-01-31"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: Your page with the offer's details.
+      placeholder: "https://example.com/new-students"
+    validations:
+      required: true

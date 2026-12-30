@@ -1,0 +1,88 @@
+name: Local offer
+
+# ROADMAP.md item 772: turns a "Post a free local offer" Issue Form
+# (.github/ISSUE_TEMPLATE/local-offer.yml) into a pull request adding the offer
+# to config/local_offers.yaml. Never merges anything: a person reviews every
+# offer. Same injection-safe patterns as event-submission.yml (submitter text
+# reaches scripts only through env vars, outputs use random delimiters).
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  offer:
+    if: contains(github.event.issue.labels.*.name, 'local-offer')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Parse the offer and add it to config/local_offers.yaml
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          python scripts/parse_local_offer.py >> "$GITHUB_OUTPUT"
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Comment and stop on an offer that couldn't be parsed
+        if: steps.parse.outputs.exit_code != '0'
+        uses: actions/github-script@v9
+        env:
+          SUBMISSION_ERROR: ${{ steps.parse.outputs.SUBMISSION_ERROR }}
+        with:
+          script: |
+            const reason = process.env.SUBMISSION_ERROR || "";
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Thanks for the offer! I couldn't add it automatically" + (reason ? `: ${reason}` : ".") +
+                "\n\nEdit the issue to fix it and this will retry, or a person will take a look.",
+            });
+
+      - name: Open a pull request for review
+        if: steps.parse.outputs.exit_code == '0'
+        id: pr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "Add a local offer from issue #${{ github.event.issue.number }}"
+          branch: "local-offer/${{ github.event.issue.number }}"
+          title: "Local offer from issue #${{ github.event.issue.number }}"
+          body: |
+            Opened automatically from #${{ github.event.issue.number }}.
+
+            **This is unreviewed, publicly-submitted content: read the offer and its link before merging.**
+
+            - The submitter is a warm sponsor lead: add them to `OUTREACH_PROSPECTS.md`'s warm list when this merges.
+            - Sponsor kit to follow up with: https://withintenmiles.com/sponsor/
+
+            Closes #${{ github.event.issue.number }}
+          labels: local-offer
+
+      - name: Comment with the PR link
+        if: steps.parse.outputs.exit_code == '0'
+        uses: actions/github-script@v9
+        env:
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `Thanks! Opened ${process.env.PR_URL} for review. Your offer goes live once a person merges it.`,
+            });

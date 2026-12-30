@@ -165,7 +165,7 @@ def test_render_sponsor_page_uses_mailto_cta_when_contact_email_configured():
         [], datetime.now(timezone.utc), contact_email="owner@example.com"
     )
     assert 'href="mailto:owner@example.com?' in html
-    assert "issues/new" not in html
+    assert "issues/new" not in html.replace("issues/new?template=local-offer.yml", "")  # item 774: only the free-offer form
 
 
 def test_render_sponsor_page_marks_annual_partner_recommended():
@@ -10481,3 +10481,42 @@ def test_shared_hosts_are_spaced_and_failed_builds_are_recorded(monkeypatch):
     build_digest.record_dated("r:Park", None)
     assert build_digest.SOURCE_DATED["r:Park"] == [None]
     assert build_digest.detect_dated_drops({"r:Park": [10, 10, 10, None, 10]}) == []
+
+
+def test_local_offers_show_until_their_date_and_never_as_picks(tmp_path, monkeypatch):
+    # ROADMAP.md items 772/774.
+    path = tmp_path / "local_offers.yaml"
+    path.write_text("offers:\n  - region_id: palatine-60067\n    business: Starlight Dance\n    offer: First class free for new students\n"
+                    "    until: '2027-01-31'\n    url: https://example.com/new\n", encoding="utf-8")
+    assert [o["business"] for o in build_digest.local_offers("palatine-60067", date(2027, 1, 5), path)] == ["Starlight Dance"]
+    assert build_digest.local_offers("palatine-60067", date(2027, 2, 1), path) == []
+    assert build_digest.local_offers("wheeling-60090", date(2027, 1, 5), path) == []
+    monkeypatch.setattr(build_digest, "LOCAL_OFFERS_PATH", path)
+    monkeypatch.setattr(build_digest, "load_delivery_overrides", lambda: {})
+    ev = {"title": "Family Skate", "url": "https://x/s", "date_iso": "2027-01-09T10:00:00", "tags": ["kid_friendly"], "attendable": True, "detail": "d"}
+    secs = [{"region_name": "Palatine", "region_url": "https://withintenmiles.com/palatine-60067/", "weekend_events": [ev], "upcoming_events": [ev], "evergreen": []}]
+    html = build_digest.render_combined_email_digest(secs, "Jan 8–10", datetime(2027, 1, 5, 22, tzinfo=timezone.utc))
+    assert "Starlight Dance" in html and ">Offer<" in html and "template=local-offer.yml" in html
+    assert "Starlight Dance" not in html.split("DON'T MISS")[-1].split("Palatine")[0]
+    feb = build_digest.render_combined_email_digest(secs, "Feb 5–7", datetime(2027, 2, 2, 22, tzinfo=timezone.utc))
+    assert "Starlight Dance" not in feb
+    assert "template=local-offer.yml" in build_digest.render_sponsor_page([], datetime(2027, 1, 5, 18, tzinfo=timezone.utc))
+    assert "template=local-offer.yml" in (build_digest.ROOT / "SPONSOR_KIT.md").read_text(encoding="utf-8")
+
+
+def test_offer_form_parses_and_rejects_bad_input():
+    # ROADMAP.md item 772.
+    import parse_local_offer as plo
+    body = ("### Region\n\nPalatine (60067)\n\n### Business name\n\nStarlight Dance\n\n### Offer (120 characters or fewer)\n\n"
+            "First class free\n\n### Valid until (YYYY-MM-DD)\n\n2027-01-31\n\n### Link\n\nhttps://example.com/new\n")
+    offer = plo.parse_offer_body(body, date(2027, 1, 2))
+    assert offer == {"region_id": "palatine-60067", "business": "Starlight Dance", "offer": "First class free", "until": "2027-01-31", "url": "https://example.com/new"}
+    out = plo.append_offer("# c\noffers: []\n", offer)
+    import yaml as _y
+    assert _y.safe_load(out)["offers"][0]["business"] == "Starlight Dance" and out.startswith("# c")
+    for bad in (body.replace("2027-01-31", "2026-01-31"), body.replace("https://example.com/new", "not a link"), body.replace("First class free", "x" * 121)):
+        try:
+            plo.parse_offer_body(bad, date(2027, 1, 2))
+            raise AssertionError("accepted bad input")
+        except plo.SubmissionError:
+            pass

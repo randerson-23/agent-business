@@ -6005,6 +6005,31 @@ def build_hub_weekend_description(town_names: list[str], sections: list[dict], d
     return desc if len(desc) <= DESCRIPTION_LIMIT else desc[: DESCRIPTION_LIMIT - 1].rstrip(" ,;") + "…"
 
 
+LOCAL_OFFERS_PATH = CONFIG_DIR / "local_offers.yaml"
+OFFER_FORM_URL = "https://github.com/randerson-23/agent-business/issues/new?template=local-offer.yml"  # item 774
+
+
+def local_offers(region_id: str, today: date, path: Path | None = None) -> list[dict]:
+    """ROADMAP.md item 772: a town's merged, still-valid local offers from
+    config/local_offers.yaml, soonest-ending first. Never picks."""
+    path = path or LOCAL_OFFERS_PATH
+    data = (load_yaml(path) if path.exists() else {}) or {}
+    out = []
+    for o in data.get("offers") or []:
+        if not isinstance(o, dict) or o.get("region_id") != region_id:
+            continue
+        try:
+            until = date.fromisoformat(str(o.get("until")))
+        except ValueError:
+            continue
+        url = safe_http_url(str(o.get("url") or ""))
+        if until >= today and url and o.get("business") and o.get("offer"):
+            out.append({"business": str(o["business"]), "offer": str(o["offer"])[:120], "url": url,
+                        "until": until, "until_label": f"{until.strftime('%b')} {until.day}"})
+    out.sort(key=lambda o: o["until"])
+    return out
+
+
 def render_region_page(
     region_cfg: dict,
     blocks: list[dict],
@@ -6091,6 +6116,8 @@ def render_region_page(
         last_checked_label=last_checked_label,
         coming_up=coming_up or [],  # item 600
         answer_box=answer_box or [],  # item 604
+        local_offers=local_offers(region["id"], now.astimezone(LOCAL_TZ).date()),  # item 772
+        offer_form_url=OFFER_FORM_URL,
         winter_panel=winter_panel,  # item 311
         winter_outdoors_in_season=winter_outdoors_season(now) and bool(region_cfg.get("winter_outdoors")),
         welcome_guide=welcome_guide,
@@ -10523,6 +10550,10 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     if email_delivery_time(now).month == 1:  # item 758: the January issues link each town's January page
         for b in all_blocks:
             b["january_url"] = b["region_url"].split("?")[0].rstrip("/") + "/january/?utm_source=email&utm_campaign=january"
+    _offer_day = email_delivery_time(now).date()
+    for b in all_blocks:  # item 772: a town's valid offers, labelled "Offer", never picks
+        rid = b["region_url"].split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+        b["offers"] = local_offers(rid, _offer_day)[:2]
     for b in region_blocks:  # item 748: a single empty town's card says what's open and what's next
         if not b.get("attendable_events") and not b.get("week_groups"):
             b["empty_entry"] = empty_town_entry(b, sections, now, bool(winter_break), [x["region_name"] for x in region_blocks if x.get("attendable_events")])
@@ -10601,6 +10632,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
         new_towns=new_towns or [],
         text_friend_url=text_friend_url(),
         night_out=night_out,
+        offer_form_url=OFFER_FORM_URL,  # item 774
         election_line=election_day_line(now, email=True),
         rain_plan=rain_plan,
     ))  # item 628

@@ -236,6 +236,10 @@ arts), local restaurants.
    Authority also get their directory listing and guide placement set up
    at the same time.
 
+## Post a free offer first
+
+Have an offer for local families? [Post it free](https://github.com/randerson-23/agent-business/issues/new?template=local-offer.yml): a person reviews it, and it shows on your town's page and in the Thursday email until its end date (ROADMAP.md items 772, 774). It's the zero-cost first step before a Weekly Spot.
+
 ## Pitches (copy into your own emails)
 
 One per product, each under 150 words (ROADMAP.md item 632). Fill the [brackets]: the business, its event, the town and that town's count from its page this week. Generated from `scripts/pitches.py`; edit there.
