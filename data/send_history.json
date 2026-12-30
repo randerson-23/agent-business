@@ -249,6 +249,13 @@
     "mode": "schedule",
     "pre_send_subscriber_count": 1,
     "publish_date": "2026-12-30T13:00:00Z",
-    "refreshed_at": "2026-12-30T06:18:27.726096+00:00"
+    "refreshed_at": "2026-12-30T06:18:27.726096+00:00",
+    "metrics": {
+      "recipients": 1,
+      "opens": 1,
+      "clicks": 0,
+      "open_rate": 1.0,
+      "click_rate": 0.0
+    }
   }
 ]
