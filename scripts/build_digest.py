@@ -6952,7 +6952,7 @@ _KEEP_UPPER = frozenset({"ESL", "STEM", "STEAM", "LEGO", "AARP", "DIY", "CPR", "
                          # item 529: local acronyms
                          "MPCB", "TSO", "AHML", "MPPL", "DPPL", "PPL", "ITPL", "AHPD", "MPPD", "DPPD", "WPD", "EGPD", "NSSEO", "MPAC", "DJ", "AMC", "CPKC"})
 _SMALL_WORDS = frozenset({"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "with"})
-_TITLE_WORD = re.compile(r"[A-Za-z][A-Za-z']*")
+_TITLE_WORD = re.compile(r"[A-Za-z][A-Za-z'\u2019]*")  # item 768: a curly apostrophe stays inside the word
 
 
 def cap_word(word: str) -> str:
@@ -10490,7 +10490,7 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     edition = email_edition(now)
     edition_block = build_email_edition_block(edition, halloween, holiday, now, halloween_extras)
     weather_line = build_email_weather_line(weather)
-    night_out = pick_night_out(region_blocks, top_picks)  # item 355: Don't miss, then Night out, then Rain plan, then Sign-ups
+    night_out = pick_night_out(region_blocks, top_picks, any_evening=bool(winter_break) or is_moved_delivery(now))  # items 355, 769; never the family guard
     if night_out and (winter_break or is_moved_delivery(now)):  # item 688: "Saturday" is ambiguous across two weeks
         night_out = dict(night_out, when=night_out["date_when"])
     days_off_line = build_days_off_email_line(sections, now)
@@ -11657,7 +11657,7 @@ def dedupe_multi_town_events(sections: list[dict]) -> list[dict]:
     return out
 
 
-def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None) -> dict | None:
+def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None, any_evening: bool = False) -> dict | None:
     """One "Night out" line for the email's adult readers (ROADMAP.md item
     284): the earliest arts-and-culture event across the towns that starts at
     6 p.m. or later on a Friday or Saturday. Never a paid promotion, and None
@@ -11676,8 +11676,8 @@ def pick_night_out(blocks: list[dict], exclude: list[dict] | None = None) -> dic
                 start = datetime.fromisoformat(e["date_iso"])
             except ValueError:
                 continue
-            if start.hour < 18 or start.weekday() not in (4, 5):
-                continue
+            if start.hour < 18 or (start.weekday() not in (4, 5) and not any_evening):
+                continue  # item 769: a holiday edition takes any evening in its window (New Year's Eve is a Thursday)
             if best is None or (e["date_iso"], e["title"]) < (best[0].get("date_iso"), best[0]["title"]):
                 best = (e, block, start)
     if not best:
