@@ -632,9 +632,11 @@ def fetch_tribe_events(
         if failure_info is not None:
             failure_info["route"] = "rest"
         return rest
+    routes = [{"route": "rest", **({"status_code": rest_err.get("status_code"), "exception_class": rest_err.get("exception_class")} if rest_err else {"status_code": 200, "events": 0})}]  # item 771
     err = rest_err if _is_connection_failure(rest_err) else None
     if err is None:
         items, err = _tribe_months(base, today, limit)
+        routes.append({"route": "month_ics", **({"status_code": (err or {}).get("status_code"), "exception_class": (err or {}).get("exception_class")} if items is None else {"events": len(items)})})
         if items is not None:
             logger.info("Events Calendar %s: %d event(s) from the month exports", base, len(items))
             if failure_info is not None:
@@ -643,6 +645,9 @@ def fetch_tribe_events(
     if failure_info is not None:
         failure_info["route"] = "list_ics"
     got = fetch_ics(url, limit, failure_info=failure_info)
+    if failure_info is not None:  # item 771: every route tried, in order, so the next fix knows which refused
+        failure_info["routes"] = routes + [{"route": "list_ics", "status_code": failure_info.get("status_code"), "exception_class": failure_info.get("exception_class")}
+                                            if got is None else {"route": "list_ics", "events": len(got)}]
     last = failure_info if failure_info is not None else (err or {})
     if got is None and _is_connection_failure(last) and "Timeout" in str(last.get("exception_class") or ""):
         # ROADMAP.md item 622: the five Events-Calendar park districts time out

@@ -848,14 +848,14 @@ SOURCE_DATED: dict[str, list[int]] = {}  # item 701: {source key: [dated item co
 DATED_EXEMPT: set[str] = set()  # item 701: news listings and informational sources, undated by design
 
 
-def record_dated(source_key: str, items: list[dict], exempt: bool = False) -> None:
+def record_dated(source_key: str, items: list[dict] | None, exempt: bool = False) -> None:
     """ROADMAP.md item 701: how many of a source's items carry a date, per
     build. A total can look healthy while every item lost its date (AHML: 142
     items, 0 dated)."""
     if exempt:
         DATED_EXEMPT.add(source_key)
     history = SOURCE_DATED.setdefault(source_key, [])
-    history.append(sum(1 for it in items if parse_event_date_iso(it.get("date"))))
+    history.append(None if items is None else sum(1 for it in items if parse_event_date_iso(it.get("date"))))  # item 770: None = failed build
     del history[:-SOURCE_DATED_KEEP]
 
 
@@ -865,6 +865,7 @@ def detect_dated_drops(dated: dict[str, list[int]], exempt: set[str] | None = No
     sources (undated by design) are never flagged."""
     flagged = []
     for key, history in sorted(dated.items()):
+        history = [h for h in history if h is not None]  # item 770: failed builds are recorded, not counted
         if key in (exempt or set()) or len(history) < 4:
             continue
         *prior, current = history
@@ -877,7 +878,7 @@ def detect_dated_drops(dated: dict[str, list[int]], exempt: set[str] | None = No
 def load_source_dated() -> dict:
     try:
         data = json.loads(SOURCE_DATED_PATH.read_text(encoding="utf-8"))
-        return {k: [int(x) for x in v] for k, v in data.items() if isinstance(v, list)} if isinstance(data, dict) else {}
+        return {k: [None if x is None else int(x) for x in v] for k, v in data.items() if isinstance(v, list)} if isinstance(data, dict) else {}
     except (OSError, ValueError, TypeError):
         return {}
 
@@ -1504,6 +1505,41 @@ def requires_dates(source: dict) -> bool:
     return source.get("type") == "html_events" and not source.get("informational")
 
 
+SPACED_TYPES = {"tribe_events"}  # item 770: the park districts that time out together
+HOST_GAP_SECONDS = 5.0
+_HOST_LAST: dict[str, float] = {}
+_HOST_IP: dict[str, str] = {}
+
+
+def host_group_of(url: str, resolve=None) -> str:
+    """Item 770: the group a source's host belongs to: its resolved IP (logged
+    once per build), else its hostname without www."""
+    host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+    if host not in _HOST_IP:
+        import socket
+        try:
+            _HOST_IP[host] = (resolve or socket.gethostbyname)(host)
+            logger.info("Host %s resolves to %s", host, _HOST_IP[host])
+        except (OSError, UnicodeError):
+            _HOST_IP[host] = host
+    return _HOST_IP[host]
+
+
+def space_shared_host(source: dict, sleep=None, clock=None, resolve=None) -> str:
+    """ROADMAP.md item 770: fetch sources that share a host (an IP) at least
+    HOST_GAP_SECONDS apart, before item 622's retry. Returns the group."""
+    import time as _time
+    sleep, clock = sleep or _time.sleep, clock or _time.monotonic
+    group = host_group_of(source.get("url") or "", resolve)
+    last = _HOST_LAST.get(group)
+    if last is not None:
+        wait = last + HOST_GAP_SECONDS - clock()
+        if wait > 0:
+            sleep(wait)
+    _HOST_LAST[group] = clock()
+    return group
+
+
 def keep_dated_items(raw_items: list[dict], source_name: str, region_name: str, now: datetime | None, *, read: bool = True) -> list[dict]:
     """ROADMAP.md item 699: a `read_event_pages` (or item 700's `require_dates`)
     source's items, dated from their own pages where the listing gave none
@@ -1554,6 +1590,7 @@ def fetch_region_sections(
             item_cap = int(source.get("max_items") or MAX_ITEMS_PER_SOURCE)  # item 480
             if item_cap != MAX_ITEMS_PER_SOURCE:
                 SOURCE_ITEM_CAPS[f"{region_id}:{source['name']}"] = item_cap
+            host_group = space_shared_host(source) if source["type"] in SPACED_TYPES else None  # item 770
             raw_items = fetcher(
                 source["url"],
                 limit=item_cap * (FEED_FETCH_HEADROOM if source["type"] in FEED_TYPES_WITH_HEADROOM else 1),  # item 703
@@ -1575,6 +1612,8 @@ def fetch_region_sections(
             # scraper.
             transport_failed = raw_items is None
             raw_items = raw_items or []
+            if transport_failed and host_group:  # item 770: the next lockstep failure shows whether hosts are shared
+                failure_info["host_group"] = host_group
             raw_items, far_dropped, reach = cap_by_date(raw_items, item_cap, (copy_clock(now) if now else datetime.now(timezone.utc)).astimezone(LOCAL_TZ).date())  # item 703
             if far_dropped:
                 logger.info("%s: %d item(s) more than %d days out dropped before the %d-item cap.", source["name"], far_dropped, FAR_ITEM_DAYS, item_cap)
@@ -1623,8 +1662,8 @@ def fetch_region_sections(
                     {"name": source["name"], "url": safe_http_url(source.get("calendar_page") or source["url"])})
             if health is not None and not transport_failed:
                 update_source_health(health, source_key, len(raw_items))
-            if not transport_failed and horizons is not None:  # item 701: dated counts beside the totals
-                record_dated(source_key, raw_items, exempt=bool(source.get("informational") or source.get("require_dates") is False))
+            if horizons is not None:  # items 701/770: dated counts beside the totals; a failed build is a None row
+                record_dated(source_key, None if transport_failed else raw_items, exempt=bool(source.get("informational") or source.get("require_dates") is False))
             if horizons is not None and not transport_failed:  # item 468
                 update_source_horizon(horizons, source_key, source_type=source["type"], count=len(raw_items),
                                       horizon_days=source_horizon_days(raw_items, horizon_today or datetime.now(timezone.utc).date()),

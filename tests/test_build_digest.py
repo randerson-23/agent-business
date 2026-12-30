@@ -10462,3 +10462,22 @@ def test_new_years_edition_gets_its_night_out_back():
     assert got and got["title"].startswith("New Year's Eve") and got["town"] == "Des Plaines"
     import inspect
     assert "is_family_dont_miss" not in inspect.getsource(build_digest.pick_night_out)  # Night out never passes the family guard
+
+
+def test_shared_hosts_are_spaced_and_failed_builds_are_recorded(monkeypatch):
+    # ROADMAP.md item 770.
+    monkeypatch.setattr(build_digest, "_HOST_LAST", {})
+    monkeypatch.setattr(build_digest, "_HOST_IP", {})
+    t, slept = [100.0], []
+    clock = lambda: t[0]  # noqa: E731
+    def sleep(sec):
+        slept.append(round(sec, 2)); t[0] += sec
+    resolve = lambda host: "203.0.113.7"  # noqa: E731 - three park districts on one host
+    for url in ("https://www.ahpd.org/", "https://www.mppd.org/", "https://www.saltcreekpd.com/"):
+        build_digest.space_shared_host({"url": url}, sleep=sleep, clock=clock, resolve=resolve)
+        t[0] += 1.0  # each fetch takes a second
+    assert slept == [4.0, 4.0]
+    monkeypatch.setattr(build_digest, "SOURCE_DATED", {})
+    build_digest.record_dated("r:Park", None)
+    assert build_digest.SOURCE_DATED["r:Park"] == [None]
+    assert build_digest.detect_dated_drops({"r:Park": [10, 10, 10, None, 10]}) == []
