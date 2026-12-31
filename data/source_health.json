@@ -50,11 +50,11 @@
   "arlington-heights-60005:Forest Preserves of Cook County \u2014 north": [
     231,
     231,
-    231,
     234,
     234,
     234,
     234,
+    230,
     230,
     230,
     230
@@ -62,12 +62,12 @@
   "arlington-heights-60005:Meet Chicago Northwest \u2014 events": [
     20,
     20,
-    20,
     17,
     19,
     19,
     19,
     17,
+    21,
     21,
     21
   ],
@@ -170,10 +170,10 @@
   "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
     54,
     54,
-    54,
     52,
     52,
     52,
+    53,
     53,
     53,
     53,
@@ -182,11 +182,11 @@
   "des-plaines-60016:Forest Preserves of Cook County \u2014 north": [
     231,
     231,
-    231,
     234,
     234,
     234,
     234,
+    230,
     230,
     230,
     230
@@ -194,12 +194,12 @@
   "des-plaines-60016:Meet Chicago Northwest \u2014 events": [
     20,
     20,
-    20,
     17,
     19,
     19,
     19,
     17,
+    21,
     21,
     21
   ],
@@ -230,11 +230,11 @@
   "elk-grove-village-60007:Forest Preserves of Cook County \u2014 north": [
     231,
     231,
-    231,
     234,
     234,
     234,
     234,
+    230,
     230,
     230,
     230
@@ -242,12 +242,12 @@
   "elk-grove-village-60007:Meet Chicago Northwest \u2014 events": [
     20,
     20,
-    20,
     17,
     19,
     19,
     19,
     17,
+    21,
     21,
     21
   ],
@@ -285,11 +285,11 @@
   "mount-prospect-60056:Forest Preserves of Cook County \u2014 north": [
     231,
     231,
-    231,
     234,
     234,
     234,
     234,
+    230,
     230,
     230,
     230
@@ -297,12 +297,12 @@
   "mount-prospect-60056:Meet Chicago Northwest \u2014 events": [
     20,
     20,
-    20,
     17,
     19,
     19,
     19,
     17,
+    21,
     21,
     21
   ],
@@ -362,7 +362,7 @@
     1,
     1,
     1,
-    1,
+    0,
     0,
     0
   ],
@@ -387,7 +387,7 @@
   ],
   "mount-prospect-60056:Village of Mount Prospect \u2014 News": [
     51,
-    51,
+    52,
     52,
     52,
     52,
@@ -412,11 +412,11 @@
   "palatine-60067:Forest Preserves of Cook County \u2014 north": [
     231,
     231,
-    231,
     234,
     234,
     234,
     234,
+    230,
     230,
     230,
     230
@@ -436,12 +436,12 @@
   "palatine-60067:Meet Chicago Northwest \u2014 events": [
     20,
     20,
-    20,
     17,
     19,
     19,
     19,
     17,
+    21,
     21,
     21
   ],
@@ -512,10 +512,10 @@
     8,
     8,
     8,
-    8,
     11,
     11,
-    11
+    11,
+    12
   ],
   "palatine-60067:Village of Palatine \u2014 News": [
     4,
@@ -527,24 +527,24 @@
     4,
     4,
     4,
-    4
+    2
   ],
   "wheeling-60090:Forest Preserves of Cook County \u2014 north": [
     231,
     231,
-    231,
     234,
     234,
     234,
     234,
+    230,
     230,
     230,
     230
   ],
   "wheeling-60090:Indian Trails Public Library \u2014 Events": [
     405,
-    405,
     404,
+    401,
     401,
     401,
     401,
@@ -556,12 +556,12 @@
   "wheeling-60090:Meet Chicago Northwest \u2014 events": [
     20,
     20,
-    20,
     17,
     19,
     19,
     19,
     17,
+    21,
     21,
     21
   ],

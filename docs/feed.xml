@@ -3,8 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming Local Events</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 41 of 51 configured sources. 3 sources are shown from their last update, up to 70 hours ago.</description>
-  <lastBuildDate>Thu, 31 Dec 2026 14:44:02 +0000</lastBuildDate>
+  <description>Upcoming events across every Within Ten region, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 44 of 51 configured sources.</description>
+  <lastBuildDate>Thu, 31 Dec 2026 22:05:13 +0000</lastBuildDate>
   <item>
     <title>Arlington Heights: Bar Bingo at Moretti's</title>
     <link>https://withintenmiles.com/arlington-heights-60005/#ev-bar-bingo-at-moretti-s-2026-12-31</link>
@@ -137,19 +137,11 @@
   </item>
   <item>
     <title>Palatine: Noon Year’s Eve Party</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31-2</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31-2</guid>
+    <link>https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31</link>
+    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31</guid>
     <description>Ring in the New Year early at our Noon Year’s celebration located at the Sports Center. Come dressed in your favorite pajamas! There will be a bounce house,… Official listing: https://www.saltcreekpd.com/event/noon-years-eve-party-4/</description>
     <pubDate>Thu, 31 Dec 2026 10:45:00 +0000</pubDate>
     <source url="https://www.saltcreekpd.com/event/noon-years-eve-party-4/">Salt Creek Rural Park District — Events</source>
-  </item>
-  <item>
-    <title>Palatine: Noon Year's Eve Party</title>
-    <link>https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31</link>
-    <guid isPermaLink="true">https://withintenmiles.com/palatine-60067/#ev-noon-year-s-eve-party-2026-12-31</guid>
-    <description>Official listing: https://www.palatinelibrary.org/event/noon-years-eve-party-235524</description>
-    <pubDate>Thu, 31 Dec 2026 11:30:00 +0000</pubDate>
-    <source url="https://www.palatinelibrary.org/event/noon-years-eve-party-235524">Palatine Public Library District — Events</source>
   </item>
   <item>
     <title>Des Plaines: Bourbon ‘N Brass: New Year’s Eve – Lunch &amp; Show with Vito Zatto</title>
@@ -423,6 +415,15 @@
  Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program. Official listing: https://egvpl.libnet.info/event/17586500</description>
     <pubDate>Mon, 04 Jan 2027 00:00:00 +0000</pubDate>
     <source url="https://egvpl.libnet.info/event/17586500">Elk Grove Village Public Library - Events</source>
+  </item>
+  <item>
+    <title>Elk Grove Village: Word of the Week</title>
+    <link>https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-04</link>
+    <guid isPermaLink="true">https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-04</guid>
+    <description>Monday, January 04 2027 12:00am - 11:59pm 
+ Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up… Official listing: https://egvpl.libnet.info/event/18333812</description>
+    <pubDate>Mon, 04 Jan 2027 00:00:00 +0000</pubDate>
+    <source url="https://egvpl.libnet.info/event/18333812">Elk Grove Village Public Library - Events</source>
   </item>
 </channel>
 </rss>
