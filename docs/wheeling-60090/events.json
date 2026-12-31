@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Wheeling — Within Ten",
-  "dateModified": "2026-12-30T22:14:54+00:00",
-  "numberOfItems": 36,
+  "dateModified": "2026-12-31T06:13:53+00:00",
+  "numberOfItems": 40,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -1113,6 +1113,129 @@
         },
         "image": "https://withintenmiles.com/og/wheeling-60090.png",
         "description": "Tuesday, January 12 2027 7:00pm - 8:30pm \n Denise Laurin, owner of Denise Laurin Visual Art, instructs on the French artist Henri Matisse. Then create your…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 37,
+      "item": {
+        "@type": "Event",
+        "name": "Paperback Pals Book Club | Grades 2-3",
+        "startDate": "2027-01-13T16:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-paperback-pals-book-club-grades-2-3-2027-01-13",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17418092",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Wednesday, January 13 2027 4:00pm - 5:00pm \n Book pickup November 11-January 6 at the Youth Services Desk. Barry's family tries to evacuate before Hurricane…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 38,
+      "item": {
+        "@type": "Event",
+        "name": "Plan Commission Meeting",
+        "startDate": "2027-01-13T18:30:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-plan-commission-meeting-2027-01-13",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Wheeling, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.wheelingil.gov/calendar.aspx?CID=14",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Village of Wheeling",
+          "url": "https://www.wheelingil.gov"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "https://www.wheelingil.gov/calendar.aspx?EID=2138"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 39,
+      "item": {
+        "@type": "Event",
+        "name": "Citizenship Classes | Virtual - Live Zoom Program",
+        "startDate": "2027-01-13T18:30:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-citizenship-classes-virtual-live-zoom-program-2027-01-13",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17590608",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Wednesday, January 13 2027 6:30pm - 8:15pm \n Prepare for your citizenship test during this 12-week online class hosted by HIAS. Content includes speaking,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 40,
+      "item": {
+        "@type": "Event",
+        "name": "Intermediate Word",
+        "startDate": "2027-01-13T19:00:00-06:00",
+        "url": "https://withintenmiles.com/wheeling-60090/#ev-intermediate-word-2027-01-13",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Indian Trails Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Wheeling",
+            "addressRegion": "IL",
+            "streetAddress": "355 Schoenbeck Rd."
+          }
+        },
+        "sameAs": "https://indiantrails.libnet.info/event/17559222",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Indian Trails Public Library",
+          "url": "https://indiantrails.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/wheeling-60090.png",
+        "description": "Wednesday, January 13 2027 7:00pm - 8:00pm \n Learn to insert and manipulate images, use style templates and themes. Intended for those who have basic…"
       }
     }
   ]

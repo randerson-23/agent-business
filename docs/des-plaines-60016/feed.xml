@@ -3,17 +3,8 @@
 <channel>
   <title>Within Ten — Upcoming events in Des Plaines</title>
   <link>https://withintenmiles.com/</link>
-  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 15 of 19 configured sources.</description>
-  <lastBuildDate>Wed, 30 Dec 2026 22:14:54 +0000</lastBuildDate>
-  <item>
-    <title>Des Plaines: D62 Winter Card Contest Exhibition</title>
-    <link>https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-30</link>
-    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-d62-winter-card-contest-exhibition-2026-12-30</guid>
-    <description>Wednesday, December 30 2026 12:00am - 11:59pm 
- Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway… Official listing: https://desplaines.libnet.info/event/18036408</description>
-    <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-    <source url="https://desplaines.libnet.info/event/18036408">Des Plaines Public Library — Events</source>
-  </item>
+  <description>Upcoming events in Des Plaines, soonest first - aggregated automatically from village, library, park district and school-district calendars. This build reached 15 of 18 configured sources.</description>
+  <lastBuildDate>Thu, 31 Dec 2026 06:13:53 +0000</lastBuildDate>
   <item>
     <title>Des Plaines: Bourbon ‘N Brass: New Year’s Eve – Lunch &amp; Show with Vito Zatto</title>
     <link>https://withintenmiles.com/des-plaines-60016/#ev-bourbon-n-brass-new-year-s-eve-lunch-show-with-vito-zatto-2026-12-31</link>
@@ -439,6 +430,15 @@ Meet with a career expert for resume help,… Official listing: https://desplain
  Come in and get to know your teen librarians! Official listing: https://desplaines.libnet.info/event/18324541</description>
     <pubDate>Tue, 12 Jan 2027 17:00:00 +0000</pubDate>
     <source url="https://desplaines.libnet.info/event/18324541">Des Plaines Public Library — Events</source>
+  </item>
+  <item>
+    <title>Des Plaines: Tech in the Forum</title>
+    <link>https://withintenmiles.com/des-plaines-60016/#ev-tech-in-the-forum-2027-01-12</link>
+    <guid isPermaLink="true">https://withintenmiles.com/des-plaines-60016/#ev-tech-in-the-forum-2027-01-12</guid>
+    <description>Tuesday, January 12 2027 5:30pm - 7:30pm 
+ Do you have a question about technology or how to use the library's services? Assistance is provided on a… Official listing: https://desplaines.libnet.info/event/18211174</description>
+    <pubDate>Tue, 12 Jan 2027 17:30:00 +0000</pubDate>
+    <source url="https://desplaines.libnet.info/event/18211174">Des Plaines Public Library — Events</source>
   </item>
 </channel>
 </rss>

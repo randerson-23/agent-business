@@ -60,7 +60,7 @@
  "cefal": {
   "events": [
    {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "source": "Meet Chicago Northwest — events",
     "title": "Live Music at Cefalù"
    }
@@ -89,18 +89,6 @@
  },
  "des plaines theatre": {
   "events": [
-   {
-    "date": "2026-10-31",
-    "time": "20:00",
-    "title": "THE VAMPIRE CIRCUS: TIM BURTON meets CIRQUE DU SOLEIL",
-    "venue": "Des Plaines Theatre"
-   },
-   {
-    "date": "2026-10-31",
-    "time": "20:30",
-    "title": "BOURBON 'N BRASS SPEAKEASY: LIVE \"Halloween\" JAZZ with THE BOURBON 'N BRASS PROHIBITION BAND",
-    "venue": "Des Plaines Theatre"
-   },
    {
     "date": "2026-11-01",
     "time": "15:00",
@@ -1150,6 +1138,20 @@
     "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon ‘N Brass: LIVE JAZZ, BLUES, POP & REGGAE with THE BOOTLEGGERS featuring JUSTYNA BIALA",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-30",
+    "source": "Des Plaines Theatre — Events",
+    "time": "19:00",
+    "title": "Scott Davidson B-Day Jam/Rebel Radio Present Judas Rising, Heaven & Hell, and Earth a.D. – 3 Bands Just $15",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-30",
+    "source": "Des Plaines Theatre — Events",
+    "time": "20:30",
+    "title": "Bourbon ‘N Brass Speakeasy: Live Blues Show with Cayenne Blue",
     "venue": "Des Plaines Theatre"
    }
   ],

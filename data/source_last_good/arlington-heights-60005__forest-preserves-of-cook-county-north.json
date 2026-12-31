@@ -1,17 +1,6 @@
 {
- "fetched_at": "2026-12-30T22:14:54+00:00",
+ "fetched_at": "2026-12-31T06:13:53+00:00",
  "items": [
-  {
-   "date": "20261230T093000",
-   "detail": "Weekly yoga class for all ages and skill levels. Led by Kim Weber of Be Lightfooted .",
-   "end_date": "20261230T104500",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Yoga in the Preserves",
-   "url": "https://fpdcc.com/event/yoga-in-the-preserves/2026-12-30/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
   {
    "date": "20270102T150000",
    "detail": "Join us at feeding time to learn about our outdoor ambassador animals and their habits.",
@@ -143,50 +132,6 @@
    "url": "https://fpdcc.com/event/yoga-in-the-preserves-4/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270113T170000",
-   "detail": "Learn safe practices for fire building and containment, make a fire starter, help build a fire, and roast marshmallows.",
-   "end_date": "20270113T190000",
-   "lat": 41.89585788,
-   "lon": -87.83089023,
-   "title": "Fire Building Basics",
-   "url": "https://fpdcc.com/event/fire-building-basics/",
-   "venue_city": "River Forest",
-   "venue_name": "Thatcher Woods Pavilion"
-  },
-  {
-   "date": "20270114T100000",
-   "detail": "Discover the natural world with a themed activity. Ages 55 & up.",
-   "end_date": "20270114T100000",
-   "lat": 42.11563369,
-   "lon": -88.16357511,
-   "title": "Senior Nature Club",
-   "url": "https://fpdcc.com/event/senior-nature-club-5/",
-   "venue_city": "Barrington Hills",
-   "venue_name": "Crabtree Nature Center"
-  },
-  {
-   "date": "20270114T100000",
-   "detail": "S eniors E njoying N ature I nside/ O utside R ain or S hine! Seniors can deepen their connection to the outdoors with fresh, engaging nature programs offered each month. Ages 55 & up.",
-   "end_date": "20270114T100000",
-   "lat": 41.70896743,
-   "lon": -87.87715272,
-   "title": "S.E.N.I.O.R.S.",
-   "url": "https://fpdcc.com/event/s-e-n-i-o-r-s-2/",
-   "venue_city": "Willow Springs",
-   "venue_name": "Little Red Schoolhouse Nature Center"
-  },
-  {
-   "date": "20270114T110000",
-   "detail": "Try your hand at different crafts suitable for people of all abilities. Building is ADA accessible.",
-   "end_date": "20270114T140000",
-   "lat": 41.73766183,
-   "lon": -87.68113707,
-   "title": "Crafternoon: Snow Inspired Art",
-   "url": "https://fpdcc.com/event/crafternoon-snow-inspired-art/",
-   "venue_city": "",
-   "venue_name": "Dan Ryan Woods Visitor Center & Pavilion"
   },
   {
    "date": "20270114T173000",
@@ -656,6 +601,59 @@
    "url": "https://fpdcc.com/event/winter-open-climb-3/",
    "venue_city": "Oak Forest",
    "venue_name": "Camp Sullivan"
+  },
+  {
+   "date": "20270121T180000",
+   "detail": "Learn to balance the energy in your mind, body and spirit. Presented by Kim Weber from Be Lightfooted.",
+   "end_date": "20270121T190000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Qi Gong",
+   "url": "https://fpdcc.com/event/qi-gong/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270121T180000",
+   "detail": "Learn how to build a birding kit, how to start birding and where to find resources.",
+   "end_date": "20270121T180000",
+   "title": "Be a Better Birder: Getting Started",
+   "url": "https://fpdcc.com/event/be-a-better-birder-getting-started/",
+   "venue_city": "",
+   "venue_name": ""
+  },
+  {
+   "date": "20270121T180000",
+   "detail": "Learn to balance the energy in your mind, body and spirit. Presented by Kim Weber from Be Lightfooted.",
+   "end_date": "20270121T190000",
+   "lat": 41.998562036604,
+   "lon": -87.785286183849,
+   "title": "Qi Gong",
+   "url": "https://fpdcc.com/event/qi-gong/",
+   "venue_city": "Chicago",
+   "venue_name": "Caldwell Woods Wellness Center"
+  },
+  {
+   "date": "20270121T180000",
+   "detail": "Join us for an evening designed to empower, connect and inspire. Shinrin-yoku, or forest bathing, is a form of therapeutic relaxation in which your senses are immersed in nature to relax, heighten awareness and form a deeper connection to nature. We will be forest bathing using the energy of the full moon!",
+   "end_date": "20270121T200000",
+   "lat": 42.11563369,
+   "lon": -88.16357511,
+   "title": "Full Moon Forest Bathing",
+   "url": "https://fpdcc.com/event/full-moon-forest-bathing/",
+   "venue_city": "Barrington Hills",
+   "venue_name": "Crabtree Nature Center"
+  },
+  {
+   "date": "20270122T160000",
+   "detail": "Ski under the stars. Ski rentals limited. Skiers with own equipment must wear a free trail pass.",
+   "end_date": "20270122T210000",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Moonlight Ski",
+   "url": "https://fpdcc.com/event/moonlight-ski/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
   }
  ],
  "source": "Forest Preserves of Cook County — north"

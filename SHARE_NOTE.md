@@ -19,7 +19,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Wed and Noon Year's Eve Wed 11 AM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Thu 9 AM and Fun Factory Saturday Sat 9:30 AM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
 ```
 
 ## If you're writing to someone in Mount Prospect
