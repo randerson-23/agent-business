@@ -10544,3 +10544,10 @@ def test_retired_city_of_support_is_not_fetched():
     cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "arlington-heights-60005.yaml")
     src = next(s for s in cfg["sources"] if s["name"] == "C.I.T.Y. of Support — Events")
     assert src["enabled"] is False
+
+
+def test_footer_puts_reader_growth_asks_before_the_sponsor_spot():
+    # ROADMAP.md item 777.
+    src = (build_digest.ROOT / "templates" / "combined_email_digest.html.j2").read_text(encoding="utf-8")
+    order = [src.index(k) for k in ("Forwarded this? Get your own", "Text this week's picks to a friend", "Hit reply", "SPONSOR THIS SPOT", "Post it free", "preferred source on Google")]
+    assert order == sorted(order)
