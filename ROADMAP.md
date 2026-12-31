@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **781 first** (main red since 14:13 Dec 31: Randhurst's empty winter trips the health-regression error and the send is skipped; **must be green before Mon Jan 4**, when the Jan 7 issue is scheduled), **782** (data-quality alarms go to the watchdog, never the send gate), **783**, then **779**, **746**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**777**~~ **DONE** (2026-12-31); ~~**778**~~ (Arlington Heights; Palatine's HRC probe in flight), ~~**780**~~ **DONE** (2026-12-31) (indoor pools as first-party evergreen ideas; the site has nothing indoor in January), **779** (no-school days link what's open that day; ARC adds open swim on D25 days off), **780**, **777**, **746**, then **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**776**~~, ~~**775**~~ **DONE** (2026-12-31) (previews refetch every source minutes after the build, so they fail differently from the send and double the load on shared hosts; read the build's fresh copies), **775** (retire C.I.T.Y. of Support: all three routes 404), **746**, then **777**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**770**~~, ~~**771**~~ **DONE** (2026-12-30) (space requests to shared park-district hosts; 701 records failed builds), ~~**772**~~, ~~**774**~~ **DONE** (2026-12-30) (free local-offer submissions as an inbound sponsor-lead path), **771**, **753**, then **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**. (773 is skipped: job board and paid tier wait for 500 subscribers.)
@@ -27461,6 +27462,66 @@ whether the site can be found yet.
 
      Test: Arlington Heights' January page shows the block, and Palatine's
      (45 cards) doesn't.
+
+#### Research pass 2026-12-31, evening (two-hundred-and-thirty-eighth pass)
+
+The build loop shipped 777 (#621) and 778 and 780 (#623, merged 22:04). The
+footer now leads with *"Forwarded this? Get your own"*. Arlington Heights has
+*"Arlington Ridge Center: open swim"* as an indoor idea, and thin January
+pages get an *"Indoor ideas, anytime"* block.
+
+But **every *"Build region digests"* run since 14:13 has failed**: the push at
+14:13, the schedule at 14:43 and the push at 22:04. Each time, the *"Send
+weekly newsletter"* run was *"skipped"*. The Jan 7 issue is scheduled from
+**Monday's build (Jan 4)**.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Randhurst's empty winter fails the build** (run log, step *"Build digest"*: *"ERROR build_digest: Source health regression: mount-prospect-60056:Randhurst Village — Events just returned 0 items despite a positive trailing history"* and *"Source newly broken: … 0 items on 3 consecutive builds"*, then exit code 1; `send-newsletter.yml` line 71: `if: … github.event.workflow_run.conclusion == 'success'`) | Before 741, Randhurst's source returned one or two menu links (*"EVENT VENUES"*), and health recorded them as a positive history. Since 741, it correctly returns 0, and the regression check reads that as a broken scraper. Randhurst does run real events, but seasonally: Fall Fest (early October), summer Cruise Nights with the Lions Club, and a September Street Fest, per Daily Herald and mykidlist listings. In winter, 0 is normal. | A correct fix (741) made an old alarm fail the build, and the failed build blocks the send. Unless something changes before Monday, the Jan 7 issue, the first of 2027, is never scheduled. |
+| **Data alarms have stopped the send three times in two weeks** (Dec 18: clock-dependent tests, fixed by 696; Dec 19: the Des Plaines library truncation `ERROR`, 703; Dec 31: Randhurst's regression `ERROR`) | Each time, a check on data quality, not on code, ended the build step with exit 1. That marked the run *"failure"*, which skips the send by design. The site itself was still built and pushed every time. A failing test should stop a send. A source that went quiet shouldn't. | The business depends on a regular cadence (pass 216). Alarms are worth having, but they belong in the watchdog issue, not in the gate that decides whether readers get Thursday's email. |
+| **Randhurst's real events, for the record** (search: *"Randhurst Village Mount Prospect events 2027"*) | No 2027 dates are posted. The site's own events page (`randhurstvillage.com/events`) is the first-party source when it has items. | The source should stay, but be allowed to be empty out of season. |
+
+#### P1 (new)
+
+781. **Randhurst may be empty, and its pre-741 history is cleared (today;
+     must be green before Mon Jan 4).** Set `may_be_empty: true` on
+     *"Randhurst Village — Events"* (seasonal: Fall Fest, Cruise Nights,
+     Street Fest). Clear its `source_health.json` history up to the first
+     post-741 build, since those counts were menu links. Do the same for
+     every source whose history 741 invalidated: Palatine Park District,
+     Des Plaines Park District's pre-740 history, and Palatine library's
+     pre-700 history.
+
+     Test: a `may_be_empty` source at 0 after a positive history raises no
+     error. Confirm one green *"Build region digests"* run on main,
+     followed by a *"Send weekly newsletter"* run that isn't skipped.
+
+782. **Data-quality alarms never block the send.** Split the build step's
+     exit:
+     - Test failures and exceptions still exit 1.
+     - Data-quality alarms (*"health regression"*, *"newly broken"*,
+       *"truncation"*, *"never recorded"*) exit 0. They write
+       `data/build_alarms.json`, which the existing workflow watchdog turns
+       into one open issue listing the alarms, updated in place and closed
+       when they clear.
+     - Keep 703's near-cut-off truncation rule. It also becomes an alarm,
+       not an exit.
+
+     Never skip or delete a check. Tests: a fixture build with a
+     regression alarm exits 0 and writes the alarm file. A failing unit
+     test still fails the workflow.
+
+#### P3 (new)
+
+783. **The send workflow says why it skipped.** When *"Send weekly
+     newsletter"* skips because the build failed, add one line to #529's
+     body: *"⚠️ This week's send was skipped: the site build failed at
+     <time> (<first error line>)."* Clear it on the next successful send.
+     The owner then learns about a missed issue without reading Actions
+     logs.
+
+     Test: a fixture `workflow_run` with conclusion `failure` renders the
+     warning line, and a success clears it.
 
 ## Working agreements for autonomous iteration
 
