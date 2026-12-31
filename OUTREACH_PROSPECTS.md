@@ -160,13 +160,13 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 
 | Host | Town | Events |
 |---|---|---|
-| Arlington Ale House | Arlington Heights | Open Mic Night at Arlington Ale House (2026-12-17); DJ Night at Arlington Ale House (2026-12-18); Open Mic Night at Arlington Ale House (2026-12-24); +1 more |
+| Arlington Ale House | Arlington Heights | Open Mic Night at Arlington Ale House (2026-12-17); DJ Night at Arlington Ale House (2026-12-18); Open Mic Night at Arlington Ale House (2026-12-24); +2 more |
 | IMPROV Chicago | Arlington Heights | Natasha Leggero at IMPROV Chicago (2026-12-17); The Get Up & Hustle Tour at Improv Chicago (2026-12-20) |
 | Moretti's | Arlington Heights | Bar Bingo at Moretti's (2026-12-23); Bar Bingo at Moretti's (2026-12-31) |
 | Opera In Focus | Arlington Heights | A Christmas Offering at Opera In Focus (2026-12-23) |
 | Palm Court Restaurant | Arlington Heights | Murder Mystery Co. Dinner Theater Show at Palm Court Restaurant (2026-12-18) |
 | Peggy Kinnane's | Arlington Heights | Trivia Night at Peggy Kinnane's (2026-12-24) |
-| Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-30) |
+| Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2026-12-31) |
 | Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-17); Santa Photo Experience at Woodfield Mall (2026-12-24) |
 | At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Trivia Night at At Work Sports Bar (2026-12-23); Trivia Night at At Work Sports Bar (2026-12-30); +1 more |
 | Cefalù | Elk Grove Village | Live Music at Cefalù (2026-12-31) |
@@ -174,7 +174,7 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 | Local Bar & Grille | Elk Grove Village | Live Music at Local Bar & Grille (2026-12-19); Live Music at Local Bar & Grille (2026-12-26) |
 | Local Bar and Grille | Elk Grove Village | Hitmix Bingo at Local Bar and Grille (2026-12-16); Karaoke at Local Bar and Grille (2026-12-17); Hitmix Bingo at Local Bar and Grille (2026-12-23); +3 more |
 | Pollyanna | Elk Grove Village | Music Bingo at Pollyanna (2026-12-16) |
-| The Schweikher House | Elk Grove Village | Guided tours at The Schweikher House (2026-12-30) |
+| The Schweikher House | Elk Grove Village | Guided tours at The Schweikher House (2027-01-01) |
 | Villaggio | Elk Grove Village | Jacquelyn Vale LIVE at Villaggio (2026-12-26) |
 | Bella Napoli | Palatine | Live Bands at Bella Napoli (2026-12-26) |
 | Drink | Palatine | Latin Wednesdays at Drink (2026-12-16); VIP Friday Nights at Drink (2026-12-18); Saturday Night DJs at Drink (2026-12-19); +4 more |
@@ -336,7 +336,7 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 |---|---|---|
 | Metropolis Performing Arts Centre | Arlington Heights | The Lightning Thief: The Percy Jackson Musical (2026-11-05); Myths and Mayhem (2026-11-05); The Christmas Schooner (2026-11-24); +13 more |
 | Des Plaines History Center | Des Plaines | Rising Up from Indian Country Coffee Talk (2026-12-16); Women and the Holocaust: Subversive Resisters (2027-01-20) |
-| Des Plaines Theatre | Des Plaines | SINCERELY SINATRA BIG BAND SHOW starring NICK PONTARELLI with SPECIAL GUEST CLOSE TO KAREN - A SALUTE TO KAREN CARPENTER with GINA KNIGHT (2026-11-01); VIP UPGRADES - WHEEL OF FORTUNE LIVE! (2026-11-05); WHEEL OF FORTUNE LIVE! (2026-11-05); +167 more |
+| Des Plaines Theatre | Des Plaines | SINCERELY SINATRA BIG BAND SHOW starring NICK PONTARELLI with SPECIAL GUEST CLOSE TO KAREN - A SALUTE TO KAREN CARPENTER with GINA KNIGHT (2026-11-01); VIP UPGRADES - WHEEL OF FORTUNE LIVE! (2026-11-05); WHEEL OF FORTUNE LIVE! (2026-11-05); +168 more |
 
 ## Arlington Heights
 

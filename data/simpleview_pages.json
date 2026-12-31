@@ -349,6 +349,13 @@
   "venue_city": "Arlington Heights",
   "venue_name": "Metropolis Ballroom"
  },
+ "https://www.chicagonorthwest.com/event/noon-years-eve-celebration/27457/": {
+  "lat": 41.9757,
+  "lon": -88.093486,
+  "read": "2026-12-31",
+  "venue_city": "Roselle",
+  "venue_name": "Roselle Park District"
+ },
  "https://www.chicagonorthwest.com/event/noon-years-eve/27470/": {
   "lat": 42.0709803,
   "lon": -88.0203338,
@@ -402,6 +409,13 @@
   "lat": 42.0462458,
   "lon": -88.0374012,
   "read": "2026-12-27",
+  "venue_city": "Schaumburg",
+  "venue_name": "IMPROV"
+ },
+ "https://www.chicagonorthwest.com/event/rob-schneider-new-years-eve-at-improv-chicago/27685/": {
+  "lat": 42.0462458,
+  "lon": -88.0374012,
+  "read": "2026-12-31",
   "venue_city": "Schaumburg",
   "venue_name": "IMPROV"
  },
