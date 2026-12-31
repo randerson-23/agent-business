@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **778 first** (indoor pools as first-party evergreen ideas; the site has nothing indoor in January), **779** (no-school days link what's open that day; ARC adds open swim on D25 days off), **780**, **777**, **746**, then **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**776**~~, ~~**775**~~ **DONE** (2026-12-31) (previews refetch every source minutes after the build, so they fail differently from the send and double the load on shared hosts; read the build's fresh copies), **775** (retire C.I.T.Y. of Support: all three routes 404), **746**, then **777**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**770**~~, ~~**771**~~ **DONE** (2026-12-30) (space requests to shared park-district hosts; 701 records failed builds), ~~**772**~~, ~~**774**~~ **DONE** (2026-12-30) (free local-offer submissions as an inbound sponsor-lead path), **771**, **753**, then **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**. (773 is skipped: job board and paid tier wait for 500 subscribers.)
 0. ~~**768**~~, ~~**769**~~ **DONE** (2026-12-30) ("New Year'S Eve Swingin' Bash" still ships in the New Year's issue; route every title-caser through `cap_word`, test every saved title), **769** (the New Year's edition lost its Night out before Dec 28), **770** (space requests to shared park-district hosts; 701 records failed builds), then **771**, **753**, **746**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27395,6 +27396,65 @@ iCal 404, list export 404**, all on host 141.193.213.11.
 
      Test: the rendered footer's first link is the subscribe link, and
      the sponsor link follows the reply line.
+
+#### Research pass 2026-12-31 (two-hundred-and-thirty-seventh pass)
+
+The build loop shipped 776 and 775 (#620, merged 06:12). Previews now reuse
+the build's fresh fetch, and C.I.T.Y. of Support is retired, with a monthly
+probe. The New Year's issue's numbers are in: **1 recipient, 1 open, 0
+clicks**, the same as every send since November.
+
+This pass checked what an Arlington Heights parent finds for January, and
+whether the site can be found yet.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Indoor pools are the winter staple, and the site never mentions them** (search: *"things to do with kids Arlington Heights IL January 2027"*; *"Arlington Ridge Center open swim"*: AHPD's own facility page, `ahpd.org/facilities/arc`; search on Mount Prospect's and Prospect Heights' indoor pools) | Every January roundup for Arlington Heights names the **Arlington Ridge Center** family activity pool and indoor swim centre. AHPD's own ARC page says that *"on school days off for School District 25, lifeguarded open swim hours may be added, … reflected on the ARC Pool Hours calendar"*. Other first-party pool pages: Prospect Heights Park District's **RecPlex** (`pdhp.org`), and MPPD's **Central Community Center** (`mppd.org/parks-facilities/central-community-center`, unconfirmed). Item 312's *"Indoor ideas, anytime this week"* reads from each town's `evergreen:` config, but no town lists an open swim, and 748's *"Open now"* shows only outdoor sled hills and rinks. | In January, the year's most indoor month, the site has nothing indoor for a quiet weekend or a no-school Monday, and those are the moments a parent goes looking. The ARC sentence ties open swim directly to the D25 days off the site now reports (759, 760). |
+| **Arlington Heights' January page is still thin** (`docs/arlington-heights-60005/january/`, built Dec 31) | Three dated items: *"The Christmas Schooner"* (Dec 28 – Jan 3), *"Bounce into the New Year"* (Jan 3) and *"Disney's The Little Mermaid"* (Jan 27 – Feb 14). Then the source links. AHML is still blocked: #529's step 6 is open. | Until AHML opens up, Arlington Heights' January page and quiet-week blocks depend on evergreen entries. Indoor ones are the gap. |
+| **Findability, year-end check** (searches: *"withintenmiles.com"*; the Arlington Heights January query above) | The domain returns no result of its own, only unrelated *"Miles"* brands. Arlington Heights' January results are Groupon, yopki, mykidlist, AHPD and Daily Herald pages. | Unchanged since November. The new January pages can't rank until the site is indexed, which still waits on #529's Search Console and Bing step. Recorded with no new item. |
+
+#### P2 (new)
+
+778. **Indoor pools join the towns' evergreen ideas.** Add first-party
+     `evergreen:` entries tagged `indoor`, `kid_friendly`, `season:
+     winter`:
+     - Arlington Heights: ARC family pool and open swim
+       (`ahpd.org/facilities/arc`).
+     - Mount Prospect: the Central Community Center pool, once a probe
+       confirms the MPPD page.
+     - A Prospect Heights RecPlex entry, used as nearby fill for Mount
+       Prospect and Wheeling: `pdhp.org` with its open swim page.
+     - Des Plaines and Palatine: their districts' indoor pools, probed
+       first.
+
+     Each needs a probe of its own page answering 200 with *"open
+     swim"*. No third-party URL is ever used. These feed item 312's
+     *"Indoor ideas"* and 748's *"Open now"* line, December to March.
+
+     Tests: Arlington Heights' empty-week block lists *"Arlington Ridge
+     Center: open swim"* beside the sled hills. A town with no probed
+     pool shows none.
+
+779. **No-school days point to what's open that day.** Where a no-school
+     line names a town's district (759), add *"What's open →"*, linking an
+     anchor on the town's January page (754). That section lists the
+     day's dated family events and the indoor evergreen entries. For
+     Arlington Heights it quotes AHPD's own note: *"ARC adds lifeguarded
+     open swim on D25 days off"*.
+
+     Tests: the Jan 18 line on Arlington Heights' page links
+     `#mon-jan-18`, and that section lists ARC. A town with no events
+     and no pool entry gets no link.
+
+#### P3 (new)
+
+780. **The January pages show indoor ideas when the month is thin.**
+     When a town's January page has fewer than 5 dated family events, add
+     312's *"Indoor ideas, anytime"* block, from 778's entries, above
+     *"Around <Town>"*. Arlington Heights qualifies today, with 3.
+
+     Test: Arlington Heights' January page shows the block, and Palatine's
+     (45 cards) doesn't.
 
 ## Working agreements for autonomous iteration
 
