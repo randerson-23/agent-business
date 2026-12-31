@@ -209,6 +209,7 @@ def build_preview(delivery: date) -> Path:
         (work / "docs").mkdir()
         env = {k: v for k, v in os.environ.items() if k not in ("BING_WEBMASTER_API_KEY",)}
         env["AS_OF"] = delivery.isoformat()
+        env["PREVIEW_CACHE_FIRST"] = "1"  # item 776: read sources the build fetched in the last two hours
         result = subprocess.run([sys.executable, str(work / "scripts" / "build_digest.py")], cwd=work, env=env)
         files = preview_files(work / "docs")
         if not files:

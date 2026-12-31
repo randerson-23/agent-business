@@ -10520,3 +10520,27 @@ def test_offer_form_parses_and_rejects_bad_input():
             raise AssertionError("accepted bad input")
         except plo.SubmissionError:
             pass
+
+
+def test_preview_reads_a_source_the_build_just_fetched(monkeypatch, tmp_path):
+    # ROADMAP.md item 776.
+    calls = []
+    monkeypatch.setitem(build_digest.FETCHERS, "stub", lambda url, **kw: calls.append(url) or [{"title": "Live", "url": "https://x/l", "date": "2099-01-09"}])
+    cfg = {"region": REGION, "sources": [{"name": "Park", "type": "stub", "url": "https://x/feed", "section": "Events", "enabled": True}]}
+    key = f"{REGION['id']}:Park"
+    real = datetime.now(timezone.utc)
+    build_digest.save_last_good(tmp_path, REGION["id"], "Park", [{"title": "Saved", "url": "https://x/s", "date": "2099-01-09"}], real, real.date())
+    monkeypatch.setenv("PREVIEW_CACHE_FIRST", "1")
+    monkeypatch.setattr(build_digest, "SOURCE_CHECKED", {key: (real - timedelta(minutes=30)).isoformat()})
+    blocks = build_digest.fetch_region_sections(cfg, last_good_dir=tmp_path, now=real)
+    assert calls == [] and [e["title"] for b in blocks for e in b["events"]] == ["Saved"]
+    monkeypatch.setattr(build_digest, "SOURCE_CHECKED", {key: (real - timedelta(hours=3)).isoformat()})
+    build_digest.fetch_region_sections(cfg, last_good_dir=tmp_path, now=real)
+    assert calls == ["https://x/feed"]  # a three-hour-old check fetches live
+
+
+def test_retired_city_of_support_is_not_fetched():
+    # ROADMAP.md item 775.
+    cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "arlington-heights-60005.yaml")
+    src = next(s for s in cfg["sources"] if s["name"] == "C.I.T.Y. of Support — Events")
+    assert src["enabled"] is False

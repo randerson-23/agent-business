@@ -615,3 +615,11 @@ probes:
   # Item 760 answered and removed (probed 2026-12-28): d214.org's home page carries its calendar
   # data, including "Martin Luther King, Jr. Day (All Buildings Closed)" on 2027-01-18, now a
   # D214 `days_off:` entry in the Arlington Heights, Mount Prospect, Wheeling and Elk Grove Village configs.
+  # Item 775 (2026-12-31): C.I.T.Y. of Support's source is retired (REST, month and list iCal
+  # all 404). Has its calendar moved? Restore the source when this finds events again.
+  - url: https://cityofsupport.org/events/
+    item: 775
+    purpose: C.I.T.Y. of Support - current events page and its Events Calendar path, if any
+    patterns:
+      - '(?i)href="[^"]{0,160}(?:/event/|/events/|ical|\.ics|tribe)[^"]{0,120}"'
+      - '(?i)<title>[^<]{0,120}</title>'
