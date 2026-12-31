@@ -1307,6 +1307,31 @@ def copy_clock(now: datetime) -> datetime:
     return datetime.now(timezone.utc) if os.environ.get(AS_OF_ENV, "").strip() else now
 
 
+SOURCE_CHECKED_PATH = ROOT / "data" / "source_checked.json"
+SOURCE_CHECKED: dict[str, str] = {}  # item 776: {source key: real time of its last successful fetch}
+PREVIEW_CACHE_FIRST_ENV = "PREVIEW_CACHE_FIRST"
+PREVIEW_CACHE_MAX_AGE = timedelta(hours=2)
+
+
+def preview_cached_copy(last_good_dir: Path, region_id: str, source_name: str, source_key: str) -> list[dict] | None:
+    """ROADMAP.md item 776: a preview (PREVIEW_CACHE_FIRST=1) reads a source from
+    the build's saved copy when the build fetched it successfully under two
+    hours ago by the real clock, instead of refetching minutes later (which
+    failed differently from the send and doubled the load on shared hosts).
+    None means fetch live as usual."""
+    if os.environ.get(PREVIEW_CACHE_FIRST_ENV) != "1":
+        return None
+    try:
+        checked = datetime.fromisoformat(SOURCE_CHECKED.get(source_key, ""))
+    except ValueError:
+        return None
+    now = datetime.now(timezone.utc)
+    if not (timedelta(0) <= now - checked < PREVIEW_CACHE_MAX_AGE):
+        return None
+    saved = load_last_good(last_good_dir, region_id, source_name, now)
+    return saved[0] if saved else None
+
+
 def load_last_good(directory: Path, region_id: str, source_name: str, now: datetime) -> tuple[list[dict], timedelta] | None:
     """(items, age) for a copy younger than LAST_GOOD_MAX_AGE, else None.
     Anything unreadable counts as no copy: this must never break a build."""
@@ -1590,8 +1615,9 @@ def fetch_region_sections(
             item_cap = int(source.get("max_items") or MAX_ITEMS_PER_SOURCE)  # item 480
             if item_cap != MAX_ITEMS_PER_SOURCE:
                 SOURCE_ITEM_CAPS[f"{region_id}:{source['name']}"] = item_cap
-            host_group = space_shared_host(source) if source["type"] in SPACED_TYPES else None  # item 770
-            raw_items = fetcher(
+            cached = preview_cached_copy(last_good_dir, region_id, source["name"], f"{region_id}:{source['name']}") if last_good_dir is not None else None
+            host_group = space_shared_host(source) if source["type"] in SPACED_TYPES and cached is None else None  # item 770
+            raw_items = [dict(i) for i in cached] if cached is not None else fetcher(
                 source["url"],
                 limit=item_cap * (FEED_FETCH_HEADROOM if source["type"] in FEED_TYPES_WITH_HEADROOM else 1),  # item 703
                 keywords=source.get("keywords"),
@@ -1612,6 +1638,10 @@ def fetch_region_sections(
             # scraper.
             transport_failed = raw_items is None
             raw_items = raw_items or []
+            if cached is not None:
+                logger.info("%s: read from this build's fetch (preview, item 776)", source["name"])
+            elif not transport_failed and not os.environ.get(AS_OF_ENV, "").strip():
+                SOURCE_CHECKED[f"{region_id}:{source['name']}"] = datetime.now(timezone.utc).isoformat(timespec="seconds")  # item 776
             if transport_failed and host_group:  # item 770: the next lockstep failure shows whether hosts are shared
                 failure_info["host_group"] = host_group
             raw_items, far_dropped, reach = cap_by_date(raw_items, item_cap, (copy_clock(now) if now else datetime.now(timezone.utc)).astimezone(LOCAL_TZ).date())  # item 703
@@ -12427,6 +12457,11 @@ def main() -> None:
     source_horizons = load_source_horizons()  # item 468
     SOURCE_DATED.clear()
     SOURCE_DATED.update(load_source_dated())  # item 701
+    SOURCE_CHECKED.clear()
+    try:  # item 776
+        SOURCE_CHECKED.update(json.loads(SOURCE_CHECKED_PATH.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        pass
     DATED_EXEMPT.clear()
     transport_failures = load_transport_failures()
     failure_window = load_failure_window()
@@ -13676,6 +13711,7 @@ def main() -> None:
     for line in detect_dated_drops(SOURCE_DATED, DATED_EXEMPT):  # item 701: logged, never fails the build
         logger.warning("Source lost its dates: %s", line)
     if not os.environ.get(AS_OF_ENV, "").strip():
+        SOURCE_CHECKED_PATH.write_text(json.dumps(SOURCE_CHECKED, indent=0, sort_keys=True) + "\n", encoding="utf-8")  # item 776
         SOURCE_DATED_PATH.write_text(json.dumps(SOURCE_DATED, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     for line in detect_short_horizons(source_horizons):  # item 468: logged, never fails the build
         logger.warning("Source horizon short: %s", line)
