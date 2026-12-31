@@ -264,6 +264,15 @@ evergreen:
     detail: "500 N. Dunton Ave. Makerspace classes, culinary classes, and programs for all ages."
     url: "https://www.ahml.info/"
     tags: ["indoor", "kid_friendly", "free"]
+  # ROADMAP.md item 778 (probed 2026-12-31, 200): AHPD's own ARC page says "On scheduled
+  # school days off for School District 25, lifeguarded open swim hours may be added. These
+  # additional hours will be reflected on the ARC Pool Hours calendar." No hours are copied.
+  - title: "Arlington Ridge Center: open swim"
+    detail: "The Park District's indoor pool at the Arlington Ridge Center. On District 25 days off, lifeguarded open swim hours may be added; the ARC Pool Hours calendar on the page has the times."
+    url: "https://www.ahpd.org/facilities/arc/"
+    tags: ["indoor", "kid_friendly"]
+    idea: true
+    open_now: true
   - title: "Arlington Heights Park District"
     detail: "Parks, pools, and Lake Arlington across the village."
     url: "https://www.ahpd.org/"

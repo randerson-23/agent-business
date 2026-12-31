@@ -625,22 +625,14 @@ probes:
     patterns:
       - '(?i)href="[^"]{0,160}(?:/event/|/events/|ical|\.ics|tribe)[^"]{0,120}"'
       - '(?i)<title>[^<]{0,120}</title>'
-  # Item 778 (2026-12-31): indoor pools as first-party evergreen ideas. Each entry needs its
-  # own page answering 200 with "open swim" before it is added. Des Plaines and Palatine
-  # pool links are asked through their districts' existing home-page probes (item 438), with a swim/pool pattern added.
-  - url: https://www.ahpd.org/facilities/arc/
+  # Item 778 answered (probed 2026-12-31): ahpd.org/facilities/arc/ says lifeguarded open swim
+  # hours may be added on D25 days off (now an Arlington Heights evergreen entry). The MPPD
+  # Central Community Center page names no indoor pool (only the outdoor Meadows Aquatic
+  # Center in its menu). pdhp.org is the Park District of Highland Park, not Prospect Heights,
+  # so no RecPlex entry. dpparks.org's home page links no pool page. palatineparks.org links
+  # "Harper HRC (Indoor Pool)"; does that page say open swim?
+  - url: https://www.palatineparks.org/facilities/harper-hrc-indoor-pool/
     item: 778
-    purpose: Arlington Ridge Center pool - does the page say "open swim", and the D25 days-off note?
+    purpose: Palatine Park District - Harper HRC indoor pool; does it offer open swim?
     patterns:
       - '(?i).{0,80}open swim.{0,120}'
-      - '(?i).{0,80}District 25.{0,120}'
-  - url: https://www.mppd.org/parks-facilities/central-community-center
-    item: 778
-    purpose: MPPD Central Community Center - indoor pool and open swim?
-    patterns:
-      - '(?i).{0,80}(?:open swim|pool).{0,120}'
-  - url: https://www.pdhp.org/
-    item: 778
-    purpose: Prospect Heights Park District RecPlex - the open swim page link
-    patterns:
-      - '(?i)href="[^"]{0,160}(?:swim|pool|recplex)[^"]{0,80}"'

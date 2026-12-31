@@ -10137,6 +10137,9 @@ def winter_open_links(town: str, now: datetime, limit: int = 3) -> list[dict]:
     its sledding-and-rinks page, an indoor public skate, its light displays."""
     links = [{"text": "Sledding hills and outdoor rinks", "url": l["url"]} for l in winter_outdoors_email_links(now) if l["name"] == town]
     regions = load_regions()
+    if winter_outdoors_season(now):  # item 778: a probed indoor pool, beside the sled hills
+        links += [{"text": e["title"], "url": e["url"]} for c in regions if c["region"]["name"] == town
+                  for e in c.get("evergreen") or [] if e.get("open_now") and e.get("url")]
     links += [{"text": l["text"], "url": l["url"]} for l in indoor_skate_links(regions) if l["town"] == town]
     delivery = email_delivery_time(now).date()
     links += [{"text": f"{d['name']} (lights)", "url": d["url"]} for d in load_light_displays(delivery, TOWN_CENTRES) if d.get("town") == town]
@@ -10792,6 +10795,9 @@ def january_season(now: datetime) -> bool:
     """ROADMAP.md item 754: the "January with kids" page is live Dec 26 - Jan 31."""
     today = now.astimezone(LOCAL_TZ).date()
     return (today.month == 12 and today.day >= 26) or today.month == 1
+
+
+JANUARY_THIN_EVENTS = 5  # item 780
 
 
 def january_events(blocks: list[dict], year: int, limit: int = 40) -> list[dict]:
@@ -13096,6 +13102,10 @@ def main() -> None:
             jan_events = january_events(blocks, jan_year)
             if jan_events:
                 jan_sections.append({"section": "Family events in January", "events": jan_events})
+            if len(jan_events) < JANUARY_THIN_EVENTS:  # item 780: a thin January page gets indoor ideas, above "Around <Town>"
+                ideas = thin_week_ideas(evergreen, 0)
+                if ideas:
+                    jan_sections.append({"section": "Indoor ideas, anytime", "events": [dict(e) for e in ideas]})
             jan_html = render_region_page(
                 region_cfg, jan_sections, sponsor, evergreen, now,
                 heading=f"Things to do with kids in {region['name']} in January",
