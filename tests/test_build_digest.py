@@ -10551,3 +10551,13 @@ def test_footer_puts_reader_growth_asks_before_the_sponsor_spot():
     src = (build_digest.ROOT / "templates" / "combined_email_digest.html.j2").read_text(encoding="utf-8")
     order = [src.index(k) for k in ("Forwarded this? Get your own", "Text this week's picks to a friend", "Hit reply", "SPONSOR THIS SPOT", "Post it free", "preferred source on Google")]
     assert order == sorted(order)
+
+
+def test_arc_open_swim_is_an_indoor_idea_and_open_now():
+    # ROADMAP.md item 778.
+    now = datetime(2027, 1, 12, 18, tzinfo=timezone.utc)
+    texts = [l["text"] for l in build_digest.winter_open_links("Arlington Heights", now)]
+    assert "Arlington Ridge Center: open swim" in texts
+    assert not any("open swim" in t for t in build_digest.winter_open_links("Des Plaines", now) for t in [t["text"]])
+    cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "arlington-heights-60005.yaml")
+    assert "Arlington Ridge Center: open swim" in [e["title"] for e in build_digest.thin_week_ideas(cfg["evergreen"], 0)]
