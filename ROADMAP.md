@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **784 first** (the Jan 7 picks are two Palatine items, one untimed; spread across towns; **before Mon Jan 4**), **752** (MPPL's Jan 9 Lunar New Year party can be picked), **785** ("50Th"), **786**, **783**, then **779**, **746**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**781**~~, ~~**782**~~ **DONE** (2027-01-01) (main red since 14:13 Dec 31: Randhurst's empty winter trips the health-regression error and the send is skipped; **must be green before Mon Jan 4**, when the Jan 7 issue is scheduled), **782** (data-quality alarms go to the watchdog, never the send gate), **783**, then **779**, **746**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**777**~~ **DONE** (2026-12-31); ~~**778**~~ (Arlington Heights; Palatine's HRC probe in flight), ~~**780**~~ **DONE** (2026-12-31) (indoor pools as first-party evergreen ideas; the site has nothing indoor in January), **779** (no-school days link what's open that day; ARC adds open swim on D25 days off), **780**, **777**, **746**, then **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**776**~~, ~~**775**~~ **DONE** (2026-12-31) (previews refetch every source minutes after the build, so they fail differently from the send and double the load on shared hosts; read the build's fresh copies), **775** (retire C.I.T.Y. of Support: all three routes 404), **746**, then **777**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27522,6 +27523,63 @@ weekly newsletter"* run was *"skipped"*. The Jan 7 issue is scheduled from
 
      Test: a fixture `workflow_run` with conclusion `failure` renders the
      warning line, and a success clears it.
+
+#### Research pass 2027-01-01 (two-hundred-and-thirty-ninth pass)
+
+The build loop shipped 781 and 782 (#624, merged 06:04). Main is green again,
+and *"Send weekly newsletter"* ran at 06:06 instead of skipping.
+`data/build_alarms.json` now holds the data alarms outside the exit code. Its
+only entry is *"never recorded: Arlington Heights School District 25 —
+Calendar"*. Issue #622, *"Workflow failing: Build region digests (since
+2026-12-31)"*, is still open, although the build has passed since 06:04.
+The Jan 7 issue is scheduled from Monday's build.
+
+The Jan 7 preview (06:07, after the merge, item 673) now gives Arlington
+Heights *"Open now: Sledding hills and outdoor rinks · Arlington Ridge Center:
+open swim"* and *"All of January in Arlington Heights →"*.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Two of three picks from one town, one of them thin (design/UX)** (Jan 7 preview, *"Don't miss this weekend"*) | The picks are *"Movie at the Branch: Paw Patrol: The Dino Movie"* (Palatine, Fri 3:30), *"Build and Watch: The Lorax"* (Mount Prospect, Fri 5:00) and ***"Crafty Kids"*** (Palatine, Sat, untimed, no description). Since 762's family guard, the Forest Preserves' *"Seed Swap"* (Wheeling) no longer passes, and MPPL's *"Lunar New Year Party"* is still held back by 670 (752 is open). So the third slot falls back to a second Palatine item that 730 meant to rank last. | A *"five towns"* issue whose picks are two-thirds Palatine tells Wheeling, Des Plaines and Arlington Heights readers the top isn't for them. An untimed pick can't be acted on. |
+| **"50Th Anniversary" in Night out** (Jan 7 preview: *"Pink Floyd Nite with Echoes of Pompeii – Playing **50Th** Anniversary of Animals Album"*; search: Django ticket #11972, *"53rd"* becoming *"53Rd"*, and PHP's `mb_convert_case` *"5th"* bug) | The title-caser capitalises a letter after a digit, the same family as 764 and 768's apostrophe bug. It's common enough that Django and PHP have open or won't-fix tickets for it. Ordinal suffixes (*st*, *nd*, *rd*, *th*) should stay lower-case. | It's in Night out, the issue's only adult headline slot, and every *"1st"*, *"2nd"*, *"50th"* in an all-caps title will do the same. |
+| **Local parents' Facebook groups, as a share channel** (search: Mount Prospect and Arlington Heights moms groups; LocalWiki Arlington Heights' *"local social media community groups"* list, with *"Arlington Heights Moms"* as of Oct 2023; Double Take Mothers of Twins Club, covering Arlington Heights, Mount Prospect, Palatine and Buffalo Grove; Glancer Magazine on moderators of suburban moms groups) | Groups exist but can't be confirmed by search (Facebook isn't indexed), and moderators are strict about self-promotion. The site already writes `weekly-summary.txt` for pasting into groups (584), and #529 links it. | No new item. The channel needs the owner's own membership, and the paste text exists. Recorded so it isn't researched again. |
+
+#### P2 (new)
+
+784. **Picks spread across towns, and a thin pick comes last
+     everywhere.** In the picks selector:
+     - At most one pick per town, unless fewer than three towns have a
+       family pick.
+     - A thin candidate (730: no time and a description under 40
+       characters) is taken only when no other town has any family pick.
+     - Towns are tried in the strip's order, skipping towns already
+       picked.
+
+     Tests: the Jan 7 fixture's picks come from three towns and don't
+     include *"Crafty Kids"* while any other town has a timed family
+     event. A week where only Palatine has family events still fills
+     three Palatine picks.
+
+#### P3 (new)
+
+785. **Ordinal suffixes stay lower-case.** In `cap_word`, a letter run
+     that directly follows a digit stays lower-case (*50th*, *1st*,
+     *2nd*, *3rd*). Extend 768's all-saved-titles test to fail on
+     `\d[A-Z][a-z]`.
+
+     Tests: *"PLAYING 50TH ANNIVERSARY"* gives *"Playing 50th
+     Anniversary"*. *"3D PRINTING"* keeps *"3D"* (a capital with no
+     lower-case run after it).
+
+786. **The watchdog closes its issue when the build recovers.** Issue
+     #622 stayed open after the first green build. On each watchdog run,
+     close a *"Workflow failing: <name>"* issue with a one-line comment
+     once that workflow's latest run on main succeeded, and reopen it if
+     it fails again. The build-alarms issue from 782 follows the same
+     rule.
+
+     Test: a fixture history (failure, failure, success) closes the issue.
+     A later failure reopens it.
 
 ## Working agreements for autonomous iteration
 
