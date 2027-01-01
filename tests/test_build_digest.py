@@ -10452,6 +10452,8 @@ def test_no_saved_title_comes_out_with_a_capital_after_an_apostrophe():
             for m in re.finditer(r"[a-z]['\u2019][A-Z]", out):  # a caser's mistake, not a shouted word left as is
                 if not name.search(out[max(0, m.start() - 1):m.end()]):
                     bad.append((path.name, out))
+            if out != (item.get("title") or "") and re.search(r"\d[A-Z][a-z]", out):  # item 785: "50Th" from the caser
+                bad.append((path.name, out))
     assert not bad, bad[:5]
 
 
@@ -10564,3 +10566,25 @@ def test_arc_open_swim_is_an_indoor_idea_and_open_now():
     assert not any("open swim" in t for t in build_digest.winter_open_links("Des Plaines", now) for t in [t["text"]])
     cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "arlington-heights-60005.yaml")
     assert "Arlington Ridge Center: open swim" in [e["title"] for e in build_digest.thin_week_ideas(cfg["evergreen"], 0)]
+
+
+def test_picks_spread_across_towns_and_thin_picks_come_last():
+    # ROADMAP.md item 784.
+    def ev(title, town_i, date_iso, detail="A family afternoon of crafts, games and stories for all ages."):
+        return {"title": title, "url": f"https://x/{title}", "date_iso": date_iso, "tags": ["kid_friendly"], "attendable": True, "detail": detail}
+    thin = ev("Crafty Kids", 0, "2027-01-09", detail="Crafts.")
+    palatine = {"region_name": "Palatine", "attendable_events": [thin, ev("Family Skate Party", 0, "2027-01-09T13:00:00")]}
+    dp = {"region_name": "Des Plaines", "attendable_events": [ev("Family Bingo Night", 1, "2027-01-08T18:30:00")]}
+    mp = {"region_name": "Mount Prospect", "attendable_events": [ev("Kids Lego Club", 2, "2027-01-09T10:00:00")]}
+    picks = build_digest.pick_email_top_picks([palatine, dp, mp])
+    assert sorted(p["pick_town"] for p in picks) == ["Des Plaines", "Mount Prospect", "Palatine"]
+    assert "Crafty Kids" not in [p["title"] for p in build_digest.pick_email_top_picks([palatine, dp])]
+    only = {"region_name": "Palatine", "attendable_events": [thin, ev("Family Skate Party", 0, "2027-01-09T13:00:00"), ev("Family Movie", 0, "2027-01-10T14:00:00")]}
+    assert len(build_digest.pick_email_top_picks([only], min_towns=1)) == 3
+
+
+def test_ordinal_suffixes_stay_lower_case():
+    # ROADMAP.md item 785.
+    assert build_digest.display_title("PLAYING 50TH ANNIVERSARY") == "Playing 50th Anniversary"
+    assert build_digest.display_title("3D PRINTING FOR KIDS").startswith("3D Printing")
+    assert build_digest.display_title("THE 1ST AND 2ND GRADE SHOWCASE") == "The 1st and 2nd Grade Showcase"

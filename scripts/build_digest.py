@@ -7106,6 +7106,8 @@ def display_title(title: str | None) -> str:
         nonlocal first
         word = m.group(0)
         is_first, first = first or bool(re.search(r"[:–—-]\s*$", title[:m.start()])), False  # a subtitle starts again
+        if m.start() and title[m.start() - 1].isdigit():  # item 785: "50th", "1st", "2nd"; "3D" keeps its lone capital
+            return word.lower() if len(word) > 1 else word
         if word.upper() in _KEEP_UPPER or (word.isupper() and len(word) <= 4 and not re.search(r"[AEIOUY]", word)):  # item 529: an unlisted short acronym
             return word.upper()
         low = word.lower()
@@ -10272,13 +10274,22 @@ def pick_email_top_picks(blocks: list[dict], limit: int = 3, min_towns: int = 2,
         color = block.get("color", EMAIL_TOWN_COLORS[0][0])
         candidates.append(dict(ranked[0], pick_town=block["region_name"], pick_color=color))
         spare += [dict(e, pick_town=block["region_name"], pick_color=color) for e in ranked[1:]]
+    # Item 784: a thin candidate (730) is taken only when no other town has a family pick.
+    def _thin_ok(e: dict) -> bool:
+        return not is_thin_pick(e) or all(c["pick_town"] == e["pick_town"] for c in candidates + spare)
+    candidates = [c for c in candidates if _thin_ok(c)]
+    spare = [e for e in spare if _thin_ok(e)]
     if len(candidates) < min_towns or not candidates:  # item 633: a special edition needs only one town
         return []
     key = lambda e: (not e.get("_headliner", False), is_thin_pick(e), prefer_holiday and not HOLIDAY_TITLE.search(e.get("title") or ""), e.get("_recurring", False), bool(e.get("regional")), -family_relevance(e), e.get("date_iso") or "9999")  # noqa: E731
     candidates.sort(key=key)
-    if len(candidates) < limit:  # the empty towns' slots go to the strongest events elsewhere
-        spare.sort(key=key)
-        candidates += spare[: limit - len(candidates)]
+    if len(candidates) < limit:  # item 784: fewer than three towns with a pick; second picks go round the strip's towns in order
+        order = [b["region_name"] for b in blocks]
+        by_town = {t: sorted([e for e in spare if e["pick_town"] == t], key=key) for t in order}
+        while len(candidates) < limit and any(by_town.values()):
+            for t in order:
+                if by_town[t] and len(candidates) < limit:
+                    candidates.append(by_town[t].pop(0))
     return candidates[:limit]
 
 
