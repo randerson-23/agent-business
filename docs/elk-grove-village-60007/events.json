@@ -2,12 +2,42 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Elk Grove Village — Within Ten",
-  "dateModified": "2027-01-01T06:05:41+00:00",
-  "numberOfItems": 88,
+  "dateModified": "2027-01-01T14:04:24+00:00",
+  "numberOfItems": 92,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "Carousel Rides at the Pavilion",
+        "startDate": "2027-01-01",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2027-01-01",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Guided tours at The Schweikher House",
@@ -37,7 +67,67 @@
     },
     {
       "@type": "ListItem",
-      "position": 2,
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "Karoake Night at At Work Sports Bar",
+        "startDate": "2027-01-01",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-karoake-night-at-at-work-sports-bar-2027-01-01",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/25685/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "At Work Sports Bar (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. Join us every Friday at 8pm for karaoke night."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "Live Music at Local Bar & Grille",
+        "startDate": "2027-01-02",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-local-bar-grille-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-local-bar-%26-grille/26624/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Local Bar and Grille (Wood Dale) · ≈ 3 mi from Elk Grove Village. Enjoy your Saturday night at Local Bar & Grille with live music! Stop in for great food,…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -67,7 +157,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -97,7 +187,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 4,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -127,7 +217,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 5,
+      "position": 8,
       "item": {
         "@type": "Event",
         "name": "Sketchbook Saturdays",
@@ -157,7 +247,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 6,
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -187,7 +277,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 7,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -217,7 +307,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -247,7 +337,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 12,
       "item": {
         "@type": "Event",
         "name": "Storybook Cinema",
@@ -277,7 +367,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Crochet Corner",
@@ -307,7 +397,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -337,7 +427,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -367,7 +457,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Smarty Pants Balloon School",
@@ -397,7 +487,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -427,7 +517,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -457,7 +547,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -487,7 +577,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -517,7 +607,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 18,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Elk Grove Village Board of Trustees Meeting",
@@ -547,7 +637,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 22,
+      "item": {
+        "@type": "Event",
+        "name": "Hitmix Bingo at Local Bar and Grille",
+        "startDate": "2027-01-06",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-hitmix-bingo-at-local-bar-and-grille-2027-01-06",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village, IL",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.chicagonorthwest.com/event/hitmix-bingo-at-local-bar-and-grille/25693/",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Meet Chicago Northwest",
+          "url": "https://www.chicagonorthwest.com"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Local Bar and Grille (Wood Dale) · ≈ 3 mi from Elk Grove Village. Hitmix is a new and exciting musical spin on the traditional game of Bingo. Instead of…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -577,7 +697,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -607,7 +727,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
+      "position": 25,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -637,7 +757,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 22,
+      "position": 26,
       "item": {
         "@type": "Event",
         "name": "Cartooning with Mark Anderson - Defrosted",
@@ -667,7 +787,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Board Game Squad",
@@ -697,7 +817,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -727,7 +847,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -757,7 +877,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -787,7 +907,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -817,7 +937,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Thursday IBIV Matinee Movie",
@@ -847,7 +967,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Workshop Nights",
@@ -877,7 +997,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Tech Help",
@@ -907,7 +1027,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -937,7 +1057,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -967,7 +1087,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -997,7 +1117,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "One Book, One Village Kick-off",
@@ -1027,7 +1147,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 35,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1057,7 +1177,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 36,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1087,7 +1207,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1117,7 +1237,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -1147,7 +1267,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -1177,7 +1297,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Spanish Storytime - Tiempo De Cuento",
@@ -1207,7 +1327,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 45,
       "item": {
         "@type": "Event",
         "name": "Who Would Win? Animal Investigators",
@@ -1237,7 +1357,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1267,7 +1387,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1297,7 +1417,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -1327,7 +1447,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 49,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1357,7 +1477,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "One Book One Village Birding Challenge",
@@ -1387,7 +1507,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1417,7 +1537,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1447,7 +1567,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1477,7 +1597,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -1508,7 +1628,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Cast the Book!",
@@ -1538,7 +1658,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
+      "position": 56,
       "item": {
         "@type": "Event",
         "name": "AARP Classes",
@@ -1568,7 +1688,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 53,
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Baby Tales",
@@ -1598,7 +1718,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Canvas Kids",
@@ -1628,7 +1748,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "Middle Grade Book Club",
@@ -1658,7 +1778,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1688,7 +1808,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1718,7 +1838,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1748,7 +1868,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -1779,7 +1899,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "Cast the Book!",
@@ -1809,7 +1929,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
+      "position": 65,
       "item": {
         "@type": "Event",
         "name": "AARP Classes",
@@ -1839,7 +1959,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 62,
+      "position": 66,
       "item": {
         "@type": "Event",
         "name": "Mini Mad Science Storytime",
@@ -1869,7 +1989,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 67,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -1899,7 +2019,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 68,
       "item": {
         "@type": "Event",
         "name": "Pop in and Create: Keychains",
@@ -1929,7 +2049,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 69,
       "item": {
         "@type": "Event",
         "name": "CSI Session 1",
@@ -1959,7 +2079,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 70,
       "item": {
         "@type": "Event",
         "name": "Gaming Group",
@@ -1989,7 +2109,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 71,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -2019,7 +2139,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 72,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2049,7 +2169,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 73,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -2080,7 +2200,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
+      "position": 74,
       "item": {
         "@type": "Event",
         "name": "Cast the Book!",
@@ -2110,7 +2230,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 71,
+      "position": 75,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2140,7 +2260,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 76,
       "item": {
         "@type": "Event",
         "name": "Alphabet Soup",
@@ -2170,7 +2290,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 77,
       "item": {
         "@type": "Event",
         "name": "Make and Take Craft: Zen Garden",
@@ -2200,7 +2320,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 78,
       "item": {
         "@type": "Event",
         "name": "Resume & Job Hunting Help",
@@ -2230,7 +2350,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 79,
       "item": {
         "@type": "Event",
         "name": "Workshop Wednesdays",
@@ -2260,7 +2380,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 80,
       "item": {
         "@type": "Event",
         "name": "The Book Nook",
@@ -2290,7 +2410,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 81,
       "item": {
         "@type": "Event",
         "name": "Storytime Game Night",
@@ -2320,7 +2440,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 82,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -2350,7 +2470,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 79,
+      "position": 83,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2380,7 +2500,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 80,
+      "position": 84,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -2411,7 +2531,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 81,
+      "position": 85,
       "item": {
         "@type": "Event",
         "name": "Cast the Book!",
@@ -2441,7 +2561,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 82,
+      "position": 86,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -2471,7 +2591,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 83,
+      "position": 87,
       "item": {
         "@type": "Event",
         "name": "Polish Storytime",
@@ -2501,7 +2621,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 84,
+      "position": 88,
       "item": {
         "@type": "Event",
         "name": "Managing Passwords and Accounts",
@@ -2531,7 +2651,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 85,
+      "position": 89,
       "item": {
         "@type": "Event",
         "name": "CSI Session 1",
@@ -2561,7 +2681,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 86,
+      "position": 90,
       "item": {
         "@type": "Event",
         "name": "Traditional Chinese Mahjong Workshop",
@@ -2591,7 +2711,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 87,
+      "position": 91,
       "item": {
         "@type": "Event",
         "name": "BYOC Club",
@@ -2621,7 +2741,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 88,
+      "position": 92,
       "item": {
         "@type": "Event",
         "name": "Movie Night",
