@@ -10,6 +10,7 @@ succeeds the issue is closed. Fail-soft: a GitHub error is logged, not raised.
 from __future__ import annotations
 
 import logging
+import json
 import os
 import sys
 from datetime import datetime, timedelta, timezone
@@ -79,6 +80,37 @@ def last_error_line(repo: str, run_id: int, headers: dict) -> str:
     return "See the run for the error."
 
 
+ALARM_TITLE = "Build data-quality alarms"
+ALARMS_PATH = Path(__file__).resolve().parents[1] / "data" / "build_alarms.json"
+
+
+def alarm_issue_body(data: dict) -> str | None:
+    """ROADMAP.md item 782: one issue body listing the build's data-quality
+    alarms, or None when there are none (the issue then closes)."""
+    alarms = (data or {}).get("alarms") or []
+    if not alarms:
+        return None
+    lines = [f"- **{a.get('kind')}**: `{a.get('source')}`" for a in alarms]
+    return (f"The site build on {data.get('built_at', 'its last run')} raised {len(alarms)} data-quality alarm"
+            f"{'' if len(alarms) == 1 else 's'}. They never block the send (item 782).\n\n" + "\n".join(lines)
+            + "\n\nThis issue updates in place and closes by itself when the alarms clear.")
+
+
+def sync_alarm_issue(repo: str, headers: dict, issues: list[dict]) -> None:
+    try:
+        data = json.loads(ALARMS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    body = alarm_issue_body(data)
+    existing = next((i for i in issues if i.get("title") == ALARM_TITLE), None)
+    if body and existing:
+        requests.patch(f"{API}/repos/{repo}/issues/{existing['number']}", headers=headers, json={"body": body}, timeout=30).raise_for_status()
+    elif body:
+        requests.post(f"{API}/repos/{repo}/issues", headers=headers, json={"title": ALARM_TITLE, "body": body}, timeout=30).raise_for_status()
+    elif existing:
+        requests.patch(f"{API}/repos/{repo}/issues/{existing['number']}", headers=headers, json={"state": "closed", "state_reason": "completed"}, timeout=30).raise_for_status()
+
+
 def main() -> int:
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not token or not repo:
@@ -106,6 +138,7 @@ def main() -> int:
                 requests.post(f"{API}/repos/{repo}/issues", headers=headers, json={"title": issue_title(name, since), "body": body}, timeout=30).raise_for_status()
         for number in plan["close"]:
             requests.patch(f"{API}/repos/{repo}/issues/{number}", headers=headers, json={"state": "closed", "state_reason": "completed"}, timeout=30).raise_for_status()
+        sync_alarm_issue(repo, headers, issues)  # item 782
         print("Workflow watchdog:", plan)
     except Exception as exc:  # noqa: BLE001 - a watchdog must not fail loudly itself
         print("Workflow watchdog could not finish:", exc)

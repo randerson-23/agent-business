@@ -67,15 +67,21 @@ SOURCE_HEALTH_HISTORY_LEN = 10
 SMOKE_TEST_ENV_VAR = "BUILD_DIGEST_SMOKE_TEST"
 
 
-def should_exit_for_health_regression(
-    regressions: list, truncated: list, newly_broken: list, smoke_test: bool
-) -> bool:
-    """Whether the process should exit non-zero for a content-health
-    regression (ROADMAP.md item 209) - true unless `smoke_test` is
-    set, since a "did the code crash" check has nothing to do with
-    whether a village calendar happens to be non-empty this week.
-    """
-    return bool(regressions or truncated or newly_broken) and not smoke_test
+BUILD_ALARMS_PATH = ROOT / "data" / "build_alarms.json"
+
+
+def build_alarm_list(regressions: list, truncated: list, newly_broken: list, never_recorded: list) -> list[dict]:
+    """ROADMAP.md item 782: the build's data-quality alarms, for the watchdog's
+    issue. They never change the build's exit code."""
+    return ([{"kind": "health regression", "source": k} for k in regressions]
+            + [{"kind": "truncation", "source": k} for k in truncated]
+            + [{"kind": "newly broken", "source": k} for k in newly_broken]
+            + [{"kind": "never recorded", "source": k} for k in never_recorded])
+
+
+def write_build_alarms(alarms: list[dict], now: datetime, path: Path | None = None) -> None:
+    (path or BUILD_ALARMS_PATH).write_text(json.dumps({"built_at": now.isoformat(timespec="seconds"), "alarms": alarms}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
 
 # ROADMAP.md item 181 (forty-third research pass): a source that fails
 # transport on *every* build since it was added never gets a single
@@ -13812,12 +13818,15 @@ def main() -> None:
             region_id, ZERO_WEEKEND_ALERT_THRESHOLD,
         )
 
+    missing_sources = list(detect_missing_sources(regions, source_health))
     # Item 629 follow-up (Dec 6): a source marked `may_be_empty: true` (RunSignup's
     # races within 60 days, empty all winter) is never a regression for reaching 0.
     may_be_empty = {f"{c['region']['id']}:{src['name']}" for c in regions for src in c.get("sources") or [] if src.get("may_be_empty")}
     regressions = [k for k in detect_source_regressions(source_health) if k not in may_be_empty]
     truncated = detect_truncated_sources(source_health, caps=SOURCE_ITEM_CAPS, reach=SOURCE_CAP_REACH)
     newly_broken = [k for k in detect_newly_broken_sources(source_health) if k not in may_be_empty]
+    if not os.environ.get(AS_OF_ENV, "").strip():  # item 782
+        write_build_alarms(build_alarm_list(regressions, truncated, newly_broken, missing_sources), now)
     if regressions or truncated or newly_broken:
         # Deliberately fails the build *after* every other file above is
         # already written to disk (ROADMAP.md Phase 11 #51) - the
@@ -13855,15 +13864,8 @@ def main() -> None:
                 "Source newly broken: %s has returned 0 items on 3 consecutive builds - broken, not a normal quiet week.",
                 key,
             )
-        smoke_test = os.environ.get(SMOKE_TEST_ENV_VAR) == "1"
-        if should_exit_for_health_regression(regressions, truncated, newly_broken, smoke_test):
-            sys.exit(1)
-        elif smoke_test:
-            logger.warning(
-                "%s=1 - not failing the process despite the health regression(s) above "
-                "(this run's job is 'did the code crash', not live content health).",
-                SMOKE_TEST_ENV_VAR,
-            )
+        # ROADMAP.md item 782: data-quality alarms never block the send. They go to
+        # data/build_alarms.json (written above), which the workflow watchdog turns into one issue.
 
 
 if __name__ == "__main__":

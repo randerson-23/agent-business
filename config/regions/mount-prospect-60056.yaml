@@ -284,6 +284,9 @@ sources:
     # claim on a public page. If Randhurst starts listing ticketed events,
     # drop this default and let the heuristic decide per item.
     default_tags: ["free"]
+    # ROADMAP.md item 781 (2027-01-01): seasonal (Street Fest, Cruise Nights, Fall Fest), so a
+    # winter 0 is normal; its counts before item 741 were menu links, not events.
+    may_be_empty: true
     enabled: true
 
 # Known, dated, recurring annual events (ROADMAP.md Phase 11 #67/#68) -
