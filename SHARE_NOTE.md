@@ -13,13 +13,13 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Des Plaines
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines: Family New Year’s Eve Party Thu 2 PM and 2027 New Year's Day Virtual 5K - Des Plaines Fri. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines: 2027 New Year's Day Virtual 5K - Des Plaines Fri. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Elk Grove Village
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Thu 9 AM and Fun Factory Saturday Sat 9:30 AM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Elk Grove Village: Tic-Tac-Snow! Youth Winter Reading Program Sat and Fun Factory Saturday Sat 9:30 AM. Here it is: https://withintenmiles.com/elk-grove-village-60007/winter-break/?utm_source=friend&utm_campaign=winterbreak
 ```
 
 ## If you're writing to someone in Mount Prospect
@@ -31,7 +31,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Palatine
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Noon Year’s Eve Party Thu 10:45 AM and Crafty Kids Sat. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Crafty Kids Sat and Palatine Winter Farmers' Market Sat 9 AM. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Wheeling

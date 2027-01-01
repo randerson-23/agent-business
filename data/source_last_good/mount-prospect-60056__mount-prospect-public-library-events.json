@@ -1,12 +1,6 @@
 {
- "fetched_at": "2026-12-31T22:05:13+00:00",
+ "fetched_at": "2027-01-01T06:05:41+00:00",
  "items": [
-  {
-   "date": "Thu, 31 Dec 2026 17:00:00 +0000",
-   "detail": "Thursday, December 31 2026 5:00pm - 9:00pm \n Visit mppl.org to access library resources and digital materials anytime.",
-   "title": "Library Closed at 5 p.m.",
-   "url": "https://mppl.libnet.info/event/13706115"
-  },
   {
    "date": "Fri, 01 Jan 2027 00:00:00 +0000",
    "detail": "Friday, January 01 2027 12:00am - 11:59pm \n Visit mppl.org to access library resources and digital materials anytime.",
@@ -360,6 +354,12 @@
    "detail": "Monday, January 18 2027 1:00pm - 2:00pm \n Drop in for hands-on, kid-friendly activities that help make the world a better place. Perfect whether you're here for the Martin Luther King Jr. Day of Service or just looking for some winter fun!",
    "title": "Kids Care Fun Fair: Spread Kindness",
    "url": "https://mppl.libnet.info/event/17266225"
+  },
+  {
+   "date": "Mon, 18 Jan 2027 16:30:00 +0000",
+   "detail": "Monday, January 18 2027 4:30pm - 5:30pm \n Learn how to create objects using Tinkercad, a digital-design computer software.",
+   "title": "3D Printing for Kids: Learn Tinkercad",
+   "url": "https://mppl.libnet.info/event/17093921"
   }
  ],
  "source": "Mount Prospect Public Library — Events"

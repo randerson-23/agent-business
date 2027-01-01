@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T22:05:13+00:00",
+ "fetched_at": "2027-01-01T06:05:41+00:00",
  "items": [
   {
    "date": "20270102T150000",
@@ -143,28 +143,6 @@
    "url": "https://fpdcc.com/event/whittling-101/",
    "venue_city": "Chicago",
    "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270114T173000",
-   "detail": "Learn this age-old winter pastime and take home a beginner carving project (weather permitting)! Materials provided. Ages 12 & up.",
-   "end_date": "20270114T193000",
-   "lat": 41.998562036604,
-   "lon": -87.785286183849,
-   "title": "Whittling 101",
-   "url": "https://fpdcc.com/event/whittling-101/",
-   "venue_city": "Chicago",
-   "venue_name": "Caldwell Woods Wellness Center"
-  },
-  {
-   "date": "20270115T100000",
-   "detail": "Drop-in and discover something new in nature with University of Illinois Extension volunteers.",
-   "end_date": "20270115T120000",
-   "lat": 42.09501105,
-   "lon": -87.88484528,
-   "title": "Friday in the Field",
-   "url": "https://fpdcc.com/event/friday-in-the-field/",
-   "venue_city": "Northbrook",
-   "venue_name": "River Trail Nature Center"
   },
   {
    "date": "20270115T100000",
@@ -652,6 +630,27 @@
    "lon": -87.92571427,
    "title": "Moonlight Ski",
    "url": "https://fpdcc.com/event/moonlight-ski/",
+   "venue_city": "Lemont",
+   "venue_name": "Sagawau Environmental Learning Center"
+  },
+  {
+   "date": "20270122T163000",
+   "detail": "Bring in your gently used books and leave with some new-to-you books! Books can be any genre/reading level.",
+   "end_date": "20270122T183000",
+   "lat": 41.6807903,
+   "lon": -87.86088567,
+   "title": "Community Book Swap",
+   "url": "https://fpdcc.com/event/community-book-swap/",
+   "venue_city": "",
+   "venue_name": "Swallow Cliff Woods-North"
+  },
+  {
+   "date": "20270123",
+   "detail": "Learn to ski with a certified Professional Ski Instructor of America. Cost: $20/person. Ages 12 & up.",
+   "lat": 41.68926677,
+   "lon": -87.92571427,
+   "title": "Beginner Cross-Country Ski Lessons",
+   "url": "https://fpdcc.com/event/beginner-cross-country-ski-lessons/2027-01-23/",
    "venue_city": "Lemont",
    "venue_name": "Sagawau Environmental Learning Center"
   }

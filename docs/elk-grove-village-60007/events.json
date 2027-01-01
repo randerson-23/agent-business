@@ -2,312 +2,12 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Elk Grove Village — Within Ten",
-  "dateModified": "2026-12-31T22:05:13+00:00",
-  "numberOfItems": 87,
+  "dateModified": "2027-01-01T06:05:41+00:00",
+  "numberOfItems": 88,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "item": {
-        "@type": "Event",
-        "name": "Carousel Rides at the Pavilion",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-carousel-rides-at-the-pavilion-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Carousel Grove (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. The 18 hand painted horses and two swans will delight your children as they enjoy…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "Event",
-        "name": "Countdown to Fun: New Years Eve Party",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-countdown-to-fun-new-years-eve-party-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/countdown-to-fun%3a-new-years-eve-party/27640/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Wood Dale Park District · ≈ 5 mi from Elk Grove Village. Why wait until midnight to have fun? Come to the Wood Dale Park District to party the evening away…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Event",
-        "name": "Karaoke at Local Bar and Grille",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-karaoke-at-local-bar-and-grille-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/karaoke-at-local-bar-and-grille/25694/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Local Bar and Grille (Wood Dale) · ≈ 3 mi from Elk Grove Village. Grab the mic and join us every Thursday night for KARAOKE! Whether you're a seasoned…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "Event",
-        "name": "Karoake Night at At Work Sports Bar",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-karoake-night-at-at-work-sports-bar-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/27090/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "At Work Sports Bar (Elk Grove Village) · ≈ 2 mi from Elk Grove Village. Ready to grab the mic and show off your favorite songs? Join us for an unforgettable…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "Event",
-        "name": "Live Music at Cefalù",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-live-music-at-cefal-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/live-music-at-cefal%c3%b9/27443/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Cefalù Seaside Sicilian (Elk Grove Village) · ≈ 3 mi from Elk Grove Village. Enjoy live music and entertainment at Cefalù Seaside, where great food, drinks…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "Event",
-        "name": "Music Bingo at Fox & Turtle",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-music-bingo-at-fox-turtle-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Fox & Turtle (Itasca) · ≈ 3 mi from Elk Grove Village. Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting.…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "Event",
-        "name": "New Years Eve with Sam Sanchez Band",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-new-years-eve-with-sam-sanchez-band-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/new-years-eve-with-sam-sanchez-band/27718/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Villaggio Ristorante (Roselle) · ≈ 8 mi from Elk Grove Village. Get ready for an unforgettable New Year's Eve Celebration filled with incredible Italian…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "item": {
-        "@type": "Event",
-        "name": "Noon Year's Eve Celebration",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-noon-year-s-eve-celebration-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village, IL",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://www.chicagonorthwest.com/event/noon-years-eve-celebration/27457/",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Meet Chicago Northwest",
-          "url": "https://www.chicagonorthwest.com"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Roselle Park District · ≈ 7 mi from Elk Grove Village. Who says you have to stay up until midnight to ring in the New Year? Join us for a fun and festive Noon…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 9,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2026-12-31",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17354470",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Thursday, December 31 2026 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 10,
-      "item": {
-        "@type": "Event",
-        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
-        "startDate": "2026-12-31T09:00:00-06:00",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2026-12-31",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17586496",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Thursday, December 31 2026 9:00am - 1:00pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Guided tours at The Schweikher House",
@@ -337,37 +37,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2027-01-02",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-02",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/18333810",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Saturday, January 02 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 13,
+      "position": 2,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -397,7 +67,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 14,
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2027-01-02",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-02",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/18333810",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Saturday, January 02 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -427,7 +127,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 15,
+      "position": 5,
       "item": {
         "@type": "Event",
         "name": "Sketchbook Saturdays",
@@ -457,7 +157,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 16,
+      "position": 6,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -487,37 +187,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 17,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2027-01-03",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-03",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/18333811",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Sunday, January 03 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 18,
+      "position": 7,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -547,7 +217,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 19,
+      "position": 8,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2027-01-03",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-03",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/18333811",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Sunday, January 03 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
       "item": {
         "@type": "Event",
         "name": "Storybook Cinema",
@@ -577,7 +277,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 20,
+      "position": 10,
       "item": {
         "@type": "Event",
         "name": "Crochet Corner",
@@ -607,37 +307,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 21,
-      "item": {
-        "@type": "Event",
-        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
-        "startDate": "2027-01-04",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-04",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17586500",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Monday, January 04 2027 12:00am - 11:59pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 22,
+      "position": 11,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -667,7 +337,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 23,
+      "position": 12,
+      "item": {
+        "@type": "Event",
+        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
+        "startDate": "2027-01-04",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-04",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17586500",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 04 2027 12:00am - 11:59pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
       "item": {
         "@type": "Event",
         "name": "Smarty Pants Balloon School",
@@ -697,7 +397,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 24,
+      "position": 14,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -727,7 +427,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 25,
+      "position": 15,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -757,7 +457,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 26,
+      "position": 16,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -787,7 +487,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 27,
+      "position": 17,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -817,7 +517,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 28,
+      "position": 18,
       "item": {
         "@type": "Event",
         "name": "Elk Grove Village Board of Trustees Meeting",
@@ -847,7 +547,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 29,
+      "position": 19,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -877,7 +577,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 30,
+      "position": 20,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -907,7 +607,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 31,
+      "position": 21,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -937,7 +637,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 32,
+      "position": 22,
       "item": {
         "@type": "Event",
         "name": "Cartooning with Mark Anderson - Defrosted",
@@ -967,7 +667,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 33,
+      "position": 23,
       "item": {
         "@type": "Event",
         "name": "Board Game Squad",
@@ -997,67 +697,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 34,
-      "item": {
-        "@type": "Event",
-        "name": "Snowflake Match",
-        "startDate": "2027-01-07",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-snowflake-match-2027-01-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17576694",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Thursday, January 07 2027 12:00am - 11:59pm \n Discover the shapes and patterns in photographs of actual snowflakes during our Snowflake Match game."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 35,
-      "item": {
-        "@type": "Event",
-        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
-        "startDate": "2027-01-07",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-07",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/17586503",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Thursday, January 07 2027 12:00am - 11:59pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 36,
+      "position": 24,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1087,7 +727,67 @@
     },
     {
       "@type": "ListItem",
-      "position": 37,
+      "position": 25,
+      "item": {
+        "@type": "Event",
+        "name": "Snowflake Match",
+        "startDate": "2027-01-07",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-snowflake-match-2027-01-07",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17576694",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 07 2027 12:00am - 11:59pm \n Discover the shapes and patterns in photographs of actual snowflakes during our Snowflake Match game."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 26,
+      "item": {
+        "@type": "Event",
+        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
+        "startDate": "2027-01-07",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-07",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17586503",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 07 2027 12:00am - 11:59pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 27,
       "item": {
         "@type": "Event",
         "name": "Adult Book Discussion",
@@ -1117,7 +817,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 38,
+      "position": 28,
       "item": {
         "@type": "Event",
         "name": "Thursday IBIV Matinee Movie",
@@ -1147,7 +847,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 39,
+      "position": 29,
       "item": {
         "@type": "Event",
         "name": "Workshop Nights",
@@ -1177,7 +877,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 40,
+      "position": 30,
       "item": {
         "@type": "Event",
         "name": "Thursday Evening Tech Help",
@@ -1207,7 +907,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 41,
+      "position": 31,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1237,7 +937,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 42,
+      "position": 32,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1267,7 +967,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 43,
+      "position": 33,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1297,7 +997,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 44,
+      "position": 34,
       "item": {
         "@type": "Event",
         "name": "One Book, One Village Kick-off",
@@ -1327,7 +1027,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 45,
+      "position": 35,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1357,7 +1057,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 46,
+      "position": 36,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1387,7 +1087,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 47,
+      "position": 37,
       "item": {
         "@type": "Event",
         "name": "Word of the Week",
@@ -1417,7 +1117,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 48,
+      "position": 38,
       "item": {
         "@type": "Event",
         "name": "Fun Factory Saturday",
@@ -1447,7 +1147,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 49,
+      "position": 39,
       "item": {
         "@type": "Event",
         "name": "Battle of the Books Poster Making",
@@ -1477,7 +1177,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 50,
+      "position": 40,
       "item": {
         "@type": "Event",
         "name": "Spanish Storytime - Tiempo De Cuento",
@@ -1507,7 +1207,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 51,
+      "position": 41,
       "item": {
         "@type": "Event",
         "name": "Who Would Win? Animal Investigators",
@@ -1537,37 +1237,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 52,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2027-01-10",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-10",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/18333818",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Sunday, January 10 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 53,
+      "position": 42,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1597,7 +1267,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 54,
+      "position": 43,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1627,7 +1297,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 55,
+      "position": 44,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -1657,7 +1327,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 56,
+      "position": 45,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2027-01-10",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-10",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/18333818",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Sunday, January 10 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 46,
       "item": {
         "@type": "Event",
         "name": "One Book One Village Birding Challenge",
@@ -1687,7 +1387,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 57,
+      "position": 47,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1717,7 +1417,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 58,
+      "position": 48,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -1747,7 +1447,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 59,
+      "position": 49,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2027-01-11",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-11",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/18333819",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Monday, January 11 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 50,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -1778,7 +1508,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 60,
+      "position": 51,
       "item": {
         "@type": "Event",
         "name": "Cast the Book!",
@@ -1808,37 +1538,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 61,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2027-01-11",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-11",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/18333819",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Monday, January 11 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 62,
+      "position": 52,
       "item": {
         "@type": "Event",
         "name": "AARP Classes",
@@ -1868,7 +1568,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 63,
+      "position": 53,
       "item": {
         "@type": "Event",
         "name": "Baby Tales",
@@ -1898,7 +1598,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 64,
+      "position": 54,
       "item": {
         "@type": "Event",
         "name": "Canvas Kids",
@@ -1928,7 +1628,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 65,
+      "position": 55,
       "item": {
         "@type": "Event",
         "name": "Middle Grade Book Club",
@@ -1958,7 +1658,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 66,
+      "position": 56,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2027-01-12",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-12",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/18333820",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Tuesday, January 12 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 57,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -1988,7 +1718,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 67,
+      "position": 58,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2018,7 +1748,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 68,
+      "position": 59,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -2049,7 +1779,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 69,
+      "position": 60,
       "item": {
         "@type": "Event",
         "name": "Cast the Book!",
@@ -2079,37 +1809,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 70,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2027-01-12",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-12",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/18333820",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Tuesday, January 12 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it up…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 71,
+      "position": 61,
       "item": {
         "@type": "Event",
         "name": "AARP Classes",
@@ -2139,7 +1839,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 72,
+      "position": 62,
       "item": {
         "@type": "Event",
         "name": "Mini Mad Science Storytime",
@@ -2169,7 +1869,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 73,
+      "position": 63,
       "item": {
         "@type": "Event",
         "name": "Tuesday Tech Help",
@@ -2199,7 +1899,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 74,
+      "position": 64,
       "item": {
         "@type": "Event",
         "name": "Pop in and Create: Keychains",
@@ -2229,7 +1929,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 75,
+      "position": 65,
       "item": {
         "@type": "Event",
         "name": "CSI Session 1",
@@ -2259,7 +1959,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 76,
+      "position": 66,
       "item": {
         "@type": "Event",
         "name": "Gaming Group",
@@ -2289,7 +1989,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 77,
+      "position": 67,
       "item": {
         "@type": "Event",
         "name": "Snowflake Match",
@@ -2319,7 +2019,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 78,
+      "position": 68,
       "item": {
         "@type": "Event",
         "name": "Tic-Tac-Snow! Youth Winter Reading Program",
@@ -2349,37 +2049,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 79,
-      "item": {
-        "@type": "Event",
-        "name": "Word of the Week",
-        "startDate": "2027-01-13",
-        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-13",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Elk Grove Village Public Library",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "US",
-            "addressLocality": "Elk Grove Village",
-            "addressRegion": "IL"
-          }
-        },
-        "sameAs": "https://egvpl.libnet.info/event/18333821",
-        "organizer": {
-          "@type": "Organization",
-          "name": "Elk Grove Village Public Library - Events",
-          "url": "https://egvpl.libnet.info"
-        },
-        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
-        "description": "Wednesday, January 13 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 80,
+      "position": 69,
       "item": {
         "@type": "Event",
         "name": "Hibernate with a Good Book",
@@ -2410,7 +2080,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 81,
+      "position": 70,
       "item": {
         "@type": "Event",
         "name": "Cast the Book!",
@@ -2440,7 +2110,37 @@
     },
     {
       "@type": "ListItem",
-      "position": 82,
+      "position": 71,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2027-01-13",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-13",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/18333821",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Wednesday, January 13 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 72,
       "item": {
         "@type": "Event",
         "name": "Alphabet Soup",
@@ -2470,7 +2170,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 83,
+      "position": 73,
       "item": {
         "@type": "Event",
         "name": "Make and Take Craft: Zen Garden",
@@ -2500,7 +2200,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 84,
+      "position": 74,
       "item": {
         "@type": "Event",
         "name": "Resume & Job Hunting Help",
@@ -2530,7 +2230,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 85,
+      "position": 75,
       "item": {
         "@type": "Event",
         "name": "Workshop Wednesdays",
@@ -2560,7 +2260,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 86,
+      "position": 76,
       "item": {
         "@type": "Event",
         "name": "The Book Nook",
@@ -2590,7 +2290,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 87,
+      "position": 77,
       "item": {
         "@type": "Event",
         "name": "Storytime Game Night",
@@ -2616,6 +2316,337 @@
         },
         "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
         "description": "Wednesday, January 13 2027 6:30pm - 7:15pm \n Join us for a Game Night Storytime that will be all about games and playful fun, including stories, crafts and…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 78,
+      "item": {
+        "@type": "Event",
+        "name": "Snowflake Match",
+        "startDate": "2027-01-14",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-snowflake-match-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17576701",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 12:00am - 11:59pm \n Discover the shapes and patterns in photographs of actual snowflakes during our Snowflake Match game."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 79,
+      "item": {
+        "@type": "Event",
+        "name": "Tic-Tac-Snow! Youth Winter Reading Program",
+        "startDate": "2027-01-14",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-tic-tac-snow-youth-winter-reading-program-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17586511",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 12:00am - 11:59pm \n Kids from birth through 8th grade can join Tic-Tac-Snow, our winter reading program."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 80,
+      "item": {
+        "@type": "Event",
+        "name": "Hibernate with a Good Book",
+        "startDate": "2027-01-14",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-hibernate-with-a-good-book-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17713374",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 12:00am - 11:59pm \n When the weather outside is too cold to bear, curl up with a good book. Read three books for a chance to win a…",
+        "registrationOpens": "2027-01-10"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 81,
+      "item": {
+        "@type": "Event",
+        "name": "Cast the Book!",
+        "startDate": "2027-01-14",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-cast-the-book-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17866095",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 12:00am - 11:59pm \n Stop by our interactive display in the Commons to vote for which actors you'd cast in the movie version of The…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 82,
+      "item": {
+        "@type": "Event",
+        "name": "Word of the Week",
+        "startDate": "2027-01-14",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-word-of-the-week-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/18333822",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 12:00am - 11:59pm \n Become a dictionary detective with our new Word of the Week challenge! Discover a new vocabulary word, look it…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 83,
+      "item": {
+        "@type": "Event",
+        "name": "Polish Storytime",
+        "startDate": "2027-01-14T10:00:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-polish-storytime-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17733031",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 10:00am - 10:30am \n Join us for a Polish-English story time that includes stories and rhymes. Recommended for ages 0 - 5."
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 84,
+      "item": {
+        "@type": "Event",
+        "name": "Managing Passwords and Accounts",
+        "startDate": "2027-01-14T13:00:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-managing-passwords-and-accounts-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17955526",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 1:00pm - 2:00pm \n Secure your accounts, simplify your logins!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 85,
+      "item": {
+        "@type": "Event",
+        "name": "CSI Session 1",
+        "startDate": "2027-01-14T16:15:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-csi-session-1-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17894242",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 4:15pm - 4:45pm \n SESSION 1:Mad Science and Chemistry Chaos - Let's investigate with STEM! This class combines a little bit of…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 86,
+      "item": {
+        "@type": "Event",
+        "name": "Traditional Chinese Mahjong Workshop",
+        "startDate": "2027-01-14T18:00:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-traditional-chinese-mahjong-workshop-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17873542",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 6:00pm - 8:00pm \n Join this beginner Mahjong workshop! Learn rules and strategies from an expert. Enjoy hands-on practice, boost…"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 87,
+      "item": {
+        "@type": "Event",
+        "name": "BYOC Club",
+        "startDate": "2027-01-14T18:00:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-byoc-club-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17926798",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 6:00pm - 7:30pm \n Connect with fellow crafters in your community during a fun and creative craft night!"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 88,
+      "item": {
+        "@type": "Event",
+        "name": "Movie Night",
+        "startDate": "2027-01-14T19:00:00-06:00",
+        "url": "https://withintenmiles.com/elk-grove-village-60007/#ev-movie-night-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Elk Grove Village Public Library",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Elk Grove Village",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://egvpl.libnet.info/event/17434849",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Elk Grove Village Public Library - Events",
+          "url": "https://egvpl.libnet.info"
+        },
+        "image": "https://withintenmiles.com/og/elk-grove-village-60007.png",
+        "description": "Thursday, January 14 2027 7:00pm - 8:30pm \n Join us in the High School Hub for Movie Night. Vote on a movie to watch and enjoy some popcorn and candy!"
       }
     }
   ]

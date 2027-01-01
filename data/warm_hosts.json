@@ -22,6 +22,11 @@
     "date": "2026-12-31",
     "source": "Meet Chicago Northwest — events",
     "title": "Open Mic Night at Arlington Ale House"
+   },
+   {
+    "date": "2027-01-01",
+    "source": "Meet Chicago Northwest — events",
+    "title": "DJ Night at Arlington Ale House"
    }
   ],
   "name": "Arlington Ale House",
@@ -94,12 +99,6 @@
  },
  "des plaines theatre": {
   "events": [
-   {
-    "date": "2026-11-01",
-    "time": "15:00",
-    "title": "SINCERELY SINATRA BIG BAND SHOW starring NICK PONTARELLI with SPECIAL GUEST CLOSE TO KAREN - A SALUTE TO KAREN CARPENTER with GINA KNIGHT",
-    "venue": "Des Plaines Theatre"
-   },
    {
     "date": "2026-11-05",
     "title": "VIP UPGRADES - WHEEL OF FORTUNE LIVE!"
@@ -1164,6 +1163,13 @@
     "source": "Des Plaines Theatre — Events",
     "time": "20:30",
     "title": "Bourbon ‘N Brass Speakeasy: Live Blues Show with Cayenne Blue",
+    "venue": "Des Plaines Theatre"
+   },
+   {
+    "date": "2027-01-31",
+    "source": "Des Plaines Theatre — Events",
+    "time": "15:00",
+    "title": "WINTER DANCE PARTY – #1 Tribute to Buddy Holly, Ritchie Valens and the Big Bopper",
     "venue": "Des Plaines Theatre"
    }
   ],

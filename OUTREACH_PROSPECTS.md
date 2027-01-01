@@ -160,7 +160,7 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 
 | Host | Town | Events |
 |---|---|---|
-| Arlington Ale House | Arlington Heights | Open Mic Night at Arlington Ale House (2026-12-17); DJ Night at Arlington Ale House (2026-12-18); Open Mic Night at Arlington Ale House (2026-12-24); +2 more |
+| Arlington Ale House | Arlington Heights | Open Mic Night at Arlington Ale House (2026-12-17); DJ Night at Arlington Ale House (2026-12-18); Open Mic Night at Arlington Ale House (2026-12-24); +3 more |
 | IMPROV Chicago | Arlington Heights | Natasha Leggero at IMPROV Chicago (2026-12-17); The Get Up & Hustle Tour at Improv Chicago (2026-12-20) |
 | Moretti's | Arlington Heights | Bar Bingo at Moretti's (2026-12-23); Bar Bingo at Moretti's (2026-12-31) |
 | Opera In Focus | Arlington Heights | A Christmas Offering at Opera In Focus (2026-12-23) |
@@ -336,7 +336,7 @@ They may still buy a promo, but the pitch differs: they already reach their own 
 |---|---|---|
 | Metropolis Performing Arts Centre | Arlington Heights | The Lightning Thief: The Percy Jackson Musical (2026-11-05); Myths and Mayhem (2026-11-05); The Christmas Schooner (2026-11-24); +13 more |
 | Des Plaines History Center | Des Plaines | Rising Up from Indian Country Coffee Talk (2026-12-16); Women and the Holocaust: Subversive Resisters (2027-01-20) |
-| Des Plaines Theatre | Des Plaines | SINCERELY SINATRA BIG BAND SHOW starring NICK PONTARELLI with SPECIAL GUEST CLOSE TO KAREN - A SALUTE TO KAREN CARPENTER with GINA KNIGHT (2026-11-01); VIP UPGRADES - WHEEL OF FORTUNE LIVE! (2026-11-05); WHEEL OF FORTUNE LIVE! (2026-11-05); +168 more |
+| Des Plaines Theatre | Des Plaines | VIP UPGRADES - WHEEL OF FORTUNE LIVE! (2026-11-05); WHEEL OF FORTUNE LIVE! (2026-11-05); BOURBON 'N BRASS SPEAKEASY: BLUES SHOW WITH BRANDYE PHILLIPS (2026-11-05); +168 more |
 
 ## Arlington Heights
 
