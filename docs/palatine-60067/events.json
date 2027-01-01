@@ -2,8 +2,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Upcoming events in Palatine — Within Ten",
-  "dateModified": "2027-01-01T15:09:05+00:00",
-  "numberOfItems": 46,
+  "dateModified": "2027-01-01T22:03:33+00:00",
+  "numberOfItems": 49,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -1334,6 +1334,93 @@
           }
         },
         "sameAs": "https://www.palatinelibrary.org/event/mahjong-beginner-245157",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 47,
+      "item": {
+        "@type": "Event",
+        "name": "Blood Drive with Versiti Blood Centers",
+        "startDate": "2027-01-14T13:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-blood-drive-with-versiti-blood-centers-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/copy-blood-drive-versiti-blood-centers-235728",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 48,
+      "item": {
+        "@type": "Event",
+        "name": "Dungeons and Dragons One Shots",
+        "startDate": "2027-01-14T18:00:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-dungeons-and-dragons-one-shots-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/dungeons-and-dragons-one-shots-234374",
+        "organizer": {
+          "@type": "Organization",
+          "name": "Palatine Public Library District",
+          "url": "https://www.palatinelibrary.org"
+        },
+        "image": "https://withintenmiles.com/og/palatine-60067.png"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 49,
+      "item": {
+        "@type": "Event",
+        "name": "Photo Club",
+        "startDate": "2027-01-14T18:30:00-06:00",
+        "url": "https://withintenmiles.com/palatine-60067/#ev-photo-club-2027-01-14",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Palatine Public Library District",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US",
+            "addressLocality": "Palatine",
+            "addressRegion": "IL"
+          }
+        },
+        "sameAs": "https://www.palatinelibrary.org/event/photo-club-206201",
         "organizer": {
           "@type": "Organization",
           "name": "Palatine Public Library District",

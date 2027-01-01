@@ -50,11 +50,11 @@
   "arlington-heights-60005:Forest Preserves of Cook County \u2014 north": [
     234,
     234,
-    234,
     230,
     230,
     230,
     230,
+    229,
     229,
     229,
     229
@@ -62,12 +62,12 @@
   "arlington-heights-60005:Meet Chicago Northwest \u2014 events": [
     19,
     19,
-    19,
     17,
     21,
     21,
     21,
     14,
+    18,
     18,
     18
   ],
@@ -138,7 +138,7 @@
     2,
     2,
     2,
-    2,
+    1,
     1,
     1,
     1
@@ -150,7 +150,7 @@
     11,
     11,
     11,
-    11,
+    10,
     10,
     10,
     10
@@ -169,12 +169,12 @@
   ],
   "des-plaines-60016:Des Plaines Theatre \u2014 Events": [
     52,
-    52,
     53,
     53,
     53,
     53,
     53,
+    50,
     50,
     50,
     50
@@ -182,11 +182,11 @@
   "des-plaines-60016:Forest Preserves of Cook County \u2014 north": [
     234,
     234,
-    234,
     230,
     230,
     230,
     230,
+    229,
     229,
     229,
     229
@@ -194,12 +194,12 @@
   "des-plaines-60016:Meet Chicago Northwest \u2014 events": [
     19,
     19,
-    19,
     17,
     21,
     21,
     21,
     14,
+    18,
     18,
     18
   ],
@@ -230,11 +230,11 @@
   "elk-grove-village-60007:Forest Preserves of Cook County \u2014 north": [
     234,
     234,
-    234,
     230,
     230,
     230,
     230,
+    229,
     229,
     229,
     229
@@ -242,12 +242,12 @@
   "elk-grove-village-60007:Meet Chicago Northwest \u2014 events": [
     19,
     19,
-    19,
     17,
     21,
     21,
     21,
     14,
+    18,
     18,
     18
   ],
@@ -285,11 +285,11 @@
   "mount-prospect-60056:Forest Preserves of Cook County \u2014 north": [
     234,
     234,
-    234,
     230,
     230,
     230,
     230,
+    229,
     229,
     229,
     229
@@ -297,12 +297,12 @@
   "mount-prospect-60056:Meet Chicago Northwest \u2014 events": [
     19,
     19,
-    19,
     17,
     21,
     21,
     21,
     14,
+    18,
     18,
     18
   ],
@@ -337,9 +337,9 @@
     126,
     126,
     126,
-    126,
     400,
     400,
+    403,
     403
   ],
   "mount-prospect-60056:Mount Prospect School District 57 \u2014 Calendar": [
@@ -358,7 +358,7 @@
     1,
     1,
     1,
-    1,
+    0,
     0,
     0,
     0,
@@ -412,11 +412,11 @@
   "palatine-60067:Forest Preserves of Cook County \u2014 north": [
     234,
     234,
-    234,
     230,
     230,
     230,
     230,
+    229,
     229,
     229,
     229
@@ -436,12 +436,12 @@
   "palatine-60067:Meet Chicago Northwest \u2014 events": [
     19,
     19,
-    19,
     17,
     21,
     21,
     21,
     14,
+    18,
     18,
     18
   ],
@@ -488,7 +488,7 @@
     8,
     8,
     8,
-    8,
+    7,
     7,
     7,
     7
@@ -500,7 +500,7 @@
     17,
     17,
     17,
-    17,
+    16,
     16,
     16,
     16
@@ -508,10 +508,10 @@
   "palatine-60067:Village of Palatine \u2014 Calendar": [
     8,
     8,
-    8,
     11,
     11,
     11,
+    12,
     12,
     12,
     12,
@@ -523,7 +523,7 @@
     4,
     4,
     4,
-    4,
+    2,
     2,
     2,
     2,
@@ -532,11 +532,11 @@
   "wheeling-60090:Forest Preserves of Cook County \u2014 north": [
     234,
     234,
-    234,
     230,
     230,
     230,
     230,
+    229,
     229,
     229,
     229
@@ -548,13 +548,12 @@
     401,
     401,
     401,
+    400,
+    400,
     401,
-    400,
-    400,
     401
   ],
   "wheeling-60090:Meet Chicago Northwest \u2014 events": [
-    19,
     19,
     19,
     17,
@@ -562,6 +561,7 @@
     21,
     21,
     14,
+    18,
     18,
     18
   ],

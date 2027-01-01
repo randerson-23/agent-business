@@ -3,29 +3,6 @@
     "exception_class": "HTTPError",
     "status_code": 403
   },
-  "arlington-heights-60005:Arlington Heights Park District \u2014 Events": {
-    "exception_class": "HTTPError",
-    "host_group": "169.62.203.4",
-    "route": "list_ics",
-    "routes": [
-      {
-        "exception_class": "HTTPError",
-        "route": "rest",
-        "status_code": 403
-      },
-      {
-        "exception_class": "HTTPError",
-        "route": "month_ics",
-        "status_code": 403
-      },
-      {
-        "exception_class": "HTTPError",
-        "route": "list_ics",
-        "status_code": 403
-      }
-    ],
-    "status_code": 403
-  },
   "arlington-heights-60005:Arlington Heights School District 25 \u2014 Calendar": {
     "exception_class": "HTTPError",
     "status_code": 403
@@ -68,10 +45,6 @@
   "palatine-60067:Palatine Park District \u2014 Events": {
     "exception_class": "NoDatedItems",
     "status_code": null
-  },
-  "palatine-60067:Palatine Public Library District \u2014 Events": {
-    "exception_class": "HTTPError",
-    "status_code": 403
   },
   "wheeling-60090:Wheeling CCSD 21 \u2014 Calendar": {
     "exception_class": "HTTPError",
