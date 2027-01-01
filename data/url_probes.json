@@ -4,7 +4,7 @@
       "url": "https://withintenmiles.com/f3b7799bed06aac4295ec9134d53b014.txt",
       "purpose": "IndexNow key file on the live domain - still served and still equal to the key?",
       "item": 224,
-      "probed_at": "2026-12-31T22:04:25+00:00",
+      "probed_at": "2027-01-01T21:20:20+00:00",
       "status": 200,
       "final_url": "https://withintenmiles.com/f3b7799bed06aac4295ec9134d53b014.txt",
       "content_type": "text/plain; charset=utf-8",
@@ -22,7 +22,7 @@
       "url": "https://www.ahpd.org/parks/",
       "purpose": "Arlington Heights Park District - park list; does Pioneer Park's page give its street address?",
       "item": 376,
-      "probed_at": "2026-12-31T22:04:25+00:00",
+      "probed_at": "2027-01-01T21:20:20+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/parks/",
       "content_type": "text/html; charset=UTF-8",
@@ -95,11 +95,11 @@
       "url": "https://events.harpercollege.edu/api/2/events?days=60&pp=100",
       "purpose": "Harper College (Localist) - venue ids, venue names and event types in use",
       "item": 286,
-      "probed_at": "2026-12-31T22:04:27+00:00",
+      "probed_at": "2027-01-01T21:20:20+00:00",
       "status": 200,
       "final_url": "https://events.harpercollege.edu/api/2/events?days=60&pp=100",
       "content_type": "application/json; charset=utf-8",
-      "bytes": 261596,
+      "bytes": 256159,
       "pattern_matches": {
         "\"venue_id\":\\d+": [
           {
@@ -253,24 +253,16 @@
         ],
         "\"filters\":\\{.{0,300}": [
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556688428,\"event_id\":54443556654612,\"start\":\"2026-12-31T00:00:00-06:00\",\"end\":null,\"ranking\":0.09,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
-            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556688428,\"event_id\":54443556654612,\"start\":\"2026-12-31T00:00:00-06:00\",\"end\":null,\"ranking\":0.09,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556690477,\"event_id\":54443556654612,\"start\":\"2027-01-01T00:00:00-06:00\",\"end\":null,\"ranking\":0.09,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
+            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556690477,\"event_id\":54443556654612,\"start\":\"2027-01-01T00:00:00-06:00\",\"end\":null,\"ranking\":0.09,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651873211,\"event_id\":34937107971250,\"start\":\"2026-12-31T00:00:00-06:00\",\"end\":null,\"ranking\":0.09,\"all_day\":true,\"num_attending\"",
-            "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651873211,\"event_id\":34937107971250,\"start\":\"2026-12-31T00:00:00-06:00\",\"end\":null,\"ranking\":0.09,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651874236,\"event_id\":34937107971250,\"start\":\"2027-01-01T00:00:00-06:00\",\"end\":null,\"ranking\":0.09,\"all_day\":true,\"num_attending\"",
+            "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651874236,\"event_id\":34937107971250,\"start\":\"2027-01-01T00:00:00-06:00\",\"end\":null,\"ranking\":0.09,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556690477,\"event_id\":54443556654612,\"start\":\"2027-01-01T00:00:00-06:00\",\"end\":null,\"ranking\":0.08,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
-            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556690477,\"event_id\":54443556654612,\"start\":\"2027-01-01T00:00:00-06:00\",\"end\":null,\"ranking\":0.08,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
-          },
-          {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651874236,\"event_id\":34937107971250,\"start\":\"2027-01-01T00:00:00-06:00\",\"end\":null,\"ranking\":0.08,\"all_day\":true,\"num_attending\"",
-            "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651874236,\"event_id\":34937107971250,\"start\":\"2027-01-01T00:00:00-06:00\",\"end\":null,\"ranking\":0.08,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event"
-          },
-          {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651876285,\"event_id\":34937107971250,\"start\":\"2027-01-02T00:00:00-06:00\",\"end\":null,\"ranking\":0.07,\"all_day\":true,\"num_attending\"",
-            "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651876285,\"event_id\":34937107971250,\"start\":\"2027-01-02T00:00:00-06:00\",\"end\":null,\"ranking\":0.07,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651876285,\"event_id\":34937107971250,\"start\":\"2027-01-02T00:00:00-06:00\",\"end\":null,\"ranking\":0.08,\"all_day\":true,\"num_attending\"",
+            "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651876285,\"event_id\":34937107971250,\"start\":\"2027-01-02T00:00:00-06:00\",\"end\":null,\"ranking\":0.08,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event"
           },
           {
             "match": "\"filters\":{\"event_types\":[{\"name\":\"Athletics\",\"id\":107041}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54122248291472,\"event_id\":54122248291471,\"start\":\"2027-01-02T09:00:00-06:00\",\"end\":\"2027-01-02T12:00:00-06:00\",\"ranking\":0.28,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://e",
@@ -285,24 +277,24 @@
             "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Athletics\",\"id\":107041}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54122248306836,\"event_id\":54122248306835,\"start\":\"2027-01-02T14:00:00-06:00\",\"end\":\"2027-01-02T16:00:00-06:00\",\"ranking\":0.28,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/harper-college-mens-basketball"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651877310,\"event_id\":34937107971250,\"start\":\"2027-01-03T00:00:00-06:00\",\"end\":null,\"ranking\":0.06,\"all_day\":true,\"num_attending\"",
-            "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651877310,\"event_id\":34937107971250,\"start\":\"2027-01-03T00:00:00-06:00\",\"end\":null,\"ranking\":0.06,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651877310,\"event_id\":34937107971250,\"start\":\"2027-01-03T00:00:00-06:00\",\"end\":null,\"ranking\":0.07,\"all_day\":true,\"num_attending\"",
+            "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Academic Calendar\",\"id\":30388862287004},{\"name\":\"Closure\",\"id\":43783825268721}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":51745651877310,\"event_id\":34937107971250,\"start\":\"2027-01-03T00:00:00-06:00\",\"end\":null,\"ranking\":0.07,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556693550,\"event_id\":54443556654612,\"start\":\"2027-01-04T00:00:00-06:00\",\"end\":null,\"ranking\":0.05,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
-            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556693550,\"event_id\":54443556654612,\"start\":\"2027-01-04T00:00:00-06:00\",\"end\":null,\"ranking\":0.05,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556693550,\"event_id\":54443556654612,\"start\":\"2027-01-04T00:00:00-06:00\",\"end\":null,\"ranking\":0.06,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
+            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556693550,\"event_id\":54443556654612,\"start\":\"2027-01-04T00:00:00-06:00\",\"end\":null,\"ranking\":0.06,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556694575,\"event_id\":54443556654612,\"start\":\"2027-01-05T00:00:00-06:00\",\"end\":null,\"ranking\":0.04,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
-            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556694575,\"event_id\":54443556654612,\"start\":\"2027-01-05T00:00:00-06:00\",\"end\":null,\"ranking\":0.04,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556694575,\"event_id\":54443556654612,\"start\":\"2027-01-05T00:00:00-06:00\",\"end\":null,\"ranking\":0.05,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
+            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556694575,\"event_id\":54443556654612,\"start\":\"2027-01-05T00:00:00-06:00\",\"end\":null,\"ranking\":0.05,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556695600,\"event_id\":54443556654612,\"start\":\"2027-01-06T00:00:00-06:00\",\"end\":null,\"ranking\":0.03,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
-            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556695600,\"event_id\":54443556654612,\"start\":\"2027-01-06T00:00:00-06:00\",\"end\":null,\"ranking\":0.03,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556695600,\"event_id\":54443556654612,\"start\":\"2027-01-06T00:00:00-06:00\",\"end\":null,\"ranking\":0.04,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
+            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556695600,\"event_id\":54443556654612,\"start\":\"2027-01-06T00:00:00-06:00\",\"end\":null,\"ranking\":0.04,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Admission\",\"id\":44198994778312},{\"name\":\"Information Session\",\"id\":107035}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":53798290579465,\"event_id\":53798290579464,\"start\":\"2027-01-06T12:15:00-06:00\",\"end\":null,\"ranking\":0.23,\"all_day\":false,\"num_attending\":0}",
-            "context": "43658394366578,\"name\":\"Continuing Professional Education\"}],\"filters\":{\"event_types\":[{\"name\":\"Admission\",\"id\":44198994778312},{\"name\":\"Information Session\",\"id\":107035}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":53798290579465,\"event_id\":53798290579464,\"start\":\"2027-01-06T12:15:00-06:00\",\"end\":null,\"ranking\":0.23,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/cp"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Admission\",\"id\":44198994778312},{\"name\":\"Information Session\",\"id\":107035}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":53798290579465,\"event_id\":53798290579464,\"start\":\"2027-01-06T12:15:00-06:00\",\"end\":null,\"ranking\":0.24,\"all_day\":false,\"num_attending\":0}",
+            "context": "43658394366578,\"name\":\"Continuing Professional Education\"}],\"filters\":{\"event_types\":[{\"name\":\"Admission\",\"id\":44198994778312},{\"name\":\"Information Session\",\"id\":107035}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":53798290579465,\"event_id\":53798290579464,\"start\":\"2027-01-06T12:15:00-06:00\",\"end\":null,\"ranking\":0.24,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/cp"
           },
           {
             "match": "\"filters\":{\"event_types\":[{\"name\":\"Athletics\",\"id\":107041}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":53936410706578,\"event_id\":53936410706577,\"start\":\"2027-01-06T17:00:00-06:00\",\"end\":\"2027-01-06T19:00:00-06:00\",\"ranking\":0.24,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://e",
@@ -313,12 +305,12 @@
             "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Athletics\",\"id\":107041}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54122248333465,\"event_id\":54122248332440,\"start\":\"2027-01-06T19:00:00-06:00\",\"end\":\"2027-01-06T21:00:00-06:00\",\"ranking\":0.24,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/harper-college-mens-basketball"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556697649,\"event_id\":54443556654612,\"start\":\"2027-01-07T00:00:00-06:00\",\"end\":null,\"ranking\":0.02,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
-            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556697649,\"event_id\":54443556654612,\"start\":\"2027-01-07T00:00:00-06:00\",\"end\":null,\"ranking\":0.02,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556697649,\"event_id\":54443556654612,\"start\":\"2027-01-07T00:00:00-06:00\",\"end\":null,\"ranking\":0.03,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
+            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556697649,\"event_id\":54443556654612,\"start\":\"2027-01-07T00:00:00-06:00\",\"end\":null,\"ranking\":0.03,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
           },
           {
-            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556698674,\"event_id\":54443556654612,\"start\":\"2027-01-08T00:00:00-06:00\",\"end\":null,\"ranking\":0.01,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
-            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556698674,\"event_id\":54443556654612,\"start\":\"2027-01-08T00:00:00-06:00\",\"end\":null,\"ranking\":0.01,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556698674,\"event_id\":54443556654612,\"start\":\"2027-01-08T00:00:00-06:00\",\"end\":null,\"ranking\":0.02,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.",
+            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556698674,\"event_id\":54443556654612,\"start\":\"2027-01-08T00:00:00-06:00\",\"end\":null,\"ranking\":0.02,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localis"
           },
           {
             "match": "\"filters\":{\"event_types\":[{\"name\":\"Athletics\",\"id\":107041}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54122248348829,\"event_id\":54122248347804,\"start\":\"2027-01-09T09:00:00-06:00\",\"end\":\"2027-01-09T12:00:00-06:00\",\"ranking\":0.21,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://e",
@@ -331,6 +323,14 @@
           {
             "match": "\"filters\":{\"event_types\":[{\"name\":\"Athletics\",\"id\":107041}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54122248364193,\"event_id\":54122248364192,\"start\":\"2027-01-09T15:00:00-06:00\",\"end\":\"2027-01-09T17:00:00-06:00\",\"ranking\":0.21,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://e",
             "context": "t\":null,\"city\":null,\"state\":null,\"country\":null,\"zip\":null},\"filters\":{\"event_types\":[{\"name\":\"Athletics\",\"id\":107041}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54122248364193,\"event_id\":54122248364192,\"start\":\"2027-01-09T15:00:00-06:00\",\"end\":\"2027-01-09T17:00:00-06:00\",\"ranking\":0.21,\"all_day\":false,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/harper-college-mens-basketball"
+          },
+          {
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556699699,\"event_id\":54443556654612,\"start\":\"2027-01-11T00:00:00-06:00\",\"end\":null,\"ranking\":0.0,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.h",
+            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556699699,\"event_id\":54443556654612,\"start\":\"2027-01-11T00:00:00-06:00\",\"end\":null,\"ranking\":0.0,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localist"
+          },
+          {
+            "match": "\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556701748,\"event_id\":54443556654612,\"start\":\"2027-01-12T00:00:00-06:00\",\"end\":null,\"ranking\":0.0,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.h",
+            "context": "},\"departments\":[{\"id\":49453020010424,\"name\":\"Hawks Care\"}],\"filters\":{\"event_types\":[{\"name\":\"Wellness and Health\",\"id\":46790322621181}]},\"custom_fields\":{},\"event_instances\":[{\"event_instance\":{\"id\":54443556701748,\"event_id\":54443556654612,\"start\":\"2027-01-12T00:00:00-06:00\",\"end\":null,\"ranking\":0.0,\"all_day\":true,\"num_attending\":0}}],\"localist_url\":\"https://events.harpercollege.edu/event/warm-fuzzy-collection-3253\",\"localist"
           }
         ]
       }
@@ -339,11 +339,11 @@
       "url": "https://www.sd25.org/calendar",
       "purpose": "Arlington Heights District 25 - does the calendar page list no-school dates in the HTML?",
       "item": 300,
-      "probed_at": "2026-12-31T22:04:27+00:00",
+      "probed_at": "2027-01-01T21:20:22+00:00",
       "status": 403,
       "final_url": "https://www.sd25.org/calendar",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5406,
+      "bytes": 5396,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -357,7 +357,7 @@
       "url": "https://ccsd21.org/parent-resources/calendars/",
       "purpose": "Wheeling CCSD 21 - does the calendars page link a 2026-27 calendar and list no-school dates?",
       "item": 300,
-      "probed_at": "2026-12-31T22:04:28+00:00",
+      "probed_at": "2027-01-01T21:20:22+00:00",
       "status": 403,
       "final_url": "https://ccsd21.org/parent-resources/calendars/",
       "content_type": "text/html; charset=UTF-8",
@@ -375,11 +375,11 @@
       "url": "https://www.d62.org/calendars",
       "purpose": "Des Plaines District 62 - official 2026-27 calendar",
       "item": 300,
-      "probed_at": "2026-12-31T22:04:28+00:00",
+      "probed_at": "2027-01-01T21:20:22+00:00",
       "status": 403,
       "final_url": "https://www.d62.org/calendars",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5403,
+      "bytes": 5401,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -393,11 +393,11 @@
       "url": "https://www.d214.org/calendar",
       "purpose": "High School District 214 - official 2026-27 calendar",
       "item": 300,
-      "probed_at": "2026-12-31T22:04:28+00:00",
+      "probed_at": "2027-01-01T21:20:22+00:00",
       "status": 404,
       "final_url": "https://www.d214.org/calendar",
       "content_type": "text/html;charset=utf-8",
-      "bytes": 1448608,
+      "bytes": 1448604,
       "title": "Page Not Found | District 214",
       "feed_links": [],
       "calendar_links": [],
@@ -436,7 +436,7 @@
       "url": "https://www.mountprospect.org/",
       "purpose": "Village of Mount Prospect - home page; a 2026 tree-lighting notice",
       "item": 427,
-      "probed_at": "2026-12-31T22:04:28+00:00",
+      "probed_at": "2027-01-01T21:20:23+00:00",
       "status": 200,
       "final_url": "https://www.mountprospect.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -454,7 +454,7 @@
         "url": "https://www.mountprospect.org/services/tree_care.php",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:04:29+00:00",
+        "probed_at": "2027-01-01T21:20:23+00:00",
         "status": 200,
         "final_url": "https://www.mountprospect.org/services/tree_care.php",
         "content_type": "text/html; charset=UTF-8",
@@ -474,7 +474,7 @@
       "url": "https://mpdowntown.com/events/",
       "purpose": "Downtown Mount Prospect - events page; tree lighting or Christkindlmarket dates",
       "item": 427,
-      "probed_at": "2026-12-31T22:04:29+00:00",
+      "probed_at": "2027-01-01T21:20:24+00:00",
       "status": 200,
       "final_url": "https://mpdowntown.com/events/",
       "content_type": "text/html; charset=UTF-8",
@@ -516,18 +516,17 @@
       "url": "https://www.wheelingil.gov/",
       "purpose": "Village of Wheeling - home page; Lights Around Wheeling or a tree-lighting notice",
       "item": 427,
-      "probed_at": "2026-12-31T22:04:32+00:00",
+      "probed_at": "2027-01-01T21:20:26+00:00",
       "status": 200,
       "final_url": "https://www.wheelingil.gov/",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 143659,
+      "bytes": 144443,
       "title": "Wheeling, IL | Official WebsiteArrow LeftArrow RightSlideshow Left ArrowSlideshow Right Arrow",
       "feed_links": [],
       "calendar_links": [
         "https://www.wheelingil.gov/civicalerts.aspx",
         "https://www.wheelingil.gov/CivicAlerts.aspx?AID=267",
         "https://www.wheelingil.gov/CivicAlerts.aspx?AID=265",
-        "https://www.wheelingil.gov/CivicAlerts.aspx?AID=252",
         "https://www.wheelingil.gov/CivicAlerts.aspx?CID=1",
         "https://www.wheelingil.gov/CivicAlerts.aspx?AID=239",
         "https://www.wheelingil.gov/CivicAlerts.aspx?AID=238",
@@ -544,11 +543,11 @@
       "url": "https://www.desplainesil.gov/",
       "purpose": "City of Des Plaines - home page; a 2026 tree-lighting or holiday-event notice (also item 367)",
       "item": 427,
-      "probed_at": "2026-12-31T22:04:32+00:00",
+      "probed_at": "2027-01-01T21:20:27+00:00",
       "status": 200,
       "final_url": "https://www.desplainesil.gov/Home",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 277914,
+      "bytes": 280953,
       "title": "Home | City of Des Plaines, IL",
       "feed_links": [],
       "calendar_links": [
@@ -580,11 +579,11 @@
         "url": "https://www.desplainesil.gov/Departments/Public-Works-and-Engineering/Street-Maintenance",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:04:33+00:00",
+        "probed_at": "2027-01-01T21:20:29+00:00",
         "status": 200,
         "final_url": "https://www.desplainesil.gov/Departments/Public-Works-and-Engineering/Street-Maintenance",
         "content_type": "text/html; charset=utf-8",
-        "bytes": 77440,
+        "bytes": 77443,
         "title": "Street Maintenance | City of Des Plaines, IL",
         "feed_links": [],
         "calendar_links": [
@@ -600,11 +599,11 @@
       "url": "https://www.desplainesil.gov/Departments/Media-Services/Events/Tree-Lighting-and-Winter-Fair",
       "purpose": "City of Des Plaines - Holiday Tree Lighting and Winter Fair page, the 2026 date, time and place",
       "item": 427,
-      "probed_at": "2026-12-31T22:04:34+00:00",
+      "probed_at": "2027-01-01T21:20:29+00:00",
       "status": 200,
       "final_url": "https://www.desplainesil.gov/Departments/Media-Services/Events/Tree-Lighting-and-Winter-Fair",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 76923,
+      "bytes": 76926,
       "title": "Holiday Tree Lighting and Winter Fair | City of Des Plaines, IL",
       "feed_links": [],
       "calendar_links": [
@@ -638,11 +637,11 @@
       "url": "https://www.rtpd.org/",
       "purpose": "River Trails Park District - home page; an events calendar, a camp page, an ICS/webcal feed",
       "item": 439,
-      "probed_at": "2026-12-31T22:04:34+00:00",
+      "probed_at": "2027-01-01T21:20:30+00:00",
       "status": 200,
       "final_url": "https://www.rtpd.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 149109,
+      "bytes": 149111,
       "title": "Home - River Trails Park District",
       "feed_links": [
         {
@@ -707,7 +706,7 @@
         "url": "https://www.rtpd.org/programs/athletics/youth-leagues-classes/sports-camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:04:34+00:00",
+        "probed_at": "2027-01-01T21:20:30+00:00",
         "status": 200,
         "final_url": "https://www.rtpd.org/programs/athletics/youth-leagues-classes/sports-camps/",
         "content_type": "text/html; charset=UTF-8",
@@ -842,11 +841,11 @@
       "url": "https://www.mppd.org/",
       "purpose": "Mount Prospect Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-31T22:04:36+00:00",
+      "probed_at": "2027-01-01T21:20:32+00:00",
       "status": 200,
       "final_url": "https://www.mppd.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 101726,
+      "bytes": 101727,
       "title": "Home - Mt. Prospect Park District",
       "feed_links": [
         {
@@ -894,11 +893,11 @@
         "url": "https://www.mppd.org/summer-camp/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:04:37+00:00",
+        "probed_at": "2027-01-01T21:20:32+00:00",
         "status": 200,
         "final_url": "https://www.mppd.org/summer-camp/",
         "content_type": "text/html; charset=UTF-8",
-        "bytes": 90437,
+        "bytes": 90436,
         "title": "Summer Camp - Mt. Prospect Park District",
         "feed_links": [
           {
@@ -1024,11 +1023,11 @@
       "url": "https://www.ahpd.org/",
       "purpose": "Arlington Heights Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-31T22:04:38+00:00",
+      "probed_at": "2027-01-01T21:20:34+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 182025,
+      "bytes": 182021,
       "title": "Arlington Heights Park District - Arlington Heights, Illinois",
       "feed_links": [
         {
@@ -1084,11 +1083,11 @@
         "url": "https://www.ahpd.org/programs/camps/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:04:40+00:00",
+        "probed_at": "2027-01-01T21:20:34+00:00",
         "status": 200,
         "final_url": "https://www.ahpd.org/programs/camps/",
         "content_type": "text/html; charset=UTF-8",
-        "bytes": 149398,
+        "bytes": 149394,
         "title": "Camps - Arlington Heights Park District",
         "feed_links": [
           {
@@ -1261,205 +1260,26 @@
       "url": "https://www.dpparks.org/",
       "purpose": "Des Plaines Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-31T22:04:41+00:00",
-      "status": 200,
+      "probed_at": "2027-01-01T21:20:34+00:00",
+      "status": 403,
       "final_url": "https://www.dpparks.org/",
-      "content_type": "text/html; charset=UTF-8",
-      "bytes": 415140,
-      "title": "Home - Des Plaines Park District",
-      "feed_links": [
-        {
-          "href": "https://www.dpparks.org/feed/",
-          "type": "application/rss+xml",
-          "title": "Des Plaines Park District » Feed"
-        },
-        {
-          "href": "https://www.dpparks.org/events/?ical=1",
-          "type": "text/calendar",
-          "title": "Des Plaines Park District » iCal Feed"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2F",
-          "type": "application/json+oembed",
-          "title": "oEmbed (JSON)"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2F&format=xml",
-          "type": "text/xml+oembed",
-          "title": "oEmbed (XML)"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/wp/v2/pages/2",
-          "type": "application/json",
-          "title": "JSON"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/tribe/events/v1/",
-          "type": "",
-          "title": ""
-        }
-      ],
+      "content_type": "text/html; charset=iso-8859-1",
+      "bytes": 239,
+      "title": "403 Forbidden",
+      "feed_links": [],
       "calendar_links": [],
       "pattern_matches": {
         "(?i)href=\"[^\"]{0,160}(?:swim|pool|aquatic)[^\"]{0,80}\"": [],
-        "(?i)(?:winter break|camps?)[^<]{0,100}": [
-          {
-            "match": "camps/'>Preschool Summer Camps",
-            "context": "__link link' href='https://www.dpparks.org/preschool-summer-camps/'>Preschool Summer Camps</a></li></ul></div></li><li class='menu-item menu-item-type"
-          },
-          {
-            "match": "camps/'>Summer Camps",
-            "context": "-menu-list__link link' href='https://www.dpparks.org/summer-camps/'>Summer Camps</a></li><li class='menu-item menu-item-type-post_type menu-"
-          }
-        ],
-        "(?i)href=\"[^\"]*(?:activecommunities\\.com|webtrac|rectrac|civicrec|myrec|amilia|register)[^\"]{0,160}\"": [
-          {
-            "match": "href=\"https://register.desplainesparks.org/webtrac/web/splash.html\"",
-            "context": "<a class=\"weblinx-menu-list__link link\" href=\"https://register.desplainesparks.org/webtrac/web/splash.html\" rel=\"noopener noreferrer\" target=\"_blank\">"
-          }
-        ]
+        "(?i)(?:winter break|camps?)[^<]{0,100}": [],
+        "(?i)href=\"[^\"]*(?:activecommunities\\.com|webtrac|rectrac|civicrec|myrec|amilia|register)[^\"]{0,160}\"": []
       },
-      "followed": {
-        "url": "https://www.dpparks.org/preschool-summer-camps/",
-        "purpose": "",
-        "item": null,
-        "probed_at": "2026-12-31T22:04:43+00:00",
-        "status": 200,
-        "final_url": "https://www.dpparks.org/preschool-summer-camps/",
-        "content_type": "text/html; charset=UTF-8",
-        "bytes": 356619,
-        "title": "Preschool Summer Camps - Des Plaines Park District",
-        "feed_links": [
-          {
-            "href": "https://www.dpparks.org/feed/",
-            "type": "application/rss+xml",
-            "title": "Des Plaines Park District » Feed"
-          },
-          {
-            "href": "https://www.dpparks.org/events/?ical=1",
-            "type": "text/calendar",
-            "title": "Des Plaines Park District » iCal Feed"
-          },
-          {
-            "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fpreschool-summer-camps%2F",
-            "type": "application/json+oembed",
-            "title": "oEmbed (JSON)"
-          },
-          {
-            "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fpreschool-summer-camps%2F&format=xml",
-            "type": "text/xml+oembed",
-            "title": "oEmbed (XML)"
-          },
-          {
-            "href": "https://www.dpparks.org/wp-json/wp/v2/pages/2006",
-            "type": "application/json",
-            "title": "JSON"
-          },
-          {
-            "href": "https://www.dpparks.org/wp-json/tribe/events/v1/",
-            "type": "",
-            "title": ""
-          }
-        ],
-        "calendar_links": [],
-        "pattern_matches": {
-          "(?i)href=\"[^\"]{0,160}(?:swim|pool|aquatic)[^\"]{0,80}\"": [],
-          "(?i)(?:winter break|camps?)[^<]{0,100}": [
-            {
-              "match": "Camps - Des Plaines Park District",
-              "context": "m/product/yoast-seo-wordpress/ --> <title>Preschool Summer Camps - Des Plaines Park District</title> <meta name=\"description\" content=\"Preschool Summer"
-            },
-            {
-              "match": "Camp The summer preschool camp curriculum is designed to introduce our students to various new themes no",
-              "context": "le> <meta name=\"description\" content=\"Preschool Summer Day Camp The summer preschool camp curriculum is designed to introduce our students to various new themes not…\" /> <link rel=\"canonical\" href=\"https://www.dpparks.org/"
-            },
-            {
-              "match": "camps/\" />\n\t",
-              "context": "=\"canonical\" href=\"https://www.dpparks.org/preschool-summer-camps/\" /> <meta property=\"og:locale\" content=\"en_US\" /> <meta propert"
-            },
-            {
-              "match": "Camps - Des Plaines Park District\" />\n\t",
-              "context": "le\" /> <meta property=\"og:title\" content=\"Preschool Summer Camps - Des Plaines Park District\" /> <meta property=\"og:description\" content=\"Preschool Summer Da"
-            },
-            {
-              "match": "Camps-1034-scaled.avif\" />\n\t",
-              "context": "=\"https://www.dpparks.org/wp-content/uploads/2025/02/Summer-Camps-1034-scaled.avif\" /> <meta property=\"og:image:width\" content=\"2560\" /> <meta pro"
-            },
-            {
-              "match": "camps\\/\",\"url\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/\",\"name\":\"Preschool Summer Camps - Des",
-              "context": "WebPage\",\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/\",\"url\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/\",\"name\":\"Preschool Summer Camps - Des Plaines Park District\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.dpp"
-            },
-            {
-              "match": "camps\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/#primaryimage\"}",
-              "context": "OfPage\":{\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/www.dpparks.org\\/wp-content\\/uplo"
-            },
-            {
-              "match": "Camps-1034-scaled.avif\",\"datePublished\":\"2024-07-11T16:15:19+00:00\",\"dateModified\":\"2026-02-04T22:32:07+0",
-              "context": ":\\/\\/www.dpparks.org\\/wp-content\\/uploads\\/2025\\/02\\/Summer-Camps-1034-scaled.avif\",\"datePublished\":\"2024-07-11T16:15:19+00:00\",\"dateModified\":\"2026-02-04T22:32:07+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/www.dpparks.org\\/presch"
-            },
-            {
-              "match": "camps\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/w",
-              "context": "dcrumb\":{\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/\"]}]},{\"@type\":\"Imag"
-            },
-            {
-              "match": "camps\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summ",
-              "context": "ion\",\"target\":[\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/#primaryimage\",\"url\":\"https:\\/\\/www.dpparks.org\\/w"
-            },
-            {
-              "match": "camps\\/#primaryimage\",\"url\":\"https:\\/\\/www.dpparks.org\\/wp-content\\/uploads\\/2025\\/02\\/Summer-Camps-1034-",
-              "context": ":\"en-US\",\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/#primaryimage\",\"url\":\"https:\\/\\/www.dpparks.org\\/wp-content\\/uploads\\/2025\\/02\\/Summer-Camps-1034-scaled.avif\",\"contentUrl\":\"https:\\/\\/www.dpparks.org\\/wp-con"
-            },
-            {
-              "match": "Camps-1034-scaled.avif\",\"width\":2560,\"height\":652,\"caption\":\"Two smiling girls at camp\"},{\"@type\":\"Breadc",
-              "context": ":\\/\\/www.dpparks.org\\/wp-content\\/uploads\\/2025\\/02\\/Summer-Camps-1034-scaled.avif\",\"width\":2560,\"height\":652,\"caption\":\"Two smiling girls at camp\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer"
-            },
-            {
-              "match": "camps\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/w",
-              "context": "umbList\",\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/www.dpparks.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\""
-            },
-            {
-              "match": "Camps\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.dpparks.org\\/#website\",\"url\":\"https:\\/\\/www.dpparks.org",
-              "context": "},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Preschool Summer Camps\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.dpparks.org\\/#website\",\"url\":\"https:\\/\\/www.dpparks.org\\/\",\"name\":\"Des Plaines Park District\",\"description\":\"\",\"pot"
-            },
-            {
-              "match": "camps%2F\" />\n",
-              "context": "/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fpreschool-summer-camps%2F\" /> <link rel=\"alternate\" title=\"oEmbed (XML)\" type=\"text/xml+oe"
-            },
-            {
-              "match": "camps%2F&#038;format=xml\" />\n\t\t",
-              "context": "/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fpreschool-summer-camps%2F&#038;format=xml\" /> <style> .lazyload, .lazyloading { max-width: 100%;"
-            },
-            {
-              "match": "camps/\" target=\"_top\">\n                            ",
-              "context": "inal button\" href=\"https://www.dpparks.org/preschool-summer-camps/\" target=\"_top\"> <svg data-prefix=\"fas\" data-icon=\"language\" class=\"svg-inlin"
-            },
-            {
-              "match": "camps/' aria-current='page'>Preschool Summer Camps",
-              "context": "__link link' href='https://www.dpparks.org/preschool-summer-camps/' aria-current='page'>Preschool Summer Camps</a></li></ul></div></li><li class='menu-item menu-item-type"
-            },
-            {
-              "match": "camps/'>Summer Camps",
-              "context": "-menu-list__link link' href='https://www.dpparks.org/summer-camps/'>Summer Camps</a></li><li class='menu-item menu-item-type-post_type menu-"
-            },
-            {
-              "match": "Camps-1034-1920x440.avif\" media=\"(min-width: 64em)\" width=\"1920\" height=\"440\" />                         ",
-              "context": "=\"https://www.dpparks.org/wp-content/uploads/2025/02/Summer-Camps-1034-1920x440.avif\" media=\"(min-width: 64em)\" width=\"1920\" height=\"440\" />"
-            }
-          ],
-          "(?i)href=\"[^\"]*(?:activecommunities\\.com|webtrac|rectrac|civicrec|myrec|amilia|register)[^\"]{0,160}\"": [
-            {
-              "match": "href=\"https://register.desplainesparks.org/webtrac/web/splash.html\"",
-              "context": "<a class=\"content__sidebar__button button button--inline\" href=\"https://register.desplainesparks.org/webtrac/web/splash.html\" rel=\"noopener noreferrer\" target=\"_blank\">"
-            }
-          ]
-        }
-      }
+      "followed": null
     },
     {
       "url": "https://www.wheelingparkdistrict.com/",
       "purpose": "Wheeling Park District - home page; its camps or winter-break programme page",
       "item": 438,
-      "probed_at": "2026-12-31T22:04:46+00:00",
+      "probed_at": "2027-01-01T21:20:34+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/",
       "content_type": "text/html; charset=UTF-8",
@@ -1503,7 +1323,7 @@
         "url": "https://www.wheelingparkdistrict.com/summer-camp/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:04:46+00:00",
+        "probed_at": "2027-01-01T21:20:35+00:00",
         "status": 200,
         "final_url": "https://www.wheelingparkdistrict.com/summer-camp/",
         "content_type": "text/html; charset=UTF-8",
@@ -1625,11 +1445,11 @@
       "url": "https://www.palatineparks.org/",
       "purpose": "Palatine Park District - the href behind the home page's Winter Break Programming link",
       "item": 438,
-      "probed_at": "2026-12-31T22:04:48+00:00",
+      "probed_at": "2027-01-01T21:20:37+00:00",
       "status": 200,
       "final_url": "https://www.palatineparks.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 357441,
+      "bytes": 357453,
       "title": "Home - Palatine Park District",
       "feed_links": [
         {
@@ -1692,7 +1512,7 @@
       "url": "https://www.vah.com/",
       "purpose": "Village of Arlington Heights - home page; a 2026 toy, coat or food drive notice",
       "item": 441,
-      "probed_at": "2026-12-31T22:04:48+00:00",
+      "probed_at": "2027-01-01T21:20:37+00:00",
       "status": 200,
       "final_url": "https://www.vah.com/",
       "content_type": "text/html; charset=UTF-8",
@@ -1748,11 +1568,11 @@
       "url": "https://www.palatine.il.us/",
       "purpose": "Village of Palatine - home page; a 2026 toy, coat or food drive notice",
       "item": 441,
-      "probed_at": "2026-12-31T22:04:48+00:00",
+      "probed_at": "2027-01-01T21:20:38+00:00",
       "status": 200,
       "final_url": "https://www.palatine.il.us/",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 163071,
+      "bytes": 165105,
       "title": "Palatine, IL | Official WebsiteArrow LeftArrow RightSlideshow Left ArrowSlideshow Right Arrow",
       "feed_links": [],
       "calendar_links": [
@@ -1772,11 +1592,11 @@
       "url": "https://chicago-il.toysfortots.org/",
       "purpose": "Toys for Tots Chicago campaign - home page; 2026 drop-off locations, last day, and the local drop form",
       "item": 447,
-      "probed_at": "2026-12-31T22:04:49+00:00",
+      "probed_at": "2027-01-01T21:20:38+00:00",
       "status": 200,
       "final_url": "https://chicago-il.toysfortots.org/local-coordinator-sites/lco-sites/default.aspx?nPageID=0&nPreviewInd=0&nRedirectInd=3",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 60363,
+      "bytes": 60236,
       "title": "Home - Toys for TotsHeader Logo",
       "feed_links": [],
       "calendar_links": [],
@@ -1788,7 +1608,7 @@
         "url": "https://secure.toysfortots.org/a/donatelocal?campaign_code=ILCHIC&campaign_name=Chicago IL",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:04:49+00:00",
+        "probed_at": "2027-01-01T21:20:39+00:00",
         "status": 200,
         "final_url": "https://secure.toysfortots.org/a/donatelocal?campaign_code=ILCHIC&campaign_name=Chicago%20IL",
         "content_type": "text/html; charset=utf-8",
@@ -1806,7 +1626,7 @@
       "url": "https://www.chicagolandtft.org/",
       "purpose": "Chicagoland Toys for Tots - drop box locations across the region (2026)",
       "item": 447,
-      "probed_at": "2026-12-31T22:04:49+00:00",
+      "probed_at": "2027-01-01T21:20:39+00:00",
       "status": 200,
       "final_url": "https://chicagolandtft.org/",
       "content_type": "text/html;charset=utf-8",
@@ -1837,7 +1657,7 @@
       "url": "https://www.vah.com/news_detail_T13_R609.php",
       "purpose": "Village of Arlington Heights - Community Food Drive Nov 9-18 news item (organiser, drop-off sites, last day)",
       "item": 441,
-      "probed_at": "2026-12-31T22:04:50+00:00",
+      "probed_at": "2027-01-01T21:20:39+00:00",
       "status": 200,
       "final_url": "https://www.vah.com/news_detail_T13_R609.php",
       "content_type": "text/html; charset=UTF-8",
@@ -2038,67 +1858,23 @@
       "url": "https://www.dpparks.org/how-to-register/",
       "purpose": "Des Plaines Park District - how to register page; the registration platform and catalogue link",
       "item": 456,
-      "probed_at": "2026-12-31T22:04:50+00:00",
-      "status": 200,
+      "probed_at": "2027-01-01T21:20:40+00:00",
+      "status": 403,
       "final_url": "https://www.dpparks.org/how-to-register/",
-      "content_type": "text/html; charset=UTF-8",
-      "bytes": 357147,
-      "title": "How To Register - Des Plaines Park District",
-      "feed_links": [
-        {
-          "href": "https://www.dpparks.org/feed/",
-          "type": "application/rss+xml",
-          "title": "Des Plaines Park District » Feed"
-        },
-        {
-          "href": "https://www.dpparks.org/events/?ical=1",
-          "type": "text/calendar",
-          "title": "Des Plaines Park District » iCal Feed"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fhow-to-register%2F",
-          "type": "application/json+oembed",
-          "title": "oEmbed (JSON)"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fhow-to-register%2F&format=xml",
-          "type": "text/xml+oembed",
-          "title": "oEmbed (XML)"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/wp/v2/pages/1290",
-          "type": "application/json",
-          "title": "JSON"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/tribe/events/v1/",
-          "type": "",
-          "title": ""
-        }
-      ],
+      "content_type": "text/html; charset=iso-8859-1",
+      "bytes": 239,
+      "title": "403 Forbidden",
+      "feed_links": [],
       "calendar_links": [],
       "pattern_matches": {
-        "(?i)href=\"[^\"]*(?:activecommunities\\.com|webtrac|rectrac|civicrec|myrec|amilia|register)[^\"]{0,160}\"": [
-          {
-            "match": "href=\"https://www.dpparks.org/how-to-register/\"",
-            "context": "(M–F, 5:30 PM–9:30 PM; weekends…\" /> <link rel=\"canonical\" href=\"https://www.dpparks.org/how-to-register/\" /> <meta property=\"og:locale\" content=\"en_US\" /> <meta pr"
-          },
-          {
-            "match": "href=\"https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fhow-to-register%2F\"",
-            "context": "rnate\" title=\"oEmbed (JSON)\" type=\"application/json+oembed\" href=\"https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fhow-to-register%2F\" /> <link rel=\"alternate\" title=\"oEmbed (XML)\" type=\"text/xm"
-          },
-          {
-            "match": "href=\"https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fhow-to-register%2F&#038;format=xml\"",
-            "context": "rel=\"alternate\" title=\"oEmbed (XML)\" type=\"text/xml+oembed\" href=\"https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fhow-to-register%2F&#038;format=xml\" /> <style> .lazyload, .lazyloading { max-width:"
-          }
-        ]
+        "(?i)href=\"[^\"]*(?:activecommunities\\.com|webtrac|rectrac|civicrec|myrec|amilia|register)[^\"]{0,160}\"": []
       }
     },
     {
       "url": "https://www.wheelingparkdistrict.com/registration/",
       "purpose": "Wheeling Park District - registration page; the registration platform and catalogue link",
       "item": 456,
-      "probed_at": "2026-12-31T22:04:51+00:00",
+      "probed_at": "2027-01-01T21:20:40+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/registration/",
       "content_type": "text/html; charset=UTF-8",
@@ -2137,27 +1913,27 @@
       "url": "https://register.desplainesparks.org/webtrac/web/search.html?Action=Start&keyword=santa&keywordoption=Match+One&search=yes",
       "purpose": "Des Plaines Park District WebTrac - keyword search for Santa programmes (names, dates, registration links)",
       "item": 456,
-      "probed_at": "2026-12-31T22:04:52+00:00",
+      "probed_at": "2027-01-01T21:20:40+00:00",
       "status": 403,
       "final_url": "https://register.desplainesparks.org/webtrac/web/search.html?Action=Start&keyword=santa&keywordoption=Match+One&search=yes",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5769,
+      "bytes": 5748,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
       "pattern_matches": {
         "(?is)santa.{0,300}": [
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=CnsEyBS88AHuOqvkuPKTzd2hyrS4gxq-lDb0uyWxsy84Jno0H5n1Zgw-83rwK9GqM_v9R4YPUpcYNdBf5a2oXDy7DAdzWkeUTmsgk-pnH_vGarfKPpT4UYmsfvQTdWTIkXt9zuVns_j2qH0904yWPp-IX-gfrO9CxiKN1ZI4haGakL4rbWzKfA\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/",
-            "context": "cUPMDTk:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=CnsEyBS88AHuOqvkuPKTzd2hyrS4gxq-lDb0uyWxsy84Jno0H5n1Zgw-83rwK9GqM_v9R4YPUpcYNdBf5a2oXDy7DAdzWkeUTmsgk-pnH_vGarfKPpT4UYmsfvQTdWTIkXt9zuVns_j2qH0904yWPp-IX-gfrO9CxiKN1ZI4haGakL4rbWzKfA\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u002"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=CosCTWS6Vl4_aBi6cXxc9zJcRa9KrylTL0pS6HJm0EVHFYfbefwpmvcRlCHuoPRvjBlUtKELaK4WNTxOczj6l1gK5qDoMOHbMvJKZpO0om7ON7KdbDIR7ziOWb8hxm5d4j6FNtVks6mmowPqZWnHB1eErbf-jXt-kfbqJo5p4mVBiKDE3cuy\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/we",
+            "context": "cUPMDTk:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_tk=CosCTWS6Vl4_aBi6cXxc9zJcRa9KrylTL0pS6HJm0EVHFYfbefwpmvcRlCHuoPRvjBlUtKELaK4WNTxOczj6l1gK5qDoMOHbMvJKZpO0om7ON7KdbDIR7ziOWb8hxm5d4j6FNtVks6mmowPqZWnHB1eErbf-jXt-kfbqJo5p4mVBiKDE3cuy\",cvId: '3',cZone: 'register.desplainesparks.org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026k"
           },
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=CnsEyBS88AHuOqvkuPKTzd2hyrS4gxq-lDb0uyWxsy84Jno0H5n1Zgw-83rwK9GqM_v9R4YPUpcYNdBf5a2oXDy7DAdzWkeUTmsgk-pnH_vGarfKPpT4UYmsfvQTdWTIkXt9zuVns_j2qH0904yWPp-IX-gfrO9CxiKN1ZI4haGakL4rbWzKfA\",md: 'Cs-Kfs1TbaSTzJMJPzTWUU044XS1FqeaNQW2oCa53681Pc",
-            "context": "org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=CnsEyBS88AHuOqvkuPKTzd2hyrS4gxq-lDb0uyWxsy84Jno0H5n1Zgw-83rwK9GqM_v9R4YPUpcYNdBf5a2oXDy7DAdzWkeUTmsgk-pnH_vGarfKPpT4UYmsfvQTdWTIkXt9zuVns_j2qH0904yWPp-IX-gfrO9CxiKN1ZI4haGakL4rbWzKfA\",md: 'Cs-Kfs1TbaSTzJMJPzTWUU044XS1FqeaNQW2oCa53681PcuLid8mIrm07oxDF0q8RHMvd6D-v-MOBAN8SXTYGAbefw9Wb7hyKymOcTAcS9"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=CosCTWS6Vl4_aBi6cXxc9zJcRa9KrylTL0pS6HJm0EVHFYfbefwpmvcRlCHuoPRvjBlUtKELaK4WNTxOczj6l1gK5qDoMOHbMvJKZpO0om7ON7KdbDIR7ziOWb8hxm5d4j6FNtVks6mmowPqZWnHB1eErbf-jXt-kfbqJo5p4mVBiKDE3cuy\",md: 'Ct4itE8O9HIqNgrSERJfdY7lnqmRjubOgLszK9LY1MVP6yGA",
+            "context": "org',fa:\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_f_tk=CosCTWS6Vl4_aBi6cXxc9zJcRa9KrylTL0pS6HJm0EVHFYfbefwpmvcRlCHuoPRvjBlUtKELaK4WNTxOczj6l1gK5qDoMOHbMvJKZpO0om7ON7KdbDIR7ziOWb8hxm5d4j6FNtVks6mmowPqZWnHB1eErbf-jXt-kfbqJo5p4mVBiKDE3cuy\",md: 'Ct4itE8O9HIqNgrSERJfdY7lnqmRjubOgLszK9LY1MVP6yGASriKis3F5XfdMhEXvN2ORvsNQD4yfnWJ8aHIob9T3pwMZn8g6g_qHHqXoRUm"
           },
           {
-            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=CnsEyBS88AHuOqvkuPKTzd2hyrS4gxq-lDb0uyWxsy84Jno0H5n1Zgw-83rwK9GqM_v9R4YPUpcYNdBf5a2oXDy7DAdzWkeUTmsgk-pnH_vGarfKPpT4UYmsfvQTdWTIkXt9zuVns_j2qH0904yWPp-IX-gfrO9CxiKN1ZI4haGakL4rbWzKfA\"+ window._cf_chl_opt.cOgUHash);a.onload = function(",
-            "context": "l, null,\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=CnsEyBS88AHuOqvkuPKTzd2hyrS4gxq-lDb0uyWxsy84Jno0H5n1Zgw-83rwK9GqM_v9R4YPUpcYNdBf5a2oXDy7DAdzWkeUTmsgk-pnH_vGarfKPpT4UYmsfvQTdWTIkXt9zuVns_j2qH0904yWPp-IX-gfrO9CxiKN1ZI4haGakL4rbWzKfA\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getEleme"
+            "match": "santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=CosCTWS6Vl4_aBi6cXxc9zJcRa9KrylTL0pS6HJm0EVHFYfbefwpmvcRlCHuoPRvjBlUtKELaK4WNTxOczj6l1gK5qDoMOHbMvJKZpO0om7ON7KdbDIR7ziOWb8hxm5d4j6FNtVks6mmowPqZWnHB1eErbf-jXt-kfbqJo5p4mVBiKDE3cuy\"+ window._cf_chl_opt.cOgUHash);a.onload = function() ",
+            "context": "l, null,\"/webtrac/web/search.html?Action=Start\\u0026keyword=santa\\u0026keywordoption=Match+One\\u0026search=yes\\u0026__cf_chl_rt_tk=CosCTWS6Vl4_aBi6cXxc9zJcRa9KrylTL0pS6HJm0EVHFYfbefwpmvcRlCHuoPRvjBlUtKELaK4WNTxOczj6l1gK5qDoMOHbMvJKZpO0om7ON7KdbDIR7ziOWb8hxm5d4j6FNtVks6mmowPqZWnHB1eErbf-jXt-kfbqJo5p4mVBiKDE3cuy\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElement"
           }
         ],
         "(?i)(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.? \\d{1,2}[^<]{0,80}": [],
@@ -2168,7 +1944,7 @@
       "url": "https://www.skokieparks.org/events/breakfast-with-santa/26/",
       "purpose": "Skokie Park District - Breakfast with Santa 2026 page (date, time, place, registration)",
       "item": 458,
-      "probed_at": "2026-12-31T22:04:52+00:00",
+      "probed_at": "2027-01-01T21:20:40+00:00",
       "status": 200,
       "final_url": "https://www.skokieparks.org/events/breakfast-with-santa-26",
       "content_type": "text/html; charset=utf-8",
@@ -2263,7 +2039,7 @@
       "url": "https://niles-parks.org/calendar-list/event/7-breakfast-with-santa",
       "purpose": "Niles Park District - Breakfast with Santa page (is there a 2026 date?)",
       "item": 458,
-      "probed_at": "2026-12-31T22:04:52+00:00",
+      "probed_at": "2027-01-01T21:20:41+00:00",
       "status": 404,
       "final_url": "https://niles-parks.org/calendar-list/event/7-breakfast-with-santa",
       "content_type": "text/html; charset=utf-8",
@@ -2280,7 +2056,7 @@
       "url": "https://www.palatineparks.org/wp-json/tribe/events/v1/events?per_page=3",
       "purpose": "Palatine Park District - The Events Calendar REST route (JSON with an \"events\" list?)",
       "item": 465,
-      "probed_at": "2026-12-31T22:04:53+00:00",
+      "probed_at": "2027-01-01T21:20:41+00:00",
       "status": 404,
       "final_url": "https://www.palatineparks.org/wp-json/tribe/events/v1/events?per_page=3",
       "content_type": "application/json; charset=UTF-8",
@@ -2295,7 +2071,7 @@
       "url": "https://www.palatineparks.org/events/?ical=1",
       "purpose": "Palatine Park District - The Events Calendar iCal export (BEGIN:VCALENDAR?)",
       "item": 465,
-      "probed_at": "2026-12-31T22:04:54+00:00",
+      "probed_at": "2027-01-01T21:20:42+00:00",
       "status": 200,
       "final_url": "https://www.palatineparks.org/events/?ical=1",
       "content_type": "text/html; charset=UTF-8",
@@ -2323,11 +2099,11 @@
       "url": "https://runsignup.com/Race/IL/ArlingtonHeights/RotaryClubSantaRun",
       "purpose": "Arlington Heights Rotary Santa Run Walk & Reindeer Dash - registration page (2026 date, start times, place)",
       "item": 466,
-      "probed_at": "2026-12-31T22:04:56+00:00",
+      "probed_at": "2027-01-01T21:20:44+00:00",
       "status": 200,
       "final_url": "https://runsignup.com/Race/IL/ArlingtonHeights/RotaryClubSantaRun",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 60088,
+      "bytes": 59500,
       "title": "Rotary Santa Run Walk & Reindeer Dash",
       "feed_links": [],
       "calendar_links": [],
@@ -2388,8 +2164,8 @@
             "context": "vents/IL/ArlingtonHeights/RotaryClubSantaRun#event-1147714\">Reindeer Dash (10 and under)</a> </h2> <div class=\"rsuEventTile__information\">"
           },
           {
-            "match": "Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1798754696,\"recaptchaSi",
-            "context": "ace\\/Contact\\/48627\",\"contactName\":\"Rotary Santa Run Walk & Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1798754696,\"recaptchaSiteKey\":\"6LcdnRATAAAAAA4C48ibTO2oi9ikfu_Avc1VfsZP\",\"contactPr"
+            "match": "Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1798838444,\"recaptchaSi",
+            "context": "ace\\/Contact\\/48627\",\"contactName\":\"Rotary Santa Run Walk & Reindeer Dash\",\"contactNameWithArticle\":\"the Rotary Santa Run Walk & Reindeer Dash\",\"spamCheckMd5\":\"ddf5fde965847a9f9dfc26ba57654ad1\",\"spamCheckTime\":1798838444,\"recaptchaSiteKey\":\"6LcdnRATAAAAAA4C48ibTO2oi9ikfu_Avc1VfsZP\",\"contactPr"
           },
           {
             "match": "Reindeer Dash\",\"location\":{\"@type\":\"Place\",\"name\":\"Arlington Heights\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"220 West Campbell\",\"addressLocality\":\"Arlington Hei",
@@ -2436,7 +2212,7 @@
       "url": "https://www.palatinelibrary.org/events",
       "purpose": "Palatine Public Library - events page head and links; LibraryCalendar export paths (rss, ical, json, webcal)",
       "item": 471,
-      "probed_at": "2026-12-31T22:04:56+00:00",
+      "probed_at": "2027-01-01T21:20:44+00:00",
       "status": 403,
       "final_url": "https://www.palatinelibrary.org/events",
       "content_type": "text/plain; charset=utf-8",
@@ -2451,7 +2227,7 @@
       "url": "https://www.palatinelibrary.org/events/feed",
       "purpose": "Palatine Public Library - LibraryCalendar feed path (RSS/XML?)",
       "item": 471,
-      "probed_at": "2026-12-31T22:04:56+00:00",
+      "probed_at": "2027-01-01T21:20:45+00:00",
       "status": 403,
       "final_url": "https://www.palatinelibrary.org/events/feed",
       "content_type": "text/plain; charset=utf-8",
@@ -2465,11 +2241,11 @@
       "url": "https://www.ahml.info/events",
       "purpose": "Arlington Heights Memorial Library - events page; same export patterns (238 events, 22-day horizon)",
       "item": 471,
-      "probed_at": "2026-12-31T22:04:56+00:00",
+      "probed_at": "2027-01-01T21:20:45+00:00",
       "status": 403,
       "final_url": "https://www.ahml.info/events",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5328,
+      "bytes": 5315,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -2482,7 +2258,7 @@
       "url": "https://metra.com/HolidayTrains",
       "purpose": "Metra Holiday Trains 2026 - UP Northwest date, ticket sale date and time, price",
       "item": 474,
-      "probed_at": "2026-12-31T22:04:56+00:00",
+      "probed_at": "2027-01-01T21:20:45+00:00",
       "status": 403,
       "final_url": "https://metra.com/HolidayTrains",
       "content_type": "text/html",
@@ -2502,7 +2278,7 @@
       "url": "https://metra.com/newsroom/nita-holiday-trains-and-buses",
       "purpose": "Metra newsroom - NITA holiday trains and buses (Holiday Train dates, ticket sale date and time)",
       "item": 474,
-      "probed_at": "2026-12-31T22:04:56+00:00",
+      "probed_at": "2027-01-01T21:20:45+00:00",
       "status": 403,
       "final_url": "https://metra.com/newsroom/nita-holiday-trains-and-buses",
       "content_type": "text/html",
@@ -2519,7 +2295,7 @@
       "url": "https://www.metra.com/holidaytrains",
       "purpose": "Metra Holiday Trains 2026 page via the www host (UP-NW date, sale time, price)",
       "item": 474,
-      "probed_at": "2026-12-31T22:04:56+00:00",
+      "probed_at": "2027-01-01T21:20:45+00:00",
       "status": 403,
       "final_url": "https://www.metra.com/holidaytrains",
       "content_type": "text/html",
@@ -2537,7 +2313,7 @@
       "url": "https://assets.metra.com/s3fs-public/2026-10/2026.12.12_Holiday_UPNW.pdf?VersionId=qtLgWz3HYWGhD0ojhIgFiPHLk7Rx.lY6",
       "purpose": "Metra's own UP-NW Dec 12, 2026 Holiday Train timetable (PDF) - does it exist and name train 7902?",
       "item": 474,
-      "probed_at": "2026-12-31T22:04:57+00:00",
+      "probed_at": "2027-01-01T21:20:45+00:00",
       "status": 403,
       "final_url": "https://assets.metra.com/s3fs-public/2026-10/2026.12.12_Holiday_UPNW.pdf?VersionId=qtLgWz3HYWGhD0ojhIgFiPHLk7Rx.lY6",
       "content_type": "text/html",
@@ -2554,11 +2330,11 @@
       "url": "https://www.cpkcr.com/",
       "purpose": "CPKC home page - link to the Holiday Train schedule page; Franklin Park stop date, time and place",
       "item": 475,
-      "probed_at": "2026-12-31T22:04:57+00:00",
+      "probed_at": "2027-01-01T21:20:45+00:00",
       "status": 200,
       "final_url": "https://www.cpkcr.com/en",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 250373,
+      "bytes": 254937,
       "title": "",
       "feed_links": [],
       "calendar_links": [],
@@ -2572,7 +2348,7 @@
       "url": "https://www.elkgrove.org/Home/Components/Calendar/Event/8782/17",
       "purpose": "Village of Elk Grove Village - Holiday Tree Lighting Ceremony 2026 (date, time, place)",
       "item": 482,
-      "probed_at": "2026-12-31T22:04:57+00:00",
+      "probed_at": "2027-01-01T21:20:46+00:00",
       "status": 403,
       "final_url": "https://www.elkgrove.org/Home/Components/Calendar/Event/8782/17",
       "content_type": "text/html",
@@ -2589,7 +2365,7 @@
       "url": "https://rainoutline.com/search/dnis/8475742233",
       "purpose": "AHPD Rainout Line organisation page - list of programmes/facilities and their statuses",
       "item": 505,
-      "probed_at": "2026-12-31T22:04:57+00:00",
+      "probed_at": "2027-01-01T21:20:46+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/dnis/8475742233",
       "content_type": "text/html",
@@ -2689,7 +2465,7 @@
       "url": "https://rainoutline.com/search/extension/8475742233/31",
       "purpose": "AHPD Rainout Line extension 31 - one programme's status and note as served",
       "item": 505,
-      "probed_at": "2026-12-31T22:04:57+00:00",
+      "probed_at": "2027-01-01T21:20:47+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/extension/8475742233/31",
       "content_type": "text/html",
@@ -2724,7 +2500,7 @@
       "url": "https://rainoutline.com/search/extension/8475742233/5",
       "purpose": "AHPD Rainout Line extension 5 - one programme's status and note as served",
       "item": 505,
-      "probed_at": "2026-12-31T22:04:57+00:00",
+      "probed_at": "2027-01-01T21:20:47+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/extension/8475742233/5",
       "content_type": "text/html",
@@ -2740,7 +2516,7 @@
       "url": "https://rainoutline.com/search/dnis_refresh/8475742233",
       "purpose": "AHPD Rainout Line extension list as loaded by the organisation page's script (names, extensions, statuses)",
       "item": 505,
-      "probed_at": "2026-12-31T22:04:57+00:00",
+      "probed_at": "2027-01-01T21:20:47+00:00",
       "status": 200,
       "final_url": "https://rainoutline.com/search/dnis_refresh/8475742233",
       "content_type": "text/html",
@@ -2803,11 +2579,11 @@
       "url": "https://runsignup.com/Rest/races?format=json&zipcode=60056&radius=10&events=T&results_per_page=50",
       "purpose": "RunSignup races within 10 miles of 60056, no API key (name, next_date, address.city, url, events)",
       "item": 511,
-      "probed_at": "2026-12-31T22:04:57+00:00",
+      "probed_at": "2027-01-01T21:20:47+00:00",
       "status": 200,
       "final_url": "https://runsignup.com/Rest/races?format=json&zipcode=60056&radius=10&events=T&results_per_page=50",
       "content_type": "application/json; charset=utf-8",
-      "bytes": 189812,
+      "bytes": 184954,
       "pattern_matches": {
         "\"next_date\":\\s*\"[^\"]{0,20}\"": [
           {
@@ -2887,8 +2663,8 @@
             "context": "\",\"last_date\":\"02\\/17\\/2026\",\"last_end_date\":\"03\\/20\\/2026\",\"next_date\":\"02\\/16\\/2027\",\"next_end_date\":\"03\\/19\\/2027\",\"is_draft_race\":\"F\",\"is_priv"
           },
           {
-            "match": "\"next_date\":\"02\\/01\\/2026\"",
-            "context": "5K, 10K, 13.1, 26.2\",\"last_date\":null,\"last_end_date\":null,\"next_date\":\"02\\/01\\/2026\",\"next_end_date\":\"12\\/31\\/2026\",\"is_draft_race\":\"F\",\"is_priv"
+            "match": "\"next_date\":\"02\\/01\\/2027\"",
+            "context": "5K, 10K, 13.1, 26.2\",\"last_date\":null,\"last_end_date\":null,\"next_date\":\"02\\/01\\/2027\",\"next_end_date\":\"12\\/31\\/2027\",\"is_draft_race\":\"F\",\"is_priv"
           }
         ],
         "\"city\":\\s*\"[^\"]{0,40}\"": [
@@ -2972,20 +2748,20 @@
       "url": "https://fpdcc.com/wp-json/tribe/events/v1/events?per_page=50&categories=north",
       "purpose": "FPCC Events Calendar REST, north category - titles, dates, venue name/city/lat-lng",
       "item": 519,
-      "probed_at": "2026-12-31T22:04:58+00:00",
+      "probed_at": "2027-01-01T21:20:48+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/wp-json/tribe/events/v1/events?per_page=50&categories=north",
       "content_type": "application/json; charset=UTF-8",
-      "bytes": 316757,
+      "bytes": 317355,
       "pattern_matches": {
         "\"venue\":\\s*\\{[^}]{0,300}": [
           {
-            "match": "\"venue\":{\"id\":191897,\"author\":\"13\",\"status\":\"publish\",\"date\":\"2025-08-25 17:42:39\",\"date_utc\":\"2025-08-25 22:42:39\",\"modified\":\"2026-11-23 15:24:48\",\"modified_utc\":\"2026-11-23 21:24:48\",\"url\":\"https:\\/\\/fpdcc.com\\/location\\/caldwell-woods-wellness-center\\/\",\"venue\":\"Caldwell Woods Wellness Center\",\"slug\":\"ca",
-            "context": "c.com\\/wp-json\\/tribe\\/events\\/v1\\/categories\"}}],\"tags\":[],\"venue\":{\"id\":191897,\"author\":\"13\",\"status\":\"publish\",\"date\":\"2025-08-25 17:42:39\",\"date_utc\":\"2025-08-25 22:42:39\",\"modified\":\"2026-11-23 15:24:48\",\"modified_utc\":\"2026-11-23 21:24:48\",\"url\":\"https:\\/\\/fpdcc.com\\/location\\/caldwell-woods-wellness-center\\/\",\"venue\":\"Caldwell Woods Wellness Center\",\"slug\":\"caldwell-woods-wellness-center\",\"address\":\"6350 West Devon Ave"
-          },
-          {
             "match": "\"venue\":{\"id\":14869,\"author\":\"13\",\"status\":\"publish\",\"date\":\"2014-10-15 21:56:13\",\"date_utc\":\"2014-10-15 21:56:13\",\"modified\":\"2024-05-19 10:14:03\",\"modified_utc\":\"2024-05-19 15:14:03\",\"url\":\"https:\\/\\/fpdcc.com\\/location\\/river-trail-nature-center\\/\",\"venue\":\"River Trail Nature Center\",\"slug\":\"river-trail-n",
             "context": "c.com\\/wp-json\\/tribe\\/events\\/v1\\/categories\"}}],\"tags\":[],\"venue\":{\"id\":14869,\"author\":\"13\",\"status\":\"publish\",\"date\":\"2014-10-15 21:56:13\",\"date_utc\":\"2014-10-15 21:56:13\",\"modified\":\"2024-05-19 10:14:03\",\"modified_utc\":\"2024-05-19 15:14:03\",\"url\":\"https:\\/\\/fpdcc.com\\/location\\/river-trail-nature-center\\/\",\"venue\":\"River Trail Nature Center\",\"slug\":\"river-trail-nature-center\",\"image\":{\"url\":\"https:\\/\\/fpdcc.com\\/wp-conten"
+          },
+          {
+            "match": "\"venue\":{\"id\":191897,\"author\":\"13\",\"status\":\"publish\",\"date\":\"2025-08-25 17:42:39\",\"date_utc\":\"2025-08-25 22:42:39\",\"modified\":\"2026-11-23 15:24:48\",\"modified_utc\":\"2026-11-23 21:24:48\",\"url\":\"https:\\/\\/fpdcc.com\\/location\\/caldwell-woods-wellness-center\\/\",\"venue\":\"Caldwell Woods Wellness Center\",\"slug\":\"ca",
+            "context": "c.com\\/wp-json\\/tribe\\/events\\/v1\\/categories\"}}],\"tags\":[],\"venue\":{\"id\":191897,\"author\":\"13\",\"status\":\"publish\",\"date\":\"2025-08-25 17:42:39\",\"date_utc\":\"2025-08-25 22:42:39\",\"modified\":\"2026-11-23 15:24:48\",\"modified_utc\":\"2026-11-23 21:24:48\",\"url\":\"https:\\/\\/fpdcc.com\\/location\\/caldwell-woods-wellness-center\\/\",\"venue\":\"Caldwell Woods Wellness Center\",\"slug\":\"caldwell-woods-wellness-center\",\"address\":\"6350 West Devon Ave"
           },
           {
             "match": "\"venue\":{\"id\":91501,\"author\":\"13\",\"status\":\"publish\",\"date\":\"2023-05-08 11:02:39\",\"date_utc\":\"2023-05-08 16:02:39\",\"modified\":\"2023-05-08 11:02:39\",\"modified_utc\":\"2023-05-08 16:02:39\",\"url\":\"https:\\/\\/fpdcc.com\\/location\\/harms-woods-central\\/\",\"venue\":\"Harms Woods-Central\",\"slug\":\"harms-woods-central\",\"geo",
@@ -2993,10 +2769,6 @@
           }
         ],
         "\"start_date\":\\s*\"[^\"]{0,20}\"": [
-          {
-            "match": "\"start_date\":\"2026-12-30 09:30:00\"",
-            "context": "ds-banner-263x150.jpg\"}},\"filesize\":231406},\"all_day\":false,\"start_date\":\"2026-12-30 09:30:00\",\"start_date_details\":{\"year\":\"2026\",\"month\":\"12\",\"day\":\"30\""
-          },
           {
             "match": "\"start_date\":\"2027-01-02 15:00:00\"",
             "context": "ail-group-children-03-apr25-263x150.jpg\"}}},\"all_day\":false,\"start_date\":\"2027-01-02 15:00:00\",\"start_date_details\":{\"year\":\"2027\",\"month\":\"01\",\"day\":\"02\""
@@ -3072,16 +2844,20 @@
           {
             "match": "\"start_date\":\"2027-01-19 10:00:00\"",
             "context": "il-group-child-crafts-jul25-263x150.jpg\"}}},\"all_day\":false,\"start_date\":\"2027-01-19 10:00:00\",\"start_date_details\":{\"year\":\"2027\",\"month\":\"01\",\"day\":\"19\""
+          },
+          {
+            "match": "\"start_date\":\"2027-01-19 10:30:00\"",
+            "context": "-wildlife-connections-aug24-263x150.jpg\"}}},\"all_day\":false,\"start_date\":\"2027-01-19 10:30:00\",\"start_date_details\":{\"year\":\"2027\",\"month\":\"01\",\"day\":\"19\""
           }
         ],
         "(?i)\"(?:lat|geo_lat|lng|geo_lng)\":\\s*\"?-?\\d": [
           {
             "match": "\"geo_lat\":4",
-            "context": "vince\":\"IL\",\"state\":\"IL\",\"zip\":\"60646\",\"stateprovince\":\"IL\",\"geo_lat\":41.998562036604,\"geo_lng\":-87.785286183849,\"show_map\":true,\"s"
+            "context": "ocations\\/river-trail-nature-center\\/\",\"stateprovince\":\"IL\",\"geo_lat\":42.09501105,\"geo_lng\":-87.88484528,\"show_map\":false,\"show_map"
           },
           {
             "match": "\"geo_lng\":-8",
-            "context": "zip\":\"60646\",\"stateprovince\":\"IL\",\"geo_lat\":41.998562036604,\"geo_lng\":-87.785286183849,\"show_map\":true,\"show_map_link\":true,\"global_"
+            "context": "nature-center\\/\",\"stateprovince\":\"IL\",\"geo_lat\":42.09501105,\"geo_lng\":-87.88484528,\"show_map\":false,\"show_map_link\":false,\"global_id"
           }
         ]
       }
@@ -3090,7 +2866,7 @@
       "url": "https://fpdcc.com/events/?ical=1",
       "purpose": "FPCC iCal export (all categories) - VEVENTs with LOCATION and GEO",
       "item": 519,
-      "probed_at": "2026-12-31T22:04:59+00:00",
+      "probed_at": "2027-01-01T21:20:49+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/events/?ical=1",
       "content_type": "text/calendar; charset=UTF-8",
@@ -3205,7 +2981,7 @@
       "url": "https://fpdcc.com/events/category/north/?ical=1",
       "purpose": "FPCC iCal export, north category",
       "item": 519,
-      "probed_at": "2026-12-31T22:04:59+00:00",
+      "probed_at": "2027-01-01T21:20:49+00:00",
       "status": 200,
       "final_url": "https://fpdcc.com/events/category/north/?ical=1",
       "content_type": "text/calendar; charset=UTF-8",
@@ -3234,7 +3010,7 @@
       "url": "https://www.amctheatres.com/programs/sensory-friendly-films",
       "purpose": "AMC Sensory Friendly Films - how often, which theatres, Randhurst named?",
       "item": 518,
-      "probed_at": "2026-12-31T22:05:00+00:00",
+      "probed_at": "2027-01-01T21:20:50+00:00",
       "status": 403,
       "final_url": "https://www.amctheatres.com/programs/sensory-friendly-films",
       "content_type": "text/html; charset=UTF-8",
@@ -3251,11 +3027,11 @@
       "url": "https://www.wheelingchabad.com/",
       "purpose": "Chabad of Wheeling - 2026 public menorah lighting (date, time, place)",
       "item": 533,
-      "probed_at": "2026-12-31T22:05:00+00:00",
+      "probed_at": "2027-01-01T21:20:50+00:00",
       "status": 403,
       "final_url": "https://www.wheelingchabad.com/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5333,
+      "bytes": 5325,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -3268,7 +3044,7 @@
       "url": "https://www.parkfun.com/wp-json/tribe/events/v1/events?per_page=50",
       "purpose": "Schaumburg Park District Events Calendar REST - venues (Spring Valley Nature Center?) and geo",
       "item": 522,
-      "probed_at": "2026-12-31T22:05:00+00:00",
+      "probed_at": "2027-01-01T21:20:50+00:00",
       "status": 404,
       "final_url": "https://www.parkfun.com/wp-json/tribe/events/v1/events?per_page=50",
       "content_type": "text/html; charset=utf-8",
@@ -3285,11 +3061,11 @@
       "url": "https://www.ahml.info/youth-reading-programs",
       "purpose": "AHML winter reading 2026-27 - dates and wording",
       "item": 548,
-      "probed_at": "2026-12-31T22:05:00+00:00",
+      "probed_at": "2027-01-01T21:20:50+00:00",
       "status": 403,
       "final_url": "https://www.ahml.info/youth-reading-programs",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5394,
+      "bytes": 5379,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -3304,11 +3080,11 @@
       "url": "https://www.palatinelibrary.org/",
       "purpose": "Palatine library winter reading 2026-27 - dates and wording",
       "item": 548,
-      "probed_at": "2026-12-31T22:05:00+00:00",
+      "probed_at": "2027-01-01T21:20:50+00:00",
       "status": 200,
       "final_url": "https://www.palatinelibrary.org/",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 94817,
+      "bytes": 94917,
       "title": "Home | Palatine Library District",
       "feed_links": [
         {
@@ -3342,55 +3118,13 @@
         "url": "https://www.palatinelibrary.org/winterreadingchallenge",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:05:00+00:00",
-        "status": 200,
+        "probed_at": "2027-01-01T21:20:50+00:00",
+        "status": 403,
         "final_url": "https://www.palatinelibrary.org/winterreadingchallenge",
-        "content_type": "text/html; charset=utf-8",
-        "bytes": 86097,
-        "title": "Winter Reading Challenge 2026 - 2027 | Palatine Library District",
-        "feed_links": [
-          {
-            "href": "https://www.palatinelibrary.org/winterreadingchallenge?language_content_entity=en",
-            "type": "",
-            "title": ""
-          }
-        ],
-        "calendar_links": [],
+        "content_type": "text/plain; charset=utf-8",
+        "bytes": 72,
         "pattern_matches": {
-          "(?i)winter reading[^<]{0,160}": [
-            {
-              "match": "Winter Reading Challenge, you help the community!\" />\n",
-              "context": "<meta name=\"description\" content=\"When you take part in the Winter Reading Challenge, you help the community!\" /> <meta name=\"geo.position\" content=\"42.1219889,-88.0390033\" /"
-            },
-            {
-              "match": "Winter Reading Challenge 2026 - 2027 | Palatine Library District\" />\n",
-              "context": "ent, and community.\" /> <meta name=\"twitter:title\" content=\"Winter Reading Challenge 2026 - 2027 | Palatine Library District\" /> <meta name=\"twitter:image\" content=\"https://www.palatinelibr"
-            },
-            {
-              "match": "Winter Reading Challenge 2026 - 2027 | Palatine Library District",
-              "context": "readingchallenge?language_content_entity=en\" /> <title>Winter Reading Challenge 2026 - 2027 | Palatine Library District</title> <link rel=\"apple-touch-icon\" sizes=\"180x180\" hr"
-            },
-            {
-              "match": "Winter Reading Challenge 2026 - 2027",
-              "context": "d field--name-title field--type-string field--label-hidden\">Winter Reading Challenge 2026 - 2027</span> </h1> </div> <div id=\"block-lm-custom-site-theme"
-            },
-            {
-              "match": "Winter Reading Challenge",
-              "context": "xt-with-summary field--label-hidden field__item\"><p><strong>Winter Reading Challenge</strong><br><strong>Tuesday, December 15 – Sunday, January"
-            },
-            {
-              "match": "Winter Reading Challenge.\">\n\n",
-              "context": "with northern lights background. Text: Read S'more Stories Winter Reading Challenge.\"> </div> </article> </div> </div> <div class"
-            },
-            {
-              "match": "Winter Reading Challenge, you help the community! When we all read a total of 12,000 books, these generous partners will donate to JOURNEYS.&nbsp;",
-              "context": "d--label-hidden field__item\"><p>When you participate in the Winter Reading Challenge, you help the community! When we all read a total of 12,000 books, these generous partners will donate to JOURNEYS.&nbsp;</p><p><strong>$500 – </strong><a href=\"https://www.cnbtc.ba"
-            },
-            {
-              "match": "Winter Reading Donation",
-              "context": "xt-with-summary field--label-hidden field__item\"><p><strong>Winter Reading Donation</strong><br><strong>Tuesday, December 15 – Sunday, January"
-            }
-          ]
+          "(?i)winter reading[^<]{0,160}": []
         }
       }
     },
@@ -3398,11 +3132,11 @@
       "url": "https://mppl.org/",
       "purpose": "Mount Prospect library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-31T22:05:00+00:00",
+      "probed_at": "2027-01-01T21:20:51+00:00",
       "status": 200,
       "final_url": "https://mppl.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 172541,
+      "bytes": 176206,
       "title": "Home - Mount Prospect Public Library",
       "feed_links": [
         {
@@ -3438,7 +3172,7 @@
       "url": "https://www.dppl.org/",
       "purpose": "Des Plaines library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-31T22:05:01+00:00",
+      "probed_at": "2027-01-01T21:20:51+00:00",
       "status": 200,
       "final_url": "https://www.dppl.org/",
       "content_type": "text/html; charset=utf-8",
@@ -3472,7 +3206,7 @@
         "url": "https://www.dppl.org/news/adult-winter-reading-2027",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:05:01+00:00",
+        "probed_at": "2027-01-01T21:20:51+00:00",
         "status": 200,
         "final_url": "https://www.dppl.org/news/adult-winter-reading-2027",
         "content_type": "text/html; charset=utf-8",
@@ -3528,7 +3262,7 @@
       "url": "https://www.indiantrailslibrary.org/",
       "purpose": "Indian Trails (Wheeling) library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-31T22:05:01+00:00",
+      "probed_at": "2027-01-01T21:20:51+00:00",
       "status": 200,
       "final_url": "https://www.indiantrailslibrary.org/",
       "content_type": "text/html; charset=UTF-8",
@@ -3569,7 +3303,7 @@
         "url": "https://www.indiantrailslibrary.org/winter-reading-challenge-2/",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:05:02+00:00",
+        "probed_at": "2027-01-01T21:20:53+00:00",
         "status": 200,
         "final_url": "https://www.indiantrailslibrary.org/winter-reading-challenge-2/",
         "content_type": "text/html; charset=UTF-8",
@@ -3648,11 +3382,11 @@
       "url": "https://www.egvpl.org/",
       "purpose": "Elk Grove Village library winter reading 2026-27",
       "item": 548,
-      "probed_at": "2026-12-31T22:05:04+00:00",
+      "probed_at": "2027-01-01T21:20:54+00:00",
       "status": 200,
       "final_url": "https://www.egvpl.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 56283,
+      "bytes": 138432,
       "title": "Home | Elk Grove Village Public Library",
       "feed_links": [],
       "calendar_links": [],
@@ -3670,11 +3404,11 @@
       "url": "https://wildbirdshack.com/",
       "purpose": "Wildbird Shack (Mount Prospect) - 2026 Santa visit dates on its own site?",
       "item": 559,
-      "probed_at": "2026-12-31T22:05:04+00:00",
+      "probed_at": "2027-01-01T21:20:54+00:00",
       "status": 200,
       "final_url": "https://wildbirdshack.com/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 144851,
+      "bytes": 144845,
       "title": "The Wildbird Shack Speakeasy",
       "feed_links": [
         {
@@ -3698,149 +3432,29 @@
       "url": "https://www.dppd.org/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-31T22:05:04+00:00",
-      "status": 200,
-      "final_url": "https://www.dpparks.org/",
-      "content_type": "text/html; charset=UTF-8",
-      "bytes": 415140,
-      "title": "Home - Des Plaines Park District",
-      "feed_links": [
-        {
-          "href": "https://www.dpparks.org/feed/",
-          "type": "application/rss+xml",
-          "title": "Des Plaines Park District » Feed"
-        },
-        {
-          "href": "https://www.dpparks.org/events/?ical=1",
-          "type": "text/calendar",
-          "title": "Des Plaines Park District » iCal Feed"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2F",
-          "type": "application/json+oembed",
-          "title": "oEmbed (JSON)"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2F&format=xml",
-          "type": "text/xml+oembed",
-          "title": "oEmbed (XML)"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/wp/v2/pages/2",
-          "type": "application/json",
-          "title": "JSON"
-        },
-        {
-          "href": "https://www.dpparks.org/wp-json/tribe/events/v1/",
-          "type": "",
-          "title": ""
-        }
-      ],
+      "probed_at": "2027-01-01T21:20:54+00:00",
+      "status": 403,
+      "final_url": "https://dpparks.org",
+      "content_type": "text/html; charset=iso-8859-1",
+      "bytes": 239,
+      "title": "403 Forbidden",
+      "feed_links": [],
       "calendar_links": [],
       "pattern_matches": {
-        "(?i)summer camp[^<]{0,120}": [
-          {
-            "match": "Summer Camps",
-            "context": "'https://www.dpparks.org/preschool-summer-camps/'>Preschool Summer Camps</a></li></ul></div></li><li class='menu-item menu-item-type"
-          }
-        ],
+        "(?i)summer camp[^<]{0,120}": [],
         "(?i)registration (?:begins|opens|starts)[^<]{0,80}": []
       },
-      "followed": {
-        "url": "https://www.dpparks.org/preschool-summer-camps/",
-        "purpose": "",
-        "item": null,
-        "probed_at": "2026-12-31T22:05:05+00:00",
-        "status": 200,
-        "final_url": "https://www.dpparks.org/preschool-summer-camps/",
-        "content_type": "text/html; charset=UTF-8",
-        "bytes": 356619,
-        "title": "Preschool Summer Camps - Des Plaines Park District",
-        "feed_links": [
-          {
-            "href": "https://www.dpparks.org/feed/",
-            "type": "application/rss+xml",
-            "title": "Des Plaines Park District » Feed"
-          },
-          {
-            "href": "https://www.dpparks.org/events/?ical=1",
-            "type": "text/calendar",
-            "title": "Des Plaines Park District » iCal Feed"
-          },
-          {
-            "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fpreschool-summer-camps%2F",
-            "type": "application/json+oembed",
-            "title": "oEmbed (JSON)"
-          },
-          {
-            "href": "https://www.dpparks.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.dpparks.org%2Fpreschool-summer-camps%2F&format=xml",
-            "type": "text/xml+oembed",
-            "title": "oEmbed (XML)"
-          },
-          {
-            "href": "https://www.dpparks.org/wp-json/wp/v2/pages/2006",
-            "type": "application/json",
-            "title": "JSON"
-          },
-          {
-            "href": "https://www.dpparks.org/wp-json/tribe/events/v1/",
-            "type": "",
-            "title": ""
-          }
-        ],
-        "calendar_links": [],
-        "pattern_matches": {
-          "(?i)summer camp[^<]{0,120}": [
-            {
-              "match": "Summer Camps - Des Plaines Park District",
-              "context": "oast.com/product/yoast-seo-wordpress/ --> <title>Preschool Summer Camps - Des Plaines Park District</title> <meta name=\"description\" content=\"Preschool Summer"
-            },
-            {
-              "match": "Summer Camps - Des Plaines Park District\" />\n\t",
-              "context": "=\"article\" /> <meta property=\"og:title\" content=\"Preschool Summer Camps - Des Plaines Park District\" /> <meta property=\"og:description\" content=\"Preschool Summer Da"
-            },
-            {
-              "match": "Summer Camps - Des Plaines Park District\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.dpparks.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"htt",
-              "context": "ww.dpparks.org\\/preschool-summer-camps\\/\",\"name\":\"Preschool Summer Camps - Des Plaines Park District\",\"isPartOf\":{\"@id\":\"https:\\/\\/www.dpparks.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/www.dpparks.org\\/preschool-summer-camps\\/#primaryimag"
-            },
-            {
-              "match": "Summer Camps\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.dpparks.org\\/#website\",\"url\":\"https:\\/\\/www.dpparks.org\\/\",\"name\":\"Des Pla",
-              "context": ".org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Preschool Summer Camps\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/www.dpparks.org\\/#website\",\"url\":\"https:\\/\\/www.dpparks.org\\/\",\"name\":\"Des Plaines Park District\",\"description\":\"\",\"potentialAction\":[{\"@t"
-            },
-            {
-              "match": "Summer Camps",
-              "context": ".org/preschool-summer-camps/' aria-current='page'>Preschool Summer Camps</a></li></ul></div></li><li class='menu-item menu-item-type"
-            },
-            {
-              "match": "Summer Camps                                        ",
-              "context": "gin\"> Preschool Summer Camps </h1> </div>"
-            },
-            {
-              "match": "summer camp” experience. Teachers will inform families about the proper attire to wear on our specific days. These specialized acti",
-              "context": "for our students to get messy, be silly, and truly have a “summer camp” experience. Teachers will inform families about the proper attire to wear on our specific days. These specialized activities transpire both inside and outside of the preschool cl"
-            },
-            {
-              "match": "Summer Camp Guide here! ",
-              "context": "link\">Check out more preschool options in the complete 2026 Summer Camp Guide here! <span class=\"weblinx-accessibility-pdf-label\">(PDF, 13 MB)</"
-            },
-            {
-              "match": "Summer Camp Handbook ",
-              "context": "f\" class=\"weblinx-user-content__link link\">Creative Corners Summer Camp Handbook <span class=\"weblinx-accessibility-pdf-label\">(PDF, 730 KB)<"
-            }
-          ],
-          "(?i)registration (?:begins|opens|starts)[^<]{0,80}": []
-        }
-      }
+      "followed": null
     },
     {
       "url": "https://www.elkgroveparks.org/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-31T22:05:05+00:00",
+      "probed_at": "2027-01-01T21:20:55+00:00",
       "status": 403,
       "final_url": "https://www.elkgroveparks.org/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5328,
+      "bytes": 5318,
       "title": "Just a moment...",
       "feed_links": [],
       "calendar_links": [],
@@ -3854,11 +3468,11 @@
       "url": "https://www.ahpd.org/programs/camps/",
       "purpose": "Summer camp page and 2027 registration dates (resident / non-resident)",
       "item": 574,
-      "probed_at": "2026-12-31T22:05:05+00:00",
+      "probed_at": "2027-01-01T21:20:55+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/programs/camps/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 149398,
+      "bytes": 149394,
       "title": "Camps - Arlington Heights Park District",
       "feed_links": [
         {
@@ -3908,7 +3522,7 @@
         "url": "https://anc.apm.activecommunities.com/ahpd/activity/search?onlineSiteId=0&activity_select_param=2&activity_keyword=aces%20camp&viewMode=list",
         "purpose": "",
         "item": null,
-        "probed_at": "2026-12-31T22:05:05+00:00",
+        "probed_at": "2027-01-01T21:20:55+00:00",
         "status": 200,
         "final_url": "https://anc.apm.activecommunities.com/ahpd/activity/search?onlineSiteId=0&activity_select_param=2&activity_keyword=aces%20camp&viewMode=list&locale=en-US",
         "content_type": "text/html;charset=utf-8",
@@ -3926,7 +3540,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/154/Soccer-Registration",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-31T22:05:06+00:00",
+      "probed_at": "2027-01-01T21:20:55+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/154/Soccer-Registration",
       "content_type": "text/html; charset=utf-8",
@@ -3954,7 +3568,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/14840/Baseball-Registration-Information",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-31T22:05:06+00:00",
+      "probed_at": "2027-01-01T21:20:56+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/14840/Baseball-Registration-Information",
       "content_type": "text/html; charset=utf-8",
@@ -3986,7 +3600,7 @@
       "url": "https://www.teamsideline.com/sites/mppd/content/14841/Girls-Softball-Registration-Information",
       "purpose": "MPPD league registration - season, opening and deadline dates",
       "item": 460,
-      "probed_at": "2026-12-31T22:05:06+00:00",
+      "probed_at": "2027-01-01T21:20:56+00:00",
       "status": 200,
       "final_url": "https://teamsideline.com/sites/mppd/content/14841/Girls-Softball-Registration-Information",
       "content_type": "text/html; charset=utf-8",
@@ -4018,7 +3632,7 @@
       "url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=sled",
       "purpose": "Wheeling Park District - any page about a sled hill (and its park and rules)?",
       "item": 608,
-      "probed_at": "2026-12-31T22:05:07+00:00",
+      "probed_at": "2027-01-01T21:20:56+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=sled",
       "content_type": "application/json; charset=UTF-8",
@@ -4032,7 +3646,7 @@
       "url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=skating",
       "purpose": "Wheeling Park District - any page about outdoor skating or a rink?",
       "item": 608,
-      "probed_at": "2026-12-31T22:05:08+00:00",
+      "probed_at": "2027-01-01T21:20:58+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/wp-json/wp/v2/search?search=skating",
       "content_type": "application/json; charset=UTF-8",
@@ -4064,7 +3678,7 @@
       "url": "https://www.wheelingparkdistrict.com/?s=sledding",
       "purpose": "Wheeling Park District - site search for sledding (HTML fallback)",
       "item": 608,
-      "probed_at": "2026-12-31T22:05:10+00:00",
+      "probed_at": "2027-01-01T21:21:00+00:00",
       "status": 200,
       "final_url": "https://www.wheelingparkdistrict.com/?s=sledding",
       "content_type": "text/html; charset=UTF-8",
@@ -4094,7 +3708,7 @@
       "url": "https://ccsd21.org/?post_type=tribe_events&ical=1",
       "purpose": "CCSD 21 - The Events Calendar iCal export?",
       "item": 693,
-      "probed_at": "2026-12-31T22:05:12+00:00",
+      "probed_at": "2027-01-01T21:21:03+00:00",
       "status": 403,
       "final_url": "https://ccsd21.org/?post_type=tribe_events&ical=1",
       "content_type": "text/html; charset=UTF-8",
@@ -4111,7 +3725,7 @@
       "url": "https://ccsd21.org/wp-json/tribe/events/v1/events",
       "purpose": "CCSD 21 - The Events Calendar REST route?",
       "item": 693,
-      "probed_at": "2026-12-31T22:05:12+00:00",
+      "probed_at": "2027-01-01T21:21:03+00:00",
       "status": 403,
       "final_url": "https://ccsd21.org/wp-json/tribe/events/v1/events",
       "content_type": "text/html; charset=UTF-8",
@@ -4128,7 +3742,7 @@
       "url": "https://ccsd21.org/news/calendar-for-2026-27-academic-year-now-available",
       "purpose": "CCSD 21's own 2026-27 calendar post - still says winter break Dec 21 - Jan 4?",
       "item": 300,
-      "probed_at": "2026-12-31T22:05:12+00:00",
+      "probed_at": "2027-01-01T21:21:03+00:00",
       "status": 403,
       "final_url": "https://ccsd21.org/news/calendar-for-2026-27-academic-year-now-available",
       "content_type": "text/html; charset=UTF-8",
@@ -4145,12 +3759,12 @@
       "url": "https://www.ahpd.org/events/list/",
       "purpose": "Arlington Heights Park District - how many events the site's own list shows (page 1, and its next-page link)",
       "item": 744,
-      "probed_at": "2026-12-31T22:05:12+00:00",
+      "probed_at": "2027-01-01T21:21:03+00:00",
       "status": 200,
       "final_url": "https://www.ahpd.org/events/list/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 227643,
-      "title": "Events from January 3, 2027 – March 20, 2027 – Arlington Heights Park District",
+      "bytes": 227537,
+      "title": "Events from January 3 – March 20 – Arlington Heights Park District",
       "feed_links": [
         {
           "href": "https://www.ahpd.org/feed/",
@@ -4201,11 +3815,11 @@
       "url": "https://cityofsupport.org/events/",
       "purpose": "C.I.T.Y. of Support - current events page and its Events Calendar path, if any",
       "item": 775,
-      "probed_at": "2026-12-31T22:05:12+00:00",
+      "probed_at": "2027-01-01T21:21:03+00:00",
       "status": 200,
       "final_url": "https://cityofsupport.org/calendar/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 435986,
+      "bytes": 436042,
       "title": "Full Calendar - C.I.T.Y. of Support",
       "feed_links": [],
       "calendar_links": [],
@@ -4228,7 +3842,7 @@
       "url": "https://www.palatineparks.org/facilities/harper-hrc-indoor-pool/",
       "purpose": "Palatine Park District - Harper HRC indoor pool; does it offer open swim?",
       "item": 778,
-      "probed_at": "2026-12-31T22:05:13+00:00",
+      "probed_at": "2027-01-01T21:21:04+00:00",
       "status": 200,
       "final_url": "https://www.palatineparks.org/facilities/harper-hrc-indoor-pool/",
       "content_type": "text/html; charset=UTF-8",
