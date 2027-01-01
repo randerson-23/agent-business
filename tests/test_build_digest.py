@@ -10588,3 +10588,18 @@ def test_ordinal_suffixes_stay_lower_case():
     assert build_digest.display_title("PLAYING 50TH ANNIVERSARY") == "Playing 50th Anniversary"
     assert build_digest.display_title("3D PRINTING FOR KIDS").startswith("3D Printing")
     assert build_digest.display_title("THE 1ST AND 2ND GRADE SHOWCASE") == "The 1st and 2nd Grade Showcase"
+
+
+def test_a_librarys_own_lunar_new_year_party_can_be_picked():
+    # ROADMAP.md item 752.
+    party = {"title": "Lunar New Year Party", "source": "Mount Prospect Public Library — Events", "date_iso": "2027-01-09T14:00:00",
+             "detail": "Celebrate the Year of the Goat with crafts, dragon dances and treats for all ages.", "tags": ["kid_friendly"], "url": "https://x/l"}
+    events = [dict(party)]
+    build_digest.mark_own_celebrations(events)
+    assert not build_digest.occasion_far(events[0])
+    twin = [dict(party), dict(party, date_iso="2027-01-16T14:00:00", url="https://x/l2")]
+    build_digest.mark_own_celebrations(twin)
+    assert build_digest.occasion_far(twin[0])  # a second same-named event keeps item 670's rule
+    untimed = [dict(party, date_iso="2027-01-09")]
+    build_digest.mark_own_celebrations(untimed)
+    assert build_digest.occasion_far(untimed[0])

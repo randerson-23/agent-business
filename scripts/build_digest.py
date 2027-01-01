@@ -9972,9 +9972,41 @@ _DATED_OCCASIONS = (
 OCCASION_FAR_DAYS = 21
 
 
+_OWN_CELEBRATION_SOURCE = re.compile(r"\blibrary\b|\bpark district\b", re.IGNORECASE)
+
+
+def _occasion_name(title: str) -> str | None:
+    for pattern, _when in _DATED_OCCASIONS:
+        m = pattern.search(title or "")
+        if m:
+            return pattern.pattern
+    return None
+
+
+def mark_own_celebrations(events: list[dict]) -> None:
+    """ROADMAP.md item 752: a library's or park district's own celebration can
+    lead before its holiday: timed, described, and that source's only event
+    with that holiday name in the feed (MPPL's Jan 9 Lunar New Year Party).
+    A second, same-named event keeps item 670's rule."""
+    counts: dict[tuple, int] = {}
+    for e in events:
+        name = _occasion_name(e.get("title") or "")
+        if name:
+            key = (e.get("source") or "", name)
+            counts[key] = counts.get(key, 0) + 1
+    for e in events:
+        name = _occasion_name(e.get("title") or "")
+        e["own_celebration"] = bool(name and counts.get((e.get("source") or "", name)) == 1
+                                    and _OWN_CELEBRATION_SOURCE.search(e.get("source") or "")
+                                    and "T" in (e.get("date_iso") or "") and len((e.get("detail") or "").strip()) >= 20)
+
+
 def occasion_far(event: dict) -> bool:
     """Item 670: the title names a dated occasion and the event is more than
-    three weeks from it (in either direction, nearest year)."""
+    three weeks from it (in either direction, nearest year). Item 752: never
+    for a library's or park district's own celebration (mark_own_celebrations)."""
+    if event.get("own_celebration"):
+        return False
     title = event.get("title") or ""
     try:
         day = datetime.fromisoformat((event.get("date_iso") or "")[:10]).date()
@@ -10482,6 +10514,8 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
                 note_exclusion("sold_out", e.get("title"), sec.get("region_name") or "", e.get("source") or "", e.get("date_iso") or "")
     sections = [dict(s, weekend_events=[e for e in s.get("weekend_events") or [] if not is_sold_out(e)]) for s in sections]
     sections = mark_history_recurring(sections)  # item 665: weekly by history, not only by feed
+    for sec in sections:  # item 752
+        mark_own_celebrations((sec.get("weekend_events") or []) + (sec.get("upcoming_events") or []))
     if build_santa_email_line(sections, now):  # item 689: the Santa line already names it; no second card
         sections = [dict(sec, weekend_events=[e for e in sec.get("weekend_events") or [] if not (e.get("run_end") and SANTA_TITLE.search(e.get("title") or ""))],
                          upcoming_events=[e for e in sec.get("upcoming_events") or [] if not (e.get("run_end") and SANTA_TITLE.search(e.get("title") or ""))])

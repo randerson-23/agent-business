@@ -62,6 +62,17 @@ def decide(workflows: dict[str, list[dict]], open_issues: list[dict]) -> dict:
     return {"open": sorted(flagged.items()), "close": sorted(close)}
 
 
+def issue_name(title: str) -> str:
+    return str(title or "")[len(TITLE_PREFIX):].strip().rsplit(" (since", 1)[0].strip()
+
+
+def reopen_candidate(name: str, closed_issues: list[dict]) -> dict | None:
+    """ROADMAP.md item 786: a workflow that fails again reopens its most recent
+    closed "Workflow failing" issue rather than filing a new one."""
+    matches = [i for i in closed_issues if str(i.get("title") or "").startswith(TITLE_PREFIX) and issue_name(i["title"]) == name]
+    return max(matches, key=lambda i: i.get("closed_at") or "", default=None)
+
+
 def _get(url: str, headers: dict, params: dict | None = None):
     resp = requests.get(url, headers=headers, params=params, timeout=30)
     resp.raise_for_status()
@@ -103,11 +114,17 @@ def sync_alarm_issue(repo: str, headers: dict, issues: list[dict]) -> None:
         return
     body = alarm_issue_body(data)
     existing = next((i for i in issues if i.get("title") == ALARM_TITLE), None)
+    if body and not existing:  # item 786: reopen rather than duplicate
+        closed = [i for i in _get(f"{API}/repos/{repo}/issues", headers, {"state": "closed", "per_page": 100}) if i.get("title") == ALARM_TITLE and "pull_request" not in i]
+        if closed:
+            existing = max(closed, key=lambda i: i.get("closed_at") or "")
+            requests.patch(f"{API}/repos/{repo}/issues/{existing['number']}", headers=headers, json={"state": "open"}, timeout=30).raise_for_status()
     if body and existing:
         requests.patch(f"{API}/repos/{repo}/issues/{existing['number']}", headers=headers, json={"body": body}, timeout=30).raise_for_status()
     elif body:
         requests.post(f"{API}/repos/{repo}/issues", headers=headers, json={"title": ALARM_TITLE, "body": body}, timeout=30).raise_for_status()
     elif existing:
+        requests.post(f"{API}/repos/{repo}/issues/{existing['number']}/comments", headers=headers, json={"body": "Closing: the latest build raised no data-quality alarms."}, timeout=30).raise_for_status()
         requests.patch(f"{API}/repos/{repo}/issues/{existing['number']}", headers=headers, json={"state": "closed", "state_reason": "completed"}, timeout=30).raise_for_status()
 
 
@@ -123,7 +140,7 @@ def main() -> int:
         for wf in _get(f"{API}/repos/{repo}/actions/workflows", headers, {"per_page": 100}).get("workflows") or []:
             if wf.get("state") != "active" or wf["name"].lower().startswith("pages build"):
                 continue
-            runs = _get(f"{API}/repos/{repo}/actions/workflows/{wf['id']}/runs", headers, {"per_page": 10, "status": "completed"}).get("workflow_runs") or []
+            runs = _get(f"{API}/repos/{repo}/actions/workflows/{wf['id']}/runs", headers, {"per_page": 10, "status": "completed", "branch": "main"}).get("workflow_runs") or []  # item 786: main only
             workflows[wf["name"]] = runs
             latest_failed_run[wf["name"]] = runs[0]["id"] if runs else None
         issues = [i for i in _get(f"{API}/repos/{repo}/issues", headers, {"state": "open", "per_page": 100}) if "pull_request" not in i]
@@ -132,11 +149,18 @@ def main() -> int:
         for name, since in plan["open"]:
             body = f"The last two runs of **{name}** failed (first failure in this streak: {since}).\n\n{last_error_line(repo, latest_failed_run[name], headers)}\n\nThis issue closes by itself when a run succeeds."
             existing = by_name.get(name)
+            if not existing:  # item 786: reopen the last closed issue for this workflow
+                closed = [i for i in _get(f"{API}/repos/{repo}/issues", headers, {"state": "closed", "per_page": 100}) if "pull_request" not in i]
+                existing = reopen_candidate(name, closed)
+                if existing:
+                    requests.patch(f"{API}/repos/{repo}/issues/{existing['number']}", headers=headers, json={"state": "open"}, timeout=30).raise_for_status()
             if existing:
                 requests.patch(f"{API}/repos/{repo}/issues/{existing['number']}", headers=headers, json={"title": issue_title(name, since), "body": body}, timeout=30).raise_for_status()
             else:
                 requests.post(f"{API}/repos/{repo}/issues", headers=headers, json={"title": issue_title(name, since), "body": body}, timeout=30).raise_for_status()
         for number in plan["close"]:
+            requests.post(f"{API}/repos/{repo}/issues/{number}/comments", headers=headers,  # item 786
+                          json={"body": "Closing: this workflow's latest run on main succeeded. It reopens if the workflow fails twice in a row again."}, timeout=30).raise_for_status()
             requests.patch(f"{API}/repos/{repo}/issues/{number}", headers=headers, json={"state": "closed", "state_reason": "completed"}, timeout=30).raise_for_status()
         sync_alarm_issue(repo, headers, issues)  # item 782
         print("Workflow watchdog:", plan)
