@@ -1,5 +1,6 @@
 import json
 import yaml
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -524,7 +525,7 @@ def test_render_trick_or_treat_page_counts_its_towns_and_shows_notes():
     ]
     entries[0].update(hours="3:00–8:00 PM, Saturday, October 31", note="The Village's standing hours.")
     html = build_digest.render_trick_or_treat_page(entries, datetime(2026, 10, 18, 18, tzinfo=timezone.utc))  # fixed: the page is off-season from Nov 1
-    assert "<title>Trick-or-Treat Hours %d: Arlington Heights, Des Plaines, Mount Prospect, Palatine, Wheeling — Within Ten</title>" % datetime.now(timezone.utc).year in html
+    assert "<title>Trick-or-Treat Hours %d: Arlington Heights, Des Plaines, Mount Prospect, Palatine, Wheeling — Within Ten</title>" % 2026 in html  # the page's own (fixed) year
     assert "Four" not in html
     assert "Des Plaines, Palatine, and Wheeling" in html
     assert "The Village&#39;s standing hours." in html or "The Village's standing hours." in html
@@ -1601,21 +1602,23 @@ def test_detect_newly_broken_sources_ignores_a_source_with_too_little_history():
     assert build_digest.detect_newly_broken_sources(health) == []
 
 
-def test_should_exit_for_health_regression_true_outside_smoke_test():
-    # ROADMAP.md item 209: build-digest.yml's own real run relies on
-    # this exit code to email the owner - it must still fire normally.
-    assert build_digest.should_exit_for_health_regression(["a:b"], [], [], smoke_test=False) is True
+def test_data_quality_alarms_write_a_file_and_never_exit(tmp_path):
+    # ROADMAP.md item 782: alarms go to data/build_alarms.json for the watchdog, never the send gate.
+    alarms = build_digest.build_alarm_list(["mount-prospect-60056:Randhurst Village — Events"], [], ["a:b"], [])
+    assert [a["kind"] for a in alarms] == ["health regression", "newly broken"]
+    path = tmp_path / "build_alarms.json"
+    build_digest.write_build_alarms(alarms, datetime(2027, 1, 1, 6, tzinfo=timezone.utc), path)
+    assert json.loads(path.read_text())["alarms"][0]["source"].startswith("mount-prospect")
+    import inspect
+    assert "sys.exit(1)" not in inspect.getsource(build_digest.main).split("item 782")[-1].split("def ")[0]
+    assert build_digest.build_alarm_list([], [], [], []) == []
 
 
-def test_should_exit_for_health_regression_false_in_smoke_test():
-    # tests.yml's "did the code crash" check sets smoke_test=True, so
-    # a live content regression (e.g. a village calendar genuinely
-    # going quiet) must not fail an unrelated PR's CI check.
-    assert build_digest.should_exit_for_health_regression(["a:b"], [], [], smoke_test=True) is False
+def test_may_be_empty_randhurst_raises_no_regression():
+    # ROADMAP.md item 781.
+    cfg = build_digest.load_yaml(build_digest.CONFIG_DIR / "regions" / "mount-prospect-60056.yaml")
+    assert next(s for s in cfg["sources"] if s["name"] == "Randhurst Village — Events").get("may_be_empty") is True
 
-
-def test_should_exit_for_health_regression_false_with_no_regressions_even_outside_smoke_test():
-    assert build_digest.should_exit_for_health_regression([], [], [], smoke_test=False) is False
 
 
 def test_save_and_load_source_health_round_trip(tmp_path, monkeypatch):
@@ -9631,7 +9634,7 @@ def test_a_preview_build_ages_last_good_copies_by_the_real_clock(tmp_path, monke
     """ROADMAP.md item 682: the Dec 23 preview (clock: Dec 23) dropped Salt Creek's
     copy saved hours earlier as days old, and with it Palatine's Noon Year's party."""
     real_now = datetime.now(timezone.utc)
-    build_digest.save_last_good(tmp_path, "palatine-60067", "Salt Creek", [{"title": "Noon Year's Eve Party", "date": "20261231T104500"}],
+    build_digest.save_last_good(tmp_path, "palatine-60067", "Salt Creek", [{"title": "Noon Year's Eve Party", "date": (real_now + timedelta(days=9)).strftime("%Y%m%dT104500")}],  # always upcoming
                                 real_now - timedelta(hours=8), real_now.date())
     preview_clock = real_now + timedelta(days=7)
     monkeypatch.setenv(build_digest.AS_OF_ENV, "2026-12-23")
