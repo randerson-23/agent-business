@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **787 first** (Wheeling Park District has given nothing since September; probe its special-events page), **788** (Wheeling's Winterfest as a candidate), **783**, **779**, **746**, then **789**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**784**~~, ~~**785**~~ **DONE** (2027-01-01) (the Jan 7 picks are two Palatine items, one untimed; spread across towns; **before Mon Jan 4**), ~~**752**~~, ~~**786**~~ **DONE** (2027-01-01) (MPPL's Jan 9 Lunar New Year party can be picked), **783**, then **779**, **746**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**781**~~, ~~**782**~~ **DONE** (2027-01-01) (main red since 14:13 Dec 31: Randhurst's empty winter trips the health-regression error and the send is skipped; **must be green before Mon Jan 4**, when the Jan 7 issue is scheduled), **782** (data-quality alarms go to the watchdog, never the send gate), **783**, then **779**, **746**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**777**~~ **DONE** (2026-12-31); ~~**778**~~ (Arlington Heights; Palatine's HRC probe in flight), ~~**780**~~ **DONE** (2026-12-31) (indoor pools as first-party evergreen ideas; the site has nothing indoor in January), **779** (no-school days link what's open that day; ARC adds open swim on D25 days off), **780**, **777**, **746**, then **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27580,6 +27581,63 @@ open swim"* and *"All of January in Arlington Heights →"*.
 
      Test: a fixture history (failure, failure, success) closes the issue.
      A later failure reopens it.
+
+#### Research pass 2027-01-01, evening (two-hundred-and-fortieth pass)
+
+The build loop shipped 784 and 785 (#625), then 752 and 786 (#627, merged
+22:02). The Jan 7 picks are now *"Movie at the Branch: Paw Patrol: The Dino
+Movie"* (Palatine) and *"Build and Watch: The Lorax"* (Mount Prospect). There
+are two, because only two towns have a family pick that weekend and thin
+ones are dropped. Night out reads *"50th Anniversary"*, and #622 closed on
+the watchdog's next run. The preview's *"Service hours"* row fell from 35
+to 11. The Jan 7 issue is scheduled from Monday's build.
+
+This pass looked for January family events the feeds can't see, town by
+town.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **Wheeling Park District has a readable special-events page** (search: *"Wheeling IL January 2027 family events park district"*; `wheelingparkdistrict.com/recreation/special-events`, which shows *"30 Jan · 5:30 pm–8:00 pm · Paint And Sip"*; the district's Issuu guide *"2026 Q1 StayActive"*) | The Wheeling Park District source is an `ics` feed on `/events/?post_type=tribe_events&ical=1`. It has returned 403 on every build since September (*"CONFIRMED BROKEN"*, item 465), with no saved copy. But the district's own **special events page** appears in search with dated entries. Past listings give its free **Winterfest at Horizon Park** (1–3 PM, a Saturday in mid-to-late January) and an older Heritage Park Winter Fest (penguin egg hunt, winter games, crafts), with no year confirmed. | Wheeling's park district, a main family source for one of five email towns, has contributed nothing since September. A different first-party page on the same site is worth one probe. It may answer where the export route doesn't. |
+| **A same-name town nearly got in** (the same searches: *"Hunter Ice Festival returns to Downtown Niles January 22–24, 2027"*) | The result reads like Niles, Illinois (about 5 miles from Des Plaines), but the *Hunter Ice Festival* is in **Niles, Michigan** (michigan.org). Search summaries merge them. Item 554 accepts *"search-confirmed first-party text"*, and a confident summary like this is exactly how a wrong-state event could get through. | Ten-mile radius rules assume the place name is right. A seasonal candidate or probe result should be checked against the state, or the ZIP, before it's trusted. |
+| **The Jan 7 issue with two picks (design/UX)** (Jan 7 preview) | Don't miss shows two cards, then *"Did you go?"*. Nothing pads the slot. *"Start something new"* follows with January programs. | No item. Two honest picks beat a third thin one (784's intent). Recorded so a later pass doesn't *"fix"* the count. |
+
+#### P2 (new)
+
+787. **Wheeling Park District from its special-events page.** Probe
+     `wheelingparkdistrict.com/recreation/special-events`:
+     - If it answers 200 with dated entries, add *"Wheeling Park District —
+       Special Events"* as an `html_events` source (`require_dates: true`,
+       741), beside the failing `ics` source.
+     - Retire the `ics` source (746) once the new one yields dated items
+       on three builds.
+     - If the page also 403s, record it in the source comment with the
+       date, and stop retrying that route.
+
+     Tests: a fixture of the page with *"30 Jan 5:30 pm Paint And Sip"*
+     yields a dated Wheeling item. A fixture of the page with only menu
+     links yields a failed source (`NoDatedItems`).
+
+788. **Wheeling's Winterfest as a confirmed candidate, once first-party.**
+     Add *"Winterfest"* (Wheeling Park District, Horizon Park, free, 1–3
+     PM, mid-to-late January) to `seasonal_candidates.yaml` with
+     `confirmed: null` and the special-events page as `organiser_url`.
+     787's probe sets `confirmed:` when the page's own text gives the 2027
+     date (item 554).
+
+     Test: an unconfirmed candidate makes no card. A confirmed one adds a
+     Wheeling card on its date, and a line on Wheeling's January page.
+
+#### P3 (new)
+
+789. **Search-confirmed text must name the right state.** In item 554's
+     rule and the probe parser, accept a date from search or probe text
+     only when the same text (or its page) names *"IL"*, *"Illinois"* or
+     one of the covered ZIP codes, or the URL is on a domain already in
+     that town's config. Record rejections as *"other state"*.
+
+     Test: a fixture snippet *"Downtown Niles January 22–24"* on
+     michigan.org is rejected. The same text on a `*.il.us` or configured
+     domain is accepted.
 
 ## Working agreements for autonomous iteration
 
