@@ -10603,3 +10603,15 @@ def test_a_librarys_own_lunar_new_year_party_can_be_picked():
     untimed = [dict(party, date_iso="2027-01-09")]
     build_digest.mark_own_celebrations(untimed)
     assert build_digest.occasion_far(untimed[0])
+
+
+def test_winterfest_candidate_makes_a_card_only_once_confirmed(monkeypatch):
+    # ROADMAP.md item 788.
+    cand = {"name": "Winterfest", "organiser": "Wheeling Park District", "town": "wheeling-60090", "category": "festival",
+            "organiser_url": "https://www.wheelingparkdistrict.com/recreation/special-events/", "confirmed": None}
+    monkeypatch.setattr(build_digest, "load_seasonal_candidates", lambda path=None: [cand])
+    assert build_digest.nye_candidate_events("wheeling-60090", date(2027, 1, 5)) == []
+    cand["confirmed"] = {"date": "2027-01-23", "time": "1-3 PM", "place": "Horizon Park", "url": "https://www.wheelingparkdistrict.com/recreation/special-events/", "confirmed_via": "probe"}
+    got = build_digest.nye_candidate_events("wheeling-60090", date(2027, 1, 5))
+    assert [e["title"] for e in got] == ["Winterfest"] and got[0]["date_iso"] == "2027-01-23"
+    assert [e["title"] for e in build_digest.january_events([{"events": got}], 2027)] == ["Winterfest"]

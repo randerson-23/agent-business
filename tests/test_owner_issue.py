@@ -124,3 +124,15 @@ def test_an_unchanged_issue_is_not_edited_again(monkeypatch):
     assert calls == []
     wf = (owner_issue.ROOT / ".github" / "workflows" / "owner-issue.yml").read_text(encoding="utf-8")
     assert '"ROADMAP.md"' in wf
+
+
+def test_skipped_send_line_shows_and_clears():
+    # ROADMAP.md item 783.
+    import owner_issue as oi
+    line = oi.skipped_line("2026-12-31 22:04 UTC", "Failed step: build / Build digest")
+    assert line == "⚠️ This week's send was skipped: the site build failed at 2026-12-31 22:04 UTC (Failed step: build / Build digest)."
+    steps = [{"n": 1, "title": "One", "text": "Do one.", "minutes": 5}]
+    _, body = oi.build_issue(steps, set(), 1, [], skip=line)
+    assert body.startswith("⚠️ This week's send was skipped") and oi.carried_skip(body) == line
+    _, clean = oi.build_issue(steps, set(), 1, [])
+    assert oi.carried_skip(clean) is None
