@@ -222,7 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
-0. **787 first** (Wheeling Park District has given nothing since September; probe its special-events page), **788** (Wheeling's Winterfest as a candidate), **783**, **779**, **746**, then **789**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
+0. **787 first, probe in flight** (Wheeling Park District has given nothing since September; probe its special-events page), ~~**788**~~, ~~**783**~~ **DONE** (2027-01-02), **779**, **746**, then **789**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**784**~~, ~~**785**~~ **DONE** (2027-01-01) (the Jan 7 picks are two Palatine items, one untimed; spread across towns; **before Mon Jan 4**), ~~**752**~~, ~~**786**~~ **DONE** (2027-01-01) (MPPL's Jan 9 Lunar New Year party can be picked), **783**, then **779**, **746**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**781**~~, ~~**782**~~ **DONE** (2027-01-01) (main red since 14:13 Dec 31: Randhurst's empty winter trips the health-regression error and the send is skipped; **must be green before Mon Jan 4**, when the Jan 7 issue is scheduled), **782** (data-quality alarms go to the watchdog, never the send gate), **783**, then **779**, **746**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**777**~~ **DONE** (2026-12-31); ~~**778**~~ (Arlington Heights; Palatine's HRC probe in flight), ~~**780**~~ **DONE** (2026-12-31) (indoor pools as first-party evergreen ideas; the site has nothing indoor in January), **779** (no-school days link what's open that day; ARC adds open swim on D25 days off), **780**, **777**, **746**, then **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27515,7 +27515,7 @@ weekly newsletter"* run was *"skipped"*. The Jan 7 issue is scheduled from
 
 #### P3 (new)
 
-783. **The send workflow says why it skipped.** When *"Send weekly
+783. **DONE (2027-01-02, build loop: a `skipped` job in send-newsletter.yml runs when "Build region digests" fails while an issue is due. It writes "⚠️ This week's send was skipped: the site build failed at <time> (<failed step>)." to the top of #529's body. owner_issue.py carries the line through its rewrites, and the send job clears it after a real send.)** **The send workflow says why it skipped.** When *"Send weekly
      newsletter"* skips because the build failed, add one line to #529's
      body: *"⚠️ This week's send was skipped: the site build failed at
      <time> (<first error line>)."* Clear it on the next successful send.
@@ -27603,7 +27603,7 @@ town.
 
 #### P2 (new)
 
-787. **Wheeling Park District from its special-events page.** Probe
+787. **(Probe added 2027-01-02, build loop: the runner now gets 200 from wheelingparkdistrict.com (the Jan 1 probes of its home, registration and search pages). The special-events page is probed for dated entries and Winterfest. The source is added from the answer.)** **Wheeling Park District from its special-events page.** Probe
      `wheelingparkdistrict.com/recreation/special-events`:
      - If it answers 200 with dated entries, add *"Wheeling Park District —
        Special Events"* as an `html_events` source (`require_dates: true`,
@@ -27617,7 +27617,7 @@ town.
      yields a dated Wheeling item. A fixture of the page with only menu
      links yields a failed source (`NoDatedItems`).
 
-788. **Wheeling's Winterfest as a confirmed candidate, once first-party.**
+788. **DONE (2027-01-02, build loop: "Winterfest" is in seasonal_candidates.yaml with `category: festival` and `confirmed: null`. Once confirmed, it joins the town's upcoming lists, the email and the January page through `nye_candidate_events`, which now takes festival candidates too. An unconfirmed candidate makes no card. The 2027 date waits on 787's probe.)** **Wheeling's Winterfest as a confirmed candidate, once first-party.**
      Add *"Winterfest"* (Wheeling Park District, Horizon Park, free, 1–3
      PM, mid-to-late January) to `seasonal_candidates.yaml` with
      `confirmed: null` and the special-events page as `organiser_url`.

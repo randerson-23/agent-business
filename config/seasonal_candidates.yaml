@@ -8,7 +8,7 @@
 #   - name: "Holiday Hoopla"
 #     organiser: "Wheeling Park District"
 #     town: wheeling-60090
-#     category: santa          # santa | lights | menorah | fair | drive | nye (item 669)
+#     category: santa          # santa | lights | menorah | fair | drive | nye (item 669) | festival (item 788)
 #     organiser_url: "https://..."
 #     found_in: "https://..."  # the roundup; never shown, never a source
 #     confirmed:               # null until the organiser's own 2026 page says so
@@ -96,4 +96,14 @@ candidates:
     organiser_url: "https://mpdowntown.com/"
     found_in: "https://www.dailyherald.com/20251222/entertainment/things-to-do-dec-26-to-jan-1-trans-siberian-orchestra-holiday-concerts-new-years-eve-events-an/"
     warm_reason: business_association
+    confirmed: null
+  # Item 788 (2027-01-02): Wheeling Park District's Winterfest (Horizon Park, free, 1-3 PM,
+  # mid-to-late January in past years). Unconfirmed until the park district's own special
+  # events page gives the 2027 date (item 787's probe asks).
+  - name: "Winterfest"
+    organiser: "Wheeling Park District"
+    town: wheeling-60090
+    category: festival
+    organiser_url: "https://www.wheelingparkdistrict.com/recreation/special-events/"
+    found_in: "research pass 240"
     confirmed: null

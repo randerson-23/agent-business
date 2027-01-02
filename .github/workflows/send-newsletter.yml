@@ -66,6 +66,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # ROADMAP.md item 783: when the site build failed while an issue is due, say so in the
+  # owner issue (#529), with the first failed step; the next successful send clears it.
+  skipped:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Is an issue due?
+        id: due
+        run: python scripts/send_newsletter.py --check-due
+      - name: Note the skipped send in the owner issue
+        if: steps.due.outputs.due == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_AT: ${{ github.event.workflow_run.updated_at }}
+        run: |
+          RUN_ERROR="$(python -c "import os,sys; sys.path.insert(0,'scripts'); import workflow_watchdog as w; print(w.last_error_line(os.environ['GITHUB_REPOSITORY'], int(os.environ['RUN_ID']), {'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json'}))")" \
+            python scripts/owner_issue.py --send-skipped
+
   send:
     runs-on: ubuntu-latest
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
@@ -108,6 +136,14 @@ jobs:
           else
             python scripts/send_newsletter.py
           fi
+
+      # ROADMAP.md item 783: a successful send clears any "send was skipped" line.
+      - name: Clear a skipped-send note
+        if: steps.due.outputs.due == 'true' && inputs.dry_run != true
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/owner_issue.py --send-ok
 
       # ROADMAP.md item 114's fix only works if this runs: send_newsletter.py
       # writes data/send_history.json to *this runner's* local checkout on

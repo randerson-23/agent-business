@@ -133,12 +133,27 @@ def in_winter_break(today) -> bool:
     return (today.month == 12 and today.day >= 19) or (today.month == 1 and today.day <= 3)
 
 
-def build_issue(steps: list[dict], done: set[int], subscribers: int | None, towns: list[tuple[str, str]], today: date | None = None) -> tuple[str, str]:
+SKIP_LINE = re.compile(r"^⚠️ This week's send was skipped:.*$", re.M)
+
+
+def skipped_line(when: str, error: str) -> str:
+    """ROADMAP.md item 783: the owner learns about a missed issue from #529."""
+    return f"⚠️ This week's send was skipped: the site build failed at {when} ({error.strip() or 'see the run'})."
+
+
+def carried_skip(body: str | None) -> str | None:
+    m = SKIP_LINE.search(body or "")
+    return m.group(0) if m else None
+
+
+def build_issue(steps: list[dict], done: set[int], subscribers: int | None, towns: list[tuple[str, str]], today: date | None = None, skip: str | None = None) -> tuple[str, str]:
     order = sorted(steps, key=lambda s: (0 if s["n"] == 2 and (subscribers or 0) < 20 else 1, s["n"]))
     open_steps = [s for s in order if s["n"] not in done]
     minutes = sum(s["minutes"] for s in open_steps)
     title = f"{TITLE_PREFIX} ({len(open_steps)} left, about {minutes} min)" if open_steps else f"{TITLE_PREFIX} (all done)"
     lines = ["_Kept current by the build loop (ROADMAP.md item 615). Tick a box when a step is done; the next run moves on._", ""]
+    if skip:  # item 783
+        lines = [skip, ""] + lines
     if open_steps:
         nxt = open_steps[0]
         lines += [f"## Next: step {nxt['n']}", "", nxt["text"], ""]
@@ -186,7 +201,14 @@ def main(env=os.environ, post=requests.post, patch=requests.patch, get=requests.
     newsletter = yaml.safe_load(NEWSLETTER.read_text(encoding="utf-8")) or {}
     existing = find_issue(repo, token, get) if repo and token else None
     done = {s["n"] for s in steps if auto_done(s["n"], newsletter, env)} | ticked((existing or {}).get("body") or "")
-    title, body = build_issue(steps, done, subscriber_count(), busiest_towns())
+    argv = env.get("OWNER_ISSUE_ARGS", "") or " ".join(sys.argv[1:])
+    if "--send-skipped" in argv:  # item 783: set by send-newsletter.yml when the build failed
+        skip = skipped_line(env.get("RUN_AT", "")[:16].replace("T", " ") + " UTC", env.get("RUN_ERROR", ""))
+    elif "--send-ok" in argv:  # cleared on the next successful send
+        skip = None
+    else:
+        skip = carried_skip((existing or {}).get("body"))
+    title, body = build_issue(steps, done, subscriber_count(), busiest_towns(), skip=skip)
     if not (repo and token):
         print(title + "\n\n" + body)
         return 0

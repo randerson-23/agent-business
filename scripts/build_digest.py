@@ -4164,8 +4164,10 @@ def nye_candidate_events(region_id: str, today: date) -> list[dict]:
     Mount Prospect Downtown Merchants' daytime party) as an event for the town's
     New Year's lists and the New Year's issue: only from the organiser's own
     2026 page, never a roundup (item 535)."""
+    cands = load_seasonal_candidates()
     return [dict(e, attendable=True, tags=["kid_friendly"], detail=e.get("detail") or "")
-            for e in confirmed_candidate_events(load_seasonal_candidates(), region_id, "nye", today)]
+            for cat in ("nye", "festival")  # item 788: a confirmed winter festival (Wheeling's Winterfest) joins the same lists
+            for e in confirmed_candidate_events(cands, region_id, cat, today)]
 
 
 SENSORY_WINDOW_DAYS = 30
@@ -13150,7 +13152,7 @@ def main() -> None:
         if january_live:
             jan_year = local_today.year + (1 if local_today.month == 12 else 0)
             jan_sections = []
-            jan_events = january_events(blocks, jan_year)
+            jan_events = january_events(blocks + [{"events": nye_candidate_events(region_id, local_today)}], jan_year)  # item 788
             if jan_events:
                 jan_sections.append({"section": "Family events in January", "events": jan_events})
             if len(jan_events) < JANUARY_THIN_EVENTS:  # item 780: a thin January page gets indoor ideas, above "Around <Town>"
