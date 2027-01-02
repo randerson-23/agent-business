@@ -222,6 +222,7 @@ doesn't re-suggest something already shipped.
 > **Workflow fix 2026-12-02 (build loop, item 406):** *Per-reader email test draft* failed twice running (Nov 25, Dec 2): Buttondown's send-draft takes email **addresses**, so item 532's send-by-subscriber-ID fallback always got `recipient_invalid`, and each run left an unsent draft behind (two in the account: the owner may delete them). Fixed so it sends only to the `BUTTONDOWN_TEST_RECIPIENT` secret or the one subscriber **tagged `owner`** (by address, never logged). *"The list's only subscriber"* no longer counts, since that could be a real reader. With neither, it posts a notice and exits 0 before creating a draft. **Owner step to get the test:** tag your own subscription `owner` in Buttondown.
 > **Incident 2026-11-26 (build loop):** removing the Nov 26 → Nov 25 override on Wed Nov 25 (PR #496) let Thursday's regular send run, and it **scheduled the Thanksgiving issue a second time** (`em_26e79gznn393gttj97k082d9a4`, for Thu Nov 26 07:00 CT). The owner has to cancel it in Buttondown; the loop has no Buttondown access. Fix: `send_newsletter.py` now refuses a send or schedule within four days of another (`recent_delivery`, `--force-repeat` to override), and the config comment says an override is deleted only after its *original* Thursday. Keep the Dec 24 and Dec 31 entries until after those Thursdays.
 Pick from the top unless the owner has flagged something else:
+0. **790 first** (the Jan 7 sign-ups block leads with a kit whose "register by" date, Jan 6, is before delivery; **before Mon Jan 4**), **791** ("Start something new" lists Lions Club and Garden Club meetings; family series only, with time and age; **before Jan 4**), **787** (probe answer → Wheeling special events), then **792**, **789**, **779**, **746**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. **787 first, probe in flight** (Wheeling Park District has given nothing since September; probe its special-events page), ~~**788**~~, ~~**783**~~ **DONE** (2027-01-02), **779**, **746**, then **789**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**784**~~, ~~**785**~~ **DONE** (2027-01-01) (the Jan 7 picks are two Palatine items, one untimed; spread across towns; **before Mon Jan 4**), ~~**752**~~, ~~**786**~~ **DONE** (2027-01-01) (MPPL's Jan 9 Lunar New Year party can be picked), **783**, then **779**, **746**, **753**, **749**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
 0. ~~**781**~~, ~~**782**~~ **DONE** (2027-01-01) (main red since 14:13 Dec 31: Randhurst's empty winter trips the health-regression error and the send is skipped; **must be green before Mon Jan 4**, when the Jan 7 issue is scheduled), **782** (data-quality alarms go to the watchdog, never the send gate), **783**, then **779**, **746**, **753**, **749**, **752**, **739**, **724**, **692**, **684**, **695**, **697**, **675**, **676** (by Feb 15), **679**, **680**, **663**, **664**, **627**, **632**, **645**, **648**, **650**, **653**, **656**, **661**, **678**, **681**, **640**, **638**, **614**, **589**, **591**, **602**.
@@ -27638,6 +27639,69 @@ town.
      Test: a fixture snippet *"Downtown Niles January 22–24"* on
      michigan.org is rejected. The same text on a `*.il.us` or configured
      domain is accepted.
+
+#### Research pass 2027-01-02 (two-hundred-and-forty-first pass)
+
+The build loop shipped 783 and 788, and sent 787's probe out (#628, merged
+06:02). If a send is ever skipped, #529 now says so at the top. Wheeling's
+Winterfest waits as a candidate. The only build alarm is D25's *"never
+recorded"*. The Jan 7 issue is scheduled from Monday's build.
+
+This pass read the two Jan 7 blocks January's buyers care about most:
+*"Start something new"* and *"Sign-ups this week"*. They're where 731 and
+735's kids' programs would want to appear, and where the sponsor page
+promises a January audience.
+
+| Angle | What it is / what we found | Why it matters here |
+|---|---|---|
+| **A sign-up that closes before the email arrives** (Jan 7 preview, *"📝 Sign-ups this week"*) | The first row is *"Des Plaines · **Registration Opens for** Stuffed Animal Workshop Kit · **register by Wed, Jan 6** · ⏰ Remind me"*. The issue is delivered Thu Jan 7, so the date has passed before anyone reads it. The wording is also inverted: the title says registration *opens*, but 597's `signup_kind` reads it as a deadline (*"register by"*). And it's a kit, which is 767's service category. | The sign-ups block is the one section January's class providers would recognise as theirs. Its first row is already past and labelled the wrong way round. |
+| **"Start something new" lists club meetings** (Jan 7 preview) | The six rows are: *Coloring Club* (Wheeling), *My First Book Club* (Mount Prospect), *Spice Club* (Palatine), *Paperback Pals Book Club, Grades 2–3* (Wheeling), ***"Des Plaines Garden Club January Meeting"*** and ***"Des Plaines Lions Club Meeting"***. Two are monthly adult-organisation meetings, not things to start. None of the rows shows a time or an age, except where the age is part of the title. | The block exists for *"New year, new class"*, the January pitch on `/sponsor/` and in every January prospect email (731, 743). Lions Club meetings undercut that pitch in the very issue it promises. |
+| **What a family "new this month" section carries** (search: January family and rec-centre newsletters, a YMCA's monthly class rotation, New York Family's *"Winter Classes Guide"*; search for 2027 park district winter guides: Palatine's and AHPD's are Issuu PDFs, Naperville's is a FlippingBook, with priority registration **Jan 13, 2027**) | The common format: each entry gives the **date, time, age range and fee**, plus how to register and any deadline. The four covered park districts publish their winter 2027 sessions only in Issuu or FlippingBook guides, which the runner can't read (715). | The block should show what the source gives (time and age), and should prefer family series starts. The park districts' session starts stay out of reach, so the library series have to carry the block. |
+
+#### P1 (new)
+
+790. **Sign-ups never show a past date, and "opens" isn't "register by"
+     (before Mon Jan 4).** In the sign-ups block:
+     - **Past dates.** Drop any row whose date is before the issue's
+       delivery date.
+     - **Opening titles.** A title starting *"Registration Opens for"* or
+       *"Sign-ups open"* is an opening, whatever `signup_kind` guessed from
+       its body. Render it as *"sign-ups open <date>"*.
+     - **Kits.** 767's kit and service titles never appear here.
+
+     Tests: a fixture *"Registration Opens for Stuffed Animal Workshop
+     Kit"* dated Jan 6 in a Jan 7 issue isn't shown. The same title dated
+     Jan 12 reads *"sign-ups open Tue Jan 12"*, if it isn't a kit. A
+     rebuilt Jan 7 preview's sign-ups block has no date before Jan 7.
+
+#### P2 (new)
+
+791. **"Start something new" means a series to start, for families.** In
+     its selector:
+     - **Family series only.** Take only the first session of a series (2+
+       future dates under one title) that passes `is_family_pick` or has a
+       kid or age tag.
+     - **No meetings.** Skip titles with *Meeting*, *Board*, *Council*,
+       *Lions Club*, *Rotary*, *Garden Club* or *Commission*, and adult-only
+       clubs (751's veto).
+     - **Show the logistics.** Each row shows its time, and its age or
+       grade when the text gives one: *"Paperback Pals Book Club · Grades
+       2–3 · Wed Jan 13, 4:30 PM"*.
+
+     Tests: the Jan 7 fixture's block has no Lions Club or Garden Club
+     row, and the Wheeling book club row shows its grades and time. A
+     week with fewer than two family series shows the block with what
+     qualifies, or hides it when nothing does.
+
+#### P3 (new)
+
+792. **The sign-ups and "start something new" blocks name the fee when
+     the source gives one.** Read *"Free"*, *"$N"* or *"$N resident / $M
+     non-resident"* from the description, after 728's free rule. Add it to
+     the row: *"· Free"* or *"· $25"*. Never guess one.
+
+     Tests: a *"$40 resident"* fixture shows *"$40"*. One with no price
+     shows nothing.
 
 ## Working agreements for autonomous iteration
 
