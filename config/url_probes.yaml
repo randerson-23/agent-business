@@ -636,12 +636,5 @@ probes:
     purpose: Palatine Park District - Harper HRC indoor pool; does it offer open swim?
     patterns:
       - '(?i).{0,80}open swim.{0,120}'
-  # Item 787 (2027-01-02): Wheeling Park District's ics source has given nothing since September.
-  # Does its special-events page list dated entries (and Winterfest 2027, item 788)?
-  - url: https://www.wheelingparkdistrict.com/recreation/special-events/
-    item: 787
-    purpose: Wheeling Park District special events - dated entries, and the Winterfest 2027 date
-    patterns:
-      - '(?i).{0,60}winterfest.{0,160}'
-      - '(?i)\b\d{1,2}\s+(?:jan|feb|mar)[a-z]*\b.{0,80}'
-      - '(?i)href="[^"]{0,160}/events?/[^"]{0,120}"'
+  # Item 787 answered (probed 2027-01-02): wheelingparkdistrict.com/recreation/special-events/ is
+  # behind Cloudflare (403); recorded in the Wheeling source comment. Winterfest (788) stays unconfirmed.

@@ -5920,9 +5920,11 @@ def test_signups_block_is_omitted_when_empty_and_listed_when_present():
     base = {"region_name": "Mount Prospect", "region_url": "https://x/mount-prospect-60056/", "weekend_events": [], "evergreen": [], "sponsor": None}
     now = datetime(2026, 10, 18, 15, tzinfo=timezone.utc)
     assert "SIGN-UPS THIS WEEK" not in build_digest.render_combined_email_digest([base], "Oct 17–18", now)
-    sec = dict(base, signups=[{"title": "Cooking class", "url": "https://x/c", "opens": date(2026, 10, 21), "opens_label": "Wed, Oct 21", "sessions_label": "Sat Nov 7", "town": "Mount Prospect"}])
+    sec = dict(base, signups=[{"title": "Cooking class", "url": "https://x/c", "opens": date(2026, 10, 23), "opens_label": "Fri, Oct 23", "sessions_label": "Sat Nov 7", "town": "Mount Prospect"}])
     html = build_digest.render_combined_email_digest([sec], "Oct 17–18", now)
-    assert "SIGN-UPS THIS WEEK" in html and "Cooking class" in html and "Sat Nov 7" in html and "sign-ups open Wed, Oct 21" in html
+    assert "SIGN-UPS THIS WEEK" in html and "Cooking class" in html and "Sat Nov 7" in html and "sign-ups open Fri, Oct 23" in html
+    past = dict(base, signups=[dict(sec["signups"][0], opens=date(2026, 10, 21))])  # item 790: before the Oct 22 delivery
+    assert "Cooking class" not in build_digest.render_combined_email_digest([past], "Oct 17–18", now)
 
 
 def test_adult_events_lose_the_kid_friendly_badge_and_kids_crafts_keep_it():
@@ -6098,7 +6100,7 @@ def test_shouting_titles_are_title_cased_for_display_only_and_acronyms_stay():
 
 
 def test_email_with_every_new_block_stays_under_the_gmail_clip():
-    signups = [{"title": f"Class {i}", "url": "https://x/c", "opens": date(2026, 10, 21), "opens_label": "Wed, Oct 21", "sessions_label": "Sat Nov 7", "town": "Mount Prospect"} for i in range(4)]
+    signups = [{"title": f"Class {i}", "url": "https://x/c", "opens": date(2026, 10, 23), "opens_label": "Fri, Oct 23", "sessions_label": "Sat Nov 7", "town": "Mount Prospect"} for i in range(4)]
     sections = _join_sections()
     sections[0]["signups"] = signups
     sections[0]["weekend_events"].append({"title": "Opening Night", "url": "https://src/o", "date_iso": "2026-10-23T19:30:00", "date": "2026-10-23", "detail": "", "tags": ["art_culture"], "venue": "Metropolis"})
@@ -9241,18 +9243,17 @@ def test_winter_break_issue_keeps_picks_and_links_winter_pages(monkeypatch):
 
 
 def test_january_issues_list_programs_starting_soon():
-    # ROADMAP.md item 623.
-    ev = lambda t, d: {"title": t, "url": f"https://x/{t[:5]}{d}", "date_iso": f"2027-01-{d:02d}T18:00:00", "attendable": True}  # noqa: E731
+    # ROADMAP.md items 623, 791: a family series (2+ dates) starting within two weeks, with its time.
+    ev = lambda t, d, tags=("kid_friendly",): {"title": t, "url": f"https://x/{t[:5]}{d}", "date_iso": f"2027-01-{d:02d}T18:00:00", "attendable": True, "tags": list(tags)}  # noqa: E731
     sec = {"region_name": "Palatine", "region_url": "https://x/palatine-60067/", "weekend_events": [], "evergreen": [], "sponsor": None,
-           "upcoming_events": [ev("Beginner Pottery Class", 12), ev("Beginner Pottery Class", 19), ev("Youth Basketball League", 16),
-                               ev("Chess Club", 30), ev("Story Time", 9)]}
+           "upcoming_events": [ev("Youth Basketball League", 16), ev("Youth Basketball League", 23), ev("Beginner Pottery Class", 12, ()),
+                               ev("Beginner Pottery Class", 19, ()), ev("Kids Chess Club", 30), ev("Story Time", 9)]}
     jan7 = datetime(2027, 1, 7, 2, tzinfo=timezone.utc)
     rows = build_digest.select_new_programs([sec], jan7)
-    # Item 647: the family programme leads.
-    assert [(r["title"], r["date_label"]) for r in rows] == [("Youth Basketball League", "Sat Jan 16"), ("Beginner Pottery Class", "Tue Jan 12")]
+    assert [(r["title"], r["date_label"]) for r in rows] == [("Youth Basketball League", "Sat Jan 16, 6:00 PM")]
     assert build_digest.select_new_programs([sec], datetime(2026, 12, 10, 2, tzinfo=timezone.utc)) == []  # a December issue doesn't
     html = build_digest.render_combined_email_digest([sec], "Jan 8–10", jan7)
-    assert "START SOMETHING NEW" in html and "starts Tue Jan 12" in html
+    assert "START SOMETHING NEW" in html and "starts Sat Jan 16, 6:00 PM" in html
 
 
 def test_sponsor_page_new_year_note_in_season():
@@ -9395,23 +9396,22 @@ def test_archived_issues_and_the_index_offer_signup_near_the_top():
 
 
 def test_start_something_new_leads_with_families():
-    """ROADMAP.md item 647, from the Jan 7 preview's block."""
-    ev = lambda t, d: {"title": t, "url": f"https://x/{t[:9]}{d}", "date_iso": f"2027-01-{d:02d}T18:00:00", "attendable": True}  # noqa: E731
+    """ROADMAP.md items 647, 791, from the Jan 7 preview's block: family series only, no meetings, with grades and time."""
+    ev = lambda t, d, tags=("kid_friendly",): {"title": t, "url": f"https://x/{t[:9]}{d}", "date_iso": f"2027-01-{d:02d}T16:30:00", "attendable": True, "tags": list(tags)}  # noqa: E731
     sec = lambda town, evs: {"region_name": town, "region_url": "https://x/", "weekend_events": [], "evergreen": [], "sponsor": None, "upcoming_events": evs}  # noqa: E731
     secs = [
-        sec("Wheeling", [ev("Paperback Pals Book Club | Grades 2-3", 13)]),
-        sec("Mount Prospect", [ev("My First Book Club", 11)]),
-        sec("Palatine", [ev("Senior Nature Club", 14), ev("Adult Watercolor Class", 8)]),
-        sec("Des Plaines", [ev("ESL (English as a Second Language) Class - Oakton College", 19), ev("Reading/Literacy Class", 19), ev("Seniors Yoga Class", 9)]),
+        sec("Wheeling", [ev("Paperback Pals Book Club | Grades 2-3", 13), ev("Paperback Pals Book Club | Grades 2-3", 27)]),
+        sec("Mount Prospect", [ev("My First Book Club", 11), ev("My First Book Club", 25), ev("Lions Club Meeting", 12), ev("Lions Club Meeting", 26)]),
+        sec("Des Plaines", [ev("Des Plaines Garden Club", 14), ev("Des Plaines Garden Club", 28), ev("Adult Watercolor Class", 8, ()), ev("Adult Watercolor Class", 15, ())]),
     ]
     jan7 = datetime(2027, 1, 7, 2, tzinfo=timezone.utc)
     rows = build_digest.select_new_programs(secs, jan7)
-    assert [r["title"] for r in rows[:2]] == ["My First Book Club", "Paperback Pals Book Club | Grades 2-3"]
-    adult = [r for r in rows if r["for_adults"]]
-    assert len(adult) == 2 and all(r["title"] not in ("My First Book Club",) for r in adult)
-    assert not any("ESL" in r["title"] or "Literacy" in r["title"] for r in rows)
+    assert [r["title"] for r in rows] == ["My First Book Club", "Paperback Pals Book Club | Grades 2-3"]
+    assert rows[1]["age"] == "Grades 2–3" and rows[1]["date_label"] == "Wed Jan 13, 4:30 PM"
+    assert not any(r["for_adults"] for r in rows)
     html = build_digest.render_combined_email_digest(secs, "Jan 8–10", jan7)
-    assert html.count("· for adults") == 2
+    assert "Grades 2–3 · starts Wed Jan 13, 4:30 PM" in html and "Lions" not in html.split("START SOMETHING NEW")[1].split("</td>")[0]
+    assert build_digest.select_new_programs([sec("Wheeling", [ev("Kids Chess Club", 13)])], jan7) == []  # one date is not a series
 
 
 def test_santa_line_through_christmas_eve(monkeypatch):
@@ -10615,3 +10615,15 @@ def test_winterfest_candidate_makes_a_card_only_once_confirmed(monkeypatch):
     got = build_digest.nye_candidate_events("wheeling-60090", date(2027, 1, 5))
     assert [e["title"] for e in got] == ["Winterfest"] and got[0]["date_iso"] == "2027-01-23"
     assert [e["title"] for e in build_digest.january_events([{"events": got}], 2027)] == ["Winterfest"]
+
+
+def test_opening_titles_and_kits_in_sign_ups():
+    # ROADMAP.md item 790.
+    today = date(2027, 1, 4)
+    kit = {"title": "Registration Opens for Stuffed Animal Workshop Kit", "url": "https://x/k", "date_iso": "2027-01-06T09:00:00", "registration_notice": True, "attendable": True, "detail": "Register by phone."}
+    rows = build_digest.build_signups_opening([{"events": [kit]}], today)
+    assert rows and not build_digest.signup_row_ok(rows[0], date(2027, 1, 7))  # Jan 6, before the Jan 7 delivery
+    later = dict(kit, title="Registration Opens for Winter Art Camp", date_iso="2027-01-08T09:00:00", detail="Registration deadline Jan 20.")
+    row = build_digest.build_signups_opening([{"events": [later]}], today)[0]
+    assert row["kind"] == "opens" and row["title"] == "Winter Art Camp" and build_digest.signup_row_ok(row, date(2027, 1, 7))
+    assert not build_digest.signup_row_ok(dict(row, title="Stuffed Animal Workshop Kit"), date(2027, 1, 7))
