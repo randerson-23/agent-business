@@ -39,7 +39,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).parent))
 from fetchers import FETCHERS, MAX_ITEMS_PER_SOURCE, fetch_night_forecast, fetch_rainoutline, fetch_weather, safe_http_url, submit_bing_urls, submit_indexnow  # noqa: E402
 import warm_prospects  # noqa: E402
-from tagging import SENSORY_FRIENDLY, infer_tags, is_family_dance, is_informational, is_online_event, is_registration_notice, merge_default_tags, parse_registration_deadline, parse_registration_opens, tag_display  # noqa: E402
+from tagging import _ADULT_TITLE, SENSORY_FRIENDLY, infer_tags, is_family_dance, is_informational, is_online_event, is_registration_notice, merge_default_tags, parse_registration_deadline, parse_registration_opens, tag_display  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("build_digest")
@@ -7183,6 +7183,9 @@ def load_on_sale(now: datetime, region_ids: set[str] | None = None) -> list[dict
 _DEADLINE_WORDS = re.compile(r"\bdeadline\b|\bregister by\b|\bregistration (?:closes|ends)\b|\blast day to (?:register|sign up)\b|\bsign[- ]?ups? close", re.IGNORECASE)
 
 
+_OPENING_TITLE = re.compile(r"^\s*(?:registration opens(?: for)?|sign[- ]?ups? open(?: for)?)\b[\s:–—-]*", re.IGNORECASE)  # item 790
+
+
 def signup_kind(text: str) -> str:
     """ROADMAP.md item 597: "deadline" when the text says the date is a
     deadline ("Registration Deadline", "register by", "last day"), else "opens"."""
@@ -7242,6 +7245,9 @@ def build_signups_opening(blocks: list[dict], today: date, days: int = 7, per_to
             key = ((event["title"] or "").strip().lower(), event.get("venue") or event.get("source") or "", opens_date)
             title_shown = signup_title(event)  # item 605
             kind = event.get("registration_kind") or signup_kind(f"{event.get('title') or ''} {event.get('detail') or ''}" if notice else event.get("title") or "")  # items 597, 636
+            if _OPENING_TITLE.match(event.get("title") or ""):  # item 790: an opening, whatever the body says
+                kind = "opens"
+                title_shown = _OPENING_TITLE.sub("", title_shown).strip(" :–—-") or title_shown
             group = groups.setdefault(key, {"title": title_shown, "url": event.get("url"), "opens": opens_date, "opens_label": opens_date.strftime("%a, %b %-d"), "days": [], "kind": kind,
                                             "remind_url": reminder_calendar_url(f"{display_title(event['title'])} {'registration deadline' if kind == 'deadline' else 'sign-up opens'}", opens_date, event.get("url"))})  # item 476
             if not notice:
@@ -7253,6 +7259,19 @@ def build_signups_opening(blocks: list[dict], today: date, days: int = 7, per_to
         found.append(group)
     found.sort(key=lambda e: (e["opens"], e["title"]))
     return found[:per_town]
+
+
+def signup_row_ok(row: dict, delivery: date) -> bool:
+    """ROADMAP.md item 790: never a date before the issue arrives, and never a
+    pick-up kit or service (767)."""
+    opens = row.get("opens")
+    if isinstance(opens, str):
+        try:
+            opens = date.fromisoformat(opens[:10])
+        except ValueError:
+            opens = None
+    title = row.get("title") or ""
+    return bool(opens and opens >= delivery) and not _TAKE_HOME.search(title) and not re.search(r"\bkits?\s*$", title, re.IGNORECASE) and not is_service_hours(title)
 
 
 def pick_signups_across_towns(sections: list[dict], limit: int = 4) -> list[dict]:
@@ -10082,6 +10101,20 @@ def program_audience(event: dict) -> str:
     return "any"
 
 
+_NOT_A_PROGRAM = re.compile(r"\bmeetings?\b|\bboard\b|\bcouncil\b|\blions club\b|\brotary\b|\bgarden club\b|\bcommission\b", re.IGNORECASE)  # item 791
+NEW_PROGRAM_KID_TAGS = {"kid_friendly", "toddler", "elementary", "teen"}
+_PROGRAM_AGE = re.compile(r"\b(?:grades?\s*(?:K|\d{1,2})(?:\s*(?:-|–|to)\s*\d{1,2})?|ages?\s*\d{1,2}(?:\s*(?:-|–|to)\s*\d{1,2}|\+)?)", re.IGNORECASE)
+
+
+def program_age(event: dict) -> str:
+    """Item 791: "Grades 2–3" or "Ages 5–8" when the event's own text says so."""
+    m = _PROGRAM_AGE.search(f"{event.get('title') or ''} {event.get('detail') or ''}")
+    if not m:
+        return ""
+    txt = re.sub(r"\s*(?:-|to)\s*", "–", m.group(0).strip())
+    return txt[0].upper() + txt[1:]
+
+
 def select_new_programs(sections: list[dict], now: datetime, limit: int = 6, per_town: int = 2) -> list[dict]:
     """ROADMAP.md item 623: "Start something new" in the January issues: winter
     programs (class, lessons, session, series, league, club...) whose first
@@ -10099,9 +10132,19 @@ def select_new_programs(sections: list[dict], now: datetime, limit: int = 6, per
     out = []
     for sec in sections:
         firsts: dict[str, tuple] = {}
+        counts: dict[str, int] = {}
+        for e in sec.get("upcoming_events") or []:  # item 791: a series has 2+ future dates under one title
+            d0 = _event_day(e)
+            if d0 is not None and d0 >= delivery:
+                k0 = " ".join(_title_words(e.get("title") or "", keep_order=True))
+                counts[k0] = counts.get(k0, 0) + 1
         for e in sec.get("upcoming_events") or []:
             title = e.get("title") or ""
             if not _NEW_PROGRAM.search(title) or e.get("online") or e.get("date_conflict") or not e.get("url") or is_service_listing(title):
+                continue
+            if _NOT_A_PROGRAM.search(title) or _ADULT_TITLE.search(title):  # item 791: meetings and adult clubs
+                continue
+            if not (is_family_pick(e) or set(e.get("tags") or []) & NEW_PROGRAM_KID_TAGS):
                 continue
             if _PROGRAM_ADULT_ED.search(title):
                 continue
@@ -10111,9 +10154,10 @@ def select_new_programs(sections: list[dict], now: datetime, limit: int = 6, per
             key = " ".join(_title_words(title, keep_order=True))
             if key not in firsts or day < firsts[key][0]:
                 firsts[key] = (day, e)
-        found = [(rank[program_audience(e)], d, e) for d, e in firsts.values() if d <= end]
+        found = [(rank[program_audience(e)], d, e) for k, (d, e) in firsts.items() if d <= end and counts.get(k, 0) >= 2]
         picked = sorted(found, key=lambda v: (v[0], v[1], v[2].get("title") or ""))[:per_town]
-        out += [{"town": sec["region_name"], "title": display_title(e["title"]), "url": e["url"], "date_label": f"{d.strftime('%a %b')} {d.day}",
+        out += [{"town": sec["region_name"], "title": display_title(e["title"]), "url": e["url"], "age": program_age(e),  # item 791
+                 "date_label": f"{d.strftime('%a %b')} {d.day}" + (f", {event_time_label(e.get('date_iso'))}" if event_time_label(e.get("date_iso")) else ""),
                  "for_adults": r == rank["adult"], "_rank": r, "_day": d} for r, d, e in picked]
     out.sort(key=lambda r: (r["_rank"], r["_day"], r["town"]))
     rows, adults = [], 0
@@ -10662,7 +10706,9 @@ def render_combined_email_digest(sections: list[dict], weekend_date_range: str, 
     # ROADMAP.md item 327: up to four events whose registration opens this week.
     town_colors = {b["region_name"]: b["color"] for b in all_blocks}
     used_urls = {e.get("url") for e in [*top_picks, *([night_out] if night_out else []), *rain_plan] if e.get("url")}
-    signups = [dict(e, color=town_colors.get(e["town"], EMAIL_TOWN_COLORS[0][0])) for e in pick_signups_across_towns(sections) if e.get("url") not in used_urls]
+    _deliv = email_delivery_time(now).date()
+    signups = [dict(e, color=town_colors.get(e["town"], EMAIL_TOWN_COLORS[0][0])) for e in pick_signups_across_towns(
+        [dict(sec, signups=[g for g in sec.get("signups") or [] if signup_row_ok(g, _deliv)]) for sec in sections]) if e.get("url") not in used_urls]  # item 790
     signups.sort(key=lambda e: (e.get("kind") != "deadline", e.get("opens") or date.max))  # item 597: deadlines first
     return add_reading_time(template.render(
         signups=signups,
