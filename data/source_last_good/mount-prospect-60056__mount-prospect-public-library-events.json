@@ -1,18 +1,6 @@
 {
- "fetched_at": "2027-01-01T22:03:33+00:00",
+ "fetched_at": "2027-01-02T06:03:39+00:00",
  "items": [
-  {
-   "date": "Fri, 01 Jan 2027 00:00:00 +0000",
-   "detail": "Friday, January 01 2027 12:00am - 11:59pm \n Visit mppl.org to access library resources and digital materials anytime.",
-   "title": "Library Closed",
-   "url": "https://mppl.libnet.info/event/14612262"
-  },
-  {
-   "date": "Fri, 01 Jan 2027 00:00:00 +0000",
-   "detail": "Friday, January 01 2027 12:00am - 11:59pm \n Looking for your next read? Want a suggestion that fits a category in our year-round Book Bingo? We've got you covered!",
-   "title": "Adult BookFix: New to You Culture",
-   "url": "https://mppl.libnet.info/event/17328303"
-  },
   {
    "date": "Mon, 04 Jan 2027 00:00:00 +0000",
    "detail": "Monday, January 04 2027 12:00am - 11:59pm \n Stop by the Youth desk and pick up a fun DIY craft to make at home!",
@@ -360,6 +348,18 @@
    "detail": "Monday, January 18 2027 4:30pm - 5:30pm \n Learn how to create objects using Tinkercad, a digital-design computer software.",
    "title": "3D Printing for Kids: Learn Tinkercad",
    "url": "https://mppl.libnet.info/event/17093921"
+  },
+  {
+   "date": "Mon, 18 Jan 2027 17:00:00 +0000",
+   "detail": "Monday, January 18 2027 5:00pm - 6:30pm \n Bring your friends and stop by the South Branch to play Mario Kart on our Nintendo Switch!",
+   "title": "Let's Play: Mario Kart",
+   "url": "https://mppl.libnet.info/event/17366400"
+  },
+  {
+   "date": "Mon, 18 Jan 2027 19:00:00 +0000",
+   "detail": "Monday, January 18 2027 7:00pm - 8:30pm \n Bring your current writing projects for thoughtful support and constructive critique from a group of fellow writers.",
+   "title": "MPPL Writers Group",
+   "url": "https://mppl.libnet.info/event/16466354"
   }
  ],
  "source": "Mount Prospect Public Library — Events"

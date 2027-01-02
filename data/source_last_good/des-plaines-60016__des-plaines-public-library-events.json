@@ -1,18 +1,6 @@
 {
- "fetched_at": "2027-01-01T22:03:33+00:00",
+ "fetched_at": "2027-01-02T06:03:39+00:00",
  "items": [
-  {
-   "date": "Fri, 01 Jan 2027 00:00:00 +0000",
-   "detail": "Friday, January 01 2027 12:00am - 11:59pm \n Library Closed",
-   "title": "Library Closed",
-   "url": "https://desplaines.libnet.info/event/14793279"
-  },
-  {
-   "date": "Fri, 01 Jan 2027 00:00:00 +0000",
-   "detail": "Friday, January 01 2027 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway through December.",
-   "title": "D62 Winter Card Contest Exhibition",
-   "url": "https://desplaines.libnet.info/event/18036410"
-  },
   {
    "date": "Sat, 02 Jan 2027 00:00:00 +0000",
    "detail": "Saturday, January 02 2027 12:00am - 11:59pm \n Stop by and enjoy all the entries in D62's annual Holiday Card Contest. On Display in DPPL's North hallway through December.",
@@ -360,6 +348,18 @@
    "detail": "Tuesday, January 19 2027 5:00pm - 6:00pm \n Come in and get to know your teen librarians!",
    "title": "Book a Teen Librarian",
    "url": "https://desplaines.libnet.info/event/18324542"
+  },
+  {
+   "date": "Tue, 19 Jan 2027 18:00:00 +0000",
+   "detail": "Tuesday, January 19 2027 6:00pm - 8:00pm \n 847-923-9104\nNonpartisan Updates from Springfield Session",
+   "title": "State Reps Michelle Mussman & Justin Cochran Town Hall",
+   "url": "https://desplaines.libnet.info/event/17975780"
+  },
+  {
+   "date": "Tue, 19 Jan 2027 18:30:00 +0000",
+   "detail": "Tuesday, January 19 2027 6:30pm - 7:30pm \n Set up your planner, bullet journal, or notebook for the next month and socialize with fellow journalers.",
+   "title": "Planner & Journaling Meet-Up",
+   "url": "https://desplaines.libnet.info/event/18133455"
   }
  ],
  "source": "Des Plaines Public Library — Events"

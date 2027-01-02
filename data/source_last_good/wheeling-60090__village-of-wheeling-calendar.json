@@ -1,14 +1,6 @@
 {
- "fetched_at": "2027-01-01T22:03:33+00:00",
+ "fetched_at": "2027-01-02T06:03:39+00:00",
  "items": [
-  {
-   "date": "20270101T080000",
-   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2281",
-   "end_date": "20270101T170000",
-   "title": "Village Offices are closed Friday, January 1st - New Year's Holiday",
-   "uid": "2281",
-   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-  },
   {
    "date": "20270104T183000",
    "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2007",
@@ -479,6 +471,14 @@
    "end_date": "20270816T235900",
    "title": "Village Board Regular Meeting",
    "uid": "2169",
+   "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+  },
+  {
+   "date": "20270816T183000",
+   "detail": "https://www.wheelingil.gov/calendar.aspx?EID=2221",
+   "end_date": "20270816T235959",
+   "title": "Village Board Meeting",
+   "uid": "2221",
    "url": "https://www.wheelingil.gov/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
   }
  ],

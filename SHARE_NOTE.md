@@ -13,7 +13,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Des Plaines
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines: 2027 New Year's Day Virtual 5K - Des Plaines Fri. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Des Plaines. Here it is: https://withintenmiles.com/des-plaines-60016/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Elk Grove Village
@@ -31,7 +31,7 @@ Kids home for winter break? I've been putting together a free guide to the next 
 ## If you're writing to someone in Palatine
 
 ```text
-Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Crafty Kids Sat and Palatine Winter Farmers' Market Sat 9 AM. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
+Kids home for winter break? I've been putting together a free guide to the next two weeks in Palatine: Palatine Winter Farmers' Market Sat 9 AM. Here it is: https://withintenmiles.com/palatine-60067/winter-break/?utm_source=friend&utm_campaign=winterbreak There's a free email too.
 ```
 
 ## If you're writing to someone in Wheeling
