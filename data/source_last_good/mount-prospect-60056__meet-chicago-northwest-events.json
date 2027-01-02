@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-02T06:03:39+00:00",
+ "fetched_at": "2027-01-02T13:54:50+00:00",
  "items": [
   {
    "date": "2027-01-02",
@@ -13,6 +13,26 @@
   },
   {
    "date": "2027-01-02",
+   "detail": "Kick off the weekend with live music at Bella Napoli every Friday and Saturday night! Enjoy great tunes, delicious Italian favorites and a lively atmosphere - all with no cover charge .",
+   "lat": 42.0552837,
+   "lon": -88.0806558,
+   "title": "Live Bands at Bella Napoli",
+   "url": "https://www.chicagonorthwest.com/event/live-bands-at-bella-napoli/27418/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Bella Napoli Woodfired Pizza & Bar"
+  },
+  {
+   "date": "2027-01-02",
+   "detail": "Live music sets the mood at Jameson’s Charhouse—pair your favorite steak or seafood with classic rock, jazz, and pop covers from local artists. Grab a cocktail, settle into the lounge, and make it a",
+   "lat": 42.1384147,
+   "lon": -87.9989232,
+   "title": "Live Music at Jameson's",
+   "url": "https://www.chicagonorthwest.com/event/live-music-at-jamesons/26654/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Jameson's Original Charhouse"
+  },
+  {
+   "date": "2027-01-02",
    "detail": "Enjoy your Saturday night at Local Bar & Grille with live music! Stop in for great food, drinks and a rotating lineup of live entertainment. Gather your friends, grab a bite and enjoy the sounds of",
    "lat": 41.9653521,
    "lon": -87.9925495,
@@ -20,6 +40,16 @@
    "url": "https://www.chicagonorthwest.com/event/live-music-at-local-bar-%26-grille/26624/",
    "venue_city": "Wood Dale",
    "venue_name": "Local Bar and Grille"
+  },
+  {
+   "date": "2027-01-02",
+   "detail": "Capture a sweet photo with the newest little one in Peppa’s family, Baby Evie, at her all-new meet and greet. Giggles, smiles, and snorts are the perfect welcome for Baby Evie! Meet Baby Evie",
+   "lat": 42.0457591,
+   "lon": -88.0373778,
+   "title": "Meet Baby Evie at Peppa Pig World of Play!",
+   "url": "https://www.chicagonorthwest.com/event/meet-baby-evie-at-peppa-pig-world-of-play!/26446/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Peppa Pig World of Play Chicago"
   },
   {
    "date": "2027-01-02",
@@ -56,6 +86,16 @@
    "venue_name": "Metropolis Performing Arts Centre"
   },
   {
+   "date": "2027-01-04",
+   "detail": "The 18 hand painted horses and two swans will delight your children as they enjoy unlimited rides on the Carousel. They can also climb and explore the adjacent Jumps N' Jiggles play area adjacent to",
+   "lat": 42.0018819,
+   "lon": -88.0108918,
+   "title": "Carousel Rides at the Pavilion",
+   "url": "https://www.chicagonorthwest.com/event/carousel-rides-at-the-pavilion/15636/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "Carousel Grove"
+  },
+  {
    "date": "2027-01-06",
    "detail": "Guests will be led through the House & Studio by an expert docent and learn about the history of the property, Modernist architect Paul Schweikher and the home’s second/residents, the Langsdorf",
    "lat": 42.0169846,
@@ -84,6 +124,66 @@
    "url": "https://www.chicagonorthwest.com/event/latin-wednesdays-at-drink/26826/",
    "venue_city": "Schaumburg",
    "venue_name": "Drink Nightclub"
+  },
+  {
+   "date": "2027-01-06",
+   "detail": "Join us every Wednesday at 7pm for trivia night! Presented by Pub Trivia USA.",
+   "lat": 42.026131,
+   "lon": -87.968047,
+   "title": "Trivia Night at At Work Sports Bar",
+   "url": "https://www.chicagonorthwest.com/event/trivia-night-at-at-work-sports-bar/25684/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "At Work Sports Bar"
+  },
+  {
+   "date": "2027-01-07",
+   "detail": "Bring all your friends to play. Free n' Fun Bar Bingo. You could win a jackpot up to $10,000 & Tons of cool prizes. Enjoy tasty & refreshing drink specials.",
+   "lat": 42.0628563,
+   "lon": -88.033026,
+   "title": "Bar Bingo at Moretti's",
+   "url": "https://www.chicagonorthwest.com/event/bar-bingo-at-morettis/25764/",
+   "venue_city": "Schaumburg",
+   "venue_name": "Moretti's Ristorante & Pizzeria"
+  },
+  {
+   "date": "2027-01-07",
+   "detail": "Grab the mic and join us every Thursday night for KARAOKE! Whether you're a seasoned performer or just singing for fun, it's your time to shine. Bring your friends, enjoy the lively atmosphere, and",
+   "lat": 41.965145,
+   "lon": -87.992701,
+   "title": "Karaoke at Local Bar and Grille",
+   "url": "https://www.chicagonorthwest.com/event/karaoke-at-local-bar-and-grille/25694/",
+   "venue_city": "Wood Dale",
+   "venue_name": "Local Bar and Grille"
+  },
+  {
+   "date": "2027-01-07",
+   "detail": "Ready to grab the mic and show off your favorite songs? Join us for an unforgettable Karaoke Night at At Work Sports Bar in Elk Grove Village! Bring your friends, enjoy great drinks, and sing your",
+   "lat": 42.026131,
+   "lon": -87.968047,
+   "title": "Karoake Night at At Work Sports Bar",
+   "url": "https://www.chicagonorthwest.com/event/karoake-night-at-at-work-sports-bar/27090/",
+   "venue_city": "Elk Grove Village",
+   "venue_name": "At Work Sports Bar"
+  },
+  {
+   "date": "2027-01-07",
+   "detail": "Gather your friends, grab a drink, and test your music knowledge in a fun, relaxed pub-style setting. Each round features familiar hits, good laughs, and a chance to unwind after the week. Thursday",
+   "lat": 41.971977,
+   "lon": -88.009632,
+   "title": "Music Bingo at Fox & Turtle",
+   "url": "https://www.chicagonorthwest.com/event/music-bingo-at-fox-%26-turtle/26712/",
+   "venue_city": "Itasca",
+   "venue_name": "Fox & Turtle"
+  },
+  {
+   "date": "2027-01-07",
+   "detail": "All talent levels welcome.",
+   "lat": 42.0827359,
+   "lon": -87.984773,
+   "title": "Open Mic Night at Arlington Ale House",
+   "url": "https://www.chicagonorthwest.com/event/open-mic-night-at-arlington-ale-house/25649/",
+   "venue_city": "Arlington Heights",
+   "venue_name": "Arlington Ale House"
   }
  ],
  "source": "Meet Chicago Northwest — events"

@@ -160,26 +160,26 @@ Businesses whose own events appeared on a town page in the last 60 days or the n
 
 | Host | Town | Events |
 |---|---|---|
-| Arlington Ale House | Arlington Heights | Open Mic Night at Arlington Ale House (2026-12-17); DJ Night at Arlington Ale House (2026-12-18); Open Mic Night at Arlington Ale House (2026-12-24); +3 more |
+| Arlington Ale House | Arlington Heights | Open Mic Night at Arlington Ale House (2026-12-17); DJ Night at Arlington Ale House (2026-12-18); Open Mic Night at Arlington Ale House (2026-12-24); +4 more |
 | IMPROV Chicago | Arlington Heights | Natasha Leggero at IMPROV Chicago (2026-12-17); The Get Up & Hustle Tour at Improv Chicago (2026-12-20) |
-| Moretti's | Arlington Heights | Bar Bingo at Moretti's (2026-12-23); Bar Bingo at Moretti's (2026-12-31) |
+| Moretti's | Arlington Heights | Bar Bingo at Moretti's (2026-12-23); Bar Bingo at Moretti's (2026-12-31); Bar Bingo at Moretti's (2027-01-07) |
 | Opera In Focus | Arlington Heights | A Christmas Offering at Opera In Focus (2026-12-23) |
 | Palm Court Restaurant | Arlington Heights | Murder Mystery Co. Dinner Theater Show at Palm Court Restaurant (2026-12-18) |
 | Peggy Kinnane's | Arlington Heights | Trivia Night at Peggy Kinnane's (2026-12-24) |
-| Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2027-01-01) |
+| Peppa Pig World of Play! | Arlington Heights | Meet Baby Evie at Peppa Pig World of Play! (2027-01-02) |
 | Woodfield Mall | Arlington Heights | Santa Photo Experience at Woodfield Mall (2026-12-17); Santa Photo Experience at Woodfield Mall (2026-12-24) |
-| At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Trivia Night at At Work Sports Bar (2026-12-23); Trivia Night at At Work Sports Bar (2026-12-30); +1 more |
+| At Work Sports Bar | Elk Grove Village | Trivia Night at At Work Sports Bar (2026-12-16); Trivia Night at At Work Sports Bar (2026-12-23); Trivia Night at At Work Sports Bar (2026-12-30); +2 more |
 | Cefalù | Elk Grove Village | Live Music at Cefalù (2026-12-31) |
-| Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17); Music Bingo at Fox & Turtle (2026-12-24); Music Bingo at Fox & Turtle (2026-12-31) |
+| Fox & Turtle | Elk Grove Village | Music Bingo at Fox & Turtle (2026-12-17); Music Bingo at Fox & Turtle (2026-12-24); Music Bingo at Fox & Turtle (2026-12-31); +1 more |
 | Local Bar & Grille | Elk Grove Village | Live Music at Local Bar & Grille (2026-12-19); Live Music at Local Bar & Grille (2026-12-26); Live Music at Local Bar & Grille (2027-01-02) |
-| Local Bar and Grille | Elk Grove Village | Hitmix Bingo at Local Bar and Grille (2026-12-16); Karaoke at Local Bar and Grille (2026-12-17); Hitmix Bingo at Local Bar and Grille (2026-12-23); +4 more |
+| Local Bar and Grille | Elk Grove Village | Hitmix Bingo at Local Bar and Grille (2026-12-16); Karaoke at Local Bar and Grille (2026-12-17); Hitmix Bingo at Local Bar and Grille (2026-12-23); +5 more |
 | Pollyanna | Elk Grove Village | Music Bingo at Pollyanna (2026-12-16) |
-| The Schweikher House | Elk Grove Village | Guided tours at The Schweikher House (2027-01-01) |
+| The Schweikher House | Elk Grove Village | Guided tours at The Schweikher House (2027-01-02) |
 | Villaggio | Elk Grove Village | Jacquelyn Vale LIVE at Villaggio (2026-12-26) |
-| Bella Napoli | Palatine | Live Bands at Bella Napoli (2027-01-01) |
+| Bella Napoli | Palatine | Live Bands at Bella Napoli (2027-01-02) |
 | Drink | Palatine | Latin Wednesdays at Drink (2026-12-16); VIP Friday Nights at Drink (2026-12-18); Saturday Night DJs at Drink (2026-12-19); +7 more |
 | Immanuel Palatine | Palatine | Kindergarten Spotlight at Immanuel Palatine (2026-12-09) |
-| Jameson's | Palatine | Live Music at Jameson's (2027-01-01) |
+| Jameson's | Palatine | Live Music at Jameson's (2027-01-02) |
 | Twin Lakes | Palatine | Winterfest at Twin Lakes (2027-01-16) |
 
 ### Camp providers

@@ -27,6 +27,11 @@
     "date": "2027-01-01",
     "source": "Meet Chicago Northwest — events",
     "title": "DJ Night at Arlington Ale House"
+   },
+   {
+    "date": "2027-01-07",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Open Mic Night at Arlington Ale House"
    }
   ],
   "name": "Arlington Ale House",
@@ -48,7 +53,12 @@
     "title": "Trivia Night at At Work Sports Bar"
    },
    {
-    "date": "2027-01-01",
+    "date": "2027-01-06",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Trivia Night at At Work Sports Bar"
+   },
+   {
+    "date": "2027-01-07",
     "source": "Meet Chicago Northwest — events",
     "title": "Karoake Night at At Work Sports Bar"
    }
@@ -59,7 +69,7 @@
  "bella napoli": {
   "events": [
    {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "source": "Meet Chicago Northwest — events",
     "title": "Live Bands at Bella Napoli"
    }
@@ -1249,6 +1259,11 @@
     "date": "2026-12-31",
     "source": "Meet Chicago Northwest — events",
     "title": "Music Bingo at Fox & Turtle"
+   },
+   {
+    "date": "2027-01-07",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Music Bingo at Fox & Turtle"
    }
   ],
   "name": "Fox & Turtle",
@@ -1282,7 +1297,7 @@
  "jameson": {
   "events": [
    {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "source": "Meet Chicago Northwest — events",
     "title": "Live Music at Jameson's"
    }
@@ -1322,6 +1337,11 @@
     "date": "2027-01-06",
     "source": "Meet Chicago Northwest — events",
     "title": "Hitmix Bingo at Local Bar and Grille"
+   },
+   {
+    "date": "2027-01-07",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Karaoke at Local Bar and Grille"
    }
   ],
   "name": "Local Bar and Grille",
@@ -1452,6 +1472,11 @@
     "date": "2026-12-31",
     "source": "Meet Chicago Northwest — events",
     "title": "Bar Bingo at Moretti's"
+   },
+   {
+    "date": "2027-01-07",
+    "source": "Meet Chicago Northwest — events",
+    "title": "Bar Bingo at Moretti's"
    }
   ],
   "name": "Moretti's",
@@ -1500,7 +1525,7 @@
  "peppa pig world of play": {
   "events": [
    {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "source": "Meet Chicago Northwest — events",
     "title": "Meet Baby Evie at Peppa Pig World of Play!"
    }
@@ -1531,7 +1556,7 @@
  "the schweikher house": {
   "events": [
    {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "source": "Meet Chicago Northwest — events",
     "title": "Guided tours at The Schweikher House"
    }
